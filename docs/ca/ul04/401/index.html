@@ -5319,6 +5319,78 @@
     <span class="p">&lt;/</span><span class="nt">select</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 </code></pre></div></td></tr></table></div>
+<div class="admonition quiz">
+<p class="admonition-title">Qüestionari 9.1. Formularis segurs</p>
+<p><strong>A. Tria la resposta correcta</strong></p>
+<p><strong>1.</strong> Quina directiva de Blade afig al formulari el camp ocult amb el token CSRF?</p>
+<ul>
+<li>a) <code>@token</code></li>
+<li>b) <code>@csrf</code></li>
+<li>c) <code>@secure</code></li>
+<li>d) <code>@method('POST')</code></li>
+</ul>
+<p><strong>2.</strong> Quin error torna Laravel si arriba un formulari <code>POST</code> sense un token CSRF vàlid?</p>
+<ul>
+<li>a) <code>403 Forbidden</code></li>
+<li>b) <code>404 Not Found</code></li>
+<li>c) <code>419 Page Expired</code></li>
+<li>d) <code>422 Unprocessable Content</code></li>
+</ul>
+<p><strong>3.</strong> Quina sintaxi de Blade mostra una variable <strong>escapant</strong> l'HTML (protecció contra XSS)?</p>
+<ul>
+<li>a) <code>{!! $name !!}</code></li>
+<li>b) <code>{{ $name }}</code></li>
+<li>c) <code>&lt;?= $name ?&gt;</code></li>
+<li>d) <code>@echo($name)</code></li>
+</ul>
+<p><strong>4.</strong> Quin atribut necessita l'etiqueta <code>&lt;form&gt;</code> per a poder pujar fitxers?</p>
+<ul>
+<li>a) <code>method="FILE"</code></li>
+<li>b) <code>enctype="multipart/form-data"</code></li>
+<li>c) <code>type="file"</code></li>
+<li>d) <code>accept="*/*"</code></li>
+</ul>
+<p><strong>5.</strong> Quin middleware permet enviar un formulari com a màxim 5 vegades per minut?</p>
+<ul>
+<li>a) <code>throttle:1,5</code></li>
+<li>b) <code>limit:5</code></li>
+<li>c) <code>throttle:5,1</code></li>
+<li>d) <code>rate:5/min</code></li>
+</ul>
+<p><strong>B. Completa els buits</strong></p>
+<p><strong>6.</strong> HTML només admet <code>GET</code> i <code>POST</code>. Per a enviar un formulari d'edició com a <code>PUT</code> s'afig la directiva <code>______</code>.</p>
+<p><strong>7.</strong> Perquè l'usuari no perda el que ha escrit quan falla la validació, el valor de cada camp es recupera amb la funció <code>______</code>.</p>
+<p><strong>8.</strong> Per a tornar a marcar un <em>checkbox</em> o una opció d'un <code>&lt;select&gt;</code> segons una condició, Blade oferix les directives <code>______</code> i <code>______</code>.</p>
+<p><strong>C. Vertader o fals</strong></p>
+<p><strong>9.</strong> Laravel elimina automàticament les etiquetes HTML de totes les dades que arriben d'un formulari.</p>
+<p><strong>10.</strong> La validació del navegador (atributs HTML5 com <code>required</code>) és suficient, perquè l'usuari no la pot saltar.</p>
+<p><strong>11.</strong> El token CSRF evita que una altra web envie peticions en nom d'un usuari que ha iniciat la sessió en la nostra aplicació.</p>
+<p><strong>D. Troba l'error</strong></p>
+<p><strong>12.</strong> Este formulari no elimina el producte. Per què?</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">&lt;</span><span class="nt">form</span> <span class="na">action</span><span class="o">=</span><span class="s">&quot;{{ route(&#39;products.destroy&#39;, $product) }}&quot;</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;DELETE&quot;</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;submit&quot;</span><span class="p">&gt;</span>Eliminar<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+</code></pre></div></td></tr></table></div>
+<details class="success">
+<summary>Solucions</summary>
+<ol>
+<li><strong>b)</strong> <code>@csrf</code>.</li>
+<li><strong>c)</strong> <code>419 Page Expired</code>.</li>
+<li><strong>b)</strong> <code>{{ }}</code> escapa el contingut; <code>{!! !!}</code> el mostra sense escapar.</li>
+<li><strong>b)</strong> <code>enctype="multipart/form-data"</code>.</li>
+<li><strong>c)</strong> <code>throttle:5,1</code>: 5 peticions cada 1 minut.</li>
+<li><code>@method('PUT')</code> (el formulari continua sent <code>method="POST"</code>).</li>
+<li><code>old()</code>, per exemple <code>old('name', $product-&gt;name)</code>.</li>
+<li><code>@checked(...)</code> i <code>@selected(...)</code>.</li>
+<li><strong>Fals.</strong> Laravel només retalla espais (<code>TrimStrings</code>) i convertix les cadenes buides en <code>null</code>. La protecció contra XSS consistix a escapar en l'eixida amb <code>{{ }}</code>.</li>
+<li><strong>Fals.</strong> Es pot desactivar o saltar fàcilment: la validació de veritat és la del servidor.</li>
+<li><strong>Vertader.</strong></li>
+<li>El navegador només envia <code>GET</code> o <code>POST</code>: cal <code>method="POST"</code>, <code>@method('DELETE')</code> i <code>@csrf</code> (sense el token, l'error seria <code>419</code>).</li>
+</ol>
+</details>
+</div>
 
 
 

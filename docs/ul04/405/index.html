@@ -5609,6 +5609,88 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:middleware<span 
 <span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;/admin&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">AdminController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;index&#39;</span><span class="p">])</span>
     <span class="o">-&gt;</span><span class="na">middleware</span><span class="p">(</span><span class="s1">&#39;role:admin,moderator&#39;</span><span class="p">);</span> <span class="c1">// Múltiples roles</span>
 </code></pre></div></td></tr></table></div>
+<div class="admonition quiz">
+<p class="admonition-title">Cuestionario 9.5. Middleware personalizado</p>
+<p><strong>A. Elige la respuesta correcta</strong></p>
+<p><strong>1.</strong> ¿Qué comando crea un middleware?</p>
+<ul>
+<li>a) <code>sail artisan make:middleware CheckUserRole</code></li>
+<li>b) <code>sail artisan middleware:new CheckUserRole</code></li>
+<li>c) <code>sail artisan make:filter CheckUserRole</code></li>
+<li>d) <code>sail artisan make:guard CheckUserRole</code></li>
+</ul>
+<p><strong>2.</strong> Dentro de <code>handle()</code>, ¿qué hace <code>return $next($request);</code>?</p>
+<ul>
+<li>a) Detiene la petición</li>
+<li>b) Pasa la petición a la capa siguiente (otro middleware o el controlador)</li>
+<li>c) Redirige a la página de inicio</li>
+<li>d) Devuelve una respuesta <code>200</code> vacía</li>
+</ul>
+<p><strong>3.</strong> ¿Dónde se registran los alias de middleware desde Laravel 11?</p>
+<ul>
+<li>a) <code>app/Http/Kernel.php</code></li>
+<li>b) <code>bootstrap/app.php</code>, dentro de <code>withMiddleware()</code></li>
+<li>c) <code>config/app.php</code></li>
+<li>d) <code>routes/web.php</code></li>
+</ul>
+<p><strong>4.</strong> ¿Cómo se pasa el parámetro <code>admin</code> a un middleware con el alias <code>role</code>?</p>
+<ul>
+<li>a) <code>role(admin)</code></li>
+<li>b) <code>role:admin</code></li>
+<li>c) <code>role=admin</code></li>
+<li>d) <code>role-&gt;admin</code></li>
+</ul>
+<p><strong>5.</strong> ¿Qué código devuelve el middleware <code>throttle</code> cuando se supera el límite?</p>
+<ul>
+<li>a) <code>403</code></li>
+<li>b) <code>419</code></li>
+<li>c) <code>429</code></li>
+<li>d) <code>503</code></li>
+</ul>
+<p><strong>B. Completa los huecos</strong></p>
+<p><strong>6.</strong> Para aplicar un middleware a <strong>todas</strong> las peticiones se usa <code>$middleware-&gt;______(...)</code>; para añadirlo solo al grupo <code>web</code>, <code>$middleware-&gt;web(append: [...])</code>.</p>
+<p><strong>7.</strong> Para aceptar un número variable de roles (<code>role:admin,editor</code>), el parámetro de <code>handle()</code> se declara <code>string ______$roles</code>.</p>
+<p><strong>8.</strong> Un limitador con nombre se define con <code>RateLimiter::______('product-creation', ...)</code> y se aplica con <code>throttle:product-creation</code>.</p>
+<p><strong>C. Verdadero o falso</strong></p>
+<p><strong>9.</strong> Un middleware puede ejecutar código antes y después de que el controlador genere la respuesta.</p>
+<p><strong>10.</strong> El grupo <code>web</code> incluye, entre otros, la sesión, las cookies y la protección CSRF.</p>
+<p><strong>11.</strong> Laravel no recorta los espacios de los datos de entrada si no creamos un middleware propio.</p>
+<p><strong>D. Encuentra el error</strong></p>
+<p><strong>12.</strong> Este middleware deja pasar a los administradores, pero la página se queda en blanco. ¿Por qué?</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">public function handle(Request $request, Closure $next): Response</span>
+<span class="x">{</span>
+<span class="x">    if ($request-&gt;user()?-&gt;role !== &#39;admin&#39;) {</span>
+<span class="x">        abort(403);</span>
+<span class="x">    }</span>
+
+<span class="x">    $next($request);</span>
+<span class="x">}</span>
+</code></pre></div></td></tr></table></div>
+<details class="success">
+<summary>Soluciones</summary>
+<ol>
+<li><strong>a)</strong> <code>make:middleware</code>.</li>
+<li><strong>b)</strong></li>
+<li><strong>b)</strong> En <code>bootstrap/app.php</code> (<code>$middleware-&gt;alias([...])</code>).</li>
+<li><strong>b)</strong> <code>role:admin</code>.</li>
+<li><strong>c)</strong> <code>429 Too Many Requests</code>.</li>
+<li><code>append</code>.</li>
+<li><code>...</code> (parámetro variádico: <code>string ...$roles</code>).</li>
+<li><code>for</code>.</li>
+<li><strong>Verdadero.</strong> El código antes de <code>$next()</code> se ejecuta antes; el de después, cuando ya hay respuesta.</li>
+<li><strong>Verdadero.</strong></li>
+<li><strong>Falso.</strong> El middleware global <code>TrimStrings</code> ya lo hace.</li>
+<li>Falta el <code>return</code>: <code>handle()</code> debe devolver la respuesta, <code>return $next($request);</code>.</li>
+</ol>
+</details>
+</div>
 
 
 

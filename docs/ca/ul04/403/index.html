@@ -6199,6 +6199,82 @@ return redirect()-&gt;route(&#39;notes.index&#39;)-&gt;with(&#39;danger&#39;, &#
 <li>En aplicacions amb molt de trànsit o diversos servidors s'usa Redis (<code>SESSION_DRIVER=redis</code>), que és més ràpid que la base de dades.</li>
 </ul>
 </div>
+<div class="admonition quiz">
+<p class="admonition-title">Qüestionari 9.3. Gestió de sessions i estat</p>
+<p><strong>A. Tria la resposta correcta</strong></p>
+<p><strong>1.</strong> On es guarden les dades d'una sessió?</p>
+<ul>
+<li>a) En el navegador</li>
+<li>b) En el servidor; el navegador només guarda una galeta amb l'identificador de la sessió</li>
+<li>c) En la URL de cada petició</li>
+<li>d) En el <code>localStorage</code></li>
+</ul>
+<p><strong>2.</strong> Quin és el <em>driver</em> de sessió per defecte des de Laravel 11?</p>
+<ul>
+<li>a) <code>file</code></li>
+<li>b) <code>cookie</code></li>
+<li>c) <code>database</code></li>
+<li>d) <code>redis</code></li>
+</ul>
+<p><strong>3.</strong> Quin mètode llig un valor de la sessió i l'esborra alhora?</p>
+<ul>
+<li>a) <code>get()</code></li>
+<li>b) <code>forget()</code></li>
+<li>c) <code>pull()</code></li>
+<li>d) <code>flush()</code></li>
+</ul>
+<p><strong>4.</strong> Com es crea un missatge <em>flash</em> en redirigir?</p>
+<ul>
+<li>a) <code>redirect()-&gt;route('notes.index')-&gt;with('success', 'Nota guardada')</code></li>
+<li>b) <code>session()-&gt;put('success', 'Nota guardada')</code></li>
+<li>c) <code>view('notes.index')-&gt;flash('success')</code></li>
+<li>d) <code>Cookie::queue('success', 'Nota guardada')</code></li>
+</ul>
+<p><strong>5.</strong> Quina variable del <code>.env</code> indica els minuts d'inactivitat abans que caduque la sessió?</p>
+<ul>
+<li>a) <code>SESSION_TIMEOUT</code></li>
+<li>b) <code>SESSION_LIFETIME</code></li>
+<li>c) <code>SESSION_EXPIRE</code></li>
+<li>d) <code>APP_SESSION</code></li>
+</ul>
+<p><strong>B. Completa els buits</strong></p>
+<p><strong>6.</strong> Per a evitar la fixació de sessió, després del login es crida <code>$request-&gt;session()-&gt;______()</code>.</p>
+<p><strong>7.</strong> <code>session()-&gt;______('cart.items', $item)</code> afig un element a un array guardat en la sessió.</p>
+<p><strong>8.</strong> Si la taula de sessions no existix, es crea amb <code>sail artisan ______</code> i després <code>sail artisan migrate</code>.</p>
+<p><strong>C. Vertader o fals</strong></p>
+<p><strong>9.</strong> Un missatge <em>flash</em> només està disponible en la petició següent.</p>
+<p><strong>10.</strong> Les galetes poden guardar més dades que la sessió.</p>
+<p><strong>11.</strong> <code>session()-&gt;flush()</code> esborra totes les dades de la sessió.</p>
+<p><strong>D. Troba l'error</strong></p>
+<p><strong>12.</strong> Este codi vol tancar la sessió després de 30 minuts d'inactivitat, però mai no la tanca (Laravel 12). Per què?</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">$lastActivity = session(&#39;last_activity&#39;);</span>
+
+<span class="x">if (now()-&gt;diffInMinutes($lastActivity) &gt; 30) {</span>
+<span class="x">    session()-&gt;flush();</span>
+<span class="x">}</span>
+</code></pre></div></td></tr></table></div>
+<details class="success">
+<summary>Solucions</summary>
+<ol>
+<li><strong>b)</strong> En el servidor.</li>
+<li><strong>c)</strong> <code>database</code>.</li>
+<li><strong>c)</strong> <code>pull()</code>.</li>
+<li><strong>a)</strong> <code>with()</code> en la redirecció.</li>
+<li><strong>b)</strong> <code>SESSION_LIFETIME</code> (per defecte, 120).</li>
+<li><code>regenerate</code>.</li>
+<li><code>push</code>.</li>
+<li><code>make:session-table</code>.</li>
+<li><strong>Vertader.</strong></li>
+<li><strong>Fals.</strong> Una galeta està limitada a uns 4 KB; la sessió depén del <em>driver</em>.</li>
+<li><strong>Vertader.</strong></li>
+<li>Des de Carbon 3, <code>diffInMinutes()</code> té signe: <code>now()-&gt;diffInMinutes($passat)</code> és <strong>negatiu</strong> i mai no supera 30. Cal calcular-ho al revés: <code>$lastActivity-&gt;diffInMinutes(now())</code>.</li>
+</ol>
+</details>
+</div>
 
 
 

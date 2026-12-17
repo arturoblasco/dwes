@@ -5613,6 +5613,88 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:middleware<span 
 <span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;/admin&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">AdminController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;index&#39;</span><span class="p">])</span>
     <span class="o">-&gt;</span><span class="na">middleware</span><span class="p">(</span><span class="s1">&#39;role:admin,moderator&#39;</span><span class="p">);</span> <span class="c1">// Múltiples roles</span>
 </code></pre></div></td></tr></table></div>
+<div class="admonition quiz">
+<p class="admonition-title">Qüestionari 9.5. Middleware personalitzat</p>
+<p><strong>A. Tria la resposta correcta</strong></p>
+<p><strong>1.</strong> Quina ordre crea un middleware?</p>
+<ul>
+<li>a) <code>sail artisan make:middleware CheckUserRole</code></li>
+<li>b) <code>sail artisan middleware:new CheckUserRole</code></li>
+<li>c) <code>sail artisan make:filter CheckUserRole</code></li>
+<li>d) <code>sail artisan make:guard CheckUserRole</code></li>
+</ul>
+<p><strong>2.</strong> Dins de <code>handle()</code>, què fa <code>return $next($request);</code>?</p>
+<ul>
+<li>a) Atura la petició</li>
+<li>b) Passa la petició a la capa següent (un altre middleware o el controlador)</li>
+<li>c) Redirigix a la pàgina d'inici</li>
+<li>d) Torna una resposta <code>200</code> buida</li>
+</ul>
+<p><strong>3.</strong> On es registren els àlies de middleware des de Laravel 11?</p>
+<ul>
+<li>a) <code>app/Http/Kernel.php</code></li>
+<li>b) <code>bootstrap/app.php</code>, dins de <code>withMiddleware()</code></li>
+<li>c) <code>config/app.php</code></li>
+<li>d) <code>routes/web.php</code></li>
+</ul>
+<p><strong>4.</strong> Com es passa el paràmetre <code>admin</code> a un middleware amb l'àlies <code>role</code>?</p>
+<ul>
+<li>a) <code>role(admin)</code></li>
+<li>b) <code>role:admin</code></li>
+<li>c) <code>role=admin</code></li>
+<li>d) <code>role-&gt;admin</code></li>
+</ul>
+<p><strong>5.</strong> Quin codi torna el middleware <code>throttle</code> quan se supera el límit?</p>
+<ul>
+<li>a) <code>403</code></li>
+<li>b) <code>419</code></li>
+<li>c) <code>429</code></li>
+<li>d) <code>503</code></li>
+</ul>
+<p><strong>B. Completa els buits</strong></p>
+<p><strong>6.</strong> Per a aplicar un middleware a <strong>totes</strong> les peticions s'usa <code>$middleware-&gt;______(...)</code>; per a afegir-lo només al grup <code>web</code>, <code>$middleware-&gt;web(append: [...])</code>.</p>
+<p><strong>7.</strong> Per a acceptar un nombre variable de rols (<code>role:admin,editor</code>), el paràmetre de <code>handle()</code> es declara <code>string ______$roles</code>.</p>
+<p><strong>8.</strong> Un limitador amb nom es definix amb <code>RateLimiter::______('product-creation', ...)</code> i s'aplica amb <code>throttle:product-creation</code>.</p>
+<p><strong>C. Vertader o fals</strong></p>
+<p><strong>9.</strong> Un middleware pot executar codi abans i després que el controlador genere la resposta.</p>
+<p><strong>10.</strong> El grup <code>web</code> inclou, entre altres, la sessió, les galetes i la protecció CSRF.</p>
+<p><strong>11.</strong> Laravel no retalla els espais de les dades d'entrada si no creem un middleware propi.</p>
+<p><strong>D. Troba l'error</strong></p>
+<p><strong>12.</strong> Este middleware deixa passar els administradors, però la pàgina es queda en blanc. Per què?</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">public function handle(Request $request, Closure $next): Response</span>
+<span class="x">{</span>
+<span class="x">    if ($request-&gt;user()?-&gt;role !== &#39;admin&#39;) {</span>
+<span class="x">        abort(403);</span>
+<span class="x">    }</span>
+
+<span class="x">    $next($request);</span>
+<span class="x">}</span>
+</code></pre></div></td></tr></table></div>
+<details class="success">
+<summary>Solucions</summary>
+<ol>
+<li><strong>a)</strong> <code>make:middleware</code>.</li>
+<li><strong>b)</strong></li>
+<li><strong>b)</strong> En <code>bootstrap/app.php</code> (<code>$middleware-&gt;alias([...])</code>).</li>
+<li><strong>b)</strong> <code>role:admin</code>.</li>
+<li><strong>c)</strong> <code>429 Too Many Requests</code>.</li>
+<li><code>append</code>.</li>
+<li><code>...</code> (paràmetre variàdic: <code>string ...$roles</code>).</li>
+<li><code>for</code>.</li>
+<li><strong>Vertader.</strong> El codi abans de <code>$next()</code> s'executa abans; el de després, quan ja hi ha resposta.</li>
+<li><strong>Vertader.</strong></li>
+<li><strong>Fals.</strong> El middleware global <code>TrimStrings</code> ja ho fa.</li>
+<li>Falta el <code>return</code>: <code>handle()</code> ha de tornar la resposta, <code>return $next($request);</code>.</li>
+</ol>
+</details>
+</div>
 
 
 

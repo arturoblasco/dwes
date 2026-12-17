@@ -36045,7 +36045,79 @@ sail<span class="w"> </span>artisan<span class="w"> </span>db:seed<span class="w
         @endforeach
     <span class="p">&lt;/</span><span class="nt">select</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
-</code></pre></div></td></tr></table></div></section><section class="print-page" id="ca-ul04-402" heading-number="6.4.3"><h1 id="ca-ul04-402-92-sistema-de-validacio"><img src="../../img/laravel_azul.svg" width="40"> 9.2. Sistema de validació<a class="headerlink" href="#ca-ul04-402-92-sistema-de-validacio" title="Permanent link">&para;</a></h1>
+</code></pre></div></td></tr></table></div>
+<div class="admonition quiz">
+<p class="admonition-title">Qüestionari 9.1. Formularis segurs</p>
+<p><strong>A. Tria la resposta correcta</strong></p>
+<p><strong>1.</strong> Quina directiva de Blade afig al formulari el camp ocult amb el token CSRF?</p>
+<ul>
+<li>a) <code>@token</code></li>
+<li>b) <code>@csrf</code></li>
+<li>c) <code>@secure</code></li>
+<li>d) <code>@method('POST')</code></li>
+</ul>
+<p><strong>2.</strong> Quin error torna Laravel si arriba un formulari <code>POST</code> sense un token CSRF vàlid?</p>
+<ul>
+<li>a) <code>403 Forbidden</code></li>
+<li>b) <code>404 Not Found</code></li>
+<li>c) <code>419 Page Expired</code></li>
+<li>d) <code>422 Unprocessable Content</code></li>
+</ul>
+<p><strong>3.</strong> Quina sintaxi de Blade mostra una variable <strong>escapant</strong> l'HTML (protecció contra XSS)?</p>
+<ul>
+<li>a) <code>{!! $name !!}</code></li>
+<li>b) <code>{{ $name }}</code></li>
+<li>c) <code>&lt;?= $name ?&gt;</code></li>
+<li>d) <code>@echo($name)</code></li>
+</ul>
+<p><strong>4.</strong> Quin atribut necessita l'etiqueta <code>&lt;form&gt;</code> per a poder pujar fitxers?</p>
+<ul>
+<li>a) <code>method="FILE"</code></li>
+<li>b) <code>enctype="multipart/form-data"</code></li>
+<li>c) <code>type="file"</code></li>
+<li>d) <code>accept="*/*"</code></li>
+</ul>
+<p><strong>5.</strong> Quin middleware permet enviar un formulari com a màxim 5 vegades per minut?</p>
+<ul>
+<li>a) <code>throttle:1,5</code></li>
+<li>b) <code>limit:5</code></li>
+<li>c) <code>throttle:5,1</code></li>
+<li>d) <code>rate:5/min</code></li>
+</ul>
+<p><strong>B. Completa els buits</strong></p>
+<p><strong>6.</strong> HTML només admet <code>GET</code> i <code>POST</code>. Per a enviar un formulari d'edició com a <code>PUT</code> s'afig la directiva <code>______</code>.</p>
+<p><strong>7.</strong> Perquè l'usuari no perda el que ha escrit quan falla la validació, el valor de cada camp es recupera amb la funció <code>______</code>.</p>
+<p><strong>8.</strong> Per a tornar a marcar un <em>checkbox</em> o una opció d'un <code>&lt;select&gt;</code> segons una condició, Blade oferix les directives <code>______</code> i <code>______</code>.</p>
+<p><strong>C. Vertader o fals</strong></p>
+<p><strong>9.</strong> Laravel elimina automàticament les etiquetes HTML de totes les dades que arriben d'un formulari.</p>
+<p><strong>10.</strong> La validació del navegador (atributs HTML5 com <code>required</code>) és suficient, perquè l'usuari no la pot saltar.</p>
+<p><strong>11.</strong> El token CSRF evita que una altra web envie peticions en nom d'un usuari que ha iniciat la sessió en la nostra aplicació.</p>
+<p><strong>D. Troba l'error</strong></p>
+<p><strong>12.</strong> Este formulari no elimina el producte. Per què?</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">&lt;</span><span class="nt">form</span> <span class="na">action</span><span class="o">=</span><span class="s">&quot;{{ route(&#39;products.destroy&#39;, $product) }}&quot;</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;DELETE&quot;</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;submit&quot;</span><span class="p">&gt;</span>Eliminar<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+</code></pre></div></td></tr></table></div>
+<details class="success">
+<summary>Solucions</summary>
+<ol>
+<li><strong>b)</strong> <code>@csrf</code>.</li>
+<li><strong>c)</strong> <code>419 Page Expired</code>.</li>
+<li><strong>b)</strong> <code>{{ }}</code> escapa el contingut; <code>{!! !!}</code> el mostra sense escapar.</li>
+<li><strong>b)</strong> <code>enctype="multipart/form-data"</code>.</li>
+<li><strong>c)</strong> <code>throttle:5,1</code>: 5 peticions cada 1 minut.</li>
+<li><code>@method('PUT')</code> (el formulari continua sent <code>method="POST"</code>).</li>
+<li><code>old()</code>, per exemple <code>old('name', $product-&gt;name)</code>.</li>
+<li><code>@checked(...)</code> i <code>@selected(...)</code>.</li>
+<li><strong>Fals.</strong> Laravel només retalla espais (<code>TrimStrings</code>) i convertix les cadenes buides en <code>null</code>. La protecció contra XSS consistix a escapar en l'eixida amb <code>{{ }}</code>.</li>
+<li><strong>Fals.</strong> Es pot desactivar o saltar fàcilment: la validació de veritat és la del servidor.</li>
+<li><strong>Vertader.</strong></li>
+<li>El navegador només envia <code>GET</code> o <code>POST</code>: cal <code>method="POST"</code>, <code>@method('DELETE')</code> i <code>@csrf</code> (sense el token, l'error seria <code>419</code>).</li>
+</ol>
+</details>
+</div></section><section class="print-page" id="ca-ul04-402" heading-number="6.4.3"><h1 id="ca-ul04-402-92-sistema-de-validacio"><img src="../../img/laravel_azul.svg" width="40"> 9.2. Sistema de validació<a class="headerlink" href="#ca-ul04-402-92-sistema-de-validacio" title="Permanent link">&para;</a></h1>
 <p>En l'<em>apartat 9.1</em> vas veure com protegir formularis amb CSRF i bones pràctiques de seguretat. Ara és el moment d'aprofundir en el <strong>cor de la seguretat dels formularis</strong>: el <strong>sistema de validació</strong> de Laravel.</p>
 <h2 id="ca-ul04-402-21-fonaments-de-la-validacio">2.1. Fonaments de la validació<a class="headerlink" href="#ca-ul04-402-21-fonaments-de-la-validacio" title="Permanent link">&para;</a></h2>
 <h3 id="ca-ul04-402-211-que-es-la-validacio">2.1.1. Què és la validació?<a class="headerlink" href="#ca-ul04-402-211-que-es-la-validacio" title="Permanent link">&para;</a></h3>
@@ -37193,7 +37265,91 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:request<span cla
 
     <span class="k">return</span> <span class="nx">redirect</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">route</span><span class="p">(</span><span class="s1">&#39;products.show&#39;</span><span class="p">,</span> <span class="nv">$product</span><span class="p">);</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div></section><section class="print-page" id="ca-ul04-403" heading-number="6.4.4"><h1 id="ca-ul04-403-93-gestio-de-sessions-i-estat"><img src="../../img/laravel_azul.svg" width="40"> 9.3. Gestió de sessions i estat<a class="headerlink" href="#ca-ul04-403-93-gestio-de-sessions-i-estat" title="Permanent link">&para;</a></h1>
+</code></pre></div></td></tr></table></div>
+<div class="admonition quiz">
+<p class="admonition-title">Qüestionari 9.2. Sistema de validació</p>
+<p><strong>A. Tria la resposta correcta</strong></p>
+<p><strong>1.</strong> Quin mètode de la petició torna <strong>només</strong> els camps que tenen regla de validació?</p>
+<ul>
+<li>a) <code>$request-&gt;all()</code></li>
+<li>b) <code>$request-&gt;input()</code></li>
+<li>c) <code>$request-&gt;validated()</code></li>
+<li>d) <code>$request-&gt;only()</code></li>
+</ul>
+<p><strong>2.</strong> Què fa la regla <code>confirmed</code> en el camp <code>password</code>?</p>
+<ul>
+<li>a) Comprova que la contrasenya és prou forta</li>
+<li>b) Exigix un camp <code>password_confirmation</code> amb el mateix valor</li>
+<li>c) Envia un correu de confirmació</li>
+<li>d) Marca el camp com a obligatori</li>
+</ul>
+<p><strong>3.</strong> En un camp de fitxer, què significa <code>max:2048</code>?</p>
+<ul>
+<li>a) 2048 caràcters en el nom del fitxer</li>
+<li>b) 2048 bytes</li>
+<li>c) 2048 KB (2 MB)</li>
+<li>d) 2048 píxels d'amplària</li>
+</ul>
+<p><strong>4.</strong> Quina ordre crea una regla de validació personalitzada?</p>
+<ul>
+<li>a) <code>sail artisan make:validation StrongPassword</code></li>
+<li>b) <code>sail artisan make:rule StrongPassword</code></li>
+<li>c) <code>sail artisan make:request StrongPassword</code></li>
+<li>d) <code>sail artisan rule:create StrongPassword</code></li>
+</ul>
+<p><strong>5.</strong> En un <em>Form Request</em>, què passa si <code>authorize()</code> torna <code>false</code>?</p>
+<ul>
+<li>a) La validació s'ignora i es guarden les dades</li>
+<li>b) Laravel respon amb un error <code>403</code></li>
+<li>c) Es redirigix al login</li>
+<li>d) Es mostren els errors de validació</li>
+</ul>
+<p><strong>B. Completa els buits</strong></p>
+<p><strong>6.</strong> En Blade, el missatge d'error d'un camp es mostra entre <code>______('name')</code> i <code>@enderror</code>, i el text de l'error està en la variable <code>______</code>.</p>
+<p><strong>7.</strong> Per a ignorar el registre que s'està editant en la regla <code>unique</code>: <code>Rule::unique('products', 'name')-&gt;______($product)</code>.</p>
+<p><strong>8.</strong> Perquè els missatges de validació isquen en castellà cal executar <code>sail artisan ______</code> i posar <code>APP_LOCALE=es</code> en el <code>.env</code>.</p>
+<p><strong>C. Vertader o fals</strong></p>
+<p><strong>9.</strong> Si falla la validació d'un formulari web, Laravel torna a la pàgina anterior amb els errors i els valors que s'havien escrit.</p>
+<p><strong>10.</strong> La regla <code>nullable</code> fa que el camp siga obligatori.</p>
+<p><strong>11.</strong> Amb la validació HTML5 (<code>required</code>, <code>type="email"</code>…) ja no cal validar en el servidor.</p>
+<p><strong>D. Troba l'error</strong></p>
+<p><strong>12.</strong> Este codi valida les dades, però té un problema de seguretat. Quin?</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">public function store(Request $request)</span>
+<span class="x">{</span>
+<span class="x">    $request-&gt;validate([</span>
+<span class="x">        &#39;name&#39; =&gt; &#39;required|max:255&#39;,</span>
+<span class="x">        &#39;price&#39; =&gt; &#39;required|numeric|min:0&#39;,</span>
+<span class="x">    ]);</span>
+
+<span class="x">    Product::create($request-&gt;all());</span>
+<span class="x">}</span>
+</code></pre></div></td></tr></table></div>
+<details class="success">
+<summary>Solucions</summary>
+<ol>
+<li><strong>c)</strong> <code>validated()</code>.</li>
+<li><strong>b)</strong> Ha de coincidir amb <code>password_confirmation</code>.</li>
+<li><strong>c)</strong> En els fitxers, <code>min</code> i <code>max</code> es mesuren en KB.</li>
+<li><strong>b)</strong> <code>make:rule</code>, que genera una classe que implementa <code>ValidationRule</code>.</li>
+<li><strong>b)</strong> Error <code>403</code> (<em>Forbidden</em>).</li>
+<li><code>@error('name')</code> i <code>$message</code>.</li>
+<li><code>ignore</code>.</li>
+<li><code>lang:publish</code>.</li>
+<li><strong>Vertader.</strong> Els valors es recuperen amb <code>old()</code>.</li>
+<li><strong>Fals.</strong> <code>nullable</code> permet que el camp arribe buit (<code>null</code>).</li>
+<li><strong>Fals.</strong> La validació del client es pot saltar; la del servidor és obligatòria.</li>
+<li>Guarda <code>$request-&gt;all()</code>, que inclou camps que no s'han validat. Cal guardar el que torna la validació: <code>$data = $request-&gt;validate([...]); Product::create($data);</code> (o <code>validated()</code> amb un <em>Form Request</em>).</li>
+</ol>
+</details>
+</div></section><section class="print-page" id="ca-ul04-403" heading-number="6.4.4"><h1 id="ca-ul04-403-93-gestio-de-sessions-i-estat"><img src="../../img/laravel_azul.svg" width="40"> 9.3. Gestió de sessions i estat<a class="headerlink" href="#ca-ul04-403-93-gestio-de-sessions-i-estat" title="Permanent link">&para;</a></h1>
 <p>En l'<strong>apartat 9.2</strong> vas dominar la validació de dades de formularis. Però hi ha un problema fonamental: <strong>HTTP és un protocol stateless</strong> (sense estat), cosa que significa que el servidor no recorda qui eres entre peticions.</p>
 <p>Les sessions són un mecanisme fonamental per a mantindre informació de l'usuari entre múltiples peticions HTTP. Permeten que les aplicacions web mantinguen el context de l'usuari, com l'estat del login, les preferències, els carrets de compra i altres dades temporals.</p>
 <h2 id="ca-ul04-403-31-fonaments-de-les-sessions">3.1. Fonaments de les sessions<a class="headerlink" href="#ca-ul04-403-31-fonaments-de-les-sessions" title="Permanent link">&para;</a></h2>
@@ -38144,6 +38300,82 @@ return redirect()-&gt;route(&#39;notes.index&#39;)-&gt;with(&#39;danger&#39;, &#
 <li>Amb els drivers <code>file</code> i <code>database</code>, Laravel esborra les sessions caducades de tant en tant (opció <code>lottery</code> de <code>config/session.php</code>).</li>
 <li>En aplicacions amb molt de trànsit o diversos servidors s'usa Redis (<code>SESSION_DRIVER=redis</code>), que és més ràpid que la base de dades.</li>
 </ul>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Qüestionari 9.3. Gestió de sessions i estat</p>
+<p><strong>A. Tria la resposta correcta</strong></p>
+<p><strong>1.</strong> On es guarden les dades d'una sessió?</p>
+<ul>
+<li>a) En el navegador</li>
+<li>b) En el servidor; el navegador només guarda una galeta amb l'identificador de la sessió</li>
+<li>c) En la URL de cada petició</li>
+<li>d) En el <code>localStorage</code></li>
+</ul>
+<p><strong>2.</strong> Quin és el <em>driver</em> de sessió per defecte des de Laravel 11?</p>
+<ul>
+<li>a) <code>file</code></li>
+<li>b) <code>cookie</code></li>
+<li>c) <code>database</code></li>
+<li>d) <code>redis</code></li>
+</ul>
+<p><strong>3.</strong> Quin mètode llig un valor de la sessió i l'esborra alhora?</p>
+<ul>
+<li>a) <code>get()</code></li>
+<li>b) <code>forget()</code></li>
+<li>c) <code>pull()</code></li>
+<li>d) <code>flush()</code></li>
+</ul>
+<p><strong>4.</strong> Com es crea un missatge <em>flash</em> en redirigir?</p>
+<ul>
+<li>a) <code>redirect()-&gt;route('notes.index')-&gt;with('success', 'Nota guardada')</code></li>
+<li>b) <code>session()-&gt;put('success', 'Nota guardada')</code></li>
+<li>c) <code>view('notes.index')-&gt;flash('success')</code></li>
+<li>d) <code>Cookie::queue('success', 'Nota guardada')</code></li>
+</ul>
+<p><strong>5.</strong> Quina variable del <code>.env</code> indica els minuts d'inactivitat abans que caduque la sessió?</p>
+<ul>
+<li>a) <code>SESSION_TIMEOUT</code></li>
+<li>b) <code>SESSION_LIFETIME</code></li>
+<li>c) <code>SESSION_EXPIRE</code></li>
+<li>d) <code>APP_SESSION</code></li>
+</ul>
+<p><strong>B. Completa els buits</strong></p>
+<p><strong>6.</strong> Per a evitar la fixació de sessió, després del login es crida <code>$request-&gt;session()-&gt;______()</code>.</p>
+<p><strong>7.</strong> <code>session()-&gt;______('cart.items', $item)</code> afig un element a un array guardat en la sessió.</p>
+<p><strong>8.</strong> Si la taula de sessions no existix, es crea amb <code>sail artisan ______</code> i després <code>sail artisan migrate</code>.</p>
+<p><strong>C. Vertader o fals</strong></p>
+<p><strong>9.</strong> Un missatge <em>flash</em> només està disponible en la petició següent.</p>
+<p><strong>10.</strong> Les galetes poden guardar més dades que la sessió.</p>
+<p><strong>11.</strong> <code>session()-&gt;flush()</code> esborra totes les dades de la sessió.</p>
+<p><strong>D. Troba l'error</strong></p>
+<p><strong>12.</strong> Este codi vol tancar la sessió després de 30 minuts d'inactivitat, però mai no la tanca (Laravel 12). Per què?</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">$lastActivity = session(&#39;last_activity&#39;);</span>
+
+<span class="x">if (now()-&gt;diffInMinutes($lastActivity) &gt; 30) {</span>
+<span class="x">    session()-&gt;flush();</span>
+<span class="x">}</span>
+</code></pre></div></td></tr></table></div>
+<details class="success">
+<summary>Solucions</summary>
+<ol>
+<li><strong>b)</strong> En el servidor.</li>
+<li><strong>c)</strong> <code>database</code>.</li>
+<li><strong>c)</strong> <code>pull()</code>.</li>
+<li><strong>a)</strong> <code>with()</code> en la redirecció.</li>
+<li><strong>b)</strong> <code>SESSION_LIFETIME</code> (per defecte, 120).</li>
+<li><code>regenerate</code>.</li>
+<li><code>push</code>.</li>
+<li><code>make:session-table</code>.</li>
+<li><strong>Vertader.</strong></li>
+<li><strong>Fals.</strong> Una galeta està limitada a uns 4 KB; la sessió depén del <em>driver</em>.</li>
+<li><strong>Vertader.</strong></li>
+<li>Des de Carbon 3, <code>diffInMinutes()</code> té signe: <code>now()-&gt;diffInMinutes($passat)</code> és <strong>negatiu</strong> i mai no supera 30. Cal calcular-ho al revés: <code>$lastActivity-&gt;diffInMinutes(now())</code>.</li>
+</ol>
+</details>
 </div></section><section class="print-page" id="ca-ul04-404" heading-number="6.4.5"><h1 id="ca-ul04-404-94-autenticacio-i-autoritzacio"><img src="../../img/laravel_azul.svg" width="40"> 9.4. Autenticació i autorització<a class="headerlink" href="#ca-ul04-404-94-autenticacio-i-autoritzacio" title="Permanent link">&para;</a></h1>
 <p>En l'<strong>apartat 9.3</strong> vas aprendre com les sessions mantenen l'estat de l'usuari entre peticions. Ara és el moment d'entendre com <strong>verificar la identitat</strong> de l'usuari abans de donar-li accés a zones protegides.</p>
 <p>L'autenticació és el procés de verificar la identitat d'un usuari, confirmant que és qui diu ser. En aplicacions web, això normalment implica un sistema de login i logout que permet als usuaris accedir a zones protegides i mantindre la seua sessió activa. Laravel proporciona un sistema d'autenticació robust i flexible amb <strong>Laravel Breeze</strong>.</p>
@@ -39433,7 +39665,85 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
 <td><code>can:admin</code> en el grup <code>/admin</code></td>
 </tr>
 </tbody>
-</table></section><section class="print-page" id="ca-ul04-405" heading-number="6.4.6"><h1 id="ca-ul04-405-95-middleware-personalitzat"><img src="../../img/laravel_azul.svg" width="40"> 9.5. Middleware personalitzat<a class="headerlink" href="#ca-ul04-405-95-middleware-personalitzat" title="Permanent link">&para;</a></h1>
+</table>
+<div class="admonition quiz">
+<p class="admonition-title">Qüestionari 9.4. Autenticació i autorització</p>
+<p><strong>A. Tria la resposta correcta</strong></p>
+<p><strong>1.</strong> Quin paquet oficial instal·la login, registre, recuperació de contrasenya i verificació de correu amb vistes Blade?</p>
+<ul>
+<li>a) Sanctum</li>
+<li>b) Breeze</li>
+<li>c) Passport</li>
+<li>d) Socialite</li>
+</ul>
+<p><strong>2.</strong> Quin middleware deixa passar només els usuaris autenticats?</p>
+<ul>
+<li>a) <code>guest</code></li>
+<li>b) <code>auth</code></li>
+<li>c) <code>verified</code></li>
+<li>d) <code>web</code></li>
+</ul>
+<p><strong>3.</strong> Què fa <code>Auth::attempt($credentials)</code>?</p>
+<ul>
+<li>a) Torna l'usuari o <code>null</code></li>
+<li>b) Torna <code>true</code> o <code>false</code> i, si són correctes, inicia la sessió</li>
+<li>c) Torna un token</li>
+<li>d) Llança una excepció si falla</li>
+</ul>
+<p><strong>4.</strong> Quina interfície ha d'implementar <code>User</code> perquè s'exigisca verificar el correu?</p>
+<ul>
+<li>a) <code>Authenticatable</code></li>
+<li>b) <code>CanResetPassword</code></li>
+<li>c) <code>MustVerifyEmail</code></li>
+<li>d) <code>HasApiTokens</code></li>
+</ul>
+<p><strong>5.</strong> Si <code>Gate::authorize()</code> o el middleware <code>can:</code> deneguen l'accés, quin codi rep l'usuari?</p>
+<ul>
+<li>a) <code>401</code></li>
+<li>b) <code>403</code></li>
+<li>c) <code>404</code></li>
+<li>d) <code>419</code></li>
+</ul>
+<p><strong>B. Completa els buits</strong></p>
+<p><strong>6.</strong> En Blade, el contingut entre <code>______</code> i <code>@endauth</code> només el veuen els usuaris autenticats.</p>
+<p><strong>7.</strong> Una Gate es definix en <code>AppServiceProvider</code> amb <code>Gate::______('admin', fn (User $user) =&gt; $user-&gt;role === 'admin')</code>.</p>
+<p><strong>8.</strong> En el logout, després de <code>Auth::logout()</code>, s'invalida la sessió amb <code>invalidate()</code> i es regenera el token CSRF amb <code>______()</code>.</p>
+<p><strong>C. Vertader o fals</strong></p>
+<p><strong>9.</strong> L'autenticació respon a «què pots fer?» i l'autorització a «qui eres?».</p>
+<p><strong>10.</strong> La columna <code>role</code> s'ha d'afegir a <code>$fillable</code> del model <code>User</code>.</p>
+<p><strong>11.</strong> En una Policy, el mètode <code>before()</code> pot donar accés total a un administrador abans de comprovar la resta de regles.</p>
+<p><strong>D. Troba l'error</strong></p>
+<p><strong>12.</strong> Este mètode falla en Laravel 12 amb <em>Call to undefined method authorize()</em>. Per què i com s'arregla?</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">public function show(Invoice $invoice)</span>
+<span class="x">{</span>
+<span class="x">    $this-&gt;authorize(&#39;view&#39;, $invoice);</span>
+
+<span class="x">    return view(&#39;invoices.show&#39;, compact(&#39;invoice&#39;));</span>
+<span class="x">}</span>
+</code></pre></div></td></tr></table></div>
+<details class="success">
+<summary>Solucions</summary>
+<ol>
+<li><strong>b)</strong> Laravel Breeze.</li>
+<li><strong>b)</strong> <code>auth</code> (<code>guest</code> fa el contrari).</li>
+<li><strong>b)</strong></li>
+<li><strong>c)</strong> <code>MustVerifyEmail</code>.</li>
+<li><strong>b)</strong> <code>403 Forbidden</code>.</li>
+<li><code>@auth</code>.</li>
+<li><code>define</code>.</li>
+<li><code>regenerateToken</code>.</li>
+<li><strong>Fals.</strong> És al revés: autenticació = qui eres; autorització = què pots fer.</li>
+<li><strong>Fals.</strong> Si estiguera en <code>$fillable</code>, algú podria afegir <code>role=admin</code> al formulari de registre i fer-se administrador.</li>
+<li><strong>Vertader.</strong></li>
+<li>Des de Laravel 11, el <code>Controller</code> base està buit i no té <code>authorize()</code>. Cal usar <code>Gate::authorize('view', $invoice);</code> (amb <code>use Illuminate\Support\Facades\Gate;</code>).</li>
+</ol>
+</details>
+</div></section><section class="print-page" id="ca-ul04-405" heading-number="6.4.6"><h1 id="ca-ul04-405-95-middleware-personalitzat"><img src="../../img/laravel_azul.svg" width="40"> 9.5. Middleware personalitzat<a class="headerlink" href="#ca-ul04-405-95-middleware-personalitzat" title="Permanent link">&para;</a></h1>
 <p>En l'<strong>apartat 9.4</strong> vas aprendre com autenticar usuaris amb Laravel Breeze. Però què passa si necessites aplicar <strong>lògica comuna</strong> a múltiples rutes abans que arriben al controlador?</p>
 <p>El middleware personalitzat permet aplicar lògica comuna a múltiples rutes, mantenint el codi organitzat i reutilitzable. Laravel proporciona un sistema de middleware flexible que permet crear, registrar i aplicar middleware personalitzat per a diferents propòsits com logging, <em>rate limiting</em>, validacions específiques i control d'accés.</p>
 <h2 id="ca-ul04-405-51-fonaments-del-middleware">5.1. Fonaments del middleware<a class="headerlink" href="#ca-ul04-405-51-fonaments-del-middleware" title="Permanent link">&para;</a></h2>
@@ -40128,7 +40438,89 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:middleware<span 
 
 <span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;/admin&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">AdminController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;index&#39;</span><span class="p">])</span>
     <span class="o">-&gt;</span><span class="na">middleware</span><span class="p">(</span><span class="s1">&#39;role:admin,moderator&#39;</span><span class="p">);</span> <span class="c1">// Múltiples roles</span>
-</code></pre></div></td></tr></table></div></section><section class="print-page" id="ca-ul04-406" heading-number="6.4.7"><h1 id="ca-ul04-406-96-blade-components-per-a-layouts"><img src="../../img/laravel_azul.svg" width="40"> 9.6. Blade Components per a Layouts<a class="headerlink" href="#ca-ul04-406-96-blade-components-per-a-layouts" title="Permanent link">&para;</a></h1>
+</code></pre></div></td></tr></table></div>
+<div class="admonition quiz">
+<p class="admonition-title">Qüestionari 9.5. Middleware personalitzat</p>
+<p><strong>A. Tria la resposta correcta</strong></p>
+<p><strong>1.</strong> Quina ordre crea un middleware?</p>
+<ul>
+<li>a) <code>sail artisan make:middleware CheckUserRole</code></li>
+<li>b) <code>sail artisan middleware:new CheckUserRole</code></li>
+<li>c) <code>sail artisan make:filter CheckUserRole</code></li>
+<li>d) <code>sail artisan make:guard CheckUserRole</code></li>
+</ul>
+<p><strong>2.</strong> Dins de <code>handle()</code>, què fa <code>return $next($request);</code>?</p>
+<ul>
+<li>a) Atura la petició</li>
+<li>b) Passa la petició a la capa següent (un altre middleware o el controlador)</li>
+<li>c) Redirigix a la pàgina d'inici</li>
+<li>d) Torna una resposta <code>200</code> buida</li>
+</ul>
+<p><strong>3.</strong> On es registren els àlies de middleware des de Laravel 11?</p>
+<ul>
+<li>a) <code>app/Http/Kernel.php</code></li>
+<li>b) <code>bootstrap/app.php</code>, dins de <code>withMiddleware()</code></li>
+<li>c) <code>config/app.php</code></li>
+<li>d) <code>routes/web.php</code></li>
+</ul>
+<p><strong>4.</strong> Com es passa el paràmetre <code>admin</code> a un middleware amb l'àlies <code>role</code>?</p>
+<ul>
+<li>a) <code>role(admin)</code></li>
+<li>b) <code>role:admin</code></li>
+<li>c) <code>role=admin</code></li>
+<li>d) <code>role-&gt;admin</code></li>
+</ul>
+<p><strong>5.</strong> Quin codi torna el middleware <code>throttle</code> quan se supera el límit?</p>
+<ul>
+<li>a) <code>403</code></li>
+<li>b) <code>419</code></li>
+<li>c) <code>429</code></li>
+<li>d) <code>503</code></li>
+</ul>
+<p><strong>B. Completa els buits</strong></p>
+<p><strong>6.</strong> Per a aplicar un middleware a <strong>totes</strong> les peticions s'usa <code>$middleware-&gt;______(...)</code>; per a afegir-lo només al grup <code>web</code>, <code>$middleware-&gt;web(append: [...])</code>.</p>
+<p><strong>7.</strong> Per a acceptar un nombre variable de rols (<code>role:admin,editor</code>), el paràmetre de <code>handle()</code> es declara <code>string ______$roles</code>.</p>
+<p><strong>8.</strong> Un limitador amb nom es definix amb <code>RateLimiter::______('product-creation', ...)</code> i s'aplica amb <code>throttle:product-creation</code>.</p>
+<p><strong>C. Vertader o fals</strong></p>
+<p><strong>9.</strong> Un middleware pot executar codi abans i després que el controlador genere la resposta.</p>
+<p><strong>10.</strong> El grup <code>web</code> inclou, entre altres, la sessió, les galetes i la protecció CSRF.</p>
+<p><strong>11.</strong> Laravel no retalla els espais de les dades d'entrada si no creem un middleware propi.</p>
+<p><strong>D. Troba l'error</strong></p>
+<p><strong>12.</strong> Este middleware deixa passar els administradors, però la pàgina es queda en blanc. Per què?</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">public function handle(Request $request, Closure $next): Response</span>
+<span class="x">{</span>
+<span class="x">    if ($request-&gt;user()?-&gt;role !== &#39;admin&#39;) {</span>
+<span class="x">        abort(403);</span>
+<span class="x">    }</span>
+
+<span class="x">    $next($request);</span>
+<span class="x">}</span>
+</code></pre></div></td></tr></table></div>
+<details class="success">
+<summary>Solucions</summary>
+<ol>
+<li><strong>a)</strong> <code>make:middleware</code>.</li>
+<li><strong>b)</strong></li>
+<li><strong>b)</strong> En <code>bootstrap/app.php</code> (<code>$middleware-&gt;alias([...])</code>).</li>
+<li><strong>b)</strong> <code>role:admin</code>.</li>
+<li><strong>c)</strong> <code>429 Too Many Requests</code>.</li>
+<li><code>append</code>.</li>
+<li><code>...</code> (paràmetre variàdic: <code>string ...$roles</code>).</li>
+<li><code>for</code>.</li>
+<li><strong>Vertader.</strong> El codi abans de <code>$next()</code> s'executa abans; el de després, quan ja hi ha resposta.</li>
+<li><strong>Vertader.</strong></li>
+<li><strong>Fals.</strong> El middleware global <code>TrimStrings</code> ja ho fa.</li>
+<li>Falta el <code>return</code>: <code>handle()</code> ha de tornar la resposta, <code>return $next($request);</code>.</li>
+</ol>
+</details>
+</div></section><section class="print-page" id="ca-ul04-406" heading-number="6.4.7"><h1 id="ca-ul04-406-96-blade-components-per-a-layouts"><img src="../../img/laravel_azul.svg" width="40"> 9.6. Blade Components per a Layouts<a class="headerlink" href="#ca-ul04-406-96-blade-components-per-a-layouts" title="Permanent link">&para;</a></h1>
 <p>En les <strong>unitats anteriors</strong> vas aprendre a crear vistes amb Blade i components xicotets reutilitzables. Laravel Breeze (apartat 9.4) utilitza una <strong>sintaxi moderna de components</strong> per a layouts complets que pot resultar confusa si només coneixes la sintaxi tradicional.</p>
 <p>Els components Blade no sols servixen per a elements xicotets reutilitzables (com ara targetes de producte), sinó que també es poden utilitzar per a definir l'<strong>estructura completa</strong> de les pàgines. Laravel Breeze utilitza esta sintaxi moderna de components per als layouts.</p>
 <h2 id="ca-ul04-406-61-components-xicotets-vs-components-de-layout">6.1. Components xicotets vs components de Layout<a class="headerlink" href="#ca-ul04-406-61-components-xicotets-vs-components-de-layout" title="Permanent link">&para;</a></h2>
@@ -40781,6 +41173,90 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:middleware<span 
 <div class="admonition tenencuenta">
 <p class="admonition-title">Propietats del component</p>
 <p>Perquè <code>&lt;x-app-layout :show-sidebar="true" :theme="$userTheme"&gt;</code> funcione, el component ha de declarar estes propietats. En un component anònim es fa amb <code>@props(['showSidebar' =&gt; false, 'theme' =&gt; 'light'])</code>; en un de classe, amb paràmetres del constructor.</p>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Qüestionari 9.6. Blade Components per a Layouts</p>
+<p><strong>A. Tria la resposta correcta</strong></p>
+<p><strong>1.</strong> Quina variable conté el contingut principal que es passa a un component de layout?</p>
+<ul>
+<li>a) <code>$content</code></li>
+<li>b) <code>$slot</code></li>
+<li>c) <code>$yield</code></li>
+<li>d) <code>$body</code></li>
+</ul>
+<p><strong>2.</strong> Amb la sintaxi tradicional, quina directiva <strong>mostra</strong> en el layout el contingut d'una secció?</p>
+<ul>
+<li>a) <code>@section</code></li>
+<li>b) <code>@extends</code></li>
+<li>c) <code>@yield</code></li>
+<li>d) <code>@include</code></li>
+</ul>
+<p><strong>3.</strong> En un projecte amb Breeze, quina vista acaba mostrant <code>&lt;x-app-layout&gt;</code>?</p>
+<ul>
+<li>a) <code>components/app-layout.blade.php</code></li>
+<li>b) <code>layouts/app.blade.php</code>, a través de la classe <code>App\View\Components\AppLayout</code></li>
+<li>c) <code>app.blade.php</code>, a l'arrel de <code>views</code></li>
+<li>d) <code>layouts/guest.blade.php</code></li>
+</ul>
+<p><strong>4.</strong> Com s'omple un slot amb nom <code>header</code>?</p>
+<ul>
+<li>a) <code>&lt;x-slot name="header"&gt;...&lt;/x-slot&gt;</code></li>
+<li>b) <code>@slot('header')</code></li>
+<li>c) <code>&lt;header slot&gt;...&lt;/header&gt;</code></li>
+<li>d) <code>{{ $header = '...' }}</code></li>
+</ul>
+<p><strong>5.</strong> Quin layout de Breeze utilitzen les pàgines de login i de registre?</p>
+<ul>
+<li>a) <code>app-layout</code></li>
+<li>b) <code>guest-layout</code></li>
+<li>c) <code>public-layout</code></li>
+<li>d) <code>auth-layout</code></li>
+</ul>
+<p><strong>B. Completa els buits</strong></p>
+<p><strong>6.</strong> Una vista que utilitza un layout tradicional comença amb <code>______('layouts.public')</code>.</p>
+<p><strong>7.</strong> Amb <code>______(['title' =&gt; null])</code> un component anònim declara les propietats que accepta i el seu valor per defecte.</p>
+<p><strong>8.</strong> Per a mostrar un títol amb un valor per defecte quan no se n'ha passat cap: <code>&lt;title&gt;{{ $title ______ config('app.name') }}&lt;/title&gt;</code>.</p>
+<p><strong>C. Vertader o fals</strong></p>
+<p><strong>9.</strong> En un mateix projecte poden conviure vistes amb <code>@extends</code> i vistes amb <code>&lt;x-app-layout&gt;</code>.</p>
+<p><strong>10.</strong> <code>$slot</code> i <code>@yield('content')</code> són exactament el mateix mecanisme.</p>
+<p><strong>11.</strong> Els slots amb nom permeten passar diversos blocs (capçalera, peu…) al mateix component.</p>
+<p><strong>D. Troba l'error</strong></p>
+<p><strong>12.</strong> Esta vista no mostra el paràgraf. Per què?</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">&lt;</span><span class="nt">x-app-layout</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">x-slot</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;header&quot;</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;</span>Productos<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">x-slot</span><span class="p">&gt;</span>
+
+    @section(&#39;content&#39;)
+        <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Listado de productos<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+    @endsection
+<span class="p">&lt;/</span><span class="nt">x-app-layout</span><span class="p">&gt;</span>
+</code></pre></div></td></tr></table></div>
+<details class="success">
+<summary>Solucions</summary>
+<ol>
+<li><strong>b)</strong> <code>$slot</code>.</li>
+<li><strong>c)</strong> <code>@yield</code> (<code>@section</code> definix el contingut).</li>
+<li><strong>b)</strong></li>
+<li><strong>a)</strong> (també es pot escriure <code>&lt;x-slot:header&gt;</code>).</li>
+<li><strong>b)</strong> <code>guest-layout</code>.</li>
+<li><code>@extends</code>.</li>
+<li><code>@props</code>.</li>
+<li><code>??</code> (operador de fusió de null).</li>
+<li><strong>Vertader.</strong> És el cas de la pràctica: pàgines públiques amb <code>@extends</code> i administració amb components.</li>
+<li><strong>Fals.</strong> Fan una funció semblant, però <code>@yield</code> és herència de plantilles i <code>$slot</code> és el contingut que rep un component.</li>
+<li><strong>Vertader.</strong></li>
+<li>Mescla les dues sintaxis: dins d'un component no hi ha cap <code>@yield('content')</code> que mostre la secció. El contingut s'escriu directament dins de <code>&lt;x-app-layout&gt;</code> (arriba com a <code>$slot</code>), sense <code>@section</code>.</li>
+</ol>
+</details>
 </div></section><section class="print-page" id="ca-ul04-407" heading-number="6.4.8"><h1 id="ca-ul04-407-97-sistema-demmagatzematge-de-fitxers"><img src="../../img/laravel_azul.svg" width="40"> 9.7. Sistema d'emmagatzematge de fitxers<a class="headerlink" href="#ca-ul04-407-97-sistema-demmagatzematge-de-fitxers" title="Permanent link">&para;</a></h1>
 <details class="race-box ies" data-race-module="0613"><summary>En esta pàgina treballes 2 criteris d&#x27;avaluació (RA5, RA8)</summary><ul><li data-race-row="RA5.e"><span class="race-code">RA5.e</span> S&#x27;han identificat i aplicat els paràmetres relatius a la configuració de l&#x27;aplicació web. <small>(Emmagatzematge d&#x27;arxius)</small> <label class="race-check" title="Marca-ho si ja saps fer-ho"><input type="checkbox" data-race-ce="RA5.e"> <span>Ja sé fer-ho</span></label></li><li data-race-row="RA8.e"><span class="race-code">RA8.e</span> S&#x27;han utilitzat estes tecnologies i frameworks, per a generar pàgines web que incloguen verificació de formularis. <small>(Emmagatzematge d&#x27;arxius)</small> <label class="race-check" title="Marca-ho si ja saps fer-ho"><input type="checkbox" data-race-ce="RA8.e"> <span>Ja sé fer-ho</span></label></li></ul><p class="race-note">Autoavaluació guardada només en este navegador · <a href="#ca-ra-ce">Mostra tot el que he de saber fer</a>.</p></details>
 
@@ -42051,7 +42527,75 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
         <span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;</span>{{ $product-&gt;name }}<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
     <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
-</code></pre></div></td></tr></table></div></section><section class="print-page" id="ca-ul04-40p" heading-number="6.4.9"><h1 id="ca-ul04-40p-practica-guiada"><img src="../../img/laravel_azul.svg" width="40"> Pràctica guiada<a class="headerlink" href="#ca-ul04-40p-practica-guiada" title="Permanent link">&para;</a></h1>
+</code></pre></div></td></tr></table></div>
+<div class="admonition quiz">
+<p class="admonition-title">Qüestionari 9.7. Sistema d'emmagatzematge de fitxers</p>
+<p><strong>A. Tria la resposta correcta</strong></p>
+<p><strong>1.</strong> Des de Laravel 11, on guarda els fitxers el disc <code>local</code>?</p>
+<ul>
+<li>a) <code>storage/app</code></li>
+<li>b) <code>storage/app/private</code></li>
+<li>c) <code>public/uploads</code></li>
+<li>d) <code>storage/local</code></li>
+</ul>
+<p><strong>2.</strong> Quina ordre crea l'enllaç <code>public/storage</code> → <code>storage/app/public</code>?</p>
+<ul>
+<li>a) <code>sail artisan storage:link</code></li>
+<li>b) <code>sail artisan link:storage</code></li>
+<li>c) <code>sail artisan make:link</code></li>
+<li>d) Cap: es crea automàticament</li>
+</ul>
+<p><strong>3.</strong> Què fa <code>$request-&gt;file('image')-&gt;store('products', 'public')</code>?</p>
+<ul>
+<li>a) Guarda el fitxer amb el nom original</li>
+<li>b) Guarda el fitxer en <code>storage/app/public/products</code> amb un nom únic i torna la ruta</li>
+<li>c) Guarda el fitxer en <code>public/products</code></li>
+<li>d) Torna la URL completa del fitxer</li>
+</ul>
+<p><strong>4.</strong> Com s'obté la URL pública d'un fitxer del disc <code>public</code>?</p>
+<ul>
+<li>a) <code>Storage::urlPublic($path)</code></li>
+<li>b) <code>Storage::disk('public')-&gt;url($path)</code></li>
+<li>c) <code>asset('storage/app/public/' . $path)</code></li>
+<li>d) <code>Storage::path($path)</code></li>
+</ul>
+<p><strong>5.</strong> Per què no convé guardar amb <code>storeAs()</code> i el nom original del fitxer?</p>
+<ul>
+<li>a) Perquè és més lent</li>
+<li>b) Perquè es poden sobreescriure fitxers i l'usuari controla el nom i l'extensió</li>
+<li>c) Perquè no funciona amb imatges</li>
+<li>d) Perquè <code>storeAs()</code> no existix</li>
+</ul>
+<p><strong>B. Completa els buits</strong></p>
+<p><strong>6.</strong> Per a esborrar la imatge antiga en actualitzar un producte: <code>Storage::disk('public')-&gt;______($product-&gt;image)</code>.</p>
+<p><strong>7.</strong> Per a comprovar si un fitxer existix: <code>Storage::disk('public')-&gt;______($path)</code>.</p>
+<p><strong>8.</strong> La regla <code>max:2048</code> en un fitxer limita la mida a 2048 <code>______</code>.</p>
+<p><strong>C. Vertader o fals</strong></p>
+<p><strong>9.</strong> En Laravel 12, la regla <code>image</code> accepta fitxers SVG.</p>
+<p><strong>10.</strong> Els fitxers del disc <code>local</code> no tenen una URL pública directa.</p>
+<p><strong>11.</strong> Quan s'elimina un producte, Laravel esborra automàticament la seua imatge del disc.</p>
+<p><strong>D. Troba l'error</strong></p>
+<p><strong>12.</strong> La imatge no es veu en el navegador. Què està malament?</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;{{ asset(&#39;storage/app/public/&#39; . $product-&gt;image) }}&quot;</span> <span class="na">alt</span><span class="o">=</span><span class="s">&quot;{{ $product-&gt;name }}&quot;</span><span class="p">&gt;</span>
+</code></pre></div></td></tr></table></div>
+<details class="success">
+<summary>Solucions</summary>
+<ol>
+<li><strong>b)</strong> <code>storage/app/private</code>.</li>
+<li><strong>a)</strong> <code>storage:link</code>.</li>
+<li><strong>b)</strong></li>
+<li><strong>b)</strong> <code>Storage::disk('public')-&gt;url($path)</code>.</li>
+<li><strong>b)</strong></li>
+<li><code>delete</code>.</li>
+<li><code>exists</code>.</li>
+<li>KB (2 MB).</li>
+<li><strong>Fals.</strong> Des de Laravel 12, <code>image</code> exclou SVG perquè pot contindre JavaScript.</li>
+<li><strong>Vertader.</strong> Cal servir-los amb una ruta que comprove els permisos.</li>
+<li><strong>Fals.</strong> Cal esborrar-la a mà amb <code>Storage::disk('public')-&gt;delete(...)</code> abans d'eliminar el registre.</li>
+<li>La URL pública no inclou <code>app/public</code>: l'enllaç simbòlic és <code>public/storage</code>. Ha de ser <code>asset('storage/' . $product-&gt;image)</code> o <code>Storage::disk('public')-&gt;url($product-&gt;image)</code>.</li>
+</ol>
+</details>
+</div></section><section class="print-page" id="ca-ul04-40p" heading-number="6.4.9"><h1 id="ca-ul04-40p-practica-guiada"><img src="../../img/laravel_azul.svg" width="40"> Pràctica guiada<a class="headerlink" href="#ca-ul04-40p-practica-guiada" title="Permanent link">&para;</a></h1>
 <details class="race-box ies" data-race-module="0613"><summary>En esta pàgina treballes 8 criteris d&#x27;avaluació (RA4, RA5, RA8, RA9)</summary><ul><li data-race-row="RA4.b"><span class="race-code">RA4.b</span> S&#x27;han utilitzat mecanismes per a mantenir l&#x27;estat de les aplicacions web. <small>(Tenda: formularis, sessió i autenticació)</small> <label class="race-check" title="Marca-ho si ja saps fer-ho"><input type="checkbox" data-race-ce="RA4.b"> <span>Ja sé fer-ho</span></label></li><li data-race-row="RA4.e"><span class="race-code">RA4.e</span> S&#x27;han escrit aplicacions que integren mecanismes d&#x27;autenticació d&#x27;usuaris. <small>(Tenda: formularis, sessió i autenticació)</small> <label class="race-check" title="Marca-ho si ja saps fer-ho"><input type="checkbox" data-race-ce="RA4.e"> <span>Ja sé fer-ho</span></label></li><li data-race-row="RA5.d"><span class="race-code">RA5.d</span> S&#x27;han utilitzat formularis generats de manera dinàmica per a respondre als esdeveniments de l&#x27;aplicació web. <small>(Tenda: formularis, sessió i autenticació)</small> <label class="race-check" title="Marca-ho si ja saps fer-ho"><input type="checkbox" data-race-ce="RA5.d"> <span>Ja sé fer-ho</span></label></li><li data-race-row="RA5.f"><span class="race-code">RA5.f</span> S&#x27;han escrit aplicacions web amb manteniment d&#x27;estat i separació de la lògica de negoci. <small>(Tenda: formularis, sessió i autenticació)</small> <label class="race-check" title="Marca-ho si ja saps fer-ho"><input type="checkbox" data-race-ce="RA5.f"> <span>Ja sé fer-ho</span></label></li><li data-race-row="RA8.d"><span class="race-code">RA8.d</span> S&#x27;han utilitzat estes tecnologies i frameworks per a generar pàgines web que incloguen interacció amb l&#x27;usuari. <small>(Tenda: formularis, sessió i autenticació)</small> <label class="race-check" title="Marca-ho si ja saps fer-ho"><input type="checkbox" data-race-ce="RA8.d"> <span>Ja sé fer-ho</span></label></li><li data-race-row="RA8.e"><span class="race-code">RA8.e</span> S&#x27;han utilitzat estes tecnologies i frameworks, per a generar pàgines web que incloguen verificació de formularis. <small>(Tenda: formularis, sessió i autenticació)</small> <label class="race-check" title="Marca-ho si ja saps fer-ho"><input type="checkbox" data-race-ce="RA8.e"> <span>Ja sé fer-ho</span></label></li><li data-race-row="RA8.f"><span class="race-code">RA8.f</span> S&#x27;han utilitzat estes tecnologies i frameworks per a generar pàgines web que incloguen modificació dinàmica del seu contingut i la seua estructura. <small>(Tenda: formularis, sessió i autenticació)</small> <label class="race-check" title="Marca-ho si ja saps fer-ho"><input type="checkbox" data-race-ce="RA8.f"> <span>Ja sé fer-ho</span></label></li><li data-race-row="RA9.e"><span class="race-code">RA9.e</span> S&#x27;han utilitzat llibreries de codi i frameworks per a incorporar funcionalitats específiques a una aplicació web. <small>(Tenda: formularis, sessió i autenticació)</small> <label class="race-check" title="Marca-ho si ja saps fer-ho"><input type="checkbox" data-race-ce="RA9.e"> <span>Ja sé fer-ho</span></label></li></ul><p class="race-note">Autoavaluació guardada només en este navegador · <a href="#ca-ra-ce">Mostra tot el que he de saber fer</a>.</p></details>
 
 <details class="teolaravel">
@@ -46758,7 +47302,7 @@ sinó de com funciona, i poder utilitzar les dades des de qualsevol lloc."</em><
 <li><strong>Recursos amb nom</strong>: les URL anomenen coses, no accions (<code>/api/notes</code>, no <code>/api/getNotes</code>).</li>
 <li><strong>El mètode HTTP indica l'acció</strong>: <code>GET</code> llig, <code>POST</code> crea, <code>PUT</code>/<code>PATCH</code> modifica i <code>DELETE</code> elimina.</li>
 <li><strong>Sense estat (<em>stateless</em>)</strong>: cada petició porta tot el que cal (per exemple, el token). El servidor no recorda la petició anterior.</li>
-<li><strong>Codis d'estat amb significat</strong>: <code>200</code>, <code>201</code>, <code>204</code>, <code>401</code>, <code>403</code>, <code>404</code>, <code>422</code>… (es detallen en l'apartat 10.2).</li>
+<li><strong>Codis d'estat amb significat</strong>: <code>200</code>, <code>201</code>, <code>204</code>, <code>401</code>, <code>403</code>, <code>404</code>, <code>422</code>, <code>429</code>… (es detallen en l'apartat 10.2).</li>
 </ol>
 <h2 id="ca-ul05-500-4-que-farem-en-esta-unitat">4. Què farem en esta unitat<a class="headerlink" href="#ca-ul05-500-4-que-farem-en-esta-unitat" title="Permanent link">&para;</a></h2>
 <p>Construirem, pas a pas, una API de <strong>notes</strong> sobre un projecte Laravel (en els exemples, <code>testear</code>, accessible a <code>http://testear.test</code>):</p>
@@ -46776,7 +47320,7 @@ sinó de com funciona, i poder utilitzar les dades des de qualsevol lloc."</em><
 </tr>
 <tr>
 <td><a href="#ca-ul05-502">10.2. Controladors, Resources i validació</a></td>
-<td>Controlador <code>--api</code>, <code>apiResource</code>, <em>API Resources</em>, paginació, <em>Form Requests</em> i codis d'estat.</td>
+<td>Controlador <code>--api</code>, <code>apiResource</code>, <em>API Resources</em> amb relacions, paginació i filtres, <em>Form Requests</em> i codis d'estat.</td>
 </tr>
 <tr>
 <td><a href="#ca-ul05-503">10.3. Proves i documentació</a></td>
@@ -46792,6 +47336,10 @@ sinó de com funciona, i poder utilitzar les dades des de qualsevol lloc."</em><
 </tr>
 </tbody>
 </table>
+<div class="admonition tip">
+<p class="admonition-title">Treballes amb Sail?</p>
+<p>Els exemples utilitzen Laragon: <code>php artisan ...</code> i la URL <code>http://testear.test</code>. Si el teu projecte funciona amb Docker i Sail (com la botiga de les unitats 8 i 9), escriu <code>sail artisan ...</code> i <code>sail composer ...</code>, i utilitza <code>http://localhost</code> com a URL base.</p>
+</div>
 <p>En la <strong>unitat 11</strong> consumirem esta mateixa API des d'un frontend en <strong>Vue</strong>.</p></section><section class="print-page" id="ca-ul05-501" heading-number="6.5.2"><h1 id="ca-ul05-501-101-rutes-api"><img src="../../img/laravel_azul.svg" width="40"> 10.1. Rutes API<a class="headerlink" href="#ca-ul05-501-101-rutes-api" title="Permanent link">&para;</a></h1>
 <h2 id="ca-ul05-501-1-activar-el-sistema-de-rutes-api">1. Activar el sistema de rutes API<a class="headerlink" href="#ca-ul05-501-1-activar-el-sistema-de-rutes-api" title="Permanent link">&para;</a></h2>
 <p>Des de <strong>Laravel 11</strong>, el fitxer <code>routes/api.php</code> <strong>no ve inclòs per defecte</strong>: l'aplicació és més lleugera si no construiràs una API. Per a activar-lo:</p>
@@ -46897,6 +47445,10 @@ sinó de com funciona, i poder utilitzar les dades des de qualsevol lloc."</em><
 </div></p>
 </div>
 <p>A <code>api.php</code> <strong>no</strong> s'escriu <code>/api</code> a la ruta (Laravel l'afig), però el client <strong>sí</strong> que l'ha d'incloure a la URL de la petició.</p>
+<div class="admonition tenencuenta">
+<p class="admonition-title">Sense límit de peticions per defecte</p>
+<p>Des de Laravel 11, les rutes d'<code>api.php</code> no limiten el nombre de peticions. Per a evitar abusos, aplica el middleware <code>throttle</code> (apartat 9.5): <code>Route::middleware('throttle:60,1')-&gt;group(...)</code> permet 60 peticions per minut a cada client; si se superen, l'API respon <code>429 Too Many Requests</code>.</p>
+</div>
 <h2 id="ca-ul05-501-4-que-els-errors-tambe-siguen-json">4. Que els errors també siguen JSON<a class="headerlink" href="#ca-ul05-501-4-que-els-errors-tambe-siguen-json" title="Permanent link">&para;</a></h2>
 <p>Un client d'una API espera JSON <strong>sempre</strong>, també quan alguna cosa falla. Laravel decidix el format dels errors (validació, 404, 403…) segons el que demana el client:</p>
 <ul>
@@ -47150,6 +47702,11 @@ sinó de com funciona, i poder utilitzar les dades des de qualsevol lloc."</em><
 <td>Ha fallat la validació</td>
 </tr>
 <tr>
+<td><code>429 Too Many Requests</code></td>
+<td>Massa peticions</td>
+<td>S'ha superat el límit de <code>throttle</code></td>
+</tr>
+<tr>
 <td><code>500 Internal Server Error</code></td>
 <td>Error del servidor</td>
 <td>Error inesperat</td>
@@ -47227,6 +47784,69 @@ sinó de com funciona, i poder utilitzar les dades des de qualsevol lloc."</em><
 <p>Si necessites afegir informació al costat de <code>data</code> (per exemple, un missatge), utilitza <code>additional</code>:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">return (new NoteResource($note))-&gt;additional([&#39;message&#39; =&gt; &#39;Nota creada correctamente.&#39;]);</span>
 </code></pre></div></td></tr></table></div>
+<h3 id="ca-ul05-502-31-relacions-en-un-resource">3.1. Relacions en un Resource<a class="headerlink" href="#ca-ul05-502-31-relacions-en-un-resource" title="Permanent link">&para;</a></h3>
+<p>Si el model té relacions (per exemple, un producte pertany a una categoria), el Resource les pot incloure utilitzant <strong>un altre Resource</strong>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">public function toArray(Request $request): array</span>
+<span class="x">{</span>
+<span class="x">    return [</span>
+<span class="x">        &#39;id&#39; =&gt; $this-&gt;id,</span>
+<span class="x">        &#39;nombre&#39; =&gt; $this-&gt;name,</span>
+<span class="x">        &#39;categoria&#39; =&gt; new CategoryResource($this-&gt;whenLoaded(&#39;category&#39;)),</span>
+<span class="x">    ];</span>
+<span class="x">}</span>
+</code></pre></div></td></tr></table></div>
+<p><code>whenLoaded('category')</code> només afig la clau si la relació <strong>ja s'ha carregat</strong> al controlador. Així el Resource no llança una consulta per cada producte (el problema <em>N+1</em> de l'apartat 8.6):</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">// index: una consulta para los productos y otra para todas sus categorías</span>
+<span class="x">return ProductResource::collection(Product::with(&#39;category&#39;)-&gt;paginate(10));</span>
+
+<span class="x">// show: carga la relación en un modelo que ya tenemos</span>
+<span class="x">return new ProductResource($product-&gt;load(&#39;category&#39;));</span>
+</code></pre></div></td></tr></table></div>
+<p>Si el controlador no carrega la relació, la clau <code>categoria</code> no apareix en el JSON.</p>
+<h3 id="ca-ul05-502-32-filtres-amb-parametres-de-consulta">3.2. Filtres amb paràmetres de consulta<a class="headerlink" href="#ca-ul05-502-32-filtres-amb-parametres-de-consulta" title="Permanent link">&para;</a></h3>
+<p>Els filtres d'una API es demanen a la URL amb paràmetres de consulta (<em>query string</em>): <code>GET /api/notes?search=pan&amp;done=0</code>. Amb <code>when()</code>, cada condició només s'afig a la consulta si arriba el paràmetre:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">use Illuminate\Http\Request;</span>
+
+<span class="x">public function index(Request $request): AnonymousResourceCollection</span>
+<span class="x">{</span>
+<span class="x">    $notes = Note::query()</span>
+<span class="x">        -&gt;when($request-&gt;search, fn ($q, $search) =&gt; $q-&gt;where(&#39;title&#39;, &#39;like&#39;, &quot;%{$search}%&quot;))</span>
+<span class="x">        -&gt;when($request-&gt;has(&#39;done&#39;), fn ($q) =&gt; $q-&gt;where(&#39;done&#39;, $request-&gt;boolean(&#39;done&#39;)))</span>
+<span class="x">        -&gt;latest()</span>
+<span class="x">        -&gt;paginate(10)</span>
+<span class="x">        -&gt;withQueryString();</span>
+
+<span class="x">    return NoteResource::collection($notes);</span>
+<span class="x">}</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+<li><code>when($valor, $callback)</code> executa el callback només si <code>$valor</code> no està buit; el segon paràmetre del callback és eixe valor.</li>
+<li><code>withQueryString()</code> manté els filtres en els enllaços de <code>links</code> (<code>?search=pan&amp;page=2</code>). Sense ell, la pàgina 2 perdria el filtre.</li>
+</ul>
+<p>Al controlador complet de l'apartat 5 l'<code>index</code> es queda sense filtres perquè siga més curt; li'ls pots afegir.</p>
 <h2 id="ca-ul05-502-4-validacio-amb-form-requests">4. Validació amb Form Requests<a class="headerlink" href="#ca-ul05-502-4-validacio-amb-form-requests" title="Permanent link">&para;</a></h2>
 <p>Igual que amb els formularis web, les dades que arriben a l'API es validen <strong>abans</strong> de guardar-les.</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:request<span class="w"> </span>NoteRequest
@@ -47281,11 +47901,11 @@ sinó de com funciona, i poder utilitzar les dades des de qualsevol lloc."</em><
 </code></pre></div></td></tr></table></div>
 <div class="admonition tenencuenta">
 <p class="admonition-title">Missatges en castellà</p>
-<p>Perquè els missatges de validació isquen en castellà, seguix l'apartat <em>5.7</em> de <a href="#ca-ul04-402">9.2. Sistema de validació</a>. Funciona igual per a formularis i per a l'API.</p>
+<p>Perquè els missatges de validació isquen en castellà, seguix l'apartat <em>2.5.7. Traduir els missatges d'error</em> de <a href="#ca-ul04-402-257-traduir-els-missatges-derror">9.2. Sistema de validació</a>. Funciona igual per a formularis i per a l'API.</p>
 </div>
 <div class="admonition tenencuenta">
-<p class="admonition-title">Accents escapats (<code>ó</code>)</p>
-<p>A la resposta veuràs els accents com a <code>ó</code>. És JSON vàlid: qualsevol client (navegador, Vue, Postman) el descodifica i mostra «ó». No cal canviar res.</p>
+<p class="admonition-title">Accents escapats (<code>\u00f3</code>)</p>
+<p>A la resposta veuràs els accents com a <code>\u00f3</code>. És JSON vàlid: qualsevol client (navegador, Vue, Postman) el descodifica i mostra «ó». No cal canviar res.</p>
 </div>
 <h3 id="ca-ul05-502-41-validated-en-lloc-dall">4.1. <code>validated()</code> en lloc d'<code>all()</code><a class="headerlink" href="#ca-ul05-502-41-validated-en-lloc-dall" title="Permanent link">&para;</a></h3>
 <p>Al controlador utilitzarem <strong><code>$request-&gt;validated()</code></strong>, que torna <strong>només</strong> els camps que tenen regla de validació. Si un client envia camps de més (per exemple <code>"role": "admin"</code>), es descarten:</p>
@@ -47300,6 +47920,36 @@ sinó de com funciona, i poder utilitzar les dades des de qualsevol lloc."</em><
 <span class="x">// [&#39;title&#39; =&gt; &#39;...&#39;, &#39;description&#39; =&gt; &#39;...&#39;, &#39;date_at&#39; =&gt; &#39;...&#39;]</span>
 </code></pre></div></td></tr></table></div>
 <p><code>$fillable</code> al model ja protegix de l'assignació massiva, però <code>validated()</code> afig una segona barrera i deixa clar quines dades s'accepten.</p>
+<h3 id="ca-ul05-502-42-put-i-patch">4.2. <code>PUT</code> i <code>PATCH</code><a class="headerlink" href="#ca-ul05-502-42-put-i-patch" title="Permanent link">&para;</a></h3>
+<p><code>apiResource</code> accepta els dos mètodes en <code>update</code>, però no signifiquen el mateix:</p>
+<ul>
+<li><strong><code>PUT</code></strong> substituïx el recurs sencer: el client envia <strong>tots</strong> els camps.</li>
+<li><strong><code>PATCH</code></strong> modifica només els camps que s'envien (per exemple, marcar una nota com a feta amb <code>{"done": true}</code>).</li>
+</ul>
+<p>Amb les regles anteriors, un <code>PATCH</code> que només envie <code>done</code> fallaria amb <code>422</code>, perquè <code>title</code>, <code>description</code> i <code>date_at</code> són <code>required</code>. Per a admetre'ls tots dos, utilitza <code>sometimes</code> en lloc de <code>required</code> quan el mètode siga <code>PATCH</code>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">public function rules(): array</span>
+<span class="x">{</span>
+<span class="x">    $required = $this-&gt;isMethod(&#39;PATCH&#39;) ? &#39;sometimes&#39; : &#39;required&#39;;</span>
+
+<span class="x">    return [</span>
+<span class="x">        &#39;title&#39; =&gt; [$required, &#39;string&#39;, &#39;max:255&#39;],</span>
+<span class="x">        &#39;description&#39; =&gt; [$required, &#39;string&#39;],</span>
+<span class="x">        &#39;date_at&#39; =&gt; [$required, &#39;date&#39;],</span>
+<span class="x">        &#39;done&#39; =&gt; [&#39;sometimes&#39;, &#39;boolean&#39;],</span>
+<span class="x">    ];</span>
+<span class="x">}</span>
+</code></pre></div></td></tr></table></div>
+<p><code>sometimes</code> valida el camp només si ve en la petició. <code>validated()</code> torna únicament els camps enviats, així que <code>update()</code> només canvia eixos.</p>
 <h2 id="ca-ul05-502-5-el-controlador-complet">5. El controlador complet<a class="headerlink" href="#ca-ul05-502-5-el-controlador-complet" title="Permanent link">&para;</a></h2>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
 <span class="normal"> 2</span>
@@ -47529,7 +48179,16 @@ sinó de com funciona, i poder utilitzar les dades des de qualsevol lloc."</em><
 <span class="normal">51</span>
 <span class="normal">52</span>
 <span class="normal">53</span>
-<span class="normal">54</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="err">@base = http://testear.test/api</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span>
+<span class="normal">59</span>
+<span class="normal">60</span>
+<span class="normal">61</span>
+<span class="normal">62</span>
+<span class="normal">63</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="err">@base = http://testear.test/api</span>
 
 <span class="err">### Listar notas (primera página)</span>
 <span class="err">GET {{base}}/notes</span>
@@ -47564,6 +48223,15 @@ sinó de com funciona, i poder utilitzar les dades des de qualsevol lloc."</em><
 <span class="err">    &quot;title&quot;: &quot;Nota modificada&quot;,</span>
 <span class="err">    &quot;description&quot;: &quot;Descripción modificada&quot;,</span>
 <span class="err">    &quot;date_at&quot;: &quot;2026-10-02&quot;,</span>
+<span class="err">    &quot;done&quot;: true</span>
+<span class="err">}</span>
+
+<span class="err">### Marcar la nota 1 como hecha (PATCH: solo un campo, apartado 10.2)</span>
+<span class="err">PATCH {{base}}/notes/1</span>
+<span class="err">Accept: application/json</span>
+<span class="err">Content-Type: application/json</span>
+
+<span class="err">{</span>
 <span class="err">    &quot;done&quot;: true</span>
 <span class="err">}</span>
 
@@ -47904,6 +48572,7 @@ php<span class="w"> </span>artisan<span class="w"> </span>vendor:publish<span cl
 <div class="admonition tip">
 <p class="admonition-title">Si Scribe no és compatible amb la teua versió de Laravel</p>
 <p>Comprova'n la compatibilitat abans d'instal·lar-lo. Com a alternativa, pots escriure a mà el fitxer <code>openapi.yaml</code> i visualitzar-lo a <a href="https://editor.swagger.io" target="_blank">editor.swagger.io</a>, o documentar l'API com una col·lecció de Postman amb exemples de petició i resposta.</p>
+<p>Una altra opció per a Laravel 11 i 12 és <strong>Scramble</strong> (<code>composer require dedoc/scramble</code>): genera la documentació OpenAPI <strong>sense anotacions</strong>, llegint les rutes, els <em>Form Requests</em> i els <em>Resources</em>, i la mostra a <code>/docs/api</code> (per defecte, només en l'entorn local).</p>
 </div></section><section class="print-page" id="ca-ul05-504" heading-number="6.5.5"><h1 id="ca-ul05-504-104-autenticacio-amb-tokens"><img src="../../img/laravel_azul.svg" width="40"> 10.4. Autenticació amb tokens<a class="headerlink" href="#ca-ul05-504-104-autenticacio-amb-tokens" title="Permanent link">&para;</a></h1>
 <p>Fins ara, qualsevol persona pot llegir, crear o esborrar notes. En este apartat protegim l'API perquè només la utilitzen clients <strong>autenticats</strong>.</p>
 <h2 id="ca-ul05-504-1-autenticacio-i-autoritzacio">1. Autenticació i autorització<a class="headerlink" href="#ca-ul05-504-1-autenticacio-i-autoritzacio" title="Permanent link">&para;</a></h2>
@@ -47931,7 +48600,7 @@ php<span class="w"> </span>artisan<span class="w"> </span>vendor:publish<span cl
 </tr>
 </tbody>
 </table>
-<p>En este apartat tractem l'<strong>autenticació</strong>. L'autorització (propietaris, rols i <em>policies</em>) es tracta en la unitat 11.</p>
+<p>En este apartat tractem l'<strong>autenticació</strong>. Les eines d'autorització (<em>Gates</em> i <em>Policies</em>) ja les vas veure en l'apartat 9.4; en la unitat 11 les aplicarem a esta API (propietari de cada nota i respostes <code>403</code>).</p>
 <h2 id="ca-ul05-504-2-per-que-tokens-i-no-sessio">2. Per què tokens i no sessió?<a class="headerlink" href="#ca-ul05-504-2-per-que-tokens-i-no-sessio" title="Permanent link">&para;</a></h2>
 <p>En la unitat 9 l'autenticació es basava en la <strong>sessió</strong>: després del login, el navegador guardava una galeta i l'enviava en cada petició. Una API REST és <strong>sense estat</strong>: el client pot ser Postman, una aplicació mòbil o un script, que no gestionen les galetes com un navegador. Per això el client s'identifica en <strong>cada petició</strong> amb un <strong>token</strong>:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -48079,6 +48748,24 @@ php<span class="w"> </span>artisan<span class="w"> </span>vendor:publish<span cl
 <li><code>plainTextToken</code> només es pot llegir <strong>en este moment</strong>: a la base de dades es guarda xifrat. El client l'ha de guardar.</li>
 <li><code>logout</code> esborra <strong>només el token amb què s'ha fet la petició</strong>. Si l'usuari té altres dispositius connectats, continuen funcionant.</li>
 </ul>
+<div class="admonition tenencuenta">
+<p class="admonition-title">Els tokens no caduquen per defecte</p>
+<p>Un token de Sanctum és vàlid fins que s'esborra. Perquè caduque, indica la data en crear-lo o fixa una caducitat global (en minuts) a <code>config/sanctum.php</code>:
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">$token = $user-&gt;createToken(&#39;rest-client&#39;, [&#39;*&#39;], now()-&gt;addDays(7));</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">// config/sanctum.php</span>
+<span class="x">&#39;expiration&#39; =&gt; 60 * 24 * 7,   // una semana</span>
+</code></pre></div></td></tr></table></div>
+Un token caducat es tracta com un de no vàlid: <code>401</code>.</p>
+</div>
+<div class="admonition teolaravel">
+<p class="admonition-title">Permisos d'un token (<em>abilities</em>)</p>
+<p>El segon paràmetre de <code>createToken</code> limita el que pot fer el token. Per exemple, un token de només lectura:
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">$token = $user-&gt;createToken(&#39;informes&#39;, [&#39;notes:read&#39;]);</span>
+</code></pre></div></td></tr></table></div>
+Al controlador es comprova amb <code>$request-&gt;user()-&gt;tokenCan('notes:write')</code>. El valor per defecte, <code>['*']</code>, ho permet tot.</p>
+</div>
 <h2 id="ca-ul05-504-5-rutes">5. Rutes<a class="headerlink" href="#ca-ul05-504-5-rutes" title="Permanent link">&para;</a></h2>
 <p>A <code>routes/api.php</code>:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
@@ -48260,7 +48947,24 @@ php<span class="w"> </span>artisan<span class="w"> </span>vendor:publish<span cl
 <span class="x">        -&gt;assertJsonCount(3, &#39;data&#39;);</span>
 <span class="x">}</span>
 </code></pre></div></td></tr></table></div>
-<h2 id="ca-ul05-504-9-que-aporta-cada-peca">9. Què aporta cada peça<a class="headerlink" href="#ca-ul05-504-9-que-aporta-cada-peca" title="Permanent link">&para;</a></h2>
+<h2 id="ca-ul05-504-9-documentar-les-rutes-protegides">9. Documentar les rutes protegides<a class="headerlink" href="#ca-ul05-504-9-documentar-les-rutes-protegides" title="Permanent link">&para;</a></h2>
+<p>Si utilitzes Scribe (apartat 10.3), indica-li a <code>config/scribe.php</code> com s'autentica l'API:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">&#39;auth&#39; =&gt; [</span>
+<span class="x">    &#39;enabled&#39; =&gt; true,</span>
+<span class="x">    &#39;default&#39; =&gt; false,          // true: todas las rutas exigen token salvo las marcadas</span>
+<span class="x">    &#39;in&#39; =&gt; &#39;bearer&#39;,</span>
+<span class="x">    &#39;name&#39; =&gt; &#39;Authorization&#39;,</span>
+<span class="x">    &#39;placeholder&#39; =&gt; &#39;{TU_TOKEN}&#39;,</span>
+<span class="x">],</span>
+</code></pre></div></td></tr></table></div>
+<p>Amb <code>default =&gt; false</code>, marca amb <strong><code>@authenticated</code></strong> el comentari de cada mètode que exigix token. Si el poses a <code>true</code>, fes al revés: marca les rutes públiques (com el login) amb <strong><code>@unauthenticated</code></strong>. La documentació mostrarà la capçalera <code>Authorization: Bearer {TU_TOKEN}</code> en les rutes protegides.</p>
+<h2 id="ca-ul05-504-10-que-aporta-cada-peca">10. Què aporta cada peça<a class="headerlink" href="#ca-ul05-504-10-que-aporta-cada-peca" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -48286,6 +48990,10 @@ php<span class="w"> </span>artisan<span class="w"> </span>vendor:publish<span cl
 <td>Middleware <code>throttle:6,1</code></td>
 </tr>
 <tr>
+<td>Caducitat i permisos dels tokens</td>
+<td><code>createToken(...)</code> i <code>config/sanctum.php</code></td>
+</tr>
+<tr>
 <td>Provar el flux</td>
 <td>REST Client i tests</td>
 </tr>
@@ -48299,7 +49007,7 @@ php<span class="w"> </span>artisan<span class="w"> </span>vendor:publish<span cl
 
 <h3 id="ca-ul05-50p-objectiu">Objectiu<a class="headerlink" href="#ca-ul05-50p-objectiu" title="Permanent link">&para;</a></h3>
 <p>Aplicar tot el que s'ha vist en la unitat per a construir una <strong>API REST de productes</strong> completa: rutes, controlador, format d'eixida, validació, errors en JSON, autenticació amb tokens, proves i documentació.</p>
-<p>Pots partir del projecte de les pràctiques anteriors (que ja té productes) o d'un de nou. En els exemples, el projecte està a <code>http://testear.test</code>.</p>
+<p>Pots partir del projecte de les pràctiques anteriors (que ja té productes) o d'un de nou. En els exemples, el projecte està a <code>http://testear.test</code> i s'utilitza <code>php artisan</code>; amb Sail, utilitza <code>sail artisan</code> i <code>http://localhost</code> (apartat <a href="#ca-ul05-500">10.0</a>).</p>
 <hr />
 <h3 id="ca-ul05-50p-fase-1-preparar-el-projecte">FASE 1: Preparar el projecte<a class="headerlink" href="#ca-ul05-50p-fase-1-preparar-el-projecte" title="Permanent link">&para;</a></h3>
 <ol>
@@ -48352,6 +49060,10 @@ php<span class="w"> </span>artisan<span class="w"> </span>vendor:publish<span cl
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:model<span class="w"> </span>Product<span class="w"> </span>-mf
 </code></pre></div></td></tr></table></div>
 <p>Definix <code>$fillable</code> al model i una <code>ProductFactory</code> amb dades realistes. Ompli la taula amb uns 25 productes (amb un <em>seeder</em> o amb Tinker: <code>Product::factory(25)-&gt;create()</code>).</p>
+<div class="admonition tenencuenta">
+<p class="admonition-title">Si partixes de la botiga de les unitats 8 i 9</p>
+<p>La taula <code>products</code> ja existix, però no té <code>stock</code>: afig-lo amb una migració (<code>make:migration add_stock_to_products_table</code>). A més, cada producte pertany a una categoria (<code>category_id</code> és obligatori): afig <code>category_id</code> a <code>ProductRequest</code> (<code>required</code>, <code>exists:categories,id</code>) i mostra la categoria en el Resource amb <code>whenLoaded</code> (apartat <a href="#ca-ul05-502">10.2</a>).</p>
+</div>
 <h3 id="ca-ul05-50p-fase-3-controlador-i-rutes">FASE 3: Controlador i rutes<a class="headerlink" href="#ca-ul05-50p-fase-3-controlador-i-rutes" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Crea el controlador amb <code>php artisan make:controller Api/ProductController --api --model=Product</code>.</li>
@@ -48413,7 +49125,7 @@ php<span class="w"> </span>artisan<span class="w"> </span>vendor:publish<span cl
 </tr>
 </tbody>
 </table>
-<p><strong>Extra</strong>: permet filtrar amb <code>GET /api/products?search=camiseta</code> (busca a <code>name</code>) i <code>?available=1</code> (només amb <code>stock &gt; 0</code>). Pista: <code>Product::query()-&gt;when($request-&gt;search, fn ($q, $s) =&gt; $q-&gt;where('name', 'like', "%{$s}%"))</code>.</p>
+<p><strong>Extra</strong>: permet filtrar amb <code>GET /api/products?search=camiseta</code> (busca a <code>name</code>) i <code>?available=1</code> (només amb <code>stock &gt; 0</code>). Pista: <code>when()</code> i <code>withQueryString()</code> (apartat <a href="#ca-ul05-502">10.2</a>).</p>
 <h3 id="ca-ul05-50p-fase-5-validacio-amb-productrequest">FASE 5: Validació amb <code>ProductRequest</code><a class="headerlink" href="#ca-ul05-50p-fase-5-validacio-amb-productrequest" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -48447,12 +49159,13 @@ php<span class="w"> </span>artisan<span class="w"> </span>vendor:publish<span cl
 <li>Afig <code>HasApiTokens</code> al model <code>User</code>.</li>
 <li>Crea <code>TokenAuthController</code> amb <code>login</code> i <code>logout</code> (apartat <a href="#ca-ul05-504">10.4</a>).</li>
 <li>Deixa <strong>públiques</strong> les rutes de lectura (<code>index</code> i <code>show</code>) i protegix amb <code>auth:sanctum</code> les d'escriptura (<code>store</code>, <code>update</code> i <code>destroy</code>). Pista: dues crides a <code>apiResource</code>, una amb <code>only</code> i una altra amb <code>except</code>.</li>
-<li>Crea un usuari de prova.</li>
+<li><strong>Només els administradors escriuen</strong>: afig <code>can:admin</code> a les rutes d'escriptura (<code>Route::middleware(['auth:sanctum', 'can:admin'])</code>). És la Gate <code>admin</code> de la pràctica de la unitat 9; si partixes d'un projecte nou, afig la columna <code>role</code> i la Gate com en l'apartat <a href="#ca-ul04-404">9.4</a>. Un usuari autenticat sense rol <code>admin</code> ha de rebre <code>403</code>.</li>
+<li>Crea dos usuaris de prova: un administrador i un client.</li>
 </ol>
 <h3 id="ca-ul05-50p-fase-7-proves-manuals">FASE 7: Proves manuals<a class="headerlink" href="#ca-ul05-50p-fase-7-proves-manuals" title="Permanent link">&para;</a></h3>
 <p>Crea <code>products.rest</code> amb estes peticions, totes amb <code>Accept: application/json</code>:</p>
 <ol>
-<li>Login i guardat del token (<code># @name login</code>).</li>
+<li>Login de l'administrador i guardat del token (<code># @name login</code>).</li>
 <li>Llistar productes, segona pàgina i cerca.</li>
 <li>Veure un producte.</li>
 <li>Crear un producte <strong>sense token</strong> → <code>401</code>.</li>
@@ -48462,13 +49175,15 @@ php<span class="w"> </span>artisan<span class="w"> </span>vendor:publish<span cl
 <li>Veure un producte que no existix → <code>404</code>.</li>
 <li>Eliminar un producte → <code>204</code>.</li>
 <li>Logout.</li>
+<li>Login del client (<code># @name cliente</code>) i crear un producte amb el seu token → <code>403</code>.</li>
 </ol>
 <h3 id="ca-ul05-50p-fase-8-proves-automatiques">FASE 8: Proves automàtiques<a class="headerlink" href="#ca-ul05-50p-fase-8-proves-automatiques" title="Permanent link">&para;</a></h3>
 <p>Crea <code>tests/Feature/ProductApiTest.php</code> amb, com a mínim, estos tests:</p>
 <ul>
 <li>el llistat respon <code>200</code> i té <code>data</code>, <code>links</code> i <code>meta</code>;</li>
 <li>crear sense autenticació respon <code>401</code>;</li>
-<li>crear amb <code>Sanctum::actingAs</code> respon <code>201</code> i el producte és a la base de dades;</li>
+<li>crear amb <code>Sanctum::actingAs</code> i un administrador (<code>User::factory()-&gt;create(['role' =&gt; 'admin'])</code>) respon <code>201</code> i el producte és a la base de dades;</li>
+<li>crear amb un usuari sense rol <code>admin</code> respon <code>403</code>;</li>
 <li>les dades no vàlides responen <code>422</code> amb errors a <code>price</code> i <code>stock</code>;</li>
 <li>un producte inexistent respon <code>404</code>;</li>
 <li>eliminar respon <code>204</code> i el producte ja no és a la base de dades.</li>
@@ -48488,7 +49203,7 @@ php<span class="w"> </span>artisan<span class="w"> </span>vendor:publish<span cl
 <ol>
 <li><code>php artisan route:list --path=api</code> amb les rutes de productes i d'autenticació.</li>
 <li>El codi de <code>ProductResource</code>, <code>ProductRequest</code> i <code>ProductController</code>.</li>
-<li>A REST Client, les respostes de les peticions 1, 2, 4, 5, 6, 8 i 9 de la fase 7, amb el <strong>codi d'estat visible</strong>.</li>
+<li>A REST Client, les respostes de les peticions 1, 2, 4, 5, 6, 8, 9 i 11 de la fase 7, amb el <strong>codi d'estat visible</strong>.</li>
 <li>L'eixida de <code>php artisan test</code> amb tots els tests superats.</li>
 <li>La pàgina de documentació generada per Scribe, amb el mètode <em>Crear producto</em> desplegat.</li>
 </ol>
@@ -48496,8 +49211,8 @@ php<span class="w"> </span>artisan<span class="w"> </span>vendor:publish<span cl
 <ul>
 <li>cada ruta respon amb el codi d'estat correcte;</li>
 <li>cap resposta no es construïx a mà: el format el decidix <code>ProductResource</code>;</li>
-<li>els errors (<code>401</code>, <code>404</code>, <code>422</code>) arriben sempre en JSON;</li>
-<li>les rutes d'escriptura exigixen token i les de lectura no;</li>
+<li>els errors (<code>401</code>, <code>403</code>, <code>404</code>, <code>422</code>) arriben sempre en JSON;</li>
+<li>les rutes d'escriptura exigixen el token d'un administrador i les de lectura no;</li>
 <li>tots els tests passen;</li>
 <li>la documentació descriu totes les rutes.</li>
 </ul>

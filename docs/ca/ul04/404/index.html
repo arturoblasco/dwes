@@ -6639,6 +6639,84 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
 </tr>
 </tbody>
 </table>
+<div class="admonition quiz">
+<p class="admonition-title">Qüestionari 9.4. Autenticació i autorització</p>
+<p><strong>A. Tria la resposta correcta</strong></p>
+<p><strong>1.</strong> Quin paquet oficial instal·la login, registre, recuperació de contrasenya i verificació de correu amb vistes Blade?</p>
+<ul>
+<li>a) Sanctum</li>
+<li>b) Breeze</li>
+<li>c) Passport</li>
+<li>d) Socialite</li>
+</ul>
+<p><strong>2.</strong> Quin middleware deixa passar només els usuaris autenticats?</p>
+<ul>
+<li>a) <code>guest</code></li>
+<li>b) <code>auth</code></li>
+<li>c) <code>verified</code></li>
+<li>d) <code>web</code></li>
+</ul>
+<p><strong>3.</strong> Què fa <code>Auth::attempt($credentials)</code>?</p>
+<ul>
+<li>a) Torna l'usuari o <code>null</code></li>
+<li>b) Torna <code>true</code> o <code>false</code> i, si són correctes, inicia la sessió</li>
+<li>c) Torna un token</li>
+<li>d) Llança una excepció si falla</li>
+</ul>
+<p><strong>4.</strong> Quina interfície ha d'implementar <code>User</code> perquè s'exigisca verificar el correu?</p>
+<ul>
+<li>a) <code>Authenticatable</code></li>
+<li>b) <code>CanResetPassword</code></li>
+<li>c) <code>MustVerifyEmail</code></li>
+<li>d) <code>HasApiTokens</code></li>
+</ul>
+<p><strong>5.</strong> Si <code>Gate::authorize()</code> o el middleware <code>can:</code> deneguen l'accés, quin codi rep l'usuari?</p>
+<ul>
+<li>a) <code>401</code></li>
+<li>b) <code>403</code></li>
+<li>c) <code>404</code></li>
+<li>d) <code>419</code></li>
+</ul>
+<p><strong>B. Completa els buits</strong></p>
+<p><strong>6.</strong> En Blade, el contingut entre <code>______</code> i <code>@endauth</code> només el veuen els usuaris autenticats.</p>
+<p><strong>7.</strong> Una Gate es definix en <code>AppServiceProvider</code> amb <code>Gate::______('admin', fn (User $user) =&gt; $user-&gt;role === 'admin')</code>.</p>
+<p><strong>8.</strong> En el logout, després de <code>Auth::logout()</code>, s'invalida la sessió amb <code>invalidate()</code> i es regenera el token CSRF amb <code>______()</code>.</p>
+<p><strong>C. Vertader o fals</strong></p>
+<p><strong>9.</strong> L'autenticació respon a «què pots fer?» i l'autorització a «qui eres?».</p>
+<p><strong>10.</strong> La columna <code>role</code> s'ha d'afegir a <code>$fillable</code> del model <code>User</code>.</p>
+<p><strong>11.</strong> En una Policy, el mètode <code>before()</code> pot donar accés total a un administrador abans de comprovar la resta de regles.</p>
+<p><strong>D. Troba l'error</strong></p>
+<p><strong>12.</strong> Este mètode falla en Laravel 12 amb <em>Call to undefined method authorize()</em>. Per què i com s'arregla?</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">public function show(Invoice $invoice)</span>
+<span class="x">{</span>
+<span class="x">    $this-&gt;authorize(&#39;view&#39;, $invoice);</span>
+
+<span class="x">    return view(&#39;invoices.show&#39;, compact(&#39;invoice&#39;));</span>
+<span class="x">}</span>
+</code></pre></div></td></tr></table></div>
+<details class="success">
+<summary>Solucions</summary>
+<ol>
+<li><strong>b)</strong> Laravel Breeze.</li>
+<li><strong>b)</strong> <code>auth</code> (<code>guest</code> fa el contrari).</li>
+<li><strong>b)</strong></li>
+<li><strong>c)</strong> <code>MustVerifyEmail</code>.</li>
+<li><strong>b)</strong> <code>403 Forbidden</code>.</li>
+<li><code>@auth</code>.</li>
+<li><code>define</code>.</li>
+<li><code>regenerateToken</code>.</li>
+<li><strong>Fals.</strong> És al revés: autenticació = qui eres; autorització = què pots fer.</li>
+<li><strong>Fals.</strong> Si estiguera en <code>$fillable</code>, algú podria afegir <code>role=admin</code> al formulari de registre i fer-se administrador.</li>
+<li><strong>Vertader.</strong></li>
+<li>Des de Laravel 11, el <code>Controller</code> base està buit i no té <code>authorize()</code>. Cal usar <code>Gate::authorize('view', $invoice);</code> (amb <code>use Illuminate\Support\Facades\Gate;</code>).</li>
+</ol>
+</details>
+</div>
 
 
 

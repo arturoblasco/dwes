@@ -6404,6 +6404,74 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
     <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 </code></pre></div></td></tr></table></div>
+<div class="admonition quiz">
+<p class="admonition-title">Cuestionario 9.7. Sistema de almacenamiento de archivos</p>
+<p><strong>A. Elige la respuesta correcta</strong></p>
+<p><strong>1.</strong> Desde Laravel 11, ¿dónde guarda los archivos el disco <code>local</code>?</p>
+<ul>
+<li>a) <code>storage/app</code></li>
+<li>b) <code>storage/app/private</code></li>
+<li>c) <code>public/uploads</code></li>
+<li>d) <code>storage/local</code></li>
+</ul>
+<p><strong>2.</strong> ¿Qué comando crea el enlace <code>public/storage</code> → <code>storage/app/public</code>?</p>
+<ul>
+<li>a) <code>sail artisan storage:link</code></li>
+<li>b) <code>sail artisan link:storage</code></li>
+<li>c) <code>sail artisan make:link</code></li>
+<li>d) Ninguno: se crea automáticamente</li>
+</ul>
+<p><strong>3.</strong> ¿Qué hace <code>$request-&gt;file('image')-&gt;store('products', 'public')</code>?</p>
+<ul>
+<li>a) Guarda el archivo con el nombre original</li>
+<li>b) Guarda el archivo en <code>storage/app/public/products</code> con un nombre único y devuelve la ruta</li>
+<li>c) Guarda el archivo en <code>public/products</code></li>
+<li>d) Devuelve la URL completa del archivo</li>
+</ul>
+<p><strong>4.</strong> ¿Cómo se obtiene la URL pública de un archivo del disco <code>public</code>?</p>
+<ul>
+<li>a) <code>Storage::urlPublic($path)</code></li>
+<li>b) <code>Storage::disk('public')-&gt;url($path)</code></li>
+<li>c) <code>asset('storage/app/public/' . $path)</code></li>
+<li>d) <code>Storage::path($path)</code></li>
+</ul>
+<p><strong>5.</strong> ¿Por qué no conviene guardar con <code>storeAs()</code> y el nombre original del archivo?</p>
+<ul>
+<li>a) Porque es más lento</li>
+<li>b) Porque se pueden sobrescribir archivos y el usuario controla el nombre y la extensión</li>
+<li>c) Porque no funciona con imágenes</li>
+<li>d) Porque <code>storeAs()</code> no existe</li>
+</ul>
+<p><strong>B. Completa los huecos</strong></p>
+<p><strong>6.</strong> Para borrar la imagen antigua al actualizar un producto: <code>Storage::disk('public')-&gt;______($product-&gt;image)</code>.</p>
+<p><strong>7.</strong> Para comprobar si un archivo existe: <code>Storage::disk('public')-&gt;______($path)</code>.</p>
+<p><strong>8.</strong> La regla <code>max:2048</code> en un archivo limita el tamaño a 2048 <code>______</code>.</p>
+<p><strong>C. Verdadero o falso</strong></p>
+<p><strong>9.</strong> En Laravel 12, la regla <code>image</code> acepta archivos SVG.</p>
+<p><strong>10.</strong> Los archivos del disco <code>local</code> no tienen una URL pública directa.</p>
+<p><strong>11.</strong> Al eliminar un producto, Laravel borra automáticamente su imagen del disco.</p>
+<p><strong>D. Encuentra el error</strong></p>
+<p><strong>12.</strong> La imagen no se ve en el navegador. ¿Qué está mal?</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;{{ asset(&#39;storage/app/public/&#39; . $product-&gt;image) }}&quot;</span> <span class="na">alt</span><span class="o">=</span><span class="s">&quot;{{ $product-&gt;name }}&quot;</span><span class="p">&gt;</span>
+</code></pre></div></td></tr></table></div>
+<details class="success">
+<summary>Soluciones</summary>
+<ol>
+<li><strong>b)</strong> <code>storage/app/private</code>.</li>
+<li><strong>a)</strong> <code>storage:link</code>.</li>
+<li><strong>b)</strong></li>
+<li><strong>b)</strong> <code>Storage::disk('public')-&gt;url($path)</code>.</li>
+<li><strong>b)</strong></li>
+<li><code>delete</code>.</li>
+<li><code>exists</code>.</li>
+<li>KB (2 MB).</li>
+<li><strong>Falso.</strong> Desde Laravel 12, <code>image</code> excluye SVG porque puede contener JavaScript.</li>
+<li><strong>Verdadero.</strong> Hay que servirlos con una ruta que compruebe los permisos.</li>
+<li><strong>Falso.</strong> Hay que borrarla a mano con <code>Storage::disk('public')-&gt;delete(...)</code> antes de eliminar el registro.</li>
+<li>La URL pública no incluye <code>app/public</code>: el enlace simbólico es <code>public/storage</code>. Debe ser <code>asset('storage/' . $product-&gt;image)</code> o <code>Storage::disk('public')-&gt;url($product-&gt;image)</code>.</li>
+</ol>
+</details>
+</div>
 
 
 

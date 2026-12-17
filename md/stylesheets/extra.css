@@ -906,3 +906,42 @@
 .proyecto .codigo span {
   background-color: #589765;
 }
+/* =========================================================
+   QUIZ: qüestionaris d'autoavaluació al final de cada apartat
+   Ús:  !!!quiz "Qüestionari 9.1. ..."
+   ========================================================= */
+.md-typeset .admonition.quiz,
+.md-typeset details.quiz {
+  border: 0 !important;
+  border-left: .2rem solid #00897b !important;
+  box-shadow: none !important;
+  filter: none !important;
+  background-image: none !important;
+  border-radius: 0 !important;
+}
+.md-typeset .quiz > .admonition-title,
+.md-typeset .quiz > summary {
+  background-color: #e0f2f1;
+  color: #00695c;
+  font-weight: 600;
+  box-shadow: none !important;
+}
+.md-typeset .quiz > .admonition-title::before,
+.md-typeset .quiz > summary::before {
+  background-color: #00897b;
+  -webkit-mask-image: var(--md-admonition-icon--question);
+          mask-image: var(--md-admonition-icon--question);
+}
+/* opcions a), b), c), d) sense pic */
+.md-typeset .quiz > ul {
+  list-style: none;
+  margin-top: -.4em;
+}
+.md-typeset .quiz > ul > li {
+  list-style-type: none;
+  margin-bottom: .1em;
+}
+/* separador de cada bloc (A, B, C, D) */
+.md-typeset .quiz > p > strong:only-child {
+  color: #00695c;
+}

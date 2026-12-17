@@ -4526,7 +4526,7 @@ sinó de com funciona, i poder utilitzar les dades des de qualsevol lloc."</em><
 <li><strong>Recursos amb nom</strong>: les URL anomenen coses, no accions (<code>/api/notes</code>, no <code>/api/getNotes</code>).</li>
 <li><strong>El mètode HTTP indica l'acció</strong>: <code>GET</code> llig, <code>POST</code> crea, <code>PUT</code>/<code>PATCH</code> modifica i <code>DELETE</code> elimina.</li>
 <li><strong>Sense estat (<em>stateless</em>)</strong>: cada petició porta tot el que cal (per exemple, el token). El servidor no recorda la petició anterior.</li>
-<li><strong>Codis d'estat amb significat</strong>: <code>200</code>, <code>201</code>, <code>204</code>, <code>401</code>, <code>403</code>, <code>404</code>, <code>422</code>… (es detallen en l'apartat 10.2).</li>
+<li><strong>Codis d'estat amb significat</strong>: <code>200</code>, <code>201</code>, <code>204</code>, <code>401</code>, <code>403</code>, <code>404</code>, <code>422</code>, <code>429</code>… (es detallen en l'apartat 10.2).</li>
 </ol>
 <h2 id="4-que-farem-en-esta-unitat">4. Què farem en esta unitat<a class="headerlink" href="#4-que-farem-en-esta-unitat" title="Permanent link">&para;</a></h2>
 <p>Construirem, pas a pas, una API de <strong>notes</strong> sobre un projecte Laravel (en els exemples, <code>testear</code>, accessible a <code>http://testear.test</code>):</p>
@@ -4544,7 +4544,7 @@ sinó de com funciona, i poder utilitzar les dades des de qualsevol lloc."</em><
 </tr>
 <tr>
 <td><a href="../502/">10.2. Controladors, Resources i validació</a></td>
-<td>Controlador <code>--api</code>, <code>apiResource</code>, <em>API Resources</em>, paginació, <em>Form Requests</em> i codis d'estat.</td>
+<td>Controlador <code>--api</code>, <code>apiResource</code>, <em>API Resources</em> amb relacions, paginació i filtres, <em>Form Requests</em> i codis d'estat.</td>
 </tr>
 <tr>
 <td><a href="../503/">10.3. Proves i documentació</a></td>
@@ -4560,6 +4560,10 @@ sinó de com funciona, i poder utilitzar les dades des de qualsevol lloc."</em><
 </tr>
 </tbody>
 </table>
+<div class="admonition tip">
+<p class="admonition-title">Treballes amb Sail?</p>
+<p>Els exemples utilitzen Laragon: <code>php artisan ...</code> i la URL <code>http://testear.test</code>. Si el teu projecte funciona amb Docker i Sail (com la botiga de les unitats 8 i 9), escriu <code>sail artisan ...</code> i <code>sail composer ...</code>, i utilitza <code>http://localhost</code> com a URL base.</p>
+</div>
 <p>En la <strong>unitat 11</strong> consumirem esta mateixa API des d'un frontend en <strong>Vue</strong>.</p>
 
 

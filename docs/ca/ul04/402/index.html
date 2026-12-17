@@ -6276,6 +6276,90 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:request<span cla
     <span class="k">return</span> <span class="nx">redirect</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">route</span><span class="p">(</span><span class="s1">&#39;products.show&#39;</span><span class="p">,</span> <span class="nv">$product</span><span class="p">);</span>
 <span class="p">}</span>
 </code></pre></div></td></tr></table></div>
+<div class="admonition quiz">
+<p class="admonition-title">Qüestionari 9.2. Sistema de validació</p>
+<p><strong>A. Tria la resposta correcta</strong></p>
+<p><strong>1.</strong> Quin mètode de la petició torna <strong>només</strong> els camps que tenen regla de validació?</p>
+<ul>
+<li>a) <code>$request-&gt;all()</code></li>
+<li>b) <code>$request-&gt;input()</code></li>
+<li>c) <code>$request-&gt;validated()</code></li>
+<li>d) <code>$request-&gt;only()</code></li>
+</ul>
+<p><strong>2.</strong> Què fa la regla <code>confirmed</code> en el camp <code>password</code>?</p>
+<ul>
+<li>a) Comprova que la contrasenya és prou forta</li>
+<li>b) Exigix un camp <code>password_confirmation</code> amb el mateix valor</li>
+<li>c) Envia un correu de confirmació</li>
+<li>d) Marca el camp com a obligatori</li>
+</ul>
+<p><strong>3.</strong> En un camp de fitxer, què significa <code>max:2048</code>?</p>
+<ul>
+<li>a) 2048 caràcters en el nom del fitxer</li>
+<li>b) 2048 bytes</li>
+<li>c) 2048 KB (2 MB)</li>
+<li>d) 2048 píxels d'amplària</li>
+</ul>
+<p><strong>4.</strong> Quina ordre crea una regla de validació personalitzada?</p>
+<ul>
+<li>a) <code>sail artisan make:validation StrongPassword</code></li>
+<li>b) <code>sail artisan make:rule StrongPassword</code></li>
+<li>c) <code>sail artisan make:request StrongPassword</code></li>
+<li>d) <code>sail artisan rule:create StrongPassword</code></li>
+</ul>
+<p><strong>5.</strong> En un <em>Form Request</em>, què passa si <code>authorize()</code> torna <code>false</code>?</p>
+<ul>
+<li>a) La validació s'ignora i es guarden les dades</li>
+<li>b) Laravel respon amb un error <code>403</code></li>
+<li>c) Es redirigix al login</li>
+<li>d) Es mostren els errors de validació</li>
+</ul>
+<p><strong>B. Completa els buits</strong></p>
+<p><strong>6.</strong> En Blade, el missatge d'error d'un camp es mostra entre <code>______('name')</code> i <code>@enderror</code>, i el text de l'error està en la variable <code>______</code>.</p>
+<p><strong>7.</strong> Per a ignorar el registre que s'està editant en la regla <code>unique</code>: <code>Rule::unique('products', 'name')-&gt;______($product)</code>.</p>
+<p><strong>8.</strong> Perquè els missatges de validació isquen en castellà cal executar <code>sail artisan ______</code> i posar <code>APP_LOCALE=es</code> en el <code>.env</code>.</p>
+<p><strong>C. Vertader o fals</strong></p>
+<p><strong>9.</strong> Si falla la validació d'un formulari web, Laravel torna a la pàgina anterior amb els errors i els valors que s'havien escrit.</p>
+<p><strong>10.</strong> La regla <code>nullable</code> fa que el camp siga obligatori.</p>
+<p><strong>11.</strong> Amb la validació HTML5 (<code>required</code>, <code>type="email"</code>…) ja no cal validar en el servidor.</p>
+<p><strong>D. Troba l'error</strong></p>
+<p><strong>12.</strong> Este codi valida les dades, però té un problema de seguretat. Quin?</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">public function store(Request $request)</span>
+<span class="x">{</span>
+<span class="x">    $request-&gt;validate([</span>
+<span class="x">        &#39;name&#39; =&gt; &#39;required|max:255&#39;,</span>
+<span class="x">        &#39;price&#39; =&gt; &#39;required|numeric|min:0&#39;,</span>
+<span class="x">    ]);</span>
+
+<span class="x">    Product::create($request-&gt;all());</span>
+<span class="x">}</span>
+</code></pre></div></td></tr></table></div>
+<details class="success">
+<summary>Solucions</summary>
+<ol>
+<li><strong>c)</strong> <code>validated()</code>.</li>
+<li><strong>b)</strong> Ha de coincidir amb <code>password_confirmation</code>.</li>
+<li><strong>c)</strong> En els fitxers, <code>min</code> i <code>max</code> es mesuren en KB.</li>
+<li><strong>b)</strong> <code>make:rule</code>, que genera una classe que implementa <code>ValidationRule</code>.</li>
+<li><strong>b)</strong> Error <code>403</code> (<em>Forbidden</em>).</li>
+<li><code>@error('name')</code> i <code>$message</code>.</li>
+<li><code>ignore</code>.</li>
+<li><code>lang:publish</code>.</li>
+<li><strong>Vertader.</strong> Els valors es recuperen amb <code>old()</code>.</li>
+<li><strong>Fals.</strong> <code>nullable</code> permet que el camp arribe buit (<code>null</code>).</li>
+<li><strong>Fals.</strong> La validació del client es pot saltar; la del servidor és obligatòria.</li>
+<li>Guarda <code>$request-&gt;all()</code>, que inclou camps que no s'han validat. Cal guardar el que torna la validació: <code>$data = $request-&gt;validate([...]); Product::create($data);</code> (o <code>validated()</code> amb un <em>Form Request</em>).</li>
+</ol>
+</details>
+</div>
 
 
 

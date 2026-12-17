@@ -4574,7 +4574,7 @@
 
 <h3 id="objectiu">Objectiu<a class="headerlink" href="#objectiu" title="Permanent link">&para;</a></h3>
 <p>Aplicar tot el que s'ha vist en la unitat per a construir una <strong>API REST de productes</strong> completa: rutes, controlador, format d'eixida, validació, errors en JSON, autenticació amb tokens, proves i documentació.</p>
-<p>Pots partir del projecte de les pràctiques anteriors (que ja té productes) o d'un de nou. En els exemples, el projecte està a <code>http://testear.test</code>.</p>
+<p>Pots partir del projecte de les pràctiques anteriors (que ja té productes) o d'un de nou. En els exemples, el projecte està a <code>http://testear.test</code> i s'utilitza <code>php artisan</code>; amb Sail, utilitza <code>sail artisan</code> i <code>http://localhost</code> (apartat <a href="../500/">10.0</a>).</p>
 <hr />
 <h3 id="fase-1-preparar-el-projecte">FASE 1: Preparar el projecte<a class="headerlink" href="#fase-1-preparar-el-projecte" title="Permanent link">&para;</a></h3>
 <ol>
@@ -4627,6 +4627,10 @@
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:model<span class="w"> </span>Product<span class="w"> </span>-mf
 </code></pre></div></td></tr></table></div>
 <p>Definix <code>$fillable</code> al model i una <code>ProductFactory</code> amb dades realistes. Ompli la taula amb uns 25 productes (amb un <em>seeder</em> o amb Tinker: <code>Product::factory(25)-&gt;create()</code>).</p>
+<div class="admonition tenencuenta">
+<p class="admonition-title">Si partixes de la botiga de les unitats 8 i 9</p>
+<p>La taula <code>products</code> ja existix, però no té <code>stock</code>: afig-lo amb una migració (<code>make:migration add_stock_to_products_table</code>). A més, cada producte pertany a una categoria (<code>category_id</code> és obligatori): afig <code>category_id</code> a <code>ProductRequest</code> (<code>required</code>, <code>exists:categories,id</code>) i mostra la categoria en el Resource amb <code>whenLoaded</code> (apartat <a href="../502/">10.2</a>).</p>
+</div>
 <h3 id="fase-3-controlador-i-rutes">FASE 3: Controlador i rutes<a class="headerlink" href="#fase-3-controlador-i-rutes" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Crea el controlador amb <code>php artisan make:controller Api/ProductController --api --model=Product</code>.</li>
@@ -4688,7 +4692,7 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Extra</strong>: permet filtrar amb <code>GET /api/products?search=camiseta</code> (busca a <code>name</code>) i <code>?available=1</code> (només amb <code>stock &gt; 0</code>). Pista: <code>Product::query()-&gt;when($request-&gt;search, fn ($q, $s) =&gt; $q-&gt;where('name', 'like', "%{$s}%"))</code>.</p>
+<p><strong>Extra</strong>: permet filtrar amb <code>GET /api/products?search=camiseta</code> (busca a <code>name</code>) i <code>?available=1</code> (només amb <code>stock &gt; 0</code>). Pista: <code>when()</code> i <code>withQueryString()</code> (apartat <a href="../502/">10.2</a>).</p>
 <h3 id="fase-5-validacio-amb-productrequest">FASE 5: Validació amb <code>ProductRequest</code><a class="headerlink" href="#fase-5-validacio-amb-productrequest" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -4722,12 +4726,13 @@
 <li>Afig <code>HasApiTokens</code> al model <code>User</code>.</li>
 <li>Crea <code>TokenAuthController</code> amb <code>login</code> i <code>logout</code> (apartat <a href="../504/">10.4</a>).</li>
 <li>Deixa <strong>públiques</strong> les rutes de lectura (<code>index</code> i <code>show</code>) i protegix amb <code>auth:sanctum</code> les d'escriptura (<code>store</code>, <code>update</code> i <code>destroy</code>). Pista: dues crides a <code>apiResource</code>, una amb <code>only</code> i una altra amb <code>except</code>.</li>
-<li>Crea un usuari de prova.</li>
+<li><strong>Només els administradors escriuen</strong>: afig <code>can:admin</code> a les rutes d'escriptura (<code>Route::middleware(['auth:sanctum', 'can:admin'])</code>). És la Gate <code>admin</code> de la pràctica de la unitat 9; si partixes d'un projecte nou, afig la columna <code>role</code> i la Gate com en l'apartat <a href="../../ul04/404/">9.4</a>. Un usuari autenticat sense rol <code>admin</code> ha de rebre <code>403</code>.</li>
+<li>Crea dos usuaris de prova: un administrador i un client.</li>
 </ol>
 <h3 id="fase-7-proves-manuals">FASE 7: Proves manuals<a class="headerlink" href="#fase-7-proves-manuals" title="Permanent link">&para;</a></h3>
 <p>Crea <code>products.rest</code> amb estes peticions, totes amb <code>Accept: application/json</code>:</p>
 <ol>
-<li>Login i guardat del token (<code># @name login</code>).</li>
+<li>Login de l'administrador i guardat del token (<code># @name login</code>).</li>
 <li>Llistar productes, segona pàgina i cerca.</li>
 <li>Veure un producte.</li>
 <li>Crear un producte <strong>sense token</strong> → <code>401</code>.</li>
@@ -4737,13 +4742,15 @@
 <li>Veure un producte que no existix → <code>404</code>.</li>
 <li>Eliminar un producte → <code>204</code>.</li>
 <li>Logout.</li>
+<li>Login del client (<code># @name cliente</code>) i crear un producte amb el seu token → <code>403</code>.</li>
 </ol>
 <h3 id="fase-8-proves-automatiques">FASE 8: Proves automàtiques<a class="headerlink" href="#fase-8-proves-automatiques" title="Permanent link">&para;</a></h3>
 <p>Crea <code>tests/Feature/ProductApiTest.php</code> amb, com a mínim, estos tests:</p>
 <ul>
 <li>el llistat respon <code>200</code> i té <code>data</code>, <code>links</code> i <code>meta</code>;</li>
 <li>crear sense autenticació respon <code>401</code>;</li>
-<li>crear amb <code>Sanctum::actingAs</code> respon <code>201</code> i el producte és a la base de dades;</li>
+<li>crear amb <code>Sanctum::actingAs</code> i un administrador (<code>User::factory()-&gt;create(['role' =&gt; 'admin'])</code>) respon <code>201</code> i el producte és a la base de dades;</li>
+<li>crear amb un usuari sense rol <code>admin</code> respon <code>403</code>;</li>
 <li>les dades no vàlides responen <code>422</code> amb errors a <code>price</code> i <code>stock</code>;</li>
 <li>un producte inexistent respon <code>404</code>;</li>
 <li>eliminar respon <code>204</code> i el producte ja no és a la base de dades.</li>
@@ -4763,7 +4770,7 @@
 <ol>
 <li><code>php artisan route:list --path=api</code> amb les rutes de productes i d'autenticació.</li>
 <li>El codi de <code>ProductResource</code>, <code>ProductRequest</code> i <code>ProductController</code>.</li>
-<li>A REST Client, les respostes de les peticions 1, 2, 4, 5, 6, 8 i 9 de la fase 7, amb el <strong>codi d'estat visible</strong>.</li>
+<li>A REST Client, les respostes de les peticions 1, 2, 4, 5, 6, 8, 9 i 11 de la fase 7, amb el <strong>codi d'estat visible</strong>.</li>
 <li>L'eixida de <code>php artisan test</code> amb tots els tests superats.</li>
 <li>La pàgina de documentació generada per Scribe, amb el mètode <em>Crear producto</em> desplegat.</li>
 </ol>
@@ -4771,8 +4778,8 @@
 <ul>
 <li>cada ruta respon amb el codi d'estat correcte;</li>
 <li>cap resposta no es construïx a mà: el format el decidix <code>ProductResource</code>;</li>
-<li>els errors (<code>401</code>, <code>404</code>, <code>422</code>) arriben sempre en JSON;</li>
-<li>les rutes d'escriptura exigixen token i les de lectura no;</li>
+<li>els errors (<code>401</code>, <code>403</code>, <code>404</code>, <code>422</code>) arriben sempre en JSON;</li>
+<li>les rutes d'escriptura exigixen el token d'un administrador i les de lectura no;</li>
 <li>tots els tests passen;</li>
 <li>la documentació descriu totes les rutes.</li>
 </ul>

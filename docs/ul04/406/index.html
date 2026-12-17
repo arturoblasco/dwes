@@ -5567,6 +5567,90 @@
 <p class="admonition-title">Propiedades del componente</p>
 <p>Para que <code>&lt;x-app-layout :show-sidebar="true" :theme="$userTheme"&gt;</code> funcione, el componente tiene que declarar estas propiedades. En un componente anónimo se hace con <code>@props(['showSidebar' =&gt; false, 'theme' =&gt; 'light'])</code>; en uno de clase, con parámetros del constructor.</p>
 </div>
+<div class="admonition quiz">
+<p class="admonition-title">Cuestionario 9.6. Blade Components para Layouts</p>
+<p><strong>A. Elige la respuesta correcta</strong></p>
+<p><strong>1.</strong> ¿Qué variable contiene el contenido principal que se pasa a un componente de layout?</p>
+<ul>
+<li>a) <code>$content</code></li>
+<li>b) <code>$slot</code></li>
+<li>c) <code>$yield</code></li>
+<li>d) <code>$body</code></li>
+</ul>
+<p><strong>2.</strong> Con la sintaxis tradicional, ¿qué directiva <strong>muestra</strong> en el layout el contenido de una sección?</p>
+<ul>
+<li>a) <code>@section</code></li>
+<li>b) <code>@extends</code></li>
+<li>c) <code>@yield</code></li>
+<li>d) <code>@include</code></li>
+</ul>
+<p><strong>3.</strong> En un proyecto con Breeze, ¿qué vista acaba mostrando <code>&lt;x-app-layout&gt;</code>?</p>
+<ul>
+<li>a) <code>components/app-layout.blade.php</code></li>
+<li>b) <code>layouts/app.blade.php</code>, a través de la clase <code>App\View\Components\AppLayout</code></li>
+<li>c) <code>app.blade.php</code>, en la raíz de <code>views</code></li>
+<li>d) <code>layouts/guest.blade.php</code></li>
+</ul>
+<p><strong>4.</strong> ¿Cómo se rellena un slot con nombre <code>header</code>?</p>
+<ul>
+<li>a) <code>&lt;x-slot name="header"&gt;...&lt;/x-slot&gt;</code></li>
+<li>b) <code>@slot('header')</code></li>
+<li>c) <code>&lt;header slot&gt;...&lt;/header&gt;</code></li>
+<li>d) <code>{{ $header = '...' }}</code></li>
+</ul>
+<p><strong>5.</strong> ¿Qué layout de Breeze usan las páginas de login y de registro?</p>
+<ul>
+<li>a) <code>app-layout</code></li>
+<li>b) <code>guest-layout</code></li>
+<li>c) <code>public-layout</code></li>
+<li>d) <code>auth-layout</code></li>
+</ul>
+<p><strong>B. Completa los huecos</strong></p>
+<p><strong>6.</strong> Una vista que usa un layout tradicional empieza con <code>______('layouts.public')</code>.</p>
+<p><strong>7.</strong> Con <code>______(['title' =&gt; null])</code> un componente anónimo declara las propiedades que acepta y su valor por defecto.</p>
+<p><strong>8.</strong> Para mostrar un título con un valor por defecto cuando no se ha pasado ninguno: <code>&lt;title&gt;{{ $title ______ config('app.name') }}&lt;/title&gt;</code>.</p>
+<p><strong>C. Verdadero o falso</strong></p>
+<p><strong>9.</strong> En un mismo proyecto pueden convivir vistas con <code>@extends</code> y vistas con <code>&lt;x-app-layout&gt;</code>.</p>
+<p><strong>10.</strong> <code>$slot</code> y <code>@yield('content')</code> son exactamente el mismo mecanismo.</p>
+<p><strong>11.</strong> Los slots con nombre permiten pasar varios bloques (cabecera, pie…) al mismo componente.</p>
+<p><strong>D. Encuentra el error</strong></p>
+<p><strong>12.</strong> Esta vista no muestra el párrafo. ¿Por qué?</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">&lt;</span><span class="nt">x-app-layout</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">x-slot</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;header&quot;</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;</span>Productos<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">x-slot</span><span class="p">&gt;</span>
+
+    @section(&#39;content&#39;)
+        <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Listado de productos<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+    @endsection
+<span class="p">&lt;/</span><span class="nt">x-app-layout</span><span class="p">&gt;</span>
+</code></pre></div></td></tr></table></div>
+<details class="success">
+<summary>Soluciones</summary>
+<ol>
+<li><strong>b)</strong> <code>$slot</code>.</li>
+<li><strong>c)</strong> <code>@yield</code> (<code>@section</code> define el contenido).</li>
+<li><strong>b)</strong></li>
+<li><strong>a)</strong> (también se puede escribir <code>&lt;x-slot:header&gt;</code>).</li>
+<li><strong>b)</strong> <code>guest-layout</code>.</li>
+<li><code>@extends</code>.</li>
+<li><code>@props</code>.</li>
+<li><code>??</code> (operador de fusión de null).</li>
+<li><strong>Verdadero.</strong> Es el caso de la práctica: páginas públicas con <code>@extends</code> y administración con componentes.</li>
+<li><strong>Falso.</strong> Cumplen una función parecida, pero <code>@yield</code> es herencia de plantillas y <code>$slot</code> es el contenido que recibe un componente.</li>
+<li><strong>Verdadero.</strong></li>
+<li>Mezcla las dos sintaxis: dentro de un componente no hay ningún <code>@yield('content')</code> que muestre la sección. El contenido se escribe directamente dentro de <code>&lt;x-app-layout&gt;</code> (llega como <code>$slot</code>), sin <code>@section</code>.</li>
+</ol>
+</details>
+</div>
 
 
 

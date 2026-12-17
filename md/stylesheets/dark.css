@@ -208,3 +208,19 @@
 [data-md-color-scheme="slate"] .md-typeset details :is(strong, b) {
   color: inherit !important;
 }
+
+/* quiz */
+[data-md-color-scheme="slate"] .md-typeset :is(.admonition, details).quiz {
+  border-left-color: #4db6ac !important;
+}
+[data-md-color-scheme="slate"] .md-typeset .quiz > :is(.admonition-title, summary) {
+  background-color: rgba(38, 166, 154, 0.16);
+  color: #80cbc4;
+  font-weight: 600;
+}
+[data-md-color-scheme="slate"] .md-typeset .quiz > :is(.admonition-title, summary)::before {
+  background-color: #4db6ac;
+}
+[data-md-color-scheme="slate"] .md-typeset .quiz > p > strong:only-child {
+  color: #80cbc4;
+}

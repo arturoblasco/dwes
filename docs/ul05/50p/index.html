@@ -4570,7 +4570,7 @@
 
 <h3 id="objetivo">Objetivo<a class="headerlink" href="#objetivo" title="Permanent link">&para;</a></h3>
 <p>Aplicar todo lo visto en la unidad para construir una <strong>API REST de productos</strong> completa: rutas, controlador, formato de salida, validación, errores en JSON, autenticación con tokens, pruebas y documentación.</p>
-<p>Puedes partir del proyecto de las prácticas anteriores (que ya tiene productos) o de uno nuevo. En los ejemplos, el proyecto está en <code>http://testear.test</code>.</p>
+<p>Puedes partir del proyecto de las prácticas anteriores (que ya tiene productos) o de uno nuevo. En los ejemplos, el proyecto está en <code>http://testear.test</code> y se usa <code>php artisan</code>; con Sail, usa <code>sail artisan</code> y <code>http://localhost</code> (apartado <a href="../500/">10.0</a>).</p>
 <hr />
 <h3 id="fase-1-preparar-el-proyecto">FASE 1: Preparar el proyecto<a class="headerlink" href="#fase-1-preparar-el-proyecto" title="Permanent link">&para;</a></h3>
 <ol>
@@ -4623,6 +4623,10 @@
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:model<span class="w"> </span>Product<span class="w"> </span>-mf
 </code></pre></div></td></tr></table></div>
 <p>Define <code>$fillable</code> en el modelo y un <code>ProductFactory</code> con datos realistas. Rellena la tabla con unos 25 productos (con un <em>seeder</em> o con Tinker: <code>Product::factory(25)-&gt;create()</code>).</p>
+<div class="admonition tenencuenta">
+<p class="admonition-title">Si partes de la tienda de las unidades 8 y 9</p>
+<p>La tabla <code>products</code> ya existe, pero no tiene <code>stock</code>: añádelo con una migración (<code>make:migration add_stock_to_products_table</code>). Además, cada producto pertenece a una categoría (<code>category_id</code> es obligatorio): añade <code>category_id</code> a <code>ProductRequest</code> (<code>required</code>, <code>exists:categories,id</code>) y muestra la categoría en el Resource con <code>whenLoaded</code> (apartado <a href="../502/">10.2</a>).</p>
+</div>
 <h3 id="fase-3-controlador-y-rutas">FASE 3: Controlador y rutas<a class="headerlink" href="#fase-3-controlador-y-rutas" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Crea el controlador con <code>php artisan make:controller Api/ProductController --api --model=Product</code>.</li>
@@ -4684,7 +4688,7 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Extra</strong>: permite filtrar con <code>GET /api/products?search=camiseta</code> (busca en <code>name</code>) y <code>?available=1</code> (solo con <code>stock &gt; 0</code>). Pista: <code>Product::query()-&gt;when($request-&gt;search, fn ($q, $s) =&gt; $q-&gt;where('name', 'like', "%{$s}%"))</code>.</p>
+<p><strong>Extra</strong>: permite filtrar con <code>GET /api/products?search=camiseta</code> (busca en <code>name</code>) y <code>?available=1</code> (solo con <code>stock &gt; 0</code>). Pista: <code>when()</code> y <code>withQueryString()</code> (apartado <a href="../502/">10.2</a>).</p>
 <h3 id="fase-5-validacion-con-productrequest">FASE 5: Validación con <code>ProductRequest</code><a class="headerlink" href="#fase-5-validacion-con-productrequest" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -4718,12 +4722,13 @@
 <li>Añade <code>HasApiTokens</code> al modelo <code>User</code>.</li>
 <li>Crea <code>TokenAuthController</code> con <code>login</code> y <code>logout</code> (apartado <a href="../504/">10.4</a>).</li>
 <li>Deja <strong>públicas</strong> las rutas de lectura (<code>index</code> y <code>show</code>) y protege con <code>auth:sanctum</code> las de escritura (<code>store</code>, <code>update</code> y <code>destroy</code>). Pista: dos llamadas a <code>apiResource</code>, una con <code>only</code> y otra con <code>except</code>.</li>
-<li>Crea un usuario de prueba.</li>
+<li><strong>Solo los administradores escriben</strong>: añade <code>can:admin</code> a las rutas de escritura (<code>Route::middleware(['auth:sanctum', 'can:admin'])</code>). Es la Gate <code>admin</code> de la práctica de la unidad 9; si partes de un proyecto nuevo, añade la columna <code>role</code> y la Gate como en el apartado <a href="../../ul04/404/">9.4</a>. Un usuario autenticado sin rol <code>admin</code> debe recibir <code>403</code>.</li>
+<li>Crea dos usuarios de prueba: un administrador y un cliente.</li>
 </ol>
 <h3 id="fase-7-pruebas-manuales">FASE 7: Pruebas manuales<a class="headerlink" href="#fase-7-pruebas-manuales" title="Permanent link">&para;</a></h3>
 <p>Crea <code>products.rest</code> con estas peticiones, todas con <code>Accept: application/json</code>:</p>
 <ol>
-<li>Login y guardado del token (<code># @name login</code>).</li>
+<li>Login del administrador y guardado del token (<code># @name login</code>).</li>
 <li>Listar productos, segunda página y búsqueda.</li>
 <li>Ver un producto.</li>
 <li>Crear un producto <strong>sin token</strong> → <code>401</code>.</li>
@@ -4733,13 +4738,15 @@
 <li>Ver un producto que no existe → <code>404</code>.</li>
 <li>Eliminar un producto → <code>204</code>.</li>
 <li>Logout.</li>
+<li>Login del cliente (<code># @name cliente</code>) y crear un producto con su token → <code>403</code>.</li>
 </ol>
 <h3 id="fase-8-pruebas-automaticas">FASE 8: Pruebas automáticas<a class="headerlink" href="#fase-8-pruebas-automaticas" title="Permanent link">&para;</a></h3>
 <p>Crea <code>tests/Feature/ProductApiTest.php</code> con, al menos, estos tests:</p>
 <ul>
 <li>el listado responde <code>200</code> y tiene <code>data</code>, <code>links</code> y <code>meta</code>;</li>
 <li>crear sin autenticación responde <code>401</code>;</li>
-<li>crear con <code>Sanctum::actingAs</code> responde <code>201</code> y el producto está en la base de datos;</li>
+<li>crear con <code>Sanctum::actingAs</code> y un administrador (<code>User::factory()-&gt;create(['role' =&gt; 'admin'])</code>) responde <code>201</code> y el producto está en la base de datos;</li>
+<li>crear con un usuario sin rol <code>admin</code> responde <code>403</code>;</li>
 <li>datos no válidos responden <code>422</code> con errores en <code>price</code> y <code>stock</code>;</li>
 <li>un producto inexistente responde <code>404</code>;</li>
 <li>eliminar responde <code>204</code> y el producto ya no está en la base de datos.</li>
@@ -4759,7 +4766,7 @@
 <ol>
 <li><code>php artisan route:list --path=api</code> con las rutas de productos y de autenticación.</li>
 <li>El código de <code>ProductResource</code>, <code>ProductRequest</code> y <code>ProductController</code>.</li>
-<li>En REST Client, las respuestas de las peticiones 1, 2, 4, 5, 6, 8 y 9 de la fase 7, con el <strong>código de estado visible</strong>.</li>
+<li>En REST Client, las respuestas de las peticiones 1, 2, 4, 5, 6, 8, 9 y 11 de la fase 7, con el <strong>código de estado visible</strong>.</li>
 <li>La salida de <code>php artisan test</code> con todos los tests superados.</li>
 <li>La página de documentación generada por Scribe, con el método <em>Crear producto</em> desplegado.</li>
 </ol>
@@ -4767,8 +4774,8 @@
 <ul>
 <li>cada ruta responde con el código de estado correcto;</li>
 <li>ninguna respuesta se construye a mano: el formato lo decide <code>ProductResource</code>;</li>
-<li>los errores (<code>401</code>, <code>404</code>, <code>422</code>) llegan siempre en JSON;</li>
-<li>las rutas de escritura exigen token y las de lectura no;</li>
+<li>los errores (<code>401</code>, <code>403</code>, <code>404</code>, <code>422</code>) llegan siempre en JSON;</li>
+<li>las rutas de escritura exigen el token de un administrador y las de lectura no;</li>
 <li>todos los tests pasan;</li>
 <li>la documentación describe todas las rutas.</li>
 </ul>

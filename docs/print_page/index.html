@@ -38814,7 +38814,79 @@ sail<span class="w"> </span>artisan<span class="w"> </span>db:seed<span class="w
         @endforeach
     <span class="p">&lt;/</span><span class="nt">select</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
-</code></pre></div></td></tr></table></div></section><section class="print-page" id="ul04-402" heading-number="6.4.3"><h1 id="ul04-402-92-sistema-de-validacion"><img src="../img/laravel_azul.svg" width="40"> 9.2. Sistema de validación<a class="headerlink" href="#ul04-402-92-sistema-de-validacion" title="Permanent link">&para;</a></h1>
+</code></pre></div></td></tr></table></div>
+<div class="admonition quiz">
+<p class="admonition-title">Cuestionario 9.1. Formularios seguros</p>
+<p><strong>A. Elige la respuesta correcta</strong></p>
+<p><strong>1.</strong> ¿Qué directiva de Blade añade al formulario el campo oculto con el token CSRF?</p>
+<ul>
+<li>a) <code>@token</code></li>
+<li>b) <code>@csrf</code></li>
+<li>c) <code>@secure</code></li>
+<li>d) <code>@method('POST')</code></li>
+</ul>
+<p><strong>2.</strong> ¿Qué error devuelve Laravel si llega un formulario <code>POST</code> sin un token CSRF válido?</p>
+<ul>
+<li>a) <code>403 Forbidden</code></li>
+<li>b) <code>404 Not Found</code></li>
+<li>c) <code>419 Page Expired</code></li>
+<li>d) <code>422 Unprocessable Content</code></li>
+</ul>
+<p><strong>3.</strong> ¿Qué sintaxis de Blade muestra una variable <strong>escapando</strong> el HTML (protección contra XSS)?</p>
+<ul>
+<li>a) <code>{!! $name !!}</code></li>
+<li>b) <code>{{ $name }}</code></li>
+<li>c) <code>&lt;?= $name ?&gt;</code></li>
+<li>d) <code>@echo($name)</code></li>
+</ul>
+<p><strong>4.</strong> ¿Qué atributo necesita la etiqueta <code>&lt;form&gt;</code> para poder subir archivos?</p>
+<ul>
+<li>a) <code>method="FILE"</code></li>
+<li>b) <code>enctype="multipart/form-data"</code></li>
+<li>c) <code>type="file"</code></li>
+<li>d) <code>accept="*/*"</code></li>
+</ul>
+<p><strong>5.</strong> ¿Qué middleware permite enviar un formulario como máximo 5 veces por minuto?</p>
+<ul>
+<li>a) <code>throttle:1,5</code></li>
+<li>b) <code>limit:5</code></li>
+<li>c) <code>throttle:5,1</code></li>
+<li>d) <code>rate:5/min</code></li>
+</ul>
+<p><strong>B. Completa los huecos</strong></p>
+<p><strong>6.</strong> HTML solo admite <code>GET</code> y <code>POST</code>. Para enviar un formulario de edición como <code>PUT</code> se añade la directiva <code>______</code>.</p>
+<p><strong>7.</strong> Para que el usuario no pierda lo que ha escrito cuando falla la validación, el valor de cada campo se recupera con la función <code>______</code>.</p>
+<p><strong>8.</strong> Para volver a marcar un <em>checkbox</em> o una opción de un <code>&lt;select&gt;</code> según una condición, Blade ofrece las directivas <code>______</code> y <code>______</code>.</p>
+<p><strong>C. Verdadero o falso</strong></p>
+<p><strong>9.</strong> Laravel elimina automáticamente las etiquetas HTML de todos los datos que llegan de un formulario.</p>
+<p><strong>10.</strong> La validación del navegador (atributos HTML5 como <code>required</code>) es suficiente, porque el usuario no se la puede saltar.</p>
+<p><strong>11.</strong> El token CSRF evita que otra web envíe peticiones en nombre de un usuario que ha iniciado sesión en nuestra aplicación.</p>
+<p><strong>D. Encuentra el error</strong></p>
+<p><strong>12.</strong> Este formulario no elimina el producto. ¿Por qué?</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">&lt;</span><span class="nt">form</span> <span class="na">action</span><span class="o">=</span><span class="s">&quot;{{ route(&#39;products.destroy&#39;, $product) }}&quot;</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;DELETE&quot;</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;submit&quot;</span><span class="p">&gt;</span>Eliminar<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+</code></pre></div></td></tr></table></div>
+<details class="success">
+<summary>Soluciones</summary>
+<ol>
+<li><strong>b)</strong> <code>@csrf</code>.</li>
+<li><strong>c)</strong> <code>419 Page Expired</code>.</li>
+<li><strong>b)</strong> <code>{{ }}</code> escapa el contenido; <code>{!! !!}</code> lo muestra sin escapar.</li>
+<li><strong>b)</strong> <code>enctype="multipart/form-data"</code>.</li>
+<li><strong>c)</strong> <code>throttle:5,1</code>: 5 peticiones cada 1 minuto.</li>
+<li><code>@method('PUT')</code> (el formulario sigue siendo <code>method="POST"</code>).</li>
+<li><code>old()</code>, por ejemplo <code>old('name', $product-&gt;name)</code>.</li>
+<li><code>@checked(...)</code> y <code>@selected(...)</code>.</li>
+<li><strong>Falso.</strong> Laravel solo recorta espacios (<code>TrimStrings</code>) y convierte las cadenas vacías en <code>null</code>. La protección contra XSS consiste en escapar en la salida con <code>{{ }}</code>.</li>
+<li><strong>Falso.</strong> Se puede desactivar o saltar fácilmente: la validación de verdad es la del servidor.</li>
+<li><strong>Verdadero.</strong></li>
+<li>El navegador solo envía <code>GET</code> o <code>POST</code>: hace falta <code>method="POST"</code>, <code>@method('DELETE')</code> y <code>@csrf</code> (sin el token, el error sería <code>419</code>).</li>
+</ol>
+</details>
+</div></section><section class="print-page" id="ul04-402" heading-number="6.4.3"><h1 id="ul04-402-92-sistema-de-validacion"><img src="../img/laravel_azul.svg" width="40"> 9.2. Sistema de validación<a class="headerlink" href="#ul04-402-92-sistema-de-validacion" title="Permanent link">&para;</a></h1>
 <p>En el <em>apartado 9.1</em> viste cómo proteger formularios con CSRF y buenas prácticas de seguridad. Ahora es momento de profundizar en el <strong>corazón de la seguridad de formularios</strong>: el <strong>sistema de validación</strong> de Laravel.</p>
 <h2 id="ul04-402-21-fundamentos-de-la-validacion">2.1. Fundamentos de la validación<a class="headerlink" href="#ul04-402-21-fundamentos-de-la-validacion" title="Permanent link">&para;</a></h2>
 <h3 id="ul04-402-211-que-es-la-validacion">2.1.1. Qué es la validación?<a class="headerlink" href="#ul04-402-211-que-es-la-validacion" title="Permanent link">&para;</a></h3>
@@ -39962,7 +40034,91 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:request<span cla
 
     <span class="k">return</span> <span class="nx">redirect</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">route</span><span class="p">(</span><span class="s1">&#39;products.show&#39;</span><span class="p">,</span> <span class="nv">$product</span><span class="p">);</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div></section><section class="print-page" id="ul04-403" heading-number="6.4.4"><h1 id="ul04-403-93-manejo-de-sesiones-y-estado"><img src="../img/laravel_azul.svg" width="40"> 9.3. Manejo de sesiones y estado<a class="headerlink" href="#ul04-403-93-manejo-de-sesiones-y-estado" title="Permanent link">&para;</a></h1>
+</code></pre></div></td></tr></table></div>
+<div class="admonition quiz">
+<p class="admonition-title">Cuestionario 9.2. Sistema de validación</p>
+<p><strong>A. Elige la respuesta correcta</strong></p>
+<p><strong>1.</strong> ¿Qué método de la petición devuelve <strong>solo</strong> los campos que tienen regla de validación?</p>
+<ul>
+<li>a) <code>$request-&gt;all()</code></li>
+<li>b) <code>$request-&gt;input()</code></li>
+<li>c) <code>$request-&gt;validated()</code></li>
+<li>d) <code>$request-&gt;only()</code></li>
+</ul>
+<p><strong>2.</strong> ¿Qué hace la regla <code>confirmed</code> en el campo <code>password</code>?</p>
+<ul>
+<li>a) Comprueba que la contraseña es lo bastante fuerte</li>
+<li>b) Exige un campo <code>password_confirmation</code> con el mismo valor</li>
+<li>c) Envía un correo de confirmación</li>
+<li>d) Marca el campo como obligatorio</li>
+</ul>
+<p><strong>3.</strong> En un campo de archivo, ¿qué significa <code>max:2048</code>?</p>
+<ul>
+<li>a) 2048 caracteres en el nombre del archivo</li>
+<li>b) 2048 bytes</li>
+<li>c) 2048 KB (2 MB)</li>
+<li>d) 2048 píxeles de ancho</li>
+</ul>
+<p><strong>4.</strong> ¿Qué comando crea una regla de validación personalizada?</p>
+<ul>
+<li>a) <code>sail artisan make:validation StrongPassword</code></li>
+<li>b) <code>sail artisan make:rule StrongPassword</code></li>
+<li>c) <code>sail artisan make:request StrongPassword</code></li>
+<li>d) <code>sail artisan rule:create StrongPassword</code></li>
+</ul>
+<p><strong>5.</strong> En un <em>Form Request</em>, ¿qué pasa si <code>authorize()</code> devuelve <code>false</code>?</p>
+<ul>
+<li>a) La validación se ignora y se guardan los datos</li>
+<li>b) Laravel responde con un error <code>403</code></li>
+<li>c) Se redirige al login</li>
+<li>d) Se muestran los errores de validación</li>
+</ul>
+<p><strong>B. Completa los huecos</strong></p>
+<p><strong>6.</strong> En Blade, el mensaje de error de un campo se muestra entre <code>______('name')</code> y <code>@enderror</code>, y el texto del error está en la variable <code>______</code>.</p>
+<p><strong>7.</strong> Para ignorar el registro que se está editando en la regla <code>unique</code>: <code>Rule::unique('products', 'name')-&gt;______($product)</code>.</p>
+<p><strong>8.</strong> Para que los mensajes de validación salgan en castellano hay que ejecutar <code>sail artisan ______</code> y poner <code>APP_LOCALE=es</code> en el <code>.env</code>.</p>
+<p><strong>C. Verdadero o falso</strong></p>
+<p><strong>9.</strong> Si falla la validación de un formulario web, Laravel vuelve a la página anterior con los errores y los valores que se habían escrito.</p>
+<p><strong>10.</strong> La regla <code>nullable</code> hace que el campo sea obligatorio.</p>
+<p><strong>11.</strong> Con la validación HTML5 (<code>required</code>, <code>type="email"</code>…) ya no hace falta validar en el servidor.</p>
+<p><strong>D. Encuentra el error</strong></p>
+<p><strong>12.</strong> Este código valida los datos, pero tiene un problema de seguridad. ¿Cuál?</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">public function store(Request $request)</span>
+<span class="x">{</span>
+<span class="x">    $request-&gt;validate([</span>
+<span class="x">        &#39;name&#39; =&gt; &#39;required|max:255&#39;,</span>
+<span class="x">        &#39;price&#39; =&gt; &#39;required|numeric|min:0&#39;,</span>
+<span class="x">    ]);</span>
+
+<span class="x">    Product::create($request-&gt;all());</span>
+<span class="x">}</span>
+</code></pre></div></td></tr></table></div>
+<details class="success">
+<summary>Soluciones</summary>
+<ol>
+<li><strong>c)</strong> <code>validated()</code>.</li>
+<li><strong>b)</strong> Debe coincidir con <code>password_confirmation</code>.</li>
+<li><strong>c)</strong> En los archivos, <code>min</code> y <code>max</code> se miden en KB.</li>
+<li><strong>b)</strong> <code>make:rule</code>, que genera una clase que implementa <code>ValidationRule</code>.</li>
+<li><strong>b)</strong> Error <code>403</code> (<em>Forbidden</em>).</li>
+<li><code>@error('name')</code> y <code>$message</code>.</li>
+<li><code>ignore</code>.</li>
+<li><code>lang:publish</code>.</li>
+<li><strong>Verdadero.</strong> Los valores se recuperan con <code>old()</code>.</li>
+<li><strong>Falso.</strong> <code>nullable</code> permite que el campo llegue vacío (<code>null</code>).</li>
+<li><strong>Falso.</strong> La validación del cliente se puede saltar; la del servidor es obligatoria.</li>
+<li>Guarda <code>$request-&gt;all()</code>, que incluye campos que no se han validado. Hay que guardar lo que devuelve la validación: <code>$data = $request-&gt;validate([...]); Product::create($data);</code> (o <code>validated()</code> con un <em>Form Request</em>).</li>
+</ol>
+</details>
+</div></section><section class="print-page" id="ul04-403" heading-number="6.4.4"><h1 id="ul04-403-93-manejo-de-sesiones-y-estado"><img src="../img/laravel_azul.svg" width="40"> 9.3. Manejo de sesiones y estado<a class="headerlink" href="#ul04-403-93-manejo-de-sesiones-y-estado" title="Permanent link">&para;</a></h1>
 <p>En el <strong>apartado 9.2</strong> dominaste la validación de datos de formularios. Pero hay un problema fundamental: <strong>HTTP es un protocolo stateless</strong> (sin estado), lo que significa que el servidor no recuerda quién eres entre peticiones.</p>
 <p>Las sesiones son un mecanismo fundamental para mantener información del usuario entre múltiples peticiones HTTP. Permiten que las aplicaciones web mantengan el contexto del usuario, como el estado de login, preferencias, carritos de compra y otros datos temporales.</p>
 <h2 id="ul04-403-31-fundamentos-de-las-sesiones">3.1. Fundamentos de las sesiones<a class="headerlink" href="#ul04-403-31-fundamentos-de-las-sesiones" title="Permanent link">&para;</a></h2>
@@ -40913,6 +41069,82 @@ return redirect()-&gt;route(&#39;notes.index&#39;)-&gt;with(&#39;danger&#39;, &#
 <li>Con los drivers <code>file</code> y <code>database</code>, Laravel borra las sesiones caducadas de vez en cuando (opción <code>lottery</code> de <code>config/session.php</code>).</li>
 <li>En aplicaciones con mucho tráfico o varios servidores se usa Redis (<code>SESSION_DRIVER=redis</code>), que es más rápido que la base de datos.</li>
 </ul>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Cuestionario 9.3. Manejo de sesiones y estado</p>
+<p><strong>A. Elige la respuesta correcta</strong></p>
+<p><strong>1.</strong> ¿Dónde se guardan los datos de una sesión?</p>
+<ul>
+<li>a) En el navegador</li>
+<li>b) En el servidor; el navegador solo guarda una cookie con el identificador de la sesión</li>
+<li>c) En la URL de cada petición</li>
+<li>d) En el <code>localStorage</code></li>
+</ul>
+<p><strong>2.</strong> ¿Cuál es el <em>driver</em> de sesión por defecto desde Laravel 11?</p>
+<ul>
+<li>a) <code>file</code></li>
+<li>b) <code>cookie</code></li>
+<li>c) <code>database</code></li>
+<li>d) <code>redis</code></li>
+</ul>
+<p><strong>3.</strong> ¿Qué método lee un valor de la sesión y lo borra a la vez?</p>
+<ul>
+<li>a) <code>get()</code></li>
+<li>b) <code>forget()</code></li>
+<li>c) <code>pull()</code></li>
+<li>d) <code>flush()</code></li>
+</ul>
+<p><strong>4.</strong> ¿Cómo se crea un mensaje <em>flash</em> al redirigir?</p>
+<ul>
+<li>a) <code>redirect()-&gt;route('notes.index')-&gt;with('success', 'Nota guardada')</code></li>
+<li>b) <code>session()-&gt;put('success', 'Nota guardada')</code></li>
+<li>c) <code>view('notes.index')-&gt;flash('success')</code></li>
+<li>d) <code>Cookie::queue('success', 'Nota guardada')</code></li>
+</ul>
+<p><strong>5.</strong> ¿Qué variable del <code>.env</code> indica los minutos de inactividad antes de que caduque la sesión?</p>
+<ul>
+<li>a) <code>SESSION_TIMEOUT</code></li>
+<li>b) <code>SESSION_LIFETIME</code></li>
+<li>c) <code>SESSION_EXPIRE</code></li>
+<li>d) <code>APP_SESSION</code></li>
+</ul>
+<p><strong>B. Completa los huecos</strong></p>
+<p><strong>6.</strong> Para evitar la fijación de sesión, después del login se llama a <code>$request-&gt;session()-&gt;______()</code>.</p>
+<p><strong>7.</strong> <code>session()-&gt;______('cart.items', $item)</code> añade un elemento a un array guardado en la sesión.</p>
+<p><strong>8.</strong> Si la tabla de sesiones no existe, se crea con <code>sail artisan ______</code> y después <code>sail artisan migrate</code>.</p>
+<p><strong>C. Verdadero o falso</strong></p>
+<p><strong>9.</strong> Un mensaje <em>flash</em> solo está disponible en la petición siguiente.</p>
+<p><strong>10.</strong> Las cookies pueden guardar más datos que la sesión.</p>
+<p><strong>11.</strong> <code>session()-&gt;flush()</code> borra todos los datos de la sesión.</p>
+<p><strong>D. Encuentra el error</strong></p>
+<p><strong>12.</strong> Este código quiere cerrar la sesión tras 30 minutos de inactividad, pero nunca la cierra (Laravel 12). ¿Por qué?</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">$lastActivity = session(&#39;last_activity&#39;);</span>
+
+<span class="x">if (now()-&gt;diffInMinutes($lastActivity) &gt; 30) {</span>
+<span class="x">    session()-&gt;flush();</span>
+<span class="x">}</span>
+</code></pre></div></td></tr></table></div>
+<details class="success">
+<summary>Soluciones</summary>
+<ol>
+<li><strong>b)</strong> En el servidor.</li>
+<li><strong>c)</strong> <code>database</code>.</li>
+<li><strong>c)</strong> <code>pull()</code>.</li>
+<li><strong>a)</strong> <code>with()</code> en la redirección.</li>
+<li><strong>b)</strong> <code>SESSION_LIFETIME</code> (por defecto, 120).</li>
+<li><code>regenerate</code>.</li>
+<li><code>push</code>.</li>
+<li><code>make:session-table</code>.</li>
+<li><strong>Verdadero.</strong></li>
+<li><strong>Falso.</strong> Una cookie está limitada a unos 4 KB; la sesión depende del <em>driver</em>.</li>
+<li><strong>Verdadero.</strong></li>
+<li>Desde Carbon 3, <code>diffInMinutes()</code> tiene signo: <code>now()-&gt;diffInMinutes($pasado)</code> es <strong>negativo</strong> y nunca supera 30. Hay que calcularlo al revés: <code>$lastActivity-&gt;diffInMinutes(now())</code>.</li>
+</ol>
+</details>
 </div></section><section class="print-page" id="ul04-404" heading-number="6.4.5"><h1 id="ul04-404-94-autenticacion-y-autorizacion"><img src="../img/laravel_azul.svg" width="40"> 9.4. Autenticación y autorización<a class="headerlink" href="#ul04-404-94-autenticacion-y-autorizacion" title="Permanent link">&para;</a></h1>
 <p>En el <strong>apartado 9.3</strong> aprendiste cómo las sesiones mantienen el estado del usuario entre peticiones. Ahora es momento de entender cómo <strong>verificar la identidad</strong> del usuario antes de darle acceso a áreas protegidas.</p>
 <p>La autenticación es el proceso de verificar la identidad de un usuario, confirmando que es quien dice ser. En aplicaciones web, esto típicamente involucra un sistema de login y logout que permite a los usuarios acceder a áreas protegidas y mantener su sesión activa. Laravel proporciona un sistema de autenticación robusto y flexible con <strong>Laravel Breeze</strong>.</p>
@@ -42202,7 +42434,85 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
 <td><code>can:admin</code> en el grupo <code>/admin</code></td>
 </tr>
 </tbody>
-</table></section><section class="print-page" id="ul04-405" heading-number="6.4.6"><h1 id="ul04-405-95-middleware-personalizado"><img src="../img/laravel_azul.svg" width="40"> 9.5. Middleware personalizado<a class="headerlink" href="#ul04-405-95-middleware-personalizado" title="Permanent link">&para;</a></h1>
+</table>
+<div class="admonition quiz">
+<p class="admonition-title">Cuestionario 9.4. Autenticación y autorización</p>
+<p><strong>A. Elige la respuesta correcta</strong></p>
+<p><strong>1.</strong> ¿Qué paquete oficial instala login, registro, recuperación de contraseña y verificación de correo con vistas Blade?</p>
+<ul>
+<li>a) Sanctum</li>
+<li>b) Breeze</li>
+<li>c) Passport</li>
+<li>d) Socialite</li>
+</ul>
+<p><strong>2.</strong> ¿Qué middleware deja pasar solo a los usuarios autenticados?</p>
+<ul>
+<li>a) <code>guest</code></li>
+<li>b) <code>auth</code></li>
+<li>c) <code>verified</code></li>
+<li>d) <code>web</code></li>
+</ul>
+<p><strong>3.</strong> ¿Qué hace <code>Auth::attempt($credentials)</code>?</p>
+<ul>
+<li>a) Devuelve el usuario o <code>null</code></li>
+<li>b) Devuelve <code>true</code> o <code>false</code> y, si son correctas, inicia la sesión</li>
+<li>c) Devuelve un token</li>
+<li>d) Lanza una excepción si falla</li>
+</ul>
+<p><strong>4.</strong> ¿Qué interfaz debe implementar <code>User</code> para que se exija verificar el correo?</p>
+<ul>
+<li>a) <code>Authenticatable</code></li>
+<li>b) <code>CanResetPassword</code></li>
+<li>c) <code>MustVerifyEmail</code></li>
+<li>d) <code>HasApiTokens</code></li>
+</ul>
+<p><strong>5.</strong> Si <code>Gate::authorize()</code> o el middleware <code>can:</code> deniegan el acceso, ¿qué código recibe el usuario?</p>
+<ul>
+<li>a) <code>401</code></li>
+<li>b) <code>403</code></li>
+<li>c) <code>404</code></li>
+<li>d) <code>419</code></li>
+</ul>
+<p><strong>B. Completa los huecos</strong></p>
+<p><strong>6.</strong> En Blade, el contenido entre <code>______</code> y <code>@endauth</code> solo lo ven los usuarios autenticados.</p>
+<p><strong>7.</strong> Una Gate se define en <code>AppServiceProvider</code> con <code>Gate::______('admin', fn (User $user) =&gt; $user-&gt;role === 'admin')</code>.</p>
+<p><strong>8.</strong> En el logout, después de <code>Auth::logout()</code>, se invalida la sesión con <code>invalidate()</code> y se regenera el token CSRF con <code>______()</code>.</p>
+<p><strong>C. Verdadero o falso</strong></p>
+<p><strong>9.</strong> La autenticación responde a «¿qué puedes hacer?» y la autorización a «¿quién eres?».</p>
+<p><strong>10.</strong> La columna <code>role</code> se debe añadir a <code>$fillable</code> del modelo <code>User</code>.</p>
+<p><strong>11.</strong> En una Policy, el método <code>before()</code> puede dar acceso total a un administrador antes de comprobar el resto de reglas.</p>
+<p><strong>D. Encuentra el error</strong></p>
+<p><strong>12.</strong> Este método falla en Laravel 12 con <em>Call to undefined method authorize()</em>. ¿Por qué y cómo se arregla?</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">public function show(Invoice $invoice)</span>
+<span class="x">{</span>
+<span class="x">    $this-&gt;authorize(&#39;view&#39;, $invoice);</span>
+
+<span class="x">    return view(&#39;invoices.show&#39;, compact(&#39;invoice&#39;));</span>
+<span class="x">}</span>
+</code></pre></div></td></tr></table></div>
+<details class="success">
+<summary>Soluciones</summary>
+<ol>
+<li><strong>b)</strong> Laravel Breeze.</li>
+<li><strong>b)</strong> <code>auth</code> (<code>guest</code> hace lo contrario).</li>
+<li><strong>b)</strong></li>
+<li><strong>c)</strong> <code>MustVerifyEmail</code>.</li>
+<li><strong>b)</strong> <code>403 Forbidden</code>.</li>
+<li><code>@auth</code>.</li>
+<li><code>define</code>.</li>
+<li><code>regenerateToken</code>.</li>
+<li><strong>Falso.</strong> Es al revés: autenticación = quién eres; autorización = qué puedes hacer.</li>
+<li><strong>Falso.</strong> Si estuviera en <code>$fillable</code>, alguien podría añadir <code>role=admin</code> al formulario de registro y hacerse administrador.</li>
+<li><strong>Verdadero.</strong></li>
+<li>Desde Laravel 11, el <code>Controller</code> base está vacío y no tiene <code>authorize()</code>. Hay que usar <code>Gate::authorize('view', $invoice);</code> (con <code>use Illuminate\Support\Facades\Gate;</code>).</li>
+</ol>
+</details>
+</div></section><section class="print-page" id="ul04-405" heading-number="6.4.6"><h1 id="ul04-405-95-middleware-personalizado"><img src="../img/laravel_azul.svg" width="40"> 9.5. Middleware personalizado<a class="headerlink" href="#ul04-405-95-middleware-personalizado" title="Permanent link">&para;</a></h1>
 <p>En el <strong>apartado 9.4</strong> aprendiste cómo autenticar usuarios con Laravel Breeze. Pero ¿qué pasa si necesitas aplicar <strong>lógica común</strong> a múltiples rutas antes de que lleguen al controlador?</p>
 <p>El middleware personalizado permite aplicar lógica común a múltiples rutas, manteniendo el código organizado y reutilizable. Laravel proporciona un sistema de middleware flexible que permite crear, registrar y aplicar middleware personalizado para diferentes propósitos como logging, <em>rate limiting</em>, validaciones específicas y control de acceso.</p>
 <h2 id="ul04-405-51-fundamentos-del-middleware">5.1. Fundamentos del middleware<a class="headerlink" href="#ul04-405-51-fundamentos-del-middleware" title="Permanent link">&para;</a></h2>
@@ -42897,7 +43207,89 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:middleware<span 
 
 <span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;/admin&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">AdminController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;index&#39;</span><span class="p">])</span>
     <span class="o">-&gt;</span><span class="na">middleware</span><span class="p">(</span><span class="s1">&#39;role:admin,moderator&#39;</span><span class="p">);</span> <span class="c1">// Múltiples roles</span>
-</code></pre></div></td></tr></table></div></section><section class="print-page" id="ul04-406" heading-number="6.4.7"><h1 id="ul04-406-96-blade-components-para-layouts"><img src="../img/laravel_azul.svg" width="40"> 9.6. Blade Components para Layouts<a class="headerlink" href="#ul04-406-96-blade-components-para-layouts" title="Permanent link">&para;</a></h1>
+</code></pre></div></td></tr></table></div>
+<div class="admonition quiz">
+<p class="admonition-title">Cuestionario 9.5. Middleware personalizado</p>
+<p><strong>A. Elige la respuesta correcta</strong></p>
+<p><strong>1.</strong> ¿Qué comando crea un middleware?</p>
+<ul>
+<li>a) <code>sail artisan make:middleware CheckUserRole</code></li>
+<li>b) <code>sail artisan middleware:new CheckUserRole</code></li>
+<li>c) <code>sail artisan make:filter CheckUserRole</code></li>
+<li>d) <code>sail artisan make:guard CheckUserRole</code></li>
+</ul>
+<p><strong>2.</strong> Dentro de <code>handle()</code>, ¿qué hace <code>return $next($request);</code>?</p>
+<ul>
+<li>a) Detiene la petición</li>
+<li>b) Pasa la petición a la capa siguiente (otro middleware o el controlador)</li>
+<li>c) Redirige a la página de inicio</li>
+<li>d) Devuelve una respuesta <code>200</code> vacía</li>
+</ul>
+<p><strong>3.</strong> ¿Dónde se registran los alias de middleware desde Laravel 11?</p>
+<ul>
+<li>a) <code>app/Http/Kernel.php</code></li>
+<li>b) <code>bootstrap/app.php</code>, dentro de <code>withMiddleware()</code></li>
+<li>c) <code>config/app.php</code></li>
+<li>d) <code>routes/web.php</code></li>
+</ul>
+<p><strong>4.</strong> ¿Cómo se pasa el parámetro <code>admin</code> a un middleware con el alias <code>role</code>?</p>
+<ul>
+<li>a) <code>role(admin)</code></li>
+<li>b) <code>role:admin</code></li>
+<li>c) <code>role=admin</code></li>
+<li>d) <code>role-&gt;admin</code></li>
+</ul>
+<p><strong>5.</strong> ¿Qué código devuelve el middleware <code>throttle</code> cuando se supera el límite?</p>
+<ul>
+<li>a) <code>403</code></li>
+<li>b) <code>419</code></li>
+<li>c) <code>429</code></li>
+<li>d) <code>503</code></li>
+</ul>
+<p><strong>B. Completa los huecos</strong></p>
+<p><strong>6.</strong> Para aplicar un middleware a <strong>todas</strong> las peticiones se usa <code>$middleware-&gt;______(...)</code>; para añadirlo solo al grupo <code>web</code>, <code>$middleware-&gt;web(append: [...])</code>.</p>
+<p><strong>7.</strong> Para aceptar un número variable de roles (<code>role:admin,editor</code>), el parámetro de <code>handle()</code> se declara <code>string ______$roles</code>.</p>
+<p><strong>8.</strong> Un limitador con nombre se define con <code>RateLimiter::______('product-creation', ...)</code> y se aplica con <code>throttle:product-creation</code>.</p>
+<p><strong>C. Verdadero o falso</strong></p>
+<p><strong>9.</strong> Un middleware puede ejecutar código antes y después de que el controlador genere la respuesta.</p>
+<p><strong>10.</strong> El grupo <code>web</code> incluye, entre otros, la sesión, las cookies y la protección CSRF.</p>
+<p><strong>11.</strong> Laravel no recorta los espacios de los datos de entrada si no creamos un middleware propio.</p>
+<p><strong>D. Encuentra el error</strong></p>
+<p><strong>12.</strong> Este middleware deja pasar a los administradores, pero la página se queda en blanco. ¿Por qué?</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">public function handle(Request $request, Closure $next): Response</span>
+<span class="x">{</span>
+<span class="x">    if ($request-&gt;user()?-&gt;role !== &#39;admin&#39;) {</span>
+<span class="x">        abort(403);</span>
+<span class="x">    }</span>
+
+<span class="x">    $next($request);</span>
+<span class="x">}</span>
+</code></pre></div></td></tr></table></div>
+<details class="success">
+<summary>Soluciones</summary>
+<ol>
+<li><strong>a)</strong> <code>make:middleware</code>.</li>
+<li><strong>b)</strong></li>
+<li><strong>b)</strong> En <code>bootstrap/app.php</code> (<code>$middleware-&gt;alias([...])</code>).</li>
+<li><strong>b)</strong> <code>role:admin</code>.</li>
+<li><strong>c)</strong> <code>429 Too Many Requests</code>.</li>
+<li><code>append</code>.</li>
+<li><code>...</code> (parámetro variádico: <code>string ...$roles</code>).</li>
+<li><code>for</code>.</li>
+<li><strong>Verdadero.</strong> El código antes de <code>$next()</code> se ejecuta antes; el de después, cuando ya hay respuesta.</li>
+<li><strong>Verdadero.</strong></li>
+<li><strong>Falso.</strong> El middleware global <code>TrimStrings</code> ya lo hace.</li>
+<li>Falta el <code>return</code>: <code>handle()</code> debe devolver la respuesta, <code>return $next($request);</code>.</li>
+</ol>
+</details>
+</div></section><section class="print-page" id="ul04-406" heading-number="6.4.7"><h1 id="ul04-406-96-blade-components-para-layouts"><img src="../img/laravel_azul.svg" width="40"> 9.6. Blade Components para Layouts<a class="headerlink" href="#ul04-406-96-blade-components-para-layouts" title="Permanent link">&para;</a></h1>
 <p>En las <strong>unidades anteriores</strong> aprendiste a crear vistas con Blade y componentes pequeños reutilizables. Laravel Breeze (apartado 9.4) utiliza una <strong>sintaxis moderna de componentes</strong> para layouts completos que puede resultar confusa si solo conoces la sintaxis tradicional.</p>
 <p>Los componentes Blade no solo sirven para elementos pequeños reutilizables (como tarjetas de producto), sino que también pueden utilizarse para definir la <strong>estructura completa</strong> de las páginas. Laravel Breeze utiliza esta sintaxis moderna de componentes para los layouts.</p>
 <h2 id="ul04-406-61-componentes-pequenos-vs-componentes-de-layout">6.1. Componentes pequeños vs componentes de Layout<a class="headerlink" href="#ul04-406-61-componentes-pequenos-vs-componentes-de-layout" title="Permanent link">&para;</a></h2>
@@ -43550,6 +43942,90 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:middleware<span 
 <div class="admonition tenencuenta">
 <p class="admonition-title">Propiedades del componente</p>
 <p>Para que <code>&lt;x-app-layout :show-sidebar="true" :theme="$userTheme"&gt;</code> funcione, el componente tiene que declarar estas propiedades. En un componente anónimo se hace con <code>@props(['showSidebar' =&gt; false, 'theme' =&gt; 'light'])</code>; en uno de clase, con parámetros del constructor.</p>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Cuestionario 9.6. Blade Components para Layouts</p>
+<p><strong>A. Elige la respuesta correcta</strong></p>
+<p><strong>1.</strong> ¿Qué variable contiene el contenido principal que se pasa a un componente de layout?</p>
+<ul>
+<li>a) <code>$content</code></li>
+<li>b) <code>$slot</code></li>
+<li>c) <code>$yield</code></li>
+<li>d) <code>$body</code></li>
+</ul>
+<p><strong>2.</strong> Con la sintaxis tradicional, ¿qué directiva <strong>muestra</strong> en el layout el contenido de una sección?</p>
+<ul>
+<li>a) <code>@section</code></li>
+<li>b) <code>@extends</code></li>
+<li>c) <code>@yield</code></li>
+<li>d) <code>@include</code></li>
+</ul>
+<p><strong>3.</strong> En un proyecto con Breeze, ¿qué vista acaba mostrando <code>&lt;x-app-layout&gt;</code>?</p>
+<ul>
+<li>a) <code>components/app-layout.blade.php</code></li>
+<li>b) <code>layouts/app.blade.php</code>, a través de la clase <code>App\View\Components\AppLayout</code></li>
+<li>c) <code>app.blade.php</code>, en la raíz de <code>views</code></li>
+<li>d) <code>layouts/guest.blade.php</code></li>
+</ul>
+<p><strong>4.</strong> ¿Cómo se rellena un slot con nombre <code>header</code>?</p>
+<ul>
+<li>a) <code>&lt;x-slot name="header"&gt;...&lt;/x-slot&gt;</code></li>
+<li>b) <code>@slot('header')</code></li>
+<li>c) <code>&lt;header slot&gt;...&lt;/header&gt;</code></li>
+<li>d) <code>{{ $header = '...' }}</code></li>
+</ul>
+<p><strong>5.</strong> ¿Qué layout de Breeze usan las páginas de login y de registro?</p>
+<ul>
+<li>a) <code>app-layout</code></li>
+<li>b) <code>guest-layout</code></li>
+<li>c) <code>public-layout</code></li>
+<li>d) <code>auth-layout</code></li>
+</ul>
+<p><strong>B. Completa los huecos</strong></p>
+<p><strong>6.</strong> Una vista que usa un layout tradicional empieza con <code>______('layouts.public')</code>.</p>
+<p><strong>7.</strong> Con <code>______(['title' =&gt; null])</code> un componente anónimo declara las propiedades que acepta y su valor por defecto.</p>
+<p><strong>8.</strong> Para mostrar un título con un valor por defecto cuando no se ha pasado ninguno: <code>&lt;title&gt;{{ $title ______ config('app.name') }}&lt;/title&gt;</code>.</p>
+<p><strong>C. Verdadero o falso</strong></p>
+<p><strong>9.</strong> En un mismo proyecto pueden convivir vistas con <code>@extends</code> y vistas con <code>&lt;x-app-layout&gt;</code>.</p>
+<p><strong>10.</strong> <code>$slot</code> y <code>@yield('content')</code> son exactamente el mismo mecanismo.</p>
+<p><strong>11.</strong> Los slots con nombre permiten pasar varios bloques (cabecera, pie…) al mismo componente.</p>
+<p><strong>D. Encuentra el error</strong></p>
+<p><strong>12.</strong> Esta vista no muestra el párrafo. ¿Por qué?</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">&lt;</span><span class="nt">x-app-layout</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">x-slot</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;header&quot;</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;</span>Productos<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">x-slot</span><span class="p">&gt;</span>
+
+    @section(&#39;content&#39;)
+        <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Listado de productos<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+    @endsection
+<span class="p">&lt;/</span><span class="nt">x-app-layout</span><span class="p">&gt;</span>
+</code></pre></div></td></tr></table></div>
+<details class="success">
+<summary>Soluciones</summary>
+<ol>
+<li><strong>b)</strong> <code>$slot</code>.</li>
+<li><strong>c)</strong> <code>@yield</code> (<code>@section</code> define el contenido).</li>
+<li><strong>b)</strong></li>
+<li><strong>a)</strong> (también se puede escribir <code>&lt;x-slot:header&gt;</code>).</li>
+<li><strong>b)</strong> <code>guest-layout</code>.</li>
+<li><code>@extends</code>.</li>
+<li><code>@props</code>.</li>
+<li><code>??</code> (operador de fusión de null).</li>
+<li><strong>Verdadero.</strong> Es el caso de la práctica: páginas públicas con <code>@extends</code> y administración con componentes.</li>
+<li><strong>Falso.</strong> Cumplen una función parecida, pero <code>@yield</code> es herencia de plantillas y <code>$slot</code> es el contenido que recibe un componente.</li>
+<li><strong>Verdadero.</strong></li>
+<li>Mezcla las dos sintaxis: dentro de un componente no hay ningún <code>@yield('content')</code> que muestre la sección. El contenido se escribe directamente dentro de <code>&lt;x-app-layout&gt;</code> (llega como <code>$slot</code>), sin <code>@section</code>.</li>
+</ol>
+</details>
 </div></section><section class="print-page" id="ul04-407" heading-number="6.4.8"><h1 id="ul04-407-97-sistema-de-almacenamiento-de-archivos"><img src="../img/laravel_azul.svg" width="40"> 9.7. Sistema de almacenamiento de archivos<a class="headerlink" href="#ul04-407-97-sistema-de-almacenamiento-de-archivos" title="Permanent link">&para;</a></h1>
 <details class="race-box ies" data-race-module="0613"><summary>En esta página trabajas 2 criterios de evaluación (RA5, RA8)</summary><ul><li data-race-row="RA5.e"><span class="race-code">RA5.e</span> S&#x27;han identificat i aplicat els paràmetres relatius a la configuració de l&#x27;aplicació web. <small>(Emmagatzematge d&#x27;arxius)</small> <label class="race-check" title="Marca si ya sabes hacerlo"><input type="checkbox" data-race-ce="RA5.e"> <span>Ya sé hacerlo</span></label></li><li data-race-row="RA8.e"><span class="race-code">RA8.e</span> S&#x27;han utilitzat estes tecnologies i frameworks, per a generar pàgines web que incloguen verificació de formularis. <small>(Emmagatzematge d&#x27;arxius)</small> <label class="race-check" title="Marca si ya sabes hacerlo"><input type="checkbox" data-race-ce="RA8.e"> <span>Ya sé hacerlo</span></label></li></ul><p class="race-note">Autoevaluación guardada solo en este navegador · <a href="#ra-ce">Ver todo lo que debo saber hacer</a>.</p></details>
 
@@ -44820,7 +45296,75 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
         <span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;</span>{{ $product-&gt;name }}<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
     <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
-</code></pre></div></td></tr></table></div></section><section class="print-page" id="ul04-40p" heading-number="6.4.9"><h1 id="ul04-40p-practica-guiada"><img src="../img/laravel_azul.svg" width="40"> Práctica guiada<a class="headerlink" href="#ul04-40p-practica-guiada" title="Permanent link">&para;</a></h1>
+</code></pre></div></td></tr></table></div>
+<div class="admonition quiz">
+<p class="admonition-title">Cuestionario 9.7. Sistema de almacenamiento de archivos</p>
+<p><strong>A. Elige la respuesta correcta</strong></p>
+<p><strong>1.</strong> Desde Laravel 11, ¿dónde guarda los archivos el disco <code>local</code>?</p>
+<ul>
+<li>a) <code>storage/app</code></li>
+<li>b) <code>storage/app/private</code></li>
+<li>c) <code>public/uploads</code></li>
+<li>d) <code>storage/local</code></li>
+</ul>
+<p><strong>2.</strong> ¿Qué comando crea el enlace <code>public/storage</code> → <code>storage/app/public</code>?</p>
+<ul>
+<li>a) <code>sail artisan storage:link</code></li>
+<li>b) <code>sail artisan link:storage</code></li>
+<li>c) <code>sail artisan make:link</code></li>
+<li>d) Ninguno: se crea automáticamente</li>
+</ul>
+<p><strong>3.</strong> ¿Qué hace <code>$request-&gt;file('image')-&gt;store('products', 'public')</code>?</p>
+<ul>
+<li>a) Guarda el archivo con el nombre original</li>
+<li>b) Guarda el archivo en <code>storage/app/public/products</code> con un nombre único y devuelve la ruta</li>
+<li>c) Guarda el archivo en <code>public/products</code></li>
+<li>d) Devuelve la URL completa del archivo</li>
+</ul>
+<p><strong>4.</strong> ¿Cómo se obtiene la URL pública de un archivo del disco <code>public</code>?</p>
+<ul>
+<li>a) <code>Storage::urlPublic($path)</code></li>
+<li>b) <code>Storage::disk('public')-&gt;url($path)</code></li>
+<li>c) <code>asset('storage/app/public/' . $path)</code></li>
+<li>d) <code>Storage::path($path)</code></li>
+</ul>
+<p><strong>5.</strong> ¿Por qué no conviene guardar con <code>storeAs()</code> y el nombre original del archivo?</p>
+<ul>
+<li>a) Porque es más lento</li>
+<li>b) Porque se pueden sobrescribir archivos y el usuario controla el nombre y la extensión</li>
+<li>c) Porque no funciona con imágenes</li>
+<li>d) Porque <code>storeAs()</code> no existe</li>
+</ul>
+<p><strong>B. Completa los huecos</strong></p>
+<p><strong>6.</strong> Para borrar la imagen antigua al actualizar un producto: <code>Storage::disk('public')-&gt;______($product-&gt;image)</code>.</p>
+<p><strong>7.</strong> Para comprobar si un archivo existe: <code>Storage::disk('public')-&gt;______($path)</code>.</p>
+<p><strong>8.</strong> La regla <code>max:2048</code> en un archivo limita el tamaño a 2048 <code>______</code>.</p>
+<p><strong>C. Verdadero o falso</strong></p>
+<p><strong>9.</strong> En Laravel 12, la regla <code>image</code> acepta archivos SVG.</p>
+<p><strong>10.</strong> Los archivos del disco <code>local</code> no tienen una URL pública directa.</p>
+<p><strong>11.</strong> Al eliminar un producto, Laravel borra automáticamente su imagen del disco.</p>
+<p><strong>D. Encuentra el error</strong></p>
+<p><strong>12.</strong> La imagen no se ve en el navegador. ¿Qué está mal?</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;{{ asset(&#39;storage/app/public/&#39; . $product-&gt;image) }}&quot;</span> <span class="na">alt</span><span class="o">=</span><span class="s">&quot;{{ $product-&gt;name }}&quot;</span><span class="p">&gt;</span>
+</code></pre></div></td></tr></table></div>
+<details class="success">
+<summary>Soluciones</summary>
+<ol>
+<li><strong>b)</strong> <code>storage/app/private</code>.</li>
+<li><strong>a)</strong> <code>storage:link</code>.</li>
+<li><strong>b)</strong></li>
+<li><strong>b)</strong> <code>Storage::disk('public')-&gt;url($path)</code>.</li>
+<li><strong>b)</strong></li>
+<li><code>delete</code>.</li>
+<li><code>exists</code>.</li>
+<li>KB (2 MB).</li>
+<li><strong>Falso.</strong> Desde Laravel 12, <code>image</code> excluye SVG porque puede contener JavaScript.</li>
+<li><strong>Verdadero.</strong> Hay que servirlos con una ruta que compruebe los permisos.</li>
+<li><strong>Falso.</strong> Hay que borrarla a mano con <code>Storage::disk('public')-&gt;delete(...)</code> antes de eliminar el registro.</li>
+<li>La URL pública no incluye <code>app/public</code>: el enlace simbólico es <code>public/storage</code>. Debe ser <code>asset('storage/' . $product-&gt;image)</code> o <code>Storage::disk('public')-&gt;url($product-&gt;image)</code>.</li>
+</ol>
+</details>
+</div></section><section class="print-page" id="ul04-40p" heading-number="6.4.9"><h1 id="ul04-40p-practica-guiada"><img src="../img/laravel_azul.svg" width="40"> Práctica guiada<a class="headerlink" href="#ul04-40p-practica-guiada" title="Permanent link">&para;</a></h1>
 <details class="race-box ies" data-race-module="0613"><summary>En esta página trabajas 8 criterios de evaluación (RA4, RA5, RA8, RA9)</summary><ul><li data-race-row="RA4.b"><span class="race-code">RA4.b</span> S&#x27;han utilitzat mecanismes per a mantenir l&#x27;estat de les aplicacions web. <small>(Tenda: formularis, sessió i autenticació)</small> <label class="race-check" title="Marca si ya sabes hacerlo"><input type="checkbox" data-race-ce="RA4.b"> <span>Ya sé hacerlo</span></label></li><li data-race-row="RA4.e"><span class="race-code">RA4.e</span> S&#x27;han escrit aplicacions que integren mecanismes d&#x27;autenticació d&#x27;usuaris. <small>(Tenda: formularis, sessió i autenticació)</small> <label class="race-check" title="Marca si ya sabes hacerlo"><input type="checkbox" data-race-ce="RA4.e"> <span>Ya sé hacerlo</span></label></li><li data-race-row="RA5.d"><span class="race-code">RA5.d</span> S&#x27;han utilitzat formularis generats de manera dinàmica per a respondre als esdeveniments de l&#x27;aplicació web. <small>(Tenda: formularis, sessió i autenticació)</small> <label class="race-check" title="Marca si ya sabes hacerlo"><input type="checkbox" data-race-ce="RA5.d"> <span>Ya sé hacerlo</span></label></li><li data-race-row="RA5.f"><span class="race-code">RA5.f</span> S&#x27;han escrit aplicacions web amb manteniment d&#x27;estat i separació de la lògica de negoci. <small>(Tenda: formularis, sessió i autenticació)</small> <label class="race-check" title="Marca si ya sabes hacerlo"><input type="checkbox" data-race-ce="RA5.f"> <span>Ya sé hacerlo</span></label></li><li data-race-row="RA8.d"><span class="race-code">RA8.d</span> S&#x27;han utilitzat estes tecnologies i frameworks per a generar pàgines web que incloguen interacció amb l&#x27;usuari. <small>(Tenda: formularis, sessió i autenticació)</small> <label class="race-check" title="Marca si ya sabes hacerlo"><input type="checkbox" data-race-ce="RA8.d"> <span>Ya sé hacerlo</span></label></li><li data-race-row="RA8.e"><span class="race-code">RA8.e</span> S&#x27;han utilitzat estes tecnologies i frameworks, per a generar pàgines web que incloguen verificació de formularis. <small>(Tenda: formularis, sessió i autenticació)</small> <label class="race-check" title="Marca si ya sabes hacerlo"><input type="checkbox" data-race-ce="RA8.e"> <span>Ya sé hacerlo</span></label></li><li data-race-row="RA8.f"><span class="race-code">RA8.f</span> S&#x27;han utilitzat estes tecnologies i frameworks per a generar pàgines web que incloguen modificació dinàmica del seu contingut i la seua estructura. <small>(Tenda: formularis, sessió i autenticació)</small> <label class="race-check" title="Marca si ya sabes hacerlo"><input type="checkbox" data-race-ce="RA8.f"> <span>Ya sé hacerlo</span></label></li><li data-race-row="RA9.e"><span class="race-code">RA9.e</span> S&#x27;han utilitzat llibreries de codi i frameworks per a incorporar funcionalitats específiques a una aplicació web. <small>(Tenda: formularis, sessió i autenticació)</small> <label class="race-check" title="Marca si ya sabes hacerlo"><input type="checkbox" data-race-ce="RA9.e"> <span>Ya sé hacerlo</span></label></li></ul><p class="race-note">Autoevaluación guardada solo en este navegador · <a href="#ra-ce">Ver todo lo que debo saber hacer</a>.</p></details>
 
 <details class="teolaravel">
@@ -49527,7 +50071,7 @@ sino de cómo funciona, y poder usar los datos desde cualquier sitio."</em></p>
 <li><strong>Recursos con nombre</strong>: las URL nombran cosas, no acciones (<code>/api/notes</code>, no <code>/api/getNotes</code>).</li>
 <li><strong>El método HTTP indica la acción</strong>: <code>GET</code> lee, <code>POST</code> crea, <code>PUT</code>/<code>PATCH</code> modifica y <code>DELETE</code> elimina.</li>
 <li><strong>Sin estado (<em>stateless</em>)</strong>: cada petición lleva todo lo necesario (por ejemplo, el token). El servidor no recuerda la petición anterior.</li>
-<li><strong>Códigos de estado con significado</strong>: <code>200</code>, <code>201</code>, <code>204</code>, <code>401</code>, <code>403</code>, <code>404</code>, <code>422</code>… (se detallan en el apartado 10.2).</li>
+<li><strong>Códigos de estado con significado</strong>: <code>200</code>, <code>201</code>, <code>204</code>, <code>401</code>, <code>403</code>, <code>404</code>, <code>422</code>, <code>429</code>… (se detallan en el apartado 10.2).</li>
 </ol>
 <h2 id="ul05-500-4-que-haremos-en-esta-unidad">4. Qué haremos en esta unidad<a class="headerlink" href="#ul05-500-4-que-haremos-en-esta-unidad" title="Permanent link">&para;</a></h2>
 <p>Construiremos, paso a paso, una API de <strong>notas</strong> sobre un proyecto Laravel (en los ejemplos, <code>testear</code>, accesible en <code>http://testear.test</code>):</p>
@@ -49545,7 +50089,7 @@ sino de cómo funciona, y poder usar los datos desde cualquier sitio."</em></p>
 </tr>
 <tr>
 <td><a href="#ul05-502">10.2. Controladores, Resources y validación</a></td>
-<td>Controlador <code>--api</code>, <code>apiResource</code>, <em>API Resources</em>, paginación, <em>Form Requests</em> y códigos de estado.</td>
+<td>Controlador <code>--api</code>, <code>apiResource</code>, <em>API Resources</em> con relaciones, paginación y filtros, <em>Form Requests</em> y códigos de estado.</td>
 </tr>
 <tr>
 <td><a href="#ul05-503">10.3. Pruebas y documentación</a></td>
@@ -49561,6 +50105,10 @@ sino de cómo funciona, y poder usar los datos desde cualquier sitio."</em></p>
 </tr>
 </tbody>
 </table>
+<div class="admonition tip">
+<p class="admonition-title">¿Trabajas con Sail?</p>
+<p>Los ejemplos usan Laragon: <code>php artisan ...</code> y la URL <code>http://testear.test</code>. Si tu proyecto funciona con Docker y Sail (como la tienda de las unidades 8 y 9), escribe <code>sail artisan ...</code> y <code>sail composer ...</code>, y usa <code>http://localhost</code> como URL base.</p>
+</div>
 <p>En la <strong>unidad 11</strong> consumiremos esta misma API desde un frontend en <strong>Vue</strong>.</p></section><section class="print-page" id="ul05-501" heading-number="6.5.2"><h1 id="ul05-501-101-rutas-api"><img src="../img/laravel_azul.svg" width="40"> 10.1. Rutas API<a class="headerlink" href="#ul05-501-101-rutas-api" title="Permanent link">&para;</a></h1>
 <h2 id="ul05-501-1-activar-el-sistema-de-rutas-api">1. Activar el sistema de rutas API<a class="headerlink" href="#ul05-501-1-activar-el-sistema-de-rutas-api" title="Permanent link">&para;</a></h2>
 <p>Desde <strong>Laravel 11</strong>, el archivo <code>routes/api.php</code> <strong>no viene incluido por defecto</strong>: la aplicación es más ligera si no vas a construir una API. Para activarlo:</p>
@@ -49666,6 +50214,10 @@ sino de cómo funciona, y poder usar los datos desde cualquier sitio."</em></p>
 </div></p>
 </div>
 <p>En <code>api.php</code> <strong>no</strong> se escribe <code>/api</code> en la ruta (Laravel lo añade), pero el cliente <strong>sí</strong> debe incluirlo en la URL de la petición.</p>
+<div class="admonition tenencuenta">
+<p class="admonition-title">Sin límite de peticiones por defecto</p>
+<p>Desde Laravel 11, las rutas de <code>api.php</code> no limitan el número de peticiones. Para evitar abusos, aplica el middleware <code>throttle</code> (apartado 9.5): <code>Route::middleware('throttle:60,1')-&gt;group(...)</code> permite 60 peticiones por minuto a cada cliente; si se superan, la API responde <code>429 Too Many Requests</code>.</p>
+</div>
 <h2 id="ul05-501-4-que-los-errores-tambien-sean-json">4. Que los errores también sean JSON<a class="headerlink" href="#ul05-501-4-que-los-errores-tambien-sean-json" title="Permanent link">&para;</a></h2>
 <p>Un cliente de una API espera JSON <strong>siempre</strong>, también cuando algo falla. Laravel decide el formato de los errores (validación, 404, 403…) según lo que pide el cliente:</p>
 <ul>
@@ -49919,6 +50471,11 @@ sino de cómo funciona, y poder usar los datos desde cualquier sitio."</em></p>
 <td>Ha fallado la validación</td>
 </tr>
 <tr>
+<td><code>429 Too Many Requests</code></td>
+<td>Demasiadas peticiones</td>
+<td>Se ha superado el límite de <code>throttle</code></td>
+</tr>
+<tr>
 <td><code>500 Internal Server Error</code></td>
 <td>Error del servidor</td>
 <td>Error inesperado</td>
@@ -49996,6 +50553,69 @@ sino de cómo funciona, y poder usar los datos desde cualquier sitio."</em></p>
 <p>Si necesitas añadir información junto a <code>data</code> (por ejemplo, un mensaje), usa <code>additional</code>:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">return (new NoteResource($note))-&gt;additional([&#39;message&#39; =&gt; &#39;Nota creada correctamente.&#39;]);</span>
 </code></pre></div></td></tr></table></div>
+<h3 id="ul05-502-31-relaciones-en-un-resource">3.1. Relaciones en un Resource<a class="headerlink" href="#ul05-502-31-relaciones-en-un-resource" title="Permanent link">&para;</a></h3>
+<p>Si el modelo tiene relaciones (por ejemplo, un producto pertenece a una categoría), el Resource las puede incluir usando <strong>otro Resource</strong>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">public function toArray(Request $request): array</span>
+<span class="x">{</span>
+<span class="x">    return [</span>
+<span class="x">        &#39;id&#39; =&gt; $this-&gt;id,</span>
+<span class="x">        &#39;nombre&#39; =&gt; $this-&gt;name,</span>
+<span class="x">        &#39;categoria&#39; =&gt; new CategoryResource($this-&gt;whenLoaded(&#39;category&#39;)),</span>
+<span class="x">    ];</span>
+<span class="x">}</span>
+</code></pre></div></td></tr></table></div>
+<p><code>whenLoaded('category')</code> solo añade la clave si la relación <strong>ya se ha cargado</strong> en el controlador. Así el Resource no lanza una consulta por cada producto (el problema <em>N+1</em> del apartado 8.6):</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">// index: una consulta para los productos y otra para todas sus categorías</span>
+<span class="x">return ProductResource::collection(Product::with(&#39;category&#39;)-&gt;paginate(10));</span>
+
+<span class="x">// show: carga la relación en un modelo que ya tenemos</span>
+<span class="x">return new ProductResource($product-&gt;load(&#39;category&#39;));</span>
+</code></pre></div></td></tr></table></div>
+<p>Si el controlador no carga la relación, la clave <code>categoria</code> no aparece en el JSON.</p>
+<h3 id="ul05-502-32-filtros-con-parametros-de-consulta">3.2. Filtros con parámetros de consulta<a class="headerlink" href="#ul05-502-32-filtros-con-parametros-de-consulta" title="Permanent link">&para;</a></h3>
+<p>Los filtros de una API se piden en la URL con parámetros de consulta (<em>query string</em>): <code>GET /api/notes?search=pan&amp;done=0</code>. Con <code>when()</code>, cada condición solo se añade a la consulta si llega el parámetro:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">use Illuminate\Http\Request;</span>
+
+<span class="x">public function index(Request $request): AnonymousResourceCollection</span>
+<span class="x">{</span>
+<span class="x">    $notes = Note::query()</span>
+<span class="x">        -&gt;when($request-&gt;search, fn ($q, $search) =&gt; $q-&gt;where(&#39;title&#39;, &#39;like&#39;, &quot;%{$search}%&quot;))</span>
+<span class="x">        -&gt;when($request-&gt;has(&#39;done&#39;), fn ($q) =&gt; $q-&gt;where(&#39;done&#39;, $request-&gt;boolean(&#39;done&#39;)))</span>
+<span class="x">        -&gt;latest()</span>
+<span class="x">        -&gt;paginate(10)</span>
+<span class="x">        -&gt;withQueryString();</span>
+
+<span class="x">    return NoteResource::collection($notes);</span>
+<span class="x">}</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+<li><code>when($valor, $callback)</code> ejecuta el callback solo si <code>$valor</code> no está vacío; el segundo parámetro del callback es ese valor.</li>
+<li><code>withQueryString()</code> mantiene los filtros en los enlaces de <code>links</code> (<code>?search=pan&amp;page=2</code>). Sin él, la página 2 perdería el filtro.</li>
+</ul>
+<p>En el controlador completo del apartado 5 el <code>index</code> se queda sin filtros para que sea más corto; puedes añadírselos.</p>
 <h2 id="ul05-502-4-validacion-con-form-requests">4. Validación con Form Requests<a class="headerlink" href="#ul05-502-4-validacion-con-form-requests" title="Permanent link">&para;</a></h2>
 <p>Igual que con los formularios web, los datos que llegan a la API se validan <strong>antes</strong> de guardarlos.</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:request<span class="w"> </span>NoteRequest
@@ -50050,11 +50670,11 @@ sino de cómo funciona, y poder usar los datos desde cualquier sitio."</em></p>
 </code></pre></div></td></tr></table></div>
 <div class="admonition tenencuenta">
 <p class="admonition-title">Mensajes en castellano</p>
-<p>Para que los mensajes de validación salgan en castellano, sigue el apartado <em>5.7. Traducir los mensajes de error</em> de <a href="#ul04-402">9.2. Sistema de validación</a>. Funciona igual para formularios y para la API.</p>
+<p>Para que los mensajes de validación salgan en castellano, sigue el apartado <em>2.5.7. Traducir los mensajes de error</em> de <a href="#ul04-402-257-traducir-los-mensajes-de-error">9.2. Sistema de validación</a>. Funciona igual para formularios y para la API.</p>
 </div>
 <div class="admonition tenencuenta">
-<p class="admonition-title">Acentos escapados (<code>ó</code>)</p>
-<p>En la respuesta verás los acentos como <code>ó</code>. Es JSON válido: cualquier cliente (navegador, Vue, Postman) lo decodifica y muestra «ó». No hace falta cambiar nada.</p>
+<p class="admonition-title">Acentos escapados (<code>\u00f3</code>)</p>
+<p>En la respuesta verás los acentos como <code>\u00f3</code>. Es JSON válido: cualquier cliente (navegador, Vue, Postman) lo decodifica y muestra «ó». No hace falta cambiar nada.</p>
 </div>
 <h3 id="ul05-502-41-validated-en-lugar-de-all">4.1. <code>validated()</code> en lugar de <code>all()</code><a class="headerlink" href="#ul05-502-41-validated-en-lugar-de-all" title="Permanent link">&para;</a></h3>
 <p>En el controlador usaremos <strong><code>$request-&gt;validated()</code></strong>, que devuelve <strong>solo</strong> los campos que tienen regla de validación. Si un cliente envía campos de más (por ejemplo <code>"role": "admin"</code>), se descartan:</p>
@@ -50069,6 +50689,36 @@ sino de cómo funciona, y poder usar los datos desde cualquier sitio."</em></p>
 <span class="x">// [&#39;title&#39; =&gt; &#39;...&#39;, &#39;description&#39; =&gt; &#39;...&#39;, &#39;date_at&#39; =&gt; &#39;...&#39;]</span>
 </code></pre></div></td></tr></table></div>
 <p><code>$fillable</code> en el modelo ya protege de la asignación masiva, pero <code>validated()</code> añade una segunda barrera y deja claro qué datos se aceptan.</p>
+<h3 id="ul05-502-42-put-y-patch">4.2. <code>PUT</code> y <code>PATCH</code><a class="headerlink" href="#ul05-502-42-put-y-patch" title="Permanent link">&para;</a></h3>
+<p><code>apiResource</code> acepta los dos métodos en <code>update</code>, pero no significan lo mismo:</p>
+<ul>
+<li><strong><code>PUT</code></strong> sustituye el recurso entero: el cliente envía <strong>todos</strong> los campos.</li>
+<li><strong><code>PATCH</code></strong> modifica solo los campos que se envían (por ejemplo, marcar una nota como hecha con <code>{"done": true}</code>).</li>
+</ul>
+<p>Con las reglas anteriores, un <code>PATCH</code> que solo envíe <code>done</code> fallaría con <code>422</code>, porque <code>title</code>, <code>description</code> y <code>date_at</code> son <code>required</code>. Para admitir los dos, usa <code>sometimes</code> en lugar de <code>required</code> cuando el método sea <code>PATCH</code>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">public function rules(): array</span>
+<span class="x">{</span>
+<span class="x">    $required = $this-&gt;isMethod(&#39;PATCH&#39;) ? &#39;sometimes&#39; : &#39;required&#39;;</span>
+
+<span class="x">    return [</span>
+<span class="x">        &#39;title&#39; =&gt; [$required, &#39;string&#39;, &#39;max:255&#39;],</span>
+<span class="x">        &#39;description&#39; =&gt; [$required, &#39;string&#39;],</span>
+<span class="x">        &#39;date_at&#39; =&gt; [$required, &#39;date&#39;],</span>
+<span class="x">        &#39;done&#39; =&gt; [&#39;sometimes&#39;, &#39;boolean&#39;],</span>
+<span class="x">    ];</span>
+<span class="x">}</span>
+</code></pre></div></td></tr></table></div>
+<p><code>sometimes</code> valida el campo solo si viene en la petición. <code>validated()</code> devuelve únicamente los campos enviados, así que <code>update()</code> solo cambia esos.</p>
 <h2 id="ul05-502-5-el-controlador-completo">5. El controlador completo<a class="headerlink" href="#ul05-502-5-el-controlador-completo" title="Permanent link">&para;</a></h2>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
 <span class="normal"> 2</span>
@@ -50298,7 +50948,16 @@ sino de cómo funciona, y poder usar los datos desde cualquier sitio."</em></p>
 <span class="normal">51</span>
 <span class="normal">52</span>
 <span class="normal">53</span>
-<span class="normal">54</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="err">@base = http://testear.test/api</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span>
+<span class="normal">59</span>
+<span class="normal">60</span>
+<span class="normal">61</span>
+<span class="normal">62</span>
+<span class="normal">63</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="err">@base = http://testear.test/api</span>
 
 <span class="err">### Listar notas (primera página)</span>
 <span class="err">GET {{base}}/notes</span>
@@ -50333,6 +50992,15 @@ sino de cómo funciona, y poder usar los datos desde cualquier sitio."</em></p>
 <span class="err">    &quot;title&quot;: &quot;Nota modificada&quot;,</span>
 <span class="err">    &quot;description&quot;: &quot;Descripción modificada&quot;,</span>
 <span class="err">    &quot;date_at&quot;: &quot;2026-10-02&quot;,</span>
+<span class="err">    &quot;done&quot;: true</span>
+<span class="err">}</span>
+
+<span class="err">### Marcar la nota 1 como hecha (PATCH: solo un campo, apartado 10.2)</span>
+<span class="err">PATCH {{base}}/notes/1</span>
+<span class="err">Accept: application/json</span>
+<span class="err">Content-Type: application/json</span>
+
+<span class="err">{</span>
 <span class="err">    &quot;done&quot;: true</span>
 <span class="err">}</span>
 
@@ -50673,6 +51341,7 @@ php<span class="w"> </span>artisan<span class="w"> </span>vendor:publish<span cl
 <div class="admonition tip">
 <p class="admonition-title">Si Scribe no es compatible con tu versión de Laravel</p>
 <p>Comprueba la compatibilidad antes de instalarlo. Como alternativa, puedes escribir a mano el archivo <code>openapi.yaml</code> y visualizarlo en <a href="https://editor.swagger.io" target="_blank">editor.swagger.io</a>, o documentar la API como una colección de Postman con ejemplos de petición y respuesta.</p>
+<p>Otra opción para Laravel 11 y 12 es <strong>Scramble</strong> (<code>composer require dedoc/scramble</code>): genera la documentación OpenAPI <strong>sin anotaciones</strong>, leyendo las rutas, los <em>Form Requests</em> y los <em>Resources</em>, y la muestra en <code>/docs/api</code> (por defecto, solo en el entorno local).</p>
 </div></section><section class="print-page" id="ul05-504" heading-number="6.5.5"><h1 id="ul05-504-104-autenticacion-con-tokens"><img src="../img/laravel_azul.svg" width="40"> 10.4. Autenticación con tokens<a class="headerlink" href="#ul05-504-104-autenticacion-con-tokens" title="Permanent link">&para;</a></h1>
 <p>Hasta ahora, cualquiera puede leer, crear o borrar notas. En este apartado protegemos la API para que solo la usen clientes <strong>autenticados</strong>.</p>
 <h2 id="ul05-504-1-autenticacion-y-autorizacion">1. Autenticación y autorización<a class="headerlink" href="#ul05-504-1-autenticacion-y-autorizacion" title="Permanent link">&para;</a></h2>
@@ -50700,7 +51369,7 @@ php<span class="w"> </span>artisan<span class="w"> </span>vendor:publish<span cl
 </tr>
 </tbody>
 </table>
-<p>En este apartado tratamos la <strong>autenticación</strong>. La autorización (propietarios, roles y <em>policies</em>) se trata en la unidad 11.</p>
+<p>En este apartado tratamos la <strong>autenticación</strong>. Las herramientas de autorización (<em>Gates</em> y <em>Policies</em>) ya las viste en el apartado 9.4; en la unidad 11 las aplicaremos a esta API (propietario de cada nota y respuestas <code>403</code>).</p>
 <h2 id="ul05-504-2-por-que-tokens-y-no-sesion">2. ¿Por qué tokens y no sesión?<a class="headerlink" href="#ul05-504-2-por-que-tokens-y-no-sesion" title="Permanent link">&para;</a></h2>
 <p>En la unidad 9 la autenticación se basaba en la <strong>sesión</strong>: después del login, el navegador guardaba una cookie y la enviaba en cada petición. Una API REST es <strong>sin estado</strong>: el cliente puede ser Postman, una app móvil o un script, que no gestionan cookies como un navegador. Por eso el cliente se identifica en <strong>cada petición</strong> con un <strong>token</strong>:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -50848,6 +51517,24 @@ php<span class="w"> </span>artisan<span class="w"> </span>vendor:publish<span cl
 <li><code>plainTextToken</code> solo se puede leer <strong>en este momento</strong>: en la base de datos se guarda cifrado. El cliente debe guardarlo.</li>
 <li><code>logout</code> borra <strong>solo el token con el que se ha hecho la petición</strong>. Si el usuario tiene otros dispositivos conectados, siguen funcionando.</li>
 </ul>
+<div class="admonition tenencuenta">
+<p class="admonition-title">Los tokens no caducan por defecto</p>
+<p>Un token de Sanctum es válido hasta que se borra. Para que caduque, indica la fecha al crearlo o fija una caducidad global (en minutos) en <code>config/sanctum.php</code>:
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">$token = $user-&gt;createToken(&#39;rest-client&#39;, [&#39;*&#39;], now()-&gt;addDays(7));</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">// config/sanctum.php</span>
+<span class="x">&#39;expiration&#39; =&gt; 60 * 24 * 7,   // una semana</span>
+</code></pre></div></td></tr></table></div>
+Un token caducado se trata como uno no válido: <code>401</code>.</p>
+</div>
+<div class="admonition teolaravel">
+<p class="admonition-title">Permisos de un token (<em>abilities</em>)</p>
+<p>El segundo parámetro de <code>createToken</code> limita lo que puede hacer el token. Por ejemplo, un token de solo lectura:
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">$token = $user-&gt;createToken(&#39;informes&#39;, [&#39;notes:read&#39;]);</span>
+</code></pre></div></td></tr></table></div>
+En el controlador se comprueba con <code>$request-&gt;user()-&gt;tokenCan('notes:write')</code>. El valor por defecto, <code>['*']</code>, lo permite todo.</p>
+</div>
 <h2 id="ul05-504-5-rutas">5. Rutas<a class="headerlink" href="#ul05-504-5-rutas" title="Permanent link">&para;</a></h2>
 <p>En <code>routes/api.php</code>:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
@@ -51029,7 +51716,24 @@ php<span class="w"> </span>artisan<span class="w"> </span>vendor:publish<span cl
 <span class="x">        -&gt;assertJsonCount(3, &#39;data&#39;);</span>
 <span class="x">}</span>
 </code></pre></div></td></tr></table></div>
-<h2 id="ul05-504-9-que-aporta-cada-pieza">9. Qué aporta cada pieza<a class="headerlink" href="#ul05-504-9-que-aporta-cada-pieza" title="Permanent link">&para;</a></h2>
+<h2 id="ul05-504-9-documentar-las-rutas-protegidas">9. Documentar las rutas protegidas<a class="headerlink" href="#ul05-504-9-documentar-las-rutas-protegidas" title="Permanent link">&para;</a></h2>
+<p>Si usas Scribe (apartado 10.3), indícale en <code>config/scribe.php</code> cómo se autentica la API:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">&#39;auth&#39; =&gt; [</span>
+<span class="x">    &#39;enabled&#39; =&gt; true,</span>
+<span class="x">    &#39;default&#39; =&gt; false,          // true: todas las rutas exigen token salvo las marcadas</span>
+<span class="x">    &#39;in&#39; =&gt; &#39;bearer&#39;,</span>
+<span class="x">    &#39;name&#39; =&gt; &#39;Authorization&#39;,</span>
+<span class="x">    &#39;placeholder&#39; =&gt; &#39;{TU_TOKEN}&#39;,</span>
+<span class="x">],</span>
+</code></pre></div></td></tr></table></div>
+<p>Con <code>default =&gt; false</code>, marca con <strong><code>@authenticated</code></strong> el comentario de cada método que exige token. Si lo pones a <code>true</code>, haz lo contrario: marca las rutas públicas (como el login) con <strong><code>@unauthenticated</code></strong>. La documentación mostrará la cabecera <code>Authorization: Bearer {TU_TOKEN}</code> en las rutas protegidas.</p>
+<h2 id="ul05-504-10-que-aporta-cada-pieza">10. Qué aporta cada pieza<a class="headerlink" href="#ul05-504-10-que-aporta-cada-pieza" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -51055,6 +51759,10 @@ php<span class="w"> </span>artisan<span class="w"> </span>vendor:publish<span cl
 <td>Middleware <code>throttle:6,1</code></td>
 </tr>
 <tr>
+<td>Caducidad y permisos de los tokens</td>
+<td><code>createToken(...)</code> y <code>config/sanctum.php</code></td>
+</tr>
+<tr>
 <td>Probar el flujo</td>
 <td>REST Client y tests</td>
 </tr>
@@ -51068,7 +51776,7 @@ php<span class="w"> </span>artisan<span class="w"> </span>vendor:publish<span cl
 
 <h3 id="ul05-50p-objetivo">Objetivo<a class="headerlink" href="#ul05-50p-objetivo" title="Permanent link">&para;</a></h3>
 <p>Aplicar todo lo visto en la unidad para construir una <strong>API REST de productos</strong> completa: rutas, controlador, formato de salida, validación, errores en JSON, autenticación con tokens, pruebas y documentación.</p>
-<p>Puedes partir del proyecto de las prácticas anteriores (que ya tiene productos) o de uno nuevo. En los ejemplos, el proyecto está en <code>http://testear.test</code>.</p>
+<p>Puedes partir del proyecto de las prácticas anteriores (que ya tiene productos) o de uno nuevo. En los ejemplos, el proyecto está en <code>http://testear.test</code> y se usa <code>php artisan</code>; con Sail, usa <code>sail artisan</code> y <code>http://localhost</code> (apartado <a href="#ul05-500">10.0</a>).</p>
 <hr />
 <h3 id="ul05-50p-fase-1-preparar-el-proyecto">FASE 1: Preparar el proyecto<a class="headerlink" href="#ul05-50p-fase-1-preparar-el-proyecto" title="Permanent link">&para;</a></h3>
 <ol>
@@ -51121,6 +51829,10 @@ php<span class="w"> </span>artisan<span class="w"> </span>vendor:publish<span cl
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:model<span class="w"> </span>Product<span class="w"> </span>-mf
 </code></pre></div></td></tr></table></div>
 <p>Define <code>$fillable</code> en el modelo y un <code>ProductFactory</code> con datos realistas. Rellena la tabla con unos 25 productos (con un <em>seeder</em> o con Tinker: <code>Product::factory(25)-&gt;create()</code>).</p>
+<div class="admonition tenencuenta">
+<p class="admonition-title">Si partes de la tienda de las unidades 8 y 9</p>
+<p>La tabla <code>products</code> ya existe, pero no tiene <code>stock</code>: añádelo con una migración (<code>make:migration add_stock_to_products_table</code>). Además, cada producto pertenece a una categoría (<code>category_id</code> es obligatorio): añade <code>category_id</code> a <code>ProductRequest</code> (<code>required</code>, <code>exists:categories,id</code>) y muestra la categoría en el Resource con <code>whenLoaded</code> (apartado <a href="#ul05-502">10.2</a>).</p>
+</div>
 <h3 id="ul05-50p-fase-3-controlador-y-rutas">FASE 3: Controlador y rutas<a class="headerlink" href="#ul05-50p-fase-3-controlador-y-rutas" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Crea el controlador con <code>php artisan make:controller Api/ProductController --api --model=Product</code>.</li>
@@ -51182,7 +51894,7 @@ php<span class="w"> </span>artisan<span class="w"> </span>vendor:publish<span cl
 </tr>
 </tbody>
 </table>
-<p><strong>Extra</strong>: permite filtrar con <code>GET /api/products?search=camiseta</code> (busca en <code>name</code>) y <code>?available=1</code> (solo con <code>stock &gt; 0</code>). Pista: <code>Product::query()-&gt;when($request-&gt;search, fn ($q, $s) =&gt; $q-&gt;where('name', 'like', "%{$s}%"))</code>.</p>
+<p><strong>Extra</strong>: permite filtrar con <code>GET /api/products?search=camiseta</code> (busca en <code>name</code>) y <code>?available=1</code> (solo con <code>stock &gt; 0</code>). Pista: <code>when()</code> y <code>withQueryString()</code> (apartado <a href="#ul05-502">10.2</a>).</p>
 <h3 id="ul05-50p-fase-5-validacion-con-productrequest">FASE 5: Validación con <code>ProductRequest</code><a class="headerlink" href="#ul05-50p-fase-5-validacion-con-productrequest" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -51216,12 +51928,13 @@ php<span class="w"> </span>artisan<span class="w"> </span>vendor:publish<span cl
 <li>Añade <code>HasApiTokens</code> al modelo <code>User</code>.</li>
 <li>Crea <code>TokenAuthController</code> con <code>login</code> y <code>logout</code> (apartado <a href="#ul05-504">10.4</a>).</li>
 <li>Deja <strong>públicas</strong> las rutas de lectura (<code>index</code> y <code>show</code>) y protege con <code>auth:sanctum</code> las de escritura (<code>store</code>, <code>update</code> y <code>destroy</code>). Pista: dos llamadas a <code>apiResource</code>, una con <code>only</code> y otra con <code>except</code>.</li>
-<li>Crea un usuario de prueba.</li>
+<li><strong>Solo los administradores escriben</strong>: añade <code>can:admin</code> a las rutas de escritura (<code>Route::middleware(['auth:sanctum', 'can:admin'])</code>). Es la Gate <code>admin</code> de la práctica de la unidad 9; si partes de un proyecto nuevo, añade la columna <code>role</code> y la Gate como en el apartado <a href="#ul04-404">9.4</a>. Un usuario autenticado sin rol <code>admin</code> debe recibir <code>403</code>.</li>
+<li>Crea dos usuarios de prueba: un administrador y un cliente.</li>
 </ol>
 <h3 id="ul05-50p-fase-7-pruebas-manuales">FASE 7: Pruebas manuales<a class="headerlink" href="#ul05-50p-fase-7-pruebas-manuales" title="Permanent link">&para;</a></h3>
 <p>Crea <code>products.rest</code> con estas peticiones, todas con <code>Accept: application/json</code>:</p>
 <ol>
-<li>Login y guardado del token (<code># @name login</code>).</li>
+<li>Login del administrador y guardado del token (<code># @name login</code>).</li>
 <li>Listar productos, segunda página y búsqueda.</li>
 <li>Ver un producto.</li>
 <li>Crear un producto <strong>sin token</strong> → <code>401</code>.</li>
@@ -51231,13 +51944,15 @@ php<span class="w"> </span>artisan<span class="w"> </span>vendor:publish<span cl
 <li>Ver un producto que no existe → <code>404</code>.</li>
 <li>Eliminar un producto → <code>204</code>.</li>
 <li>Logout.</li>
+<li>Login del cliente (<code># @name cliente</code>) y crear un producto con su token → <code>403</code>.</li>
 </ol>
 <h3 id="ul05-50p-fase-8-pruebas-automaticas">FASE 8: Pruebas automáticas<a class="headerlink" href="#ul05-50p-fase-8-pruebas-automaticas" title="Permanent link">&para;</a></h3>
 <p>Crea <code>tests/Feature/ProductApiTest.php</code> con, al menos, estos tests:</p>
 <ul>
 <li>el listado responde <code>200</code> y tiene <code>data</code>, <code>links</code> y <code>meta</code>;</li>
 <li>crear sin autenticación responde <code>401</code>;</li>
-<li>crear con <code>Sanctum::actingAs</code> responde <code>201</code> y el producto está en la base de datos;</li>
+<li>crear con <code>Sanctum::actingAs</code> y un administrador (<code>User::factory()-&gt;create(['role' =&gt; 'admin'])</code>) responde <code>201</code> y el producto está en la base de datos;</li>
+<li>crear con un usuario sin rol <code>admin</code> responde <code>403</code>;</li>
 <li>datos no válidos responden <code>422</code> con errores en <code>price</code> y <code>stock</code>;</li>
 <li>un producto inexistente responde <code>404</code>;</li>
 <li>eliminar responde <code>204</code> y el producto ya no está en la base de datos.</li>
@@ -51257,7 +51972,7 @@ php<span class="w"> </span>artisan<span class="w"> </span>vendor:publish<span cl
 <ol>
 <li><code>php artisan route:list --path=api</code> con las rutas de productos y de autenticación.</li>
 <li>El código de <code>ProductResource</code>, <code>ProductRequest</code> y <code>ProductController</code>.</li>
-<li>En REST Client, las respuestas de las peticiones 1, 2, 4, 5, 6, 8 y 9 de la fase 7, con el <strong>código de estado visible</strong>.</li>
+<li>En REST Client, las respuestas de las peticiones 1, 2, 4, 5, 6, 8, 9 y 11 de la fase 7, con el <strong>código de estado visible</strong>.</li>
 <li>La salida de <code>php artisan test</code> con todos los tests superados.</li>
 <li>La página de documentación generada por Scribe, con el método <em>Crear producto</em> desplegado.</li>
 </ol>
@@ -51265,8 +51980,8 @@ php<span class="w"> </span>artisan<span class="w"> </span>vendor:publish<span cl
 <ul>
 <li>cada ruta responde con el código de estado correcto;</li>
 <li>ninguna respuesta se construye a mano: el formato lo decide <code>ProductResource</code>;</li>
-<li>los errores (<code>401</code>, <code>404</code>, <code>422</code>) llegan siempre en JSON;</li>
-<li>las rutas de escritura exigen token y las de lectura no;</li>
+<li>los errores (<code>401</code>, <code>403</code>, <code>404</code>, <code>422</code>) llegan siempre en JSON;</li>
+<li>las rutas de escritura exigen el token de un administrador y las de lectura no;</li>
 <li>todos los tests pasan;</li>
 <li>la documentación describe todas las rutas.</li>
 </ul>

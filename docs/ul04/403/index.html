@@ -6195,6 +6195,82 @@ return redirect()-&gt;route(&#39;notes.index&#39;)-&gt;with(&#39;danger&#39;, &#
 <li>En aplicaciones con mucho tráfico o varios servidores se usa Redis (<code>SESSION_DRIVER=redis</code>), que es más rápido que la base de datos.</li>
 </ul>
 </div>
+<div class="admonition quiz">
+<p class="admonition-title">Cuestionario 9.3. Manejo de sesiones y estado</p>
+<p><strong>A. Elige la respuesta correcta</strong></p>
+<p><strong>1.</strong> ¿Dónde se guardan los datos de una sesión?</p>
+<ul>
+<li>a) En el navegador</li>
+<li>b) En el servidor; el navegador solo guarda una cookie con el identificador de la sesión</li>
+<li>c) En la URL de cada petición</li>
+<li>d) En el <code>localStorage</code></li>
+</ul>
+<p><strong>2.</strong> ¿Cuál es el <em>driver</em> de sesión por defecto desde Laravel 11?</p>
+<ul>
+<li>a) <code>file</code></li>
+<li>b) <code>cookie</code></li>
+<li>c) <code>database</code></li>
+<li>d) <code>redis</code></li>
+</ul>
+<p><strong>3.</strong> ¿Qué método lee un valor de la sesión y lo borra a la vez?</p>
+<ul>
+<li>a) <code>get()</code></li>
+<li>b) <code>forget()</code></li>
+<li>c) <code>pull()</code></li>
+<li>d) <code>flush()</code></li>
+</ul>
+<p><strong>4.</strong> ¿Cómo se crea un mensaje <em>flash</em> al redirigir?</p>
+<ul>
+<li>a) <code>redirect()-&gt;route('notes.index')-&gt;with('success', 'Nota guardada')</code></li>
+<li>b) <code>session()-&gt;put('success', 'Nota guardada')</code></li>
+<li>c) <code>view('notes.index')-&gt;flash('success')</code></li>
+<li>d) <code>Cookie::queue('success', 'Nota guardada')</code></li>
+</ul>
+<p><strong>5.</strong> ¿Qué variable del <code>.env</code> indica los minutos de inactividad antes de que caduque la sesión?</p>
+<ul>
+<li>a) <code>SESSION_TIMEOUT</code></li>
+<li>b) <code>SESSION_LIFETIME</code></li>
+<li>c) <code>SESSION_EXPIRE</code></li>
+<li>d) <code>APP_SESSION</code></li>
+</ul>
+<p><strong>B. Completa los huecos</strong></p>
+<p><strong>6.</strong> Para evitar la fijación de sesión, después del login se llama a <code>$request-&gt;session()-&gt;______()</code>.</p>
+<p><strong>7.</strong> <code>session()-&gt;______('cart.items', $item)</code> añade un elemento a un array guardado en la sesión.</p>
+<p><strong>8.</strong> Si la tabla de sesiones no existe, se crea con <code>sail artisan ______</code> y después <code>sail artisan migrate</code>.</p>
+<p><strong>C. Verdadero o falso</strong></p>
+<p><strong>9.</strong> Un mensaje <em>flash</em> solo está disponible en la petición siguiente.</p>
+<p><strong>10.</strong> Las cookies pueden guardar más datos que la sesión.</p>
+<p><strong>11.</strong> <code>session()-&gt;flush()</code> borra todos los datos de la sesión.</p>
+<p><strong>D. Encuentra el error</strong></p>
+<p><strong>12.</strong> Este código quiere cerrar la sesión tras 30 minutos de inactividad, pero nunca la cierra (Laravel 12). ¿Por qué?</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">$lastActivity = session(&#39;last_activity&#39;);</span>
+
+<span class="x">if (now()-&gt;diffInMinutes($lastActivity) &gt; 30) {</span>
+<span class="x">    session()-&gt;flush();</span>
+<span class="x">}</span>
+</code></pre></div></td></tr></table></div>
+<details class="success">
+<summary>Soluciones</summary>
+<ol>
+<li><strong>b)</strong> En el servidor.</li>
+<li><strong>c)</strong> <code>database</code>.</li>
+<li><strong>c)</strong> <code>pull()</code>.</li>
+<li><strong>a)</strong> <code>with()</code> en la redirección.</li>
+<li><strong>b)</strong> <code>SESSION_LIFETIME</code> (por defecto, 120).</li>
+<li><code>regenerate</code>.</li>
+<li><code>push</code>.</li>
+<li><code>make:session-table</code>.</li>
+<li><strong>Verdadero.</strong></li>
+<li><strong>Falso.</strong> Una cookie está limitada a unos 4 KB; la sesión depende del <em>driver</em>.</li>
+<li><strong>Verdadero.</strong></li>
+<li>Desde Carbon 3, <code>diffInMinutes()</code> tiene signo: <code>now()-&gt;diffInMinutes($pasado)</code> es <strong>negativo</strong> y nunca supera 30. Hay que calcularlo al revés: <code>$lastActivity-&gt;diffInMinutes(now())</code>.</li>
+</ol>
+</details>
+</div>
 
 
 

@@ -6408,6 +6408,74 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
     <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 </code></pre></div></td></tr></table></div>
+<div class="admonition quiz">
+<p class="admonition-title">Qüestionari 9.7. Sistema d'emmagatzematge de fitxers</p>
+<p><strong>A. Tria la resposta correcta</strong></p>
+<p><strong>1.</strong> Des de Laravel 11, on guarda els fitxers el disc <code>local</code>?</p>
+<ul>
+<li>a) <code>storage/app</code></li>
+<li>b) <code>storage/app/private</code></li>
+<li>c) <code>public/uploads</code></li>
+<li>d) <code>storage/local</code></li>
+</ul>
+<p><strong>2.</strong> Quina ordre crea l'enllaç <code>public/storage</code> → <code>storage/app/public</code>?</p>
+<ul>
+<li>a) <code>sail artisan storage:link</code></li>
+<li>b) <code>sail artisan link:storage</code></li>
+<li>c) <code>sail artisan make:link</code></li>
+<li>d) Cap: es crea automàticament</li>
+</ul>
+<p><strong>3.</strong> Què fa <code>$request-&gt;file('image')-&gt;store('products', 'public')</code>?</p>
+<ul>
+<li>a) Guarda el fitxer amb el nom original</li>
+<li>b) Guarda el fitxer en <code>storage/app/public/products</code> amb un nom únic i torna la ruta</li>
+<li>c) Guarda el fitxer en <code>public/products</code></li>
+<li>d) Torna la URL completa del fitxer</li>
+</ul>
+<p><strong>4.</strong> Com s'obté la URL pública d'un fitxer del disc <code>public</code>?</p>
+<ul>
+<li>a) <code>Storage::urlPublic($path)</code></li>
+<li>b) <code>Storage::disk('public')-&gt;url($path)</code></li>
+<li>c) <code>asset('storage/app/public/' . $path)</code></li>
+<li>d) <code>Storage::path($path)</code></li>
+</ul>
+<p><strong>5.</strong> Per què no convé guardar amb <code>storeAs()</code> i el nom original del fitxer?</p>
+<ul>
+<li>a) Perquè és més lent</li>
+<li>b) Perquè es poden sobreescriure fitxers i l'usuari controla el nom i l'extensió</li>
+<li>c) Perquè no funciona amb imatges</li>
+<li>d) Perquè <code>storeAs()</code> no existix</li>
+</ul>
+<p><strong>B. Completa els buits</strong></p>
+<p><strong>6.</strong> Per a esborrar la imatge antiga en actualitzar un producte: <code>Storage::disk('public')-&gt;______($product-&gt;image)</code>.</p>
+<p><strong>7.</strong> Per a comprovar si un fitxer existix: <code>Storage::disk('public')-&gt;______($path)</code>.</p>
+<p><strong>8.</strong> La regla <code>max:2048</code> en un fitxer limita la mida a 2048 <code>______</code>.</p>
+<p><strong>C. Vertader o fals</strong></p>
+<p><strong>9.</strong> En Laravel 12, la regla <code>image</code> accepta fitxers SVG.</p>
+<p><strong>10.</strong> Els fitxers del disc <code>local</code> no tenen una URL pública directa.</p>
+<p><strong>11.</strong> Quan s'elimina un producte, Laravel esborra automàticament la seua imatge del disc.</p>
+<p><strong>D. Troba l'error</strong></p>
+<p><strong>12.</strong> La imatge no es veu en el navegador. Què està malament?</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;{{ asset(&#39;storage/app/public/&#39; . $product-&gt;image) }}&quot;</span> <span class="na">alt</span><span class="o">=</span><span class="s">&quot;{{ $product-&gt;name }}&quot;</span><span class="p">&gt;</span>
+</code></pre></div></td></tr></table></div>
+<details class="success">
+<summary>Solucions</summary>
+<ol>
+<li><strong>b)</strong> <code>storage/app/private</code>.</li>
+<li><strong>a)</strong> <code>storage:link</code>.</li>
+<li><strong>b)</strong></li>
+<li><strong>b)</strong> <code>Storage::disk('public')-&gt;url($path)</code>.</li>
+<li><strong>b)</strong></li>
+<li><code>delete</code>.</li>
+<li><code>exists</code>.</li>
+<li>KB (2 MB).</li>
+<li><strong>Fals.</strong> Des de Laravel 12, <code>image</code> exclou SVG perquè pot contindre JavaScript.</li>
+<li><strong>Vertader.</strong> Cal servir-los amb una ruta que comprove els permisos.</li>
+<li><strong>Fals.</strong> Cal esborrar-la a mà amb <code>Storage::disk('public')-&gt;delete(...)</code> abans d'eliminar el registre.</li>
+<li>La URL pública no inclou <code>app/public</code>: l'enllaç simbòlic és <code>public/storage</code>. Ha de ser <code>asset('storage/' . $product-&gt;image)</code> o <code>Storage::disk('public')-&gt;url($product-&gt;image)</code>.</li>
+</ol>
+</details>
+</div>
 
 
 

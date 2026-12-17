@@ -3733,10 +3733,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#9-que-aporta-cada-peca" class="md-nav__link">
+  <a href="#9-documentar-les-rutes-protegides" class="md-nav__link">
     <span class="md-ellipsis">
       
-        9. Què aporta cada peça
+        9. Documentar les rutes protegides
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-que-aporta-cada-peca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Què aporta cada peça
       
     </span>
   </a>
@@ -4520,10 +4531,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#9-que-aporta-cada-peca" class="md-nav__link">
+  <a href="#9-documentar-les-rutes-protegides" class="md-nav__link">
     <span class="md-ellipsis">
       
-        9. Què aporta cada peça
+        9. Documentar les rutes protegides
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-que-aporta-cada-peca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Què aporta cada peça
       
     </span>
   </a>
@@ -4574,7 +4596,7 @@
 </tr>
 </tbody>
 </table>
-<p>En este apartat tractem l'<strong>autenticació</strong>. L'autorització (propietaris, rols i <em>policies</em>) es tracta en la unitat 11.</p>
+<p>En este apartat tractem l'<strong>autenticació</strong>. Les eines d'autorització (<em>Gates</em> i <em>Policies</em>) ja les vas veure en l'apartat 9.4; en la unitat 11 les aplicarem a esta API (propietari de cada nota i respostes <code>403</code>).</p>
 <h2 id="2-per-que-tokens-i-no-sessio">2. Per què tokens i no sessió?<a class="headerlink" href="#2-per-que-tokens-i-no-sessio" title="Permanent link">&para;</a></h2>
 <p>En la unitat 9 l'autenticació es basava en la <strong>sessió</strong>: després del login, el navegador guardava una galeta i l'enviava en cada petició. Una API REST és <strong>sense estat</strong>: el client pot ser Postman, una aplicació mòbil o un script, que no gestionen les galetes com un navegador. Per això el client s'identifica en <strong>cada petició</strong> amb un <strong>token</strong>:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -4722,6 +4744,24 @@
 <li><code>plainTextToken</code> només es pot llegir <strong>en este moment</strong>: a la base de dades es guarda xifrat. El client l'ha de guardar.</li>
 <li><code>logout</code> esborra <strong>només el token amb què s'ha fet la petició</strong>. Si l'usuari té altres dispositius connectats, continuen funcionant.</li>
 </ul>
+<div class="admonition tenencuenta">
+<p class="admonition-title">Els tokens no caduquen per defecte</p>
+<p>Un token de Sanctum és vàlid fins que s'esborra. Perquè caduque, indica la data en crear-lo o fixa una caducitat global (en minuts) a <code>config/sanctum.php</code>:
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">$token = $user-&gt;createToken(&#39;rest-client&#39;, [&#39;*&#39;], now()-&gt;addDays(7));</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">// config/sanctum.php</span>
+<span class="x">&#39;expiration&#39; =&gt; 60 * 24 * 7,   // una semana</span>
+</code></pre></div></td></tr></table></div>
+Un token caducat es tracta com un de no vàlid: <code>401</code>.</p>
+</div>
+<div class="admonition teolaravel">
+<p class="admonition-title">Permisos d'un token (<em>abilities</em>)</p>
+<p>El segon paràmetre de <code>createToken</code> limita el que pot fer el token. Per exemple, un token de només lectura:
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">$token = $user-&gt;createToken(&#39;informes&#39;, [&#39;notes:read&#39;]);</span>
+</code></pre></div></td></tr></table></div>
+Al controlador es comprova amb <code>$request-&gt;user()-&gt;tokenCan('notes:write')</code>. El valor per defecte, <code>['*']</code>, ho permet tot.</p>
+</div>
 <h2 id="5-rutes">5. Rutes<a class="headerlink" href="#5-rutes" title="Permanent link">&para;</a></h2>
 <p>A <code>routes/api.php</code>:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
@@ -4903,7 +4943,24 @@
 <span class="x">        -&gt;assertJsonCount(3, &#39;data&#39;);</span>
 <span class="x">}</span>
 </code></pre></div></td></tr></table></div>
-<h2 id="9-que-aporta-cada-peca">9. Què aporta cada peça<a class="headerlink" href="#9-que-aporta-cada-peca" title="Permanent link">&para;</a></h2>
+<h2 id="9-documentar-les-rutes-protegides">9. Documentar les rutes protegides<a class="headerlink" href="#9-documentar-les-rutes-protegides" title="Permanent link">&para;</a></h2>
+<p>Si utilitzes Scribe (apartat 10.3), indica-li a <code>config/scribe.php</code> com s'autentica l'API:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">&#39;auth&#39; =&gt; [</span>
+<span class="x">    &#39;enabled&#39; =&gt; true,</span>
+<span class="x">    &#39;default&#39; =&gt; false,          // true: todas las rutas exigen token salvo las marcadas</span>
+<span class="x">    &#39;in&#39; =&gt; &#39;bearer&#39;,</span>
+<span class="x">    &#39;name&#39; =&gt; &#39;Authorization&#39;,</span>
+<span class="x">    &#39;placeholder&#39; =&gt; &#39;{TU_TOKEN}&#39;,</span>
+<span class="x">],</span>
+</code></pre></div></td></tr></table></div>
+<p>Amb <code>default =&gt; false</code>, marca amb <strong><code>@authenticated</code></strong> el comentari de cada mètode que exigix token. Si el poses a <code>true</code>, fes al revés: marca les rutes públiques (com el login) amb <strong><code>@unauthenticated</code></strong>. La documentació mostrarà la capçalera <code>Authorization: Bearer {TU_TOKEN}</code> en les rutes protegides.</p>
+<h2 id="10-que-aporta-cada-peca">10. Què aporta cada peça<a class="headerlink" href="#10-que-aporta-cada-peca" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -4927,6 +4984,10 @@
 <tr>
 <td>Limitar els intents de login</td>
 <td>Middleware <code>throttle:6,1</code></td>
+</tr>
+<tr>
+<td>Caducitat i permisos dels tokens</td>
+<td><code>createToken(...)</code> i <code>config/sanctum.php</code></td>
 </tr>
 <tr>
 <td>Provar el flux</td>

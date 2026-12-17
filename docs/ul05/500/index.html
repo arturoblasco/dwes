@@ -4522,7 +4522,7 @@ sino de cómo funciona, y poder usar los datos desde cualquier sitio."</em></p>
 <li><strong>Recursos con nombre</strong>: las URL nombran cosas, no acciones (<code>/api/notes</code>, no <code>/api/getNotes</code>).</li>
 <li><strong>El método HTTP indica la acción</strong>: <code>GET</code> lee, <code>POST</code> crea, <code>PUT</code>/<code>PATCH</code> modifica y <code>DELETE</code> elimina.</li>
 <li><strong>Sin estado (<em>stateless</em>)</strong>: cada petición lleva todo lo necesario (por ejemplo, el token). El servidor no recuerda la petición anterior.</li>
-<li><strong>Códigos de estado con significado</strong>: <code>200</code>, <code>201</code>, <code>204</code>, <code>401</code>, <code>403</code>, <code>404</code>, <code>422</code>… (se detallan en el apartado 10.2).</li>
+<li><strong>Códigos de estado con significado</strong>: <code>200</code>, <code>201</code>, <code>204</code>, <code>401</code>, <code>403</code>, <code>404</code>, <code>422</code>, <code>429</code>… (se detallan en el apartado 10.2).</li>
 </ol>
 <h2 id="4-que-haremos-en-esta-unidad">4. Qué haremos en esta unidad<a class="headerlink" href="#4-que-haremos-en-esta-unidad" title="Permanent link">&para;</a></h2>
 <p>Construiremos, paso a paso, una API de <strong>notas</strong> sobre un proyecto Laravel (en los ejemplos, <code>testear</code>, accesible en <code>http://testear.test</code>):</p>
@@ -4540,7 +4540,7 @@ sino de cómo funciona, y poder usar los datos desde cualquier sitio."</em></p>
 </tr>
 <tr>
 <td><a href="../502/">10.2. Controladores, Resources y validación</a></td>
-<td>Controlador <code>--api</code>, <code>apiResource</code>, <em>API Resources</em>, paginación, <em>Form Requests</em> y códigos de estado.</td>
+<td>Controlador <code>--api</code>, <code>apiResource</code>, <em>API Resources</em> con relaciones, paginación y filtros, <em>Form Requests</em> y códigos de estado.</td>
 </tr>
 <tr>
 <td><a href="../503/">10.3. Pruebas y documentación</a></td>
@@ -4556,6 +4556,10 @@ sino de cómo funciona, y poder usar los datos desde cualquier sitio."</em></p>
 </tr>
 </tbody>
 </table>
+<div class="admonition tip">
+<p class="admonition-title">¿Trabajas con Sail?</p>
+<p>Los ejemplos usan Laragon: <code>php artisan ...</code> y la URL <code>http://testear.test</code>. Si tu proyecto funciona con Docker y Sail (como la tienda de las unidades 8 y 9), escribe <code>sail artisan ...</code> y <code>sail composer ...</code>, y usa <code>http://localhost</code> como URL base.</p>
+</div>
 <p>En la <strong>unidad 11</strong> consumiremos esta misma API desde un frontend en <strong>Vue</strong>.</p>
 
 

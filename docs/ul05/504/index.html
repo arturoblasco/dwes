@@ -3729,10 +3729,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#9-que-aporta-cada-pieza" class="md-nav__link">
+  <a href="#9-documentar-las-rutas-protegidas" class="md-nav__link">
     <span class="md-ellipsis">
       
-        9. Qué aporta cada pieza
+        9. Documentar las rutas protegidas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-que-aporta-cada-pieza" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Qué aporta cada pieza
       
     </span>
   </a>
@@ -4516,10 +4527,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#9-que-aporta-cada-pieza" class="md-nav__link">
+  <a href="#9-documentar-las-rutas-protegidas" class="md-nav__link">
     <span class="md-ellipsis">
       
-        9. Qué aporta cada pieza
+        9. Documentar las rutas protegidas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-que-aporta-cada-pieza" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Qué aporta cada pieza
       
     </span>
   </a>
@@ -4570,7 +4592,7 @@
 </tr>
 </tbody>
 </table>
-<p>En este apartado tratamos la <strong>autenticación</strong>. La autorización (propietarios, roles y <em>policies</em>) se trata en la unidad 11.</p>
+<p>En este apartado tratamos la <strong>autenticación</strong>. Las herramientas de autorización (<em>Gates</em> y <em>Policies</em>) ya las viste en el apartado 9.4; en la unidad 11 las aplicaremos a esta API (propietario de cada nota y respuestas <code>403</code>).</p>
 <h2 id="2-por-que-tokens-y-no-sesion">2. ¿Por qué tokens y no sesión?<a class="headerlink" href="#2-por-que-tokens-y-no-sesion" title="Permanent link">&para;</a></h2>
 <p>En la unidad 9 la autenticación se basaba en la <strong>sesión</strong>: después del login, el navegador guardaba una cookie y la enviaba en cada petición. Una API REST es <strong>sin estado</strong>: el cliente puede ser Postman, una app móvil o un script, que no gestionan cookies como un navegador. Por eso el cliente se identifica en <strong>cada petición</strong> con un <strong>token</strong>:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -4718,6 +4740,24 @@
 <li><code>plainTextToken</code> solo se puede leer <strong>en este momento</strong>: en la base de datos se guarda cifrado. El cliente debe guardarlo.</li>
 <li><code>logout</code> borra <strong>solo el token con el que se ha hecho la petición</strong>. Si el usuario tiene otros dispositivos conectados, siguen funcionando.</li>
 </ul>
+<div class="admonition tenencuenta">
+<p class="admonition-title">Los tokens no caducan por defecto</p>
+<p>Un token de Sanctum es válido hasta que se borra. Para que caduque, indica la fecha al crearlo o fija una caducidad global (en minutos) en <code>config/sanctum.php</code>:
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">$token = $user-&gt;createToken(&#39;rest-client&#39;, [&#39;*&#39;], now()-&gt;addDays(7));</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">// config/sanctum.php</span>
+<span class="x">&#39;expiration&#39; =&gt; 60 * 24 * 7,   // una semana</span>
+</code></pre></div></td></tr></table></div>
+Un token caducado se trata como uno no válido: <code>401</code>.</p>
+</div>
+<div class="admonition teolaravel">
+<p class="admonition-title">Permisos de un token (<em>abilities</em>)</p>
+<p>El segundo parámetro de <code>createToken</code> limita lo que puede hacer el token. Por ejemplo, un token de solo lectura:
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">$token = $user-&gt;createToken(&#39;informes&#39;, [&#39;notes:read&#39;]);</span>
+</code></pre></div></td></tr></table></div>
+En el controlador se comprueba con <code>$request-&gt;user()-&gt;tokenCan('notes:write')</code>. El valor por defecto, <code>['*']</code>, lo permite todo.</p>
+</div>
 <h2 id="5-rutas">5. Rutas<a class="headerlink" href="#5-rutas" title="Permanent link">&para;</a></h2>
 <p>En <code>routes/api.php</code>:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
@@ -4899,7 +4939,24 @@
 <span class="x">        -&gt;assertJsonCount(3, &#39;data&#39;);</span>
 <span class="x">}</span>
 </code></pre></div></td></tr></table></div>
-<h2 id="9-que-aporta-cada-pieza">9. Qué aporta cada pieza<a class="headerlink" href="#9-que-aporta-cada-pieza" title="Permanent link">&para;</a></h2>
+<h2 id="9-documentar-las-rutas-protegidas">9. Documentar las rutas protegidas<a class="headerlink" href="#9-documentar-las-rutas-protegidas" title="Permanent link">&para;</a></h2>
+<p>Si usas Scribe (apartado 10.3), indícale en <code>config/scribe.php</code> cómo se autentica la API:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">&#39;auth&#39; =&gt; [</span>
+<span class="x">    &#39;enabled&#39; =&gt; true,</span>
+<span class="x">    &#39;default&#39; =&gt; false,          // true: todas las rutas exigen token salvo las marcadas</span>
+<span class="x">    &#39;in&#39; =&gt; &#39;bearer&#39;,</span>
+<span class="x">    &#39;name&#39; =&gt; &#39;Authorization&#39;,</span>
+<span class="x">    &#39;placeholder&#39; =&gt; &#39;{TU_TOKEN}&#39;,</span>
+<span class="x">],</span>
+</code></pre></div></td></tr></table></div>
+<p>Con <code>default =&gt; false</code>, marca con <strong><code>@authenticated</code></strong> el comentario de cada método que exige token. Si lo pones a <code>true</code>, haz lo contrario: marca las rutas públicas (como el login) con <strong><code>@unauthenticated</code></strong>. La documentación mostrará la cabecera <code>Authorization: Bearer {TU_TOKEN}</code> en las rutas protegidas.</p>
+<h2 id="10-que-aporta-cada-pieza">10. Qué aporta cada pieza<a class="headerlink" href="#10-que-aporta-cada-pieza" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -4923,6 +4980,10 @@
 <tr>
 <td>Limitar intentos de login</td>
 <td>Middleware <code>throttle:6,1</code></td>
+</tr>
+<tr>
+<td>Caducidad y permisos de los tokens</td>
+<td><code>createToken(...)</code> y <code>config/sanctum.php</code></td>
 </tr>
 <tr>
 <td>Probar el flujo</td>

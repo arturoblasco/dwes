@@ -6272,6 +6272,90 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:request<span cla
     <span class="k">return</span> <span class="nx">redirect</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">route</span><span class="p">(</span><span class="s1">&#39;products.show&#39;</span><span class="p">,</span> <span class="nv">$product</span><span class="p">);</span>
 <span class="p">}</span>
 </code></pre></div></td></tr></table></div>
+<div class="admonition quiz">
+<p class="admonition-title">Cuestionario 9.2. Sistema de validación</p>
+<p><strong>A. Elige la respuesta correcta</strong></p>
+<p><strong>1.</strong> ¿Qué método de la petición devuelve <strong>solo</strong> los campos que tienen regla de validación?</p>
+<ul>
+<li>a) <code>$request-&gt;all()</code></li>
+<li>b) <code>$request-&gt;input()</code></li>
+<li>c) <code>$request-&gt;validated()</code></li>
+<li>d) <code>$request-&gt;only()</code></li>
+</ul>
+<p><strong>2.</strong> ¿Qué hace la regla <code>confirmed</code> en el campo <code>password</code>?</p>
+<ul>
+<li>a) Comprueba que la contraseña es lo bastante fuerte</li>
+<li>b) Exige un campo <code>password_confirmation</code> con el mismo valor</li>
+<li>c) Envía un correo de confirmación</li>
+<li>d) Marca el campo como obligatorio</li>
+</ul>
+<p><strong>3.</strong> En un campo de archivo, ¿qué significa <code>max:2048</code>?</p>
+<ul>
+<li>a) 2048 caracteres en el nombre del archivo</li>
+<li>b) 2048 bytes</li>
+<li>c) 2048 KB (2 MB)</li>
+<li>d) 2048 píxeles de ancho</li>
+</ul>
+<p><strong>4.</strong> ¿Qué comando crea una regla de validación personalizada?</p>
+<ul>
+<li>a) <code>sail artisan make:validation StrongPassword</code></li>
+<li>b) <code>sail artisan make:rule StrongPassword</code></li>
+<li>c) <code>sail artisan make:request StrongPassword</code></li>
+<li>d) <code>sail artisan rule:create StrongPassword</code></li>
+</ul>
+<p><strong>5.</strong> En un <em>Form Request</em>, ¿qué pasa si <code>authorize()</code> devuelve <code>false</code>?</p>
+<ul>
+<li>a) La validación se ignora y se guardan los datos</li>
+<li>b) Laravel responde con un error <code>403</code></li>
+<li>c) Se redirige al login</li>
+<li>d) Se muestran los errores de validación</li>
+</ul>
+<p><strong>B. Completa los huecos</strong></p>
+<p><strong>6.</strong> En Blade, el mensaje de error de un campo se muestra entre <code>______('name')</code> y <code>@enderror</code>, y el texto del error está en la variable <code>______</code>.</p>
+<p><strong>7.</strong> Para ignorar el registro que se está editando en la regla <code>unique</code>: <code>Rule::unique('products', 'name')-&gt;______($product)</code>.</p>
+<p><strong>8.</strong> Para que los mensajes de validación salgan en castellano hay que ejecutar <code>sail artisan ______</code> y poner <code>APP_LOCALE=es</code> en el <code>.env</code>.</p>
+<p><strong>C. Verdadero o falso</strong></p>
+<p><strong>9.</strong> Si falla la validación de un formulario web, Laravel vuelve a la página anterior con los errores y los valores que se habían escrito.</p>
+<p><strong>10.</strong> La regla <code>nullable</code> hace que el campo sea obligatorio.</p>
+<p><strong>11.</strong> Con la validación HTML5 (<code>required</code>, <code>type="email"</code>…) ya no hace falta validar en el servidor.</p>
+<p><strong>D. Encuentra el error</strong></p>
+<p><strong>12.</strong> Este código valida los datos, pero tiene un problema de seguridad. ¿Cuál?</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">public function store(Request $request)</span>
+<span class="x">{</span>
+<span class="x">    $request-&gt;validate([</span>
+<span class="x">        &#39;name&#39; =&gt; &#39;required|max:255&#39;,</span>
+<span class="x">        &#39;price&#39; =&gt; &#39;required|numeric|min:0&#39;,</span>
+<span class="x">    ]);</span>
+
+<span class="x">    Product::create($request-&gt;all());</span>
+<span class="x">}</span>
+</code></pre></div></td></tr></table></div>
+<details class="success">
+<summary>Soluciones</summary>
+<ol>
+<li><strong>c)</strong> <code>validated()</code>.</li>
+<li><strong>b)</strong> Debe coincidir con <code>password_confirmation</code>.</li>
+<li><strong>c)</strong> En los archivos, <code>min</code> y <code>max</code> se miden en KB.</li>
+<li><strong>b)</strong> <code>make:rule</code>, que genera una clase que implementa <code>ValidationRule</code>.</li>
+<li><strong>b)</strong> Error <code>403</code> (<em>Forbidden</em>).</li>
+<li><code>@error('name')</code> y <code>$message</code>.</li>
+<li><code>ignore</code>.</li>
+<li><code>lang:publish</code>.</li>
+<li><strong>Verdadero.</strong> Los valores se recuperan con <code>old()</code>.</li>
+<li><strong>Falso.</strong> <code>nullable</code> permite que el campo llegue vacío (<code>null</code>).</li>
+<li><strong>Falso.</strong> La validación del cliente se puede saltar; la del servidor es obligatoria.</li>
+<li>Guarda <code>$request-&gt;all()</code>, que incluye campos que no se han validado. Hay que guardar lo que devuelve la validación: <code>$data = $request-&gt;validate([...]); Product::create($data);</code> (o <code>validated()</code> con un <em>Form Request</em>).</li>
+</ol>
+</details>
+</div>
 
 
 

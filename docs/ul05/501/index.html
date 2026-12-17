@@ -4538,6 +4538,10 @@
 </div></p>
 </div>
 <p>En <code>api.php</code> <strong>no</strong> se escribe <code>/api</code> en la ruta (Laravel lo añade), pero el cliente <strong>sí</strong> debe incluirlo en la URL de la petición.</p>
+<div class="admonition tenencuenta">
+<p class="admonition-title">Sin límite de peticiones por defecto</p>
+<p>Desde Laravel 11, las rutas de <code>api.php</code> no limitan el número de peticiones. Para evitar abusos, aplica el middleware <code>throttle</code> (apartado 9.5): <code>Route::middleware('throttle:60,1')-&gt;group(...)</code> permite 60 peticiones por minuto a cada cliente; si se superan, la API responde <code>429 Too Many Requests</code>.</p>
+</div>
 <h2 id="4-que-los-errores-tambien-sean-json">4. Que los errores también sean JSON<a class="headerlink" href="#4-que-los-errores-tambien-sean-json" title="Permanent link">&para;</a></h2>
 <p>Un cliente de una API espera JSON <strong>siempre</strong>, también cuando algo falla. Laravel decide el formato de los errores (validación, 404, 403…) según lo que pide el cliente:</p>
 <ul>

@@ -3643,6 +3643,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="3. API Resources: controlar el JSON de salida">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-relaciones-en-un-resource" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Relaciones en un Resource
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-filtros-con-parametros-de-consulta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Filtros con parámetros de consulta
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3662,6 +3690,17 @@
     <span class="md-ellipsis">
       
         4.1. validated() en lugar de all()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-put-y-patch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. PUT y PATCH
       
     </span>
   </a>
@@ -4487,6 +4526,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="3. API Resources: controlar el JSON de salida">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-relaciones-en-un-resource" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Relaciones en un Resource
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-filtros-con-parametros-de-consulta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Filtros con parámetros de consulta
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -4506,6 +4573,17 @@
     <span class="md-ellipsis">
       
         4.1. validated() en lugar de all()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-put-y-patch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. PUT y PATCH
       
     </span>
   </a>
@@ -4726,6 +4804,11 @@
 <td>Ha fallado la validación</td>
 </tr>
 <tr>
+<td><code>429 Too Many Requests</code></td>
+<td>Demasiadas peticiones</td>
+<td>Se ha superado el límite de <code>throttle</code></td>
+</tr>
+<tr>
 <td><code>500 Internal Server Error</code></td>
 <td>Error del servidor</td>
 <td>Error inesperado</td>
@@ -4803,6 +4886,69 @@
 <p>Si necesitas añadir información junto a <code>data</code> (por ejemplo, un mensaje), usa <code>additional</code>:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">return (new NoteResource($note))-&gt;additional([&#39;message&#39; =&gt; &#39;Nota creada correctamente.&#39;]);</span>
 </code></pre></div></td></tr></table></div>
+<h3 id="31-relaciones-en-un-resource">3.1. Relaciones en un Resource<a class="headerlink" href="#31-relaciones-en-un-resource" title="Permanent link">&para;</a></h3>
+<p>Si el modelo tiene relaciones (por ejemplo, un producto pertenece a una categoría), el Resource las puede incluir usando <strong>otro Resource</strong>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">public function toArray(Request $request): array</span>
+<span class="x">{</span>
+<span class="x">    return [</span>
+<span class="x">        &#39;id&#39; =&gt; $this-&gt;id,</span>
+<span class="x">        &#39;nombre&#39; =&gt; $this-&gt;name,</span>
+<span class="x">        &#39;categoria&#39; =&gt; new CategoryResource($this-&gt;whenLoaded(&#39;category&#39;)),</span>
+<span class="x">    ];</span>
+<span class="x">}</span>
+</code></pre></div></td></tr></table></div>
+<p><code>whenLoaded('category')</code> solo añade la clave si la relación <strong>ya se ha cargado</strong> en el controlador. Así el Resource no lanza una consulta por cada producto (el problema <em>N+1</em> del apartado 8.6):</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">// index: una consulta para los productos y otra para todas sus categorías</span>
+<span class="x">return ProductResource::collection(Product::with(&#39;category&#39;)-&gt;paginate(10));</span>
+
+<span class="x">// show: carga la relación en un modelo que ya tenemos</span>
+<span class="x">return new ProductResource($product-&gt;load(&#39;category&#39;));</span>
+</code></pre></div></td></tr></table></div>
+<p>Si el controlador no carga la relación, la clave <code>categoria</code> no aparece en el JSON.</p>
+<h3 id="32-filtros-con-parametros-de-consulta">3.2. Filtros con parámetros de consulta<a class="headerlink" href="#32-filtros-con-parametros-de-consulta" title="Permanent link">&para;</a></h3>
+<p>Los filtros de una API se piden en la URL con parámetros de consulta (<em>query string</em>): <code>GET /api/notes?search=pan&amp;done=0</code>. Con <code>when()</code>, cada condición solo se añade a la consulta si llega el parámetro:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">use Illuminate\Http\Request;</span>
+
+<span class="x">public function index(Request $request): AnonymousResourceCollection</span>
+<span class="x">{</span>
+<span class="x">    $notes = Note::query()</span>
+<span class="x">        -&gt;when($request-&gt;search, fn ($q, $search) =&gt; $q-&gt;where(&#39;title&#39;, &#39;like&#39;, &quot;%{$search}%&quot;))</span>
+<span class="x">        -&gt;when($request-&gt;has(&#39;done&#39;), fn ($q) =&gt; $q-&gt;where(&#39;done&#39;, $request-&gt;boolean(&#39;done&#39;)))</span>
+<span class="x">        -&gt;latest()</span>
+<span class="x">        -&gt;paginate(10)</span>
+<span class="x">        -&gt;withQueryString();</span>
+
+<span class="x">    return NoteResource::collection($notes);</span>
+<span class="x">}</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+<li><code>when($valor, $callback)</code> ejecuta el callback solo si <code>$valor</code> no está vacío; el segundo parámetro del callback es ese valor.</li>
+<li><code>withQueryString()</code> mantiene los filtros en los enlaces de <code>links</code> (<code>?search=pan&amp;page=2</code>). Sin él, la página 2 perdería el filtro.</li>
+</ul>
+<p>En el controlador completo del apartado 5 el <code>index</code> se queda sin filtros para que sea más corto; puedes añadírselos.</p>
 <h2 id="4-validacion-con-form-requests">4. Validación con Form Requests<a class="headerlink" href="#4-validacion-con-form-requests" title="Permanent link">&para;</a></h2>
 <p>Igual que con los formularios web, los datos que llegan a la API se validan <strong>antes</strong> de guardarlos.</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:request<span class="w"> </span>NoteRequest
@@ -4857,11 +5003,11 @@
 </code></pre></div></td></tr></table></div>
 <div class="admonition tenencuenta">
 <p class="admonition-title">Mensajes en castellano</p>
-<p>Para que los mensajes de validación salgan en castellano, sigue el apartado <em>5.7. Traducir los mensajes de error</em> de <a href="../../ul04/402/">9.2. Sistema de validación</a>. Funciona igual para formularios y para la API.</p>
+<p>Para que los mensajes de validación salgan en castellano, sigue el apartado <em>2.5.7. Traducir los mensajes de error</em> de <a href="../../ul04/402/#257-traducir-los-mensajes-de-error">9.2. Sistema de validación</a>. Funciona igual para formularios y para la API.</p>
 </div>
 <div class="admonition tenencuenta">
-<p class="admonition-title">Acentos escapados (<code>ó</code>)</p>
-<p>En la respuesta verás los acentos como <code>ó</code>. Es JSON válido: cualquier cliente (navegador, Vue, Postman) lo decodifica y muestra «ó». No hace falta cambiar nada.</p>
+<p class="admonition-title">Acentos escapados (<code>\u00f3</code>)</p>
+<p>En la respuesta verás los acentos como <code>\u00f3</code>. Es JSON válido: cualquier cliente (navegador, Vue, Postman) lo decodifica y muestra «ó». No hace falta cambiar nada.</p>
 </div>
 <h3 id="41-validated-en-lugar-de-all">4.1. <code>validated()</code> en lugar de <code>all()</code><a class="headerlink" href="#41-validated-en-lugar-de-all" title="Permanent link">&para;</a></h3>
 <p>En el controlador usaremos <strong><code>$request-&gt;validated()</code></strong>, que devuelve <strong>solo</strong> los campos que tienen regla de validación. Si un cliente envía campos de más (por ejemplo <code>"role": "admin"</code>), se descartan:</p>
@@ -4876,6 +5022,36 @@
 <span class="x">// [&#39;title&#39; =&gt; &#39;...&#39;, &#39;description&#39; =&gt; &#39;...&#39;, &#39;date_at&#39; =&gt; &#39;...&#39;]</span>
 </code></pre></div></td></tr></table></div>
 <p><code>$fillable</code> en el modelo ya protege de la asignación masiva, pero <code>validated()</code> añade una segunda barrera y deja claro qué datos se aceptan.</p>
+<h3 id="42-put-y-patch">4.2. <code>PUT</code> y <code>PATCH</code><a class="headerlink" href="#42-put-y-patch" title="Permanent link">&para;</a></h3>
+<p><code>apiResource</code> acepta los dos métodos en <code>update</code>, pero no significan lo mismo:</p>
+<ul>
+<li><strong><code>PUT</code></strong> sustituye el recurso entero: el cliente envía <strong>todos</strong> los campos.</li>
+<li><strong><code>PATCH</code></strong> modifica solo los campos que se envían (por ejemplo, marcar una nota como hecha con <code>{"done": true}</code>).</li>
+</ul>
+<p>Con las reglas anteriores, un <code>PATCH</code> que solo envíe <code>done</code> fallaría con <code>422</code>, porque <code>title</code>, <code>description</code> y <code>date_at</code> son <code>required</code>. Para admitir los dos, usa <code>sometimes</code> en lugar de <code>required</code> cuando el método sea <code>PATCH</code>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">public function rules(): array</span>
+<span class="x">{</span>
+<span class="x">    $required = $this-&gt;isMethod(&#39;PATCH&#39;) ? &#39;sometimes&#39; : &#39;required&#39;;</span>
+
+<span class="x">    return [</span>
+<span class="x">        &#39;title&#39; =&gt; [$required, &#39;string&#39;, &#39;max:255&#39;],</span>
+<span class="x">        &#39;description&#39; =&gt; [$required, &#39;string&#39;],</span>
+<span class="x">        &#39;date_at&#39; =&gt; [$required, &#39;date&#39;],</span>
+<span class="x">        &#39;done&#39; =&gt; [&#39;sometimes&#39;, &#39;boolean&#39;],</span>
+<span class="x">    ];</span>
+<span class="x">}</span>
+</code></pre></div></td></tr></table></div>
+<p><code>sometimes</code> valida el campo solo si viene en la petición. <code>validated()</code> devuelve únicamente los campos enviados, así que <code>update()</code> solo cambia esos.</p>
 <h2 id="5-el-controlador-completo">5. El controlador completo<a class="headerlink" href="#5-el-controlador-completo" title="Permanent link">&para;</a></h2>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
 <span class="normal"> 2</span>
