@@ -6718,17 +6718,16 @@ Migration<span class="w"> </span>name<span class="w"> </span>...................
 </div>
 <p>Ahora vamos a crear <strong>migraciones</strong> que definirán las <strong>tablas reales</strong> en MySQL con la misma estructura que tenían esos arrays.</p>
 <p><strong>De Arrays a tablas</strong>:</p>
-<ul>
-<li>Antes (práctica 2):</li>
-</ul>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Antes (práctica 2)</label><label for="__tabbed_1_2">Ahora (práctica 3)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="x">// database/data/mock-categories.php</span>
 <span class="x">return [</span>
 <span class="x">    1 =&gt; [&#39;id&#39; =&gt; 1, &#39;name&#39; =&gt; &#39;Categoría 1&#39;, &#39;slug&#39; =&gt; &#39;categoria-1&#39;]</span>
 <span class="x">];</span>
 </code></pre></div>
-<ul>
-<li><strong>Ahora</strong> (práctica 3):</li>
-</ul>
+</div>
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="x">// database/migrations/xxxx_create_categories_table.php</span>
 <span class="x">Schema::create(&#39;categories&#39;, function (Blueprint $table) {</span>
 <span class="x">    $table-&gt;id();</span>
@@ -6736,6 +6735,9 @@ Migration<span class="w"> </span>name<span class="w"> </span>...................
 <span class="x">    $table-&gt;string(&#39;slug&#39;)-&gt;unique();</span>
 <span class="x">});</span>
 </code></pre></div>
+</div>
+</div>
+</div>
 <h4 id="2-crear-la-migracion-de-categorias">2. Crear la migración de Categorías<a class="headerlink" href="#2-crear-la-migracion-de-categorias" title="Permanent link">&para;</a></h4>
 <p>La tabla <code>categories</code> almacenará las categorías de productos (<em>esta tabla corresponde al archivo <code>database/data/mock-categories.php</code> que creaste en la Práctica 2</em>).</p>
 <p>Los atributos de la tabla serán los mismos que tenías en el array mock:</p>
