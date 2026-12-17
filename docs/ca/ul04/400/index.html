@@ -3426,7 +3426,7 @@
   <span class="md-ellipsis">
     
   
-    9.4. Autenticació bàsica
+    9.4. Autenticació i autorització
   
 
     
@@ -4542,7 +4542,7 @@
 <p>Esta unitat se centra en la interacció segura i eficient entre l'aplicació Laravel i els usuaris finals, dominant les tècniques més importants per a crear interfícies robustes i segures. </p>
 <p>S'aprén a dissenyar i gestionar <strong>formularis HTML</strong> segurs que protegisquen contra atacs com CSRF, implementant una <strong>validació</strong> robusta de dades en múltiples capes. </p>
 <p>Es domina el <strong>sistema de sessions</strong> per a mantindre l'estat de l'usuari entre peticions, implementant carrets de compra i notificacions flash. </p>
-<p>S'implementa una <strong>autenticació completa</strong> amb Laravel Breeze per a protegir rutes i recursos sensibles. </p>
+<p>S'implementa una <strong>autenticació completa</strong> amb Laravel Breeze i s'<strong>autoritza</strong> cada usuari amb <em>Gates</em> i <em>Policies</em>, de manera que només els administradors gestionen la botiga. </p>
 <p>S'explora l'<strong>emmagatzematge de fitxers</strong> per a gestionar imatges de productes de manera segura. Es creen <strong>middleware personalitzats</strong> per a logging i validacions específiques. </p>
 <p>Es comprén la coexistència de <strong>layouts tradicionals i components Blade</strong> en projectes reals. </p>
 <p>L'objectiu és crear aplicacions web completes i segures que gestionen l'entrada de l'usuari de manera professional.</p>
@@ -4551,7 +4551,7 @@
 <li><strong>Formularis segurs amb Laravel</strong> S'estudien els conceptes bàsics dels formularis HTML i es creen formularis segurs usant les eines de Laravel, implementant protecció CSRF automàtica i millors pràctiques de seguretat.</li>
 <li><strong>Sistema de validació</strong> Es domina el sistema de validació robust de Laravel, aprenent a crear regles personalitzades, gestionar errors i proporcionar missatges clars a l'usuari tant en el frontend com en el backend.</li>
 <li><strong>Gestió de sessions i estat</strong> Es gestionen sessions d'usuari i cookies per a mantindre l'estat entre peticions, implementant sistemes de notificacions i una gestió d'errors elegant.</li>
-<li><strong>Autenticació bàsica</strong> S'implementen sistemes d'autenticació senzills, aprenent sobre login, logout, registre d'usuaris i protecció de rutes sensibles.</li>
+<li><strong>Autenticació i autorització</strong> S'implementen sistemes d'autenticació senzills (login, logout, registre i protecció de rutes) i es decidix què pot fer cada usuari amb rols, <em>Gates</em> i <em>Policies</em>.</li>
 <li><strong>Middleware personalitzat</strong> Es crea middleware personalitzat per a aplicar lògica comuna com logging, rate limiting i validacions específiques, mantenint el codi organitzat i reutilitzable.</li>
 <li><strong>Blade Components per a layouts</strong> S'exploren les dues sintaxis de layouts en Laravel (tradicional amb @extends i moderna amb components), comprenent el concepte de $slot, els slots amb nom i com conviuen ambdues sintaxis en projectes reals.</li>
 <li><strong>Sistema d'emmagatzematge de fitxers</strong> Es domina el sistema d'emmagatzematge de Laravel per a gestionar fitxers de manera segura. S'aprén a configurar discos d'emmagatzematge, crear enllaços simbòlics, validar i guardar fitxers pujats, i eliminar fitxers antics.</li>
@@ -4561,7 +4561,7 @@
 <li><strong>Objectiu 1</strong>: Comprendre els fonaments dels formularis web i crear formularis segurs amb Laravel, implementant protecció CSRF i millors pràctiques de seguretat.</li>
 <li><strong>Objectiu 2</strong>: Dominar el sistema de validació de Laravel, creant regles personalitzades, validant fitxers pujats i gestionant errors de manera elegant tant en el frontend com en el backend.</li>
 <li><strong>Objectiu 3</strong>: Gestionar sessions i l'estat de l'usuari de manera segura, implementant carrets de compra, llistes de desitjos i sistemes de notificacions flash.</li>
-<li><strong>Objectiu 4</strong>: Implementar sistemes d'autenticació complets amb Laravel Breeze per a protegir rutes i recursos sensibles, gestionant login, registre i logout.</li>
+<li><strong>Objectiu 4</strong>: Implementar sistemes d'autenticació complets amb Laravel Breeze per a protegir rutes i recursos sensibles, gestionant login, registre i logout, i controlar què pot fer cada usuari amb <em>Gates</em> i <em>Policies</em>.</li>
 <li><strong>Objectiu 5</strong>: Crear middleware personalitzat per a aplicar lògica comuna com logging d'activitat, rate limiting i validacions específiques.</li>
 <li><strong>Objectiu 6</strong>: Comprendre la coexistència de la sintaxi tradicional (@extends) i la moderna (components) en layouts Blade, entenent el concepte de $slot i els slots amb nom.</li>
 <li><strong>Objectiu 7</strong>: Dominar el sistema d'emmagatzematge de fitxers de Laravel, configurant discos, creant enllaços simbòlics i gestionant fitxers de manera segura.</li>
@@ -4589,7 +4589,7 @@
 </tr>
 <tr>
 <td><strong>Objectiu General 2</strong></td>
-<td><strong>Objectiu 4</strong>: Implementar autenticació</td>
+<td><strong>Objectiu 4</strong>: Implementar autenticació i autorització</td>
 </tr>
 <tr>
 <td><strong>Objectiu General 2</strong></td>
@@ -4640,10 +4640,10 @@
 <li><strong>Llista de desitjos (wishlist)</strong> persistent en base de dades per a usuaris autenticats</li>
 <li><strong>Middleware personalitzat</strong> per a logging de l'activitat dels administradors</li>
 <li><strong>Missatges flash</strong> per a un feedback coherent a l'usuari</li>
-<li><strong>Panell d'administració</strong> protegit amb middleware d'autenticació</li>
+<li><strong>Panell d'administració</strong> protegit: només hi entren els administradors (Gate <code>admin</code>)</li>
 <li><strong>Separació de layouts</strong> públics (sintaxi tradicional) i privats (components Blade)</li>
 <li><strong>Validació de fitxers</strong> amb tipus MIME i mides màximes</li>
-<li><strong>Gestió elegant d'errors</strong> amb missatges personalitzats en espanyol</li>
+<li><strong>Gestió elegant d'errors</strong> amb missatges personalitzats en castellà</li>
 </ul>
 <p><strong>Resultat:</strong> Una aplicació de botiga en línia professional, segura i completament funcional que gestiona de manera robusta la interacció amb l'usuari, des de la navegació pública fins a la gestió administrativa, demostrant el domini de les tècniques fonamentals de desenvolupament web segur amb Laravel.</p>
 

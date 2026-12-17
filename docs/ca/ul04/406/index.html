@@ -3285,7 +3285,7 @@
   <span class="md-ellipsis">
     
   
-    9.4. Autenticació bàsica
+    9.4. Autenticació i autorització
   
 
     
@@ -3472,15 +3472,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#63-entenent" class="md-nav__link">
+  <a href="#63-entenent-slot" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6.3. Entenent
+        6.3. Entenent $slot
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="6.3. Entenent">
+    <nav class="md-nav" aria-label="6.3. Entenent $slot">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -4695,15 +4695,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#63-entenent" class="md-nav__link">
+  <a href="#63-entenent-slot" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6.3. Entenent
+        6.3. Entenent $slot
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="6.3. Entenent">
+    <nav class="md-nav" aria-label="6.3. Entenent $slot">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -4918,7 +4918,7 @@
 
 
 <h1 id="96-blade-components-per-a-layouts"><img src="../../../img/laravel_azul.svg" width="40"> 9.6. Blade Components per a Layouts<a class="headerlink" href="#96-blade-components-per-a-layouts" title="Permanent link">&para;</a></h1>
-<p>En les <strong>sessions anteriors</strong> vas aprendre a crear vistes amb Blade i components xicotets reutilitzables. Laravel Breeze (apartat 4) utilitza una <strong>sintaxi moderna de components</strong> per a layouts complets que pot resultar confusa si només coneixes la sintaxi tradicional.</p>
+<p>En les <strong>unitats anteriors</strong> vas aprendre a crear vistes amb Blade i components xicotets reutilitzables. Laravel Breeze (apartat 9.4) utilitza una <strong>sintaxi moderna de components</strong> per a layouts complets que pot resultar confusa si només coneixes la sintaxi tradicional.</p>
 <p>Els components Blade no sols servixen per a elements xicotets reutilitzables (com ara targetes de producte), sinó que també es poden utilitzar per a definir l'<strong>estructura completa</strong> de les pàgines. Laravel Breeze utilitza esta sintaxi moderna de components per als layouts.</p>
 <h2 id="61-components-xicotets-vs-components-de-layout">6.1. Components xicotets vs components de Layout<a class="headerlink" href="#61-components-xicotets-vs-components-de-layout" title="Permanent link">&para;</a></h2>
 <p>En la unitat U07 vas aprendre a crear <strong>components xicotets</strong> per a elements reutilitzables. Ara veurem com Laravel també usa components per a <strong>estructures completes de pàgina</strong>.</p>
@@ -4980,21 +4980,19 @@
 <span class="normal">10</span>
 <span class="normal">11</span>
 <span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
-<span class="p">{{</span> <span class="o">--</span> <span class="nx">resources</span><span class="o">/</span><span class="nx">views</span><span class="o">/</span><span class="nx">products</span><span class="o">/</span><span class="nx">index</span><span class="o">.</span><span class="nx">blade</span><span class="o">.</span><span class="nx">php</span> <span class="o">--</span> <span class="p">}}</span>
-<span class="o">@</span><span class="k">extends</span><span class="p">(</span><span class="s1">&#39;layouts.app&#39;</span><span class="p">)</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code>{<del class="critic"> resources/views/products/index.blade.php </del>}
+@extends(&#39;layouts.app&#39;)
 
-<span class="o">@</span><span class="nx">section</span><span class="p">(</span><span class="s1">&#39;title&#39;</span><span class="p">,</span> <span class="s1">&#39;Productos&#39;</span><span class="p">)</span>
+@section(&#39;title&#39;, &#39;Productos&#39;)
 
-<span class="o">@</span><span class="nx">section</span><span class="p">(</span><span class="s1">&#39;content&#39;</span><span class="p">)</span>
-    <span class="o">&lt;</span><span class="nx">h1</span><span class="o">&gt;</span><span class="nx">Lista</span> <span class="nx">de</span> <span class="nx">Productos</span><span class="o">&lt;/</span><span class="nx">h1</span><span class="o">&gt;</span>
-    <span class="o">&lt;</span><span class="nx">div</span> <span class="nx">class</span><span class="o">=</span><span class="s2">&quot;grid&quot;</span><span class="o">&gt;</span>
-        <span class="o">@</span><span class="k">foreach</span><span class="p">(</span><span class="nv">$products</span> <span class="k">as</span> <span class="nv">$product</span><span class="p">)</span>
-            <span class="o">@</span><span class="k">include</span><span class="p">(</span><span class="s1">&#39;partials.product-card&#39;</span><span class="p">)</span>
-        <span class="o">@</span><span class="k">endforeach</span>
-    <span class="o">&lt;/</span><span class="nx">div</span><span class="o">&gt;</span>
-<span class="o">@</span><span class="nx">endsection</span>
+@section(&#39;content&#39;)
+    <span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Lista de Productos<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;grid&quot;</span><span class="p">&gt;</span>
+        @foreach($products as $product)
+            @include(&#39;partials.product-card&#39;)
+        @endforeach
+    <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+@endsection
 </code></pre></div></td></tr></table></div>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
 <span class="normal"> 2</span>
@@ -5013,26 +5011,24 @@
 <span class="normal">15</span>
 <span class="normal">16</span>
 <span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
-<span class="p">{{</span> <span class="o">--</span> <span class="nx">resources</span><span class="o">/</span><span class="nx">views</span><span class="o">/</span><span class="nx">layouts</span><span class="o">/</span><span class="nx">app</span><span class="o">.</span><span class="nx">blade</span><span class="o">.</span><span class="nx">php</span> <span class="o">--</span> <span class="p">}}</span>
-<span class="o">&lt;!</span><span class="nx">DOCTYPE</span> <span class="nx">html</span><span class="o">&gt;</span>
-<span class="o">&lt;</span><span class="nx">html</span> <span class="nx">lang</span><span class="o">=</span><span class="s2">&quot;es&quot;</span><span class="o">&gt;</span>
-<span class="o">&lt;</span><span class="nx">head</span><span class="o">&gt;</span>
-    <span class="o">&lt;</span><span class="nx">title</span><span class="o">&gt;@</span><span class="k">yield</span><span class="p">(</span><span class="s1">&#39;title&#39;</span><span class="p">,</span> <span class="s1">&#39;Mi Tienda&#39;</span><span class="p">)</span><span class="o">&lt;/</span><span class="nx">title</span><span class="o">&gt;</span>
-<span class="o">&lt;/</span><span class="nx">head</span><span class="o">&gt;</span>
-<span class="o">&lt;</span><span class="nx">body</span><span class="o">&gt;</span>
-    <span class="o">&lt;</span><span class="nb">header</span><span class="o">&gt;</span>
-        <span class="o">&lt;</span><span class="nx">nav</span><span class="o">&gt;&lt;!--</span> <span class="nx">Navegación</span> <span class="o">--&gt;&lt;/</span><span class="nx">nav</span><span class="o">&gt;</span>
-    <span class="o">&lt;/</span><span class="nb">header</span><span class="o">&gt;</span>
+<span class="normal">18</span></pre></div></td><td class="code"><div><pre><span></span><code>{<del class="critic"> resources/views/layouts/app.blade.php </del>}
+<span class="cp">&lt;!DOCTYPE html&gt;</span>
+<span class="p">&lt;</span><span class="nt">html</span> <span class="na">lang</span><span class="o">=</span><span class="s">&quot;es&quot;</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>@yield(&#39;title&#39;, &#39;Mi Tienda&#39;)<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">header</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">nav</span><span class="p">&gt;</span><span class="cm">&lt;!-- Navegación --&gt;</span><span class="p">&lt;/</span><span class="nt">nav</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">header</span><span class="p">&gt;</span>
 
-    <span class="o">&lt;</span><span class="nx">main</span><span class="o">&gt;</span>
-        <span class="o">@</span><span class="k">yield</span><span class="p">(</span><span class="s1">&#39;content&#39;</span><span class="p">)</span>
-    <span class="o">&lt;/</span><span class="nx">main</span><span class="o">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">main</span><span class="p">&gt;</span>
+        @yield(&#39;content&#39;)
+    <span class="p">&lt;/</span><span class="nt">main</span><span class="p">&gt;</span>
 
-    <span class="o">&lt;</span><span class="nx">footer</span><span class="o">&gt;&lt;!--</span> <span class="nx">Footer</span> <span class="o">--&gt;&lt;/</span><span class="nx">footer</span><span class="o">&gt;</span>
-<span class="o">&lt;/</span><span class="nx">body</span><span class="o">&gt;</span>
-<span class="o">&lt;/</span><span class="nx">html</span><span class="o">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">footer</span><span class="p">&gt;</span><span class="cm">&lt;!-- Footer --&gt;</span><span class="p">&lt;/</span><span class="nt">footer</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
 </code></pre></div></td></tr></table></div>
 <h3 id="622-sintaxi-moderna-amb-components-laravel-breeze">6.2.2. Sintaxi moderna amb components (Laravel Breeze)<a class="headerlink" href="#622-sintaxi-moderna-amb-components-laravel-breeze" title="Permanent link">&para;</a></h3>
 <p>Esta és la sintaxi que Laravel Breeze genera automàticament:</p>
@@ -5049,22 +5045,20 @@
 <span class="normal">11</span>
 <span class="normal">12</span>
 <span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
-<span class="p">{{</span> <span class="o">--</span> <span class="nx">resources</span><span class="o">/</span><span class="nx">views</span><span class="o">/</span><span class="nx">dashboard</span><span class="o">.</span><span class="nx">blade</span><span class="o">.</span><span class="nx">php</span> <span class="o">--</span> <span class="p">}}</span>
-<span class="o">&lt;</span><span class="nx">x</span><span class="o">-</span><span class="nx">app</span><span class="o">-</span><span class="nx">layout</span><span class="o">&gt;</span>
-    <span class="o">&lt;</span><span class="nx">x</span><span class="o">-</span><span class="nx">slot</span> <span class="nx">name</span><span class="o">=</span><span class="s2">&quot;header&quot;</span><span class="o">&gt;</span>
-        <span class="o">&lt;</span><span class="nx">h2</span> <span class="nx">class</span><span class="o">=</span><span class="s2">&quot;font-semibold text-xl text-gray-800 leading-tight&quot;</span><span class="o">&gt;</span>
-            <span class="nx">Dashboard</span>
-        <span class="o">&lt;/</span><span class="nx">h2</span><span class="o">&gt;</span>
-    <span class="o">&lt;/</span><span class="nx">x</span><span class="o">-</span><span class="nx">slot</span><span class="o">&gt;</span>
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code>{<del class="critic"> resources/views/dashboard.blade.php </del>}
+<span class="p">&lt;</span><span class="nt">x-app-layout</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">x-slot</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;header&quot;</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">h2</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;font-semibold text-xl text-gray-800 leading-tight&quot;</span><span class="p">&gt;</span>
+            Dashboard
+        <span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">x-slot</span><span class="p">&gt;</span>
 
-    <span class="o">&lt;</span><span class="nx">div</span> <span class="nx">class</span><span class="o">=</span><span class="s2">&quot;py-12&quot;</span><span class="o">&gt;</span>
-        <span class="o">&lt;</span><span class="nx">div</span> <span class="nx">class</span><span class="o">=</span><span class="s2">&quot;max-w-7xl mx-auto sm:px-6 lg:px-8&quot;</span><span class="o">&gt;</span>
-            <span class="o">&lt;</span><span class="nx">h1</span><span class="o">&gt;</span><span class="nx">Contenido</span> <span class="nx">del</span> <span class="nx">Dashboard</span><span class="o">&lt;/</span><span class="nx">h1</span><span class="o">&gt;</span>
-        <span class="o">&lt;/</span><span class="nx">div</span><span class="o">&gt;</span>
-    <span class="o">&lt;/</span><span class="nx">div</span><span class="o">&gt;</span>
-<span class="o">&lt;/</span><span class="nx">x</span><span class="o">-</span><span class="nx">app</span><span class="o">-</span><span class="nx">layout</span><span class="o">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;py-12&quot;</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;max-w-7xl mx-auto sm:px-6 lg:px-8&quot;</span><span class="p">&gt;</span>
+            <span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Contenido del Dashboard<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+        <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">x-app-layout</span><span class="p">&gt;</span>
 </code></pre></div></td></tr></table></div>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
 <span class="normal"> 2</span>
@@ -5087,30 +5081,28 @@
 <span class="normal">19</span>
 <span class="normal">20</span>
 <span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
-<span class="p">{{</span> <span class="o">--</span> <span class="nx">resources</span><span class="o">/</span><span class="nx">views</span><span class="o">/</span><span class="nx">components</span><span class="o">/</span><span class="nx">app</span><span class="o">-</span><span class="nx">layout</span><span class="o">.</span><span class="nx">blade</span><span class="o">.</span><span class="nx">php</span> <span class="o">--</span> <span class="p">}}</span>
-<span class="o">&lt;!</span><span class="nx">DOCTYPE</span> <span class="nx">html</span><span class="o">&gt;</span>
-<span class="o">&lt;</span><span class="nx">html</span> <span class="nx">lang</span><span class="o">=</span><span class="s2">&quot;es&quot;</span><span class="o">&gt;</span>
-<span class="o">&lt;</span><span class="nx">head</span><span class="o">&gt;</span>
-    <span class="o">&lt;</span><span class="nx">title</span><span class="o">&gt;</span><span class="p">{{</span> <span class="nv">$header</span> <span class="o">??</span> <span class="s1">&#39;Mi Aplicación&#39;</span> <span class="p">}}</span><span class="o">&lt;/</span><span class="nx">title</span><span class="o">&gt;</span>
-<span class="o">&lt;/</span><span class="nx">head</span><span class="o">&gt;</span>
-<span class="o">&lt;</span><span class="nx">body</span><span class="o">&gt;</span>
-    <span class="o">@</span><span class="k">if</span> <span class="p">(</span><span class="nb">isset</span><span class="p">(</span><span class="nv">$header</span><span class="p">))</span>
-        <span class="o">&lt;</span><span class="nb">header</span> <span class="nx">class</span><span class="o">=</span><span class="s2">&quot;bg-white shadow&quot;</span><span class="o">&gt;</span>
-            <span class="o">&lt;</span><span class="nx">div</span> <span class="nx">class</span><span class="o">=</span><span class="s2">&quot;max-w-7xl mx-auto py-6 px-4&quot;</span><span class="o">&gt;</span>
-                <span class="p">{{</span> <span class="nv">$header</span> <span class="p">}}</span>
-            <span class="o">&lt;/</span><span class="nx">div</span><span class="o">&gt;</span>
-        <span class="o">&lt;/</span><span class="nb">header</span><span class="o">&gt;</span>
-    <span class="o">@</span><span class="k">endif</span>
+<span class="normal">22</span></pre></div></td><td class="code"><div><pre><span></span><code>{<del class="critic"> resources/views/layouts/app.blade.php (versión simplificada del de Breeze) </del>}
+<span class="cp">&lt;!DOCTYPE html&gt;</span>
+<span class="p">&lt;</span><span class="nt">html</span> <span class="na">lang</span><span class="o">=</span><span class="s">&quot;es&quot;</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>{{ $title ?? config(&#39;app.name&#39;) }}<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+    @if (isset($header))
+        <span class="p">&lt;</span><span class="nt">header</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;bg-white shadow&quot;</span><span class="p">&gt;</span>
+            <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;max-w-7xl mx-auto py-6 px-4&quot;</span><span class="p">&gt;</span>
+                {{ $header }}
+            <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+        <span class="p">&lt;/</span><span class="nt">header</span><span class="p">&gt;</span>
+    @endif
 
-    <span class="o">&lt;</span><span class="nx">main</span><span class="o">&gt;</span>
-        <span class="p">{{</span> <span class="nv">$slot</span> <span class="p">}}</span>
-    <span class="o">&lt;/</span><span class="nx">main</span><span class="o">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">main</span><span class="p">&gt;</span>
+        {{ $slot }}
+    <span class="p">&lt;/</span><span class="nt">main</span><span class="p">&gt;</span>
 
-    <span class="o">&lt;</span><span class="nx">footer</span><span class="o">&gt;&lt;!--</span> <span class="nx">Footer</span> <span class="o">--&gt;&lt;/</span><span class="nx">footer</span><span class="o">&gt;</span>
-<span class="o">&lt;/</span><span class="nx">body</span><span class="o">&gt;</span>
-<span class="o">&lt;/</span><span class="nx">html</span><span class="o">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">footer</span><span class="p">&gt;</span><span class="cm">&lt;!-- Footer --&gt;</span><span class="p">&lt;/</span><span class="nt">footer</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
 </code></pre></div></td></tr></table></div>
 <h3 id="623-comparacio-costat-a-costat">6.2.3. Comparació costat a costat<a class="headerlink" href="#623-comparacio-costat-a-costat" title="Permanent link">&para;</a></h3>
 <p>Esta taula compara les característiques principals de totes dues sintaxis perquè pugues entendre les equivalències i decidir quina usar en el teu projecte.</p>
@@ -5131,7 +5123,7 @@
 <tr>
 <td><strong>Contingut principal</strong></td>
 <td><code>@section('content') ... @endsection</code></td>
-<td></td>
+<td>El contingut entre <code>&lt;x-app-layout&gt;</code> i <code>&lt;/x-app-layout&gt;</code></td>
 </tr>
 <tr>
 <td><strong>Seccions amb nom</strong></td>
@@ -5141,7 +5133,7 @@
 <tr>
 <td><strong>Layout</strong></td>
 <td><code>@yield('content')</code></td>
-<td></td>
+<td><code>{{ $slot }}</code></td>
 </tr>
 <tr>
 <td><strong>Usat per</strong></td>
@@ -5155,7 +5147,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="63-entenent">6.3. Entenent<a class="headerlink" href="#63-entenent" title="Permanent link">&para;</a></h2>
+<h2 id="63-entenent-slot">6.3. Entenent <code>$slot</code><a class="headerlink" href="#63-entenent-slot" title="Permanent link">&para;</a></h2>
 <p>La variable <code>$slot</code> és el concepte clau dels components de layout. Representa el contingut que es passa al component.</p>
 <h3 id="631-que-es-slot">6.3.1. Què és $slot?<a class="headerlink" href="#631-que-es-slot" title="Permanent link">&para;</a></h3>
 <p><strong><code>$slot</code></strong> és una variable especial que representa tot el contingut que col·loques entre les etiquetes d'obertura i tancament d'un component. És la forma de passar contingut al component.</p>
@@ -5165,46 +5157,40 @@
 <span class="normal">4</span>
 <span class="normal">5</span>
 <span class="normal">6</span>
-<span class="normal">7</span>
-<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
-<span class="p">{{</span> <span class="o">--</span> <span class="nx">Cuando</span> <span class="nx">escribes</span> <span class="nx">esto</span><span class="o">:</span> <span class="o">--</span> <span class="p">}}</span>
-<span class="o">&lt;</span><span class="nx">x</span><span class="o">-</span><span class="nx">app</span><span class="o">-</span><span class="nx">layout</span><span class="o">&gt;</span>
-    <span class="o">&lt;</span><span class="nx">h1</span><span class="o">&gt;</span><span class="nx">Mi</span> <span class="nx">contenido</span> <span class="nx">aquí</span><span class="o">&lt;/</span><span class="nx">h1</span><span class="o">&gt;</span>
-    <span class="o">&lt;</span><span class="nx">p</span><span class="o">&gt;</span><span class="nx">Más</span> <span class="nx">contenido</span><span class="o">&lt;/</span><span class="nx">p</span><span class="o">&gt;</span>
-<span class="o">&lt;/</span><span class="nx">x</span><span class="o">-</span><span class="nx">app</span><span class="o">-</span><span class="nx">layout</span><span class="o">&gt;</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code>{<del class="critic"> Cuando escribes esto: </del>}
+<span class="p">&lt;</span><span class="nt">x-app-layout</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Mi contenido aquí<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Más contenido<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">x-app-layout</span><span class="p">&gt;</span>
 
-<span class="p">{{</span> <span class="o">--</span> <span class="nx">Todo</span> <span class="nx">lo</span> <span class="nx">que</span> <span class="nx">está</span> <span class="nx">entre</span> <span class="nx">las</span> <span class="nx">etiquetas</span> <span class="nx">se</span> <span class="nx">convierte</span> <span class="nx">en</span> <span class="nv">$slot</span> <span class="o">--</span> <span class="p">}}</span>
+{<del class="critic"> Todo lo que está entre las etiquetas se convierte en $slot </del>}
 </code></pre></div></td></tr></table></div>
-<p>En el component,  es reemplaça per eixe contingut:</p>
+<p>En el component, <code>{{ $slot }}</code> es reemplaça per eixe contingut:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span>
-<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">{{ -- resources/views/components/app-layout.blade.php -- }}</span>
-<span class="x">&lt;div class=&quot;container&quot;&gt;</span>
-<span class="x">    {{ $slot }}  {{ -- Aquí se insertará: &lt;h1&gt;Mi contenido aquí&lt;/h1&gt;&lt;p&gt;Más contenido&lt;/p&gt; -- }}</span>
-<span class="x">&lt;/div&gt;</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>{<del class="critic"> resources/views/components/app-layout.blade.php </del>}
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;container&quot;</span><span class="p">&gt;</span>
+    {{ $slot }}  {<del class="critic"> Aquí se insertará: <span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Mi contenido aquí<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Más contenido<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span> </del>}
+<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 </code></pre></div></td></tr></table></div>
 <h3 id="632-slot-vs-yield">6.3.2. $slot vs @yield<a class="headerlink" href="#632-slot-vs-yield" title="Permanent link">&para;</a></h3>
 <p>Són conceptes equivalents però amb diferent sintaxi:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
-<span class="p">{{</span> <span class="o">--</span> <span class="nx">Sintaxis</span> <span class="nx">tradicional</span> <span class="o">--</span> <span class="p">}}</span>
-<span class="o">@</span><span class="k">yield</span><span class="p">(</span><span class="s1">&#39;content&#39;</span><span class="p">)</span>  <span class="p">{{</span> <span class="o">--</span> <span class="nx">En</span> <span class="nx">el</span> <span class="nx">layout</span> <span class="o">--</span> <span class="p">}}</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>{<del class="critic"> Sintaxis tradicional </del>}
+@yield(&#39;content&#39;)  {<del class="critic"> En el layout </del>}
 
-<span class="o">@</span><span class="nx">section</span><span class="p">(</span><span class="s1">&#39;content&#39;</span><span class="p">)</span> <span class="o">...</span> <span class="o">@</span><span class="nx">endsection</span>  <span class="p">{{</span> <span class="o">--</span> <span class="nx">En</span> <span class="nx">la</span> <span class="nx">vista</span> <span class="o">--</span> <span class="p">}}</span>
+@section(&#39;content&#39;) ... @endsection  {<del class="critic"> En la vista </del>}
 </code></pre></div></td></tr></table></div>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
-<span class="p">{{</span> <span class="o">--</span> <span class="nx">Sintaxis</span> <span class="nx">de</span> <span class="nx">componentes</span> <span class="o">--</span> <span class="p">}}</span>
-<span class="p">{{</span> <span class="nv">$slot</span> <span class="p">}}</span>  <span class="p">{{</span> <span class="o">--</span> <span class="nx">En</span> <span class="nx">el</span> <span class="nx">componente</span> <span class="o">--</span> <span class="p">}}</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>{<del class="critic"> Sintaxis de componentes </del>}
+{{ $slot }}  {<del class="critic"> En el componente </del>}
 
-<span class="o">&lt;!--</span> <span class="nx">Contenido</span> <span class="nx">entre</span> <span class="nx">etiquetas</span> <span class="o">--&gt;</span>  <span class="p">{{</span> <span class="o">--</span> <span class="nx">En</span> <span class="nx">la</span> <span class="nx">vista</span> <span class="o">--</span> <span class="p">}}</span>
+<span class="cm">&lt;!-- Contenido entre etiquetas --&gt;</span>  {<del class="critic"> En la vista </del>}
 </code></pre></div></td></tr></table></div>
 <h2 id="64-slots-amb-nom">6.4. Slots amb nom<a class="headerlink" href="#64-slots-amb-nom" title="Permanent link">&para;</a></h2>
 <p>A més del <code>$slot</code> principal, pots definir múltiples slots amb noms específics.</p>
@@ -5235,34 +5221,32 @@
 <span class="normal">23</span>
 <span class="normal">24</span>
 <span class="normal">25</span>
-<span class="normal">26</span>
-<span class="normal">27</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
-<span class="p">{{</span> <span class="o">--</span> <span class="nx">resources</span><span class="o">/</span><span class="nx">views</span><span class="o">/</span><span class="nx">components</span><span class="o">/</span><span class="nx">app</span><span class="o">-</span><span class="nx">layout</span><span class="o">.</span><span class="nx">blade</span><span class="o">.</span><span class="nx">php</span> <span class="o">--</span> <span class="p">}}</span>
-<span class="o">&lt;!</span><span class="nx">DOCTYPE</span> <span class="nx">html</span><span class="o">&gt;</span>
-<span class="o">&lt;</span><span class="nx">html</span><span class="o">&gt;</span>
-<span class="o">&lt;</span><span class="nx">head</span><span class="o">&gt;</span>
-    <span class="o">&lt;</span><span class="nx">title</span><span class="o">&gt;</span><span class="p">{{</span> <span class="nv">$title</span> <span class="o">??</span> <span class="s1">&#39;Mi App&#39;</span> <span class="p">}}</span><span class="o">&lt;/</span><span class="nx">title</span><span class="o">&gt;</span>
+<span class="normal">26</span></pre></div></td><td class="code"><div><pre><span></span><code>{<del class="critic"> resources/views/components/app-layout.blade.php </del>}
+<span class="cp">&lt;!DOCTYPE html&gt;</span>
+<span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>{{ $title ?? &#39;Mi App&#39; }}<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
 
-    <span class="p">{{</span> <span class="o">--</span> <span class="nx">Slot</span> <span class="nx">para</span> <span class="nx">CSS</span> <span class="nx">adicional</span> <span class="o">--</span> <span class="p">}}</span>
-    <span class="p">{{</span> <span class="nv">$styles</span> <span class="o">??</span> <span class="s1">&#39;&#39;</span> <span class="p">}}</span>
-<span class="o">&lt;/</span><span class="nx">head</span><span class="o">&gt;</span>
-<span class="o">&lt;</span><span class="nx">body</span><span class="o">&gt;</span>
-    <span class="p">{{</span> <span class="o">--</span> <span class="nx">Slot</span> <span class="nx">para</span> <span class="nx">el</span> <span class="nb">header</span> <span class="o">--</span> <span class="p">}}</span>
-    <span class="o">@</span><span class="k">if</span> <span class="p">(</span><span class="nb">isset</span><span class="p">(</span><span class="nv">$header</span><span class="p">))</span>
-        <span class="o">&lt;</span><span class="nb">header</span><span class="o">&gt;</span>
-            <span class="p">{{</span> <span class="nv">$header</span> <span class="p">}}</span>
-        <span class="o">&lt;/</span><span class="nb">header</span><span class="o">&gt;</span>
-    <span class="o">@</span><span class="k">endif</span>
+    {<del class="critic"> Slot para CSS adicional </del>}
+    {{ $styles ?? &#39;&#39; }}
+<span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+    {<del class="critic"> Slot para el header </del>}
+    @if (isset($header))
+        <span class="p">&lt;</span><span class="nt">header</span><span class="p">&gt;</span>
+            {{ $header }}
+        <span class="p">&lt;/</span><span class="nt">header</span><span class="p">&gt;</span>
+    @endif
 
-    <span class="p">{{</span> <span class="o">--</span> <span class="nx">Slot</span> <span class="nx">principal</span> <span class="p">(</span><span class="nx">contenido</span><span class="p">)</span> <span class="o">--</span> <span class="p">}}</span>
-    <span class="o">&lt;</span><span class="nx">main</span><span class="o">&gt;</span>
-        <span class="p">{{</span> <span class="nv">$slot</span> <span class="p">}}</span>
-    <span class="o">&lt;/</span><span class="nx">main</span><span class="o">&gt;</span>
+    {<del class="critic"> Slot principal (contenido) </del>}
+    <span class="p">&lt;</span><span class="nt">main</span><span class="p">&gt;</span>
+        {{ $slot }}
+    <span class="p">&lt;/</span><span class="nt">main</span><span class="p">&gt;</span>
 
-    <span class="p">{{</span> <span class="o">--</span> <span class="nx">Slot</span> <span class="nx">para</span> <span class="nx">JavaScript</span> <span class="nx">adicional</span> <span class="o">--</span> <span class="p">}}</span>
-    <span class="p">{{</span> <span class="nv">$scripts</span> <span class="o">??</span> <span class="s1">&#39;&#39;</span> <span class="p">}}</span>
-<span class="o">&lt;/</span><span class="nx">body</span><span class="o">&gt;</span>
-<span class="o">&lt;/</span><span class="nx">html</span><span class="o">&gt;</span>
+    {<del class="critic"> Slot para JavaScript adicional </del>}
+    {{ $scripts ?? &#39;&#39; }}
+<span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
 </code></pre></div></td></tr></table></div>
 <h3 id="642-usar-slots-amb-nom">6.4.2. Usar Slots amb nom<a class="headerlink" href="#642-usar-slots-amb-nom" title="Permanent link">&para;</a></h3>
 <p>Des de la vista que usa el component, omplis cada slot amb nom usant l'etiqueta <strong><code>&lt;x-slot name="..."&gt;</code></strong>. El contingut sense slot específic s'assigna automàticament a <code>$slot</code>.</p>
@@ -5288,49 +5272,45 @@
 <span class="normal">20</span>
 <span class="normal">21</span>
 <span class="normal">22</span>
-<span class="normal">23</span>
-<span class="normal">24</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
-<span class="p">{{</span> <span class="o">--</span> <span class="nx">resources</span><span class="o">/</span><span class="nx">views</span><span class="o">/</span><span class="nx">admin</span><span class="o">/</span><span class="nx">products</span><span class="o">.</span><span class="nx">blade</span><span class="o">.</span><span class="nx">php</span> <span class="o">--</span> <span class="p">}}</span>
-<span class="o">&lt;</span><span class="nx">x</span><span class="o">-</span><span class="nx">app</span><span class="o">-</span><span class="nx">layout</span><span class="o">&gt;</span>
-    <span class="p">{{</span> <span class="o">--</span> <span class="nx">Slot</span> <span class="nx">nombrado</span><span class="o">:</span> <span class="nb">header</span> <span class="o">--</span> <span class="p">}}</span>
-    <span class="o">&lt;</span><span class="nx">x</span><span class="o">-</span><span class="nx">slot</span> <span class="nx">name</span><span class="o">=</span><span class="s2">&quot;header&quot;</span><span class="o">&gt;</span>
-        <span class="o">&lt;</span><span class="nx">h2</span><span class="o">&gt;</span><span class="nx">Gestión</span> <span class="nx">de</span> <span class="nx">Productos</span><span class="o">&lt;/</span><span class="nx">h2</span><span class="o">&gt;</span>
-    <span class="o">&lt;/</span><span class="nx">x</span><span class="o">-</span><span class="nx">slot</span><span class="o">&gt;</span>
+<span class="normal">23</span></pre></div></td><td class="code"><div><pre><span></span><code>{<del class="critic"> resources/views/admin/products.blade.php </del>}
+<span class="p">&lt;</span><span class="nt">x-app-layout</span><span class="p">&gt;</span>
+    {<del class="critic"> Slot nombrado: header </del>}
+    <span class="p">&lt;</span><span class="nt">x-slot</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;header&quot;</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;</span>Gestión de Productos<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">x-slot</span><span class="p">&gt;</span>
 
-    <span class="p">{{</span> <span class="o">--</span> <span class="nx">Slot</span> <span class="nx">nombrado</span><span class="o">:</span> <span class="nx">styles</span> <span class="o">--</span> <span class="p">}}</span>
-    <span class="o">&lt;</span><span class="nx">x</span><span class="o">-</span><span class="nx">slot</span> <span class="nx">name</span><span class="o">=</span><span class="s2">&quot;styles&quot;</span><span class="o">&gt;</span>
-        <span class="o">&lt;</span><span class="nb">link</span> <span class="nx">rel</span><span class="o">=</span><span class="s2">&quot;stylesheet&quot;</span> <span class="nx">href</span><span class="o">=</span><span class="s2">&quot;/css/admin.css&quot;</span><span class="o">&gt;</span>
-    <span class="o">&lt;/</span><span class="nx">x</span><span class="o">-</span><span class="nx">slot</span><span class="o">&gt;</span>
+    {<del class="critic"> Slot nombrado: styles </del>}
+    <span class="p">&lt;</span><span class="nt">x-slot</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;styles&quot;</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">&quot;stylesheet&quot;</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;/css/admin.css&quot;</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">x-slot</span><span class="p">&gt;</span>
 
-    <span class="p">{{</span> <span class="o">--</span> <span class="nx">Slot</span> <span class="nx">principal</span> <span class="p">(</span><span class="nb">sin</span> <span class="nx">nombre</span><span class="p">)</span> <span class="o">--</span> <span class="p">}}</span>
-    <span class="o">&lt;</span><span class="nx">div</span> <span class="nx">class</span><span class="o">=</span><span class="s2">&quot;content&quot;</span><span class="o">&gt;</span>
-        <span class="o">&lt;</span><span class="nx">h1</span><span class="o">&gt;</span><span class="nx">Lista</span> <span class="nx">de</span> <span class="nx">productos</span><span class="o">&lt;/</span><span class="nx">h1</span><span class="o">&gt;</span>
-        <span class="o">&lt;!--</span> <span class="nx">Contenido</span> <span class="nx">principal</span> <span class="o">--&gt;</span>
-    <span class="o">&lt;/</span><span class="nx">div</span><span class="o">&gt;</span>
+    {<del class="critic"> Slot principal (sin nombre) </del>}
+    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;content&quot;</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Lista de productos<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+        <span class="cm">&lt;!-- Contenido principal --&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 
-    <span class="p">{{</span> <span class="o">--</span> <span class="nx">Slot</span> <span class="nx">nombrado</span><span class="o">:</span> <span class="nx">scripts</span> <span class="o">--</span> <span class="p">}}</span>
-    <span class="o">&lt;</span><span class="nx">x</span><span class="o">-</span><span class="nx">slot</span> <span class="nx">name</span><span class="o">=</span><span class="s2">&quot;scripts&quot;</span><span class="o">&gt;</span>
-        <span class="o">&lt;</span><span class="nx">script</span> <span class="nx">src</span><span class="o">=</span><span class="s2">&quot;/js/admin.js&quot;</span><span class="o">&gt;&lt;/</span><span class="nx">script</span><span class="o">&gt;</span>
-    <span class="o">&lt;/</span><span class="nx">x</span><span class="o">-</span><span class="nx">slot</span><span class="o">&gt;</span>
-<span class="o">&lt;/</span><span class="nx">x</span><span class="o">-</span><span class="nx">app</span><span class="o">-</span><span class="nx">layout</span><span class="o">&gt;</span>
+    {<del class="critic"> Slot nombrado: scripts </del>}
+    <span class="p">&lt;</span><span class="nt">x-slot</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;scripts&quot;</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;/js/admin.js&quot;</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">x-slot</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">x-app-layout</span><span class="p">&gt;</span>
 </code></pre></div></td></tr></table></div>
 <h2 id="65-per-que-coexistixen-totes-dues-sintaxis-en-la-practica">6.5. Per què coexistixen totes dues sintaxis en la pràctica?<a class="headerlink" href="#65-per-que-coexistixen-totes-dues-sintaxis-en-la-practica" title="Permanent link">&para;</a></h2>
 <p>En la Pràctica 4, veuràs que usem <strong>totes dues sintaxis</strong> en el mateix projecte:</p>
 <h3 id="651-pagines-publiques-sintaxi-tradicional">6.5.1. Pàgines públiques (sintaxi tradicional)<a class="headerlink" href="#651-pagines-publiques-sintaxi-tradicional" title="Permanent link">&para;</a></h3>
-<p>Les pàgines públiques de la teua aplicació poden continuar usant la sintaxi tradicional que vas aprendre en les primeres sessions.</p>
+<p>Les pàgines públiques de la teua aplicació poden continuar usant la sintaxi tradicional que vas aprendre en les primeres unitats.</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span>
 <span class="normal">4</span>
 <span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
-<span class="p">{{</span> <span class="o">--</span> <span class="nx">resources</span><span class="o">/</span><span class="nx">views</span><span class="o">/</span><span class="nx">products</span><span class="o">/</span><span class="nx">index</span><span class="o">.</span><span class="nx">blade</span><span class="o">.</span><span class="nx">php</span> <span class="o">--</span> <span class="p">}}</span>
-<span class="o">@</span><span class="k">extends</span><span class="p">(</span><span class="s1">&#39;layouts.public&#39;</span><span class="p">)</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code>{<del class="critic"> resources/views/products/index.blade.php </del>}
+@extends(&#39;layouts.public&#39;)
 
-<span class="o">@</span><span class="nx">section</span><span class="p">(</span><span class="s1">&#39;content&#39;</span><span class="p">)</span>
-    <span class="o">&lt;</span><span class="nx">h1</span><span class="o">&gt;</span><span class="nx">Catálogo</span> <span class="nx">de</span> <span class="nx">Productos</span><span class="o">&lt;/</span><span class="nx">h1</span><span class="o">&gt;</span>
-<span class="o">@</span><span class="nx">endsection</span>
+@section(&#39;content&#39;)
+    <span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Catálogo de Productos<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+@endsection
 </code></pre></div></td></tr></table></div>
 <p><strong>Raó:</strong> Vam crear este layout nosaltres mateixos en pràctiques anteriors usant la sintaxi tradicional.</p>
 <h3 id="652-pagines-dadministracio-sintaxi-de-components">6.5.2. Pàgines d'administració (sintaxi de components)<a class="headerlink" href="#652-pagines-dadministracio-sintaxi-de-components" title="Permanent link">&para;</a></h3>
@@ -5345,19 +5325,17 @@
 <span class="normal"> 8</span>
 <span class="normal"> 9</span>
 <span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
-<span class="p">{{</span> <span class="o">--</span> <span class="nx">resources</span><span class="o">/</span><span class="nx">views</span><span class="o">/</span><span class="nx">admin</span><span class="o">/</span><span class="nx">products</span><span class="o">/</span><span class="nx">create</span><span class="o">.</span><span class="nx">blade</span><span class="o">.</span><span class="nx">php</span> <span class="o">--</span> <span class="p">}}</span>
-<span class="o">&lt;</span><span class="nx">x</span><span class="o">-</span><span class="nx">app</span><span class="o">-</span><span class="nx">layout</span><span class="o">&gt;</span>
-    <span class="o">&lt;</span><span class="nx">x</span><span class="o">-</span><span class="nx">slot</span> <span class="nx">name</span><span class="o">=</span><span class="s2">&quot;header&quot;</span><span class="o">&gt;</span>
-        <span class="o">&lt;</span><span class="nx">h2</span><span class="o">&gt;</span><span class="nx">Crear</span> <span class="nx">Producto</span><span class="o">&lt;/</span><span class="nx">h2</span><span class="o">&gt;</span>
-    <span class="o">&lt;/</span><span class="nx">x</span><span class="o">-</span><span class="nx">slot</span><span class="o">&gt;</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code>{<del class="critic"> resources/views/admin/products/create.blade.php </del>}
+<span class="p">&lt;</span><span class="nt">x-app-layout</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">x-slot</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;header&quot;</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;</span>Crear Producto<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">x-slot</span><span class="p">&gt;</span>
 
-    <span class="o">&lt;</span><span class="nx">form</span> <span class="nx">action</span><span class="o">=</span><span class="s2">&quot;{{ route(&#39;products.store&#39;) }}&quot;</span> <span class="nx">method</span><span class="o">=</span><span class="s2">&quot;POST&quot;</span><span class="o">&gt;</span>
-        <span class="o">@</span><span class="nx">csrf</span>
-        <span class="o">&lt;!--</span> <span class="nx">Formulario</span> <span class="o">--&gt;</span>
-    <span class="o">&lt;/</span><span class="nx">form</span><span class="o">&gt;</span>
-<span class="o">&lt;/</span><span class="nx">x</span><span class="o">-</span><span class="nx">app</span><span class="o">-</span><span class="nx">layout</span><span class="o">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">form</span> <span class="na">action</span><span class="o">=</span><span class="s">&quot;{{ route(&#39;products.store&#39;) }}&quot;</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;POST&quot;</span><span class="p">&gt;</span>
+        @csrf
+        <span class="cm">&lt;!-- Formulario --&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">x-app-layout</span><span class="p">&gt;</span>
 </code></pre></div></td></tr></table></div>
 <p><strong>Raó:</strong> Laravel Breeze genera automàticament <code>app-layout.blade.php</code> usant la sintaxi de components.</p>
 <h3 id="653-es-aixo-un-problema">6.5.3. És això un problema?<a class="headerlink" href="#653-es-aixo-un-problema" title="Permanent link">&para;</a></h3>
@@ -5374,9 +5352,14 @@
 </div>
 <h2 id="66-components-de-layout-de-laravel-breeze">6.6. Components de Layout de Laravel Breeze<a class="headerlink" href="#66-components-de-layout-de-laravel-breeze" title="Permanent link">&para;</a></h2>
 <p>Quan instal·les Laravel Breeze, es creen automàticament dos components de layout principals:</p>
+<div class="admonition tenencuenta">
+<p class="admonition-title">On està de veritat <code>&lt;x-app-layout&gt;</code>?</p>
+<p>Breeze crea un <strong>component de classe</strong>: <code>app/View/Components/AppLayout.php</code>. El seu mètode <code>render()</code> retorna la vista <code>layouts.app</code>, que és el fitxer <code>resources/views/layouts/app.blade.php</code>. Per això, en instal·lar Breeze, es <strong>sobreescriu</strong> el <code>layouts/app.blade.php</code> de les pràctiques anteriors, i en la pràctica guiada el reanomenem <code>layouts/public.blade.php</code>.</p>
+<p>Els <em>starter kits</em> nous de Laravel 12 usen components anònims: <code>resources/views/components/layouts/app.blade.php</code>, que s'usa com <code>&lt;x-layouts.app&gt;</code>.</p>
+</div>
 <h3 id="661-app-layoutbladephp">6.6.1. app-layout.blade.php<a class="headerlink" href="#661-app-layoutbladephp" title="Permanent link">&para;</a></h3>
 <p>Este és el layout principal que Laravel Breeze genera per a totes les pàgines que requerixen autenticació. Inclou navegació, header opcional i contingut principal.</p>
-<p><strong>Ubicació:</strong> <strong><code>resources/views/components/app-layout.blade.php</code></strong></p>
+<p><strong>Ubicació:</strong> <strong><code>resources/views/layouts/app.blade.php</code></strong> (connectat amb <code>&lt;x-app-layout&gt;</code> per la classe <code>AppLayout</code>)</p>
 <p><strong>Propòsit:</strong> Layout per a usuaris autenticats (dashboard, perfil, admin).</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
 <span class="normal"> 2</span>
@@ -5413,48 +5396,46 @@
 <span class="normal">33</span>
 <span class="normal">34</span>
 <span class="normal">35</span>
-<span class="normal">36</span>
-<span class="normal">37</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
-<span class="o">&lt;!</span><span class="nx">DOCTYPE</span> <span class="nx">html</span><span class="o">&gt;</span>
-<span class="o">&lt;</span><span class="nx">html</span> <span class="nx">lang</span><span class="o">=</span><span class="s2">&quot;{{ str_replace(&#39;_&#39;, &#39;-&#39;, app()-&gt;getLocale()) }}&quot;</span><span class="o">&gt;</span>
-    <span class="o">&lt;</span><span class="nx">head</span><span class="o">&gt;</span>
-        <span class="o">&lt;</span><span class="nx">meta</span> <span class="nx">charset</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="o">&gt;</span>
-        <span class="o">&lt;</span><span class="nx">meta</span> <span class="nx">name</span><span class="o">=</span><span class="s2">&quot;viewport&quot;</span> <span class="nx">content</span><span class="o">=</span><span class="s2">&quot;width=device-width, initial-scale=1&quot;</span><span class="o">&gt;</span>
-        <span class="o">&lt;</span><span class="nx">meta</span> <span class="nx">name</span><span class="o">=</span><span class="s2">&quot;csrf-token&quot;</span> <span class="nx">content</span><span class="o">=</span><span class="s2">&quot;{{ csrf_token() }}&quot;</span><span class="o">&gt;</span>
+<span class="normal">36</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;!DOCTYPE html&gt;</span>
+<span class="p">&lt;</span><span class="nt">html</span> <span class="na">lang</span><span class="o">=</span><span class="s">&quot;{{ str_replace(&#39;_&#39;, &#39;-&#39;, app()-&gt;getLocale()) }}&quot;</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">&quot;utf-8&quot;</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;viewport&quot;</span> <span class="na">content</span><span class="o">=</span><span class="s">&quot;width=device-width, initial-scale=1&quot;</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;csrf-token&quot;</span> <span class="na">content</span><span class="o">=</span><span class="s">&quot;{{ csrf_token() }}&quot;</span><span class="p">&gt;</span>
 
-        <span class="o">&lt;</span><span class="nx">title</span><span class="o">&gt;</span><span class="p">{{</span> <span class="nx">config</span><span class="p">(</span><span class="s1">&#39;app.name&#39;</span><span class="p">,</span> <span class="s1">&#39;Laravel&#39;</span><span class="p">)</span> <span class="p">}}</span><span class="o">&lt;/</span><span class="nx">title</span><span class="o">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>{{ config(&#39;app.name&#39;, &#39;Laravel&#39;) }}<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
 
-        <span class="o">&lt;!--</span> <span class="nx">Fonts</span> <span class="o">--&gt;</span>
-        <span class="o">&lt;</span><span class="nb">link</span> <span class="nx">rel</span><span class="o">=</span><span class="s2">&quot;preconnect&quot;</span> <span class="nx">href</span><span class="o">=</span><span class="s2">&quot;https://fonts.bunny.net&quot;</span><span class="o">&gt;</span>
-        <span class="o">&lt;</span><span class="nb">link</span> <span class="nx">href</span><span class="o">=</span><span class="s2">&quot;https://fonts.bunny.net/css?family=figtree:400,500,600&amp;display=swap&quot;</span> <span class="nx">rel</span><span class="o">=</span><span class="s2">&quot;stylesheet&quot;</span> <span class="o">/&gt;</span>
+        <span class="cm">&lt;!-- Fonts --&gt;</span>
+        <span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">&quot;preconnect&quot;</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;https://fonts.bunny.net&quot;</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">link</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;https://fonts.bunny.net/css?family=figtree:400,500,600&amp;display=swap&quot;</span> <span class="na">rel</span><span class="o">=</span><span class="s">&quot;stylesheet&quot;</span> <span class="p">/&gt;</span>
 
-        <span class="o">&lt;!--</span> <span class="nx">Scripts</span> <span class="o">--&gt;</span>
-        <span class="o">@</span><span class="nx">vite</span><span class="p">([</span><span class="s1">&#39;resources/css/app.css&#39;</span><span class="p">,</span> <span class="s1">&#39;resources/js/app.js&#39;</span><span class="p">])</span>
-    <span class="o">&lt;/</span><span class="nx">head</span><span class="o">&gt;</span>
-    <span class="o">&lt;</span><span class="nx">body</span> <span class="nx">class</span><span class="o">=</span><span class="s2">&quot;font-sans antialiased&quot;</span><span class="o">&gt;</span>
-        <span class="o">&lt;</span><span class="nx">div</span> <span class="nx">class</span><span class="o">=</span><span class="s2">&quot;min-h-screen bg-gray-100&quot;</span><span class="o">&gt;</span>
-            <span class="o">@</span><span class="k">include</span><span class="p">(</span><span class="s1">&#39;layouts.navigation&#39;</span><span class="p">)</span>
+        <span class="cm">&lt;!-- Scripts --&gt;</span>
+        @vite([&#39;resources/css/app.css&#39;, &#39;resources/js/app.js&#39;])
+    <span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">body</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;font-sans antialiased&quot;</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;min-h-screen bg-gray-100&quot;</span><span class="p">&gt;</span>
+            @include(&#39;layouts.navigation&#39;)
 
-            <span class="o">&lt;!--</span> <span class="nx">Page</span> <span class="nx">Heading</span> <span class="o">--&gt;</span>
-            <span class="o">@</span><span class="k">if</span> <span class="p">(</span><span class="nb">isset</span><span class="p">(</span><span class="nv">$header</span><span class="p">))</span>
-                <span class="o">&lt;</span><span class="nb">header</span> <span class="nx">class</span><span class="o">=</span><span class="s2">&quot;bg-white shadow&quot;</span><span class="o">&gt;</span>
-                    <span class="o">&lt;</span><span class="nx">div</span> <span class="nx">class</span><span class="o">=</span><span class="s2">&quot;max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8&quot;</span><span class="o">&gt;</span>
-                        <span class="p">{{</span> <span class="nv">$header</span> <span class="p">}}</span>
-                    <span class="o">&lt;/</span><span class="nx">div</span><span class="o">&gt;</span>
-                <span class="o">&lt;/</span><span class="nb">header</span><span class="o">&gt;</span>
-            <span class="o">@</span><span class="k">endif</span>
+            <span class="cm">&lt;!-- Page Heading --&gt;</span>
+            @if (isset($header))
+                <span class="p">&lt;</span><span class="nt">header</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;bg-white shadow&quot;</span><span class="p">&gt;</span>
+                    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8&quot;</span><span class="p">&gt;</span>
+                        {{ $header }}
+                    <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+                <span class="p">&lt;/</span><span class="nt">header</span><span class="p">&gt;</span>
+            @endif
 
-            <span class="o">&lt;!--</span> <span class="nx">Page</span> <span class="nx">Content</span> <span class="o">--&gt;</span>
-            <span class="o">&lt;</span><span class="nx">main</span><span class="o">&gt;</span>
-                <span class="p">{{</span> <span class="nv">$slot</span> <span class="p">}}</span>
-            <span class="o">&lt;/</span><span class="nx">main</span><span class="o">&gt;</span>
-        <span class="o">&lt;/</span><span class="nx">div</span><span class="o">&gt;</span>
-    <span class="o">&lt;/</span><span class="nx">body</span><span class="o">&gt;</span>
-<span class="o">&lt;/</span><span class="nx">html</span><span class="o">&gt;</span>
+            <span class="cm">&lt;!-- Page Content --&gt;</span>
+            <span class="p">&lt;</span><span class="nt">main</span><span class="p">&gt;</span>
+                {{ $slot }}
+            <span class="p">&lt;/</span><span class="nt">main</span><span class="p">&gt;</span>
+        <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
 </code></pre></div></td></tr></table></div>
 <h3 id="662-guest-layoutbladephp">6.6.2. guest-layout.blade.php<a class="headerlink" href="#662-guest-layoutbladephp" title="Permanent link">&para;</a></h3>
 <p>Este layout està dissenyat per a pàgines públiques on els usuaris no autenticats poden registrar-se o iniciar sessió. Té un disseny més simple i centrat.</p>
-<p><strong>Ubicació:</strong> <strong><code>resources/views/components/guest-layout.blade.php</code></strong></p>
+<p><strong>Ubicació:</strong> <strong><code>resources/views/layouts/guest.blade.php</code></strong> (connectat amb <code>&lt;x-guest-layout&gt;</code> per la classe <code>GuestLayout</code>)</p>
 <p><strong>Propòsit:</strong> Layout per a usuaris no autenticats (login, registre).</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
 <span class="normal"> 2</span>
@@ -5485,38 +5466,36 @@
 <span class="normal">27</span>
 <span class="normal">28</span>
 <span class="normal">29</span>
-<span class="normal">30</span>
-<span class="normal">31</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
-<span class="o">&lt;!</span><span class="nx">DOCTYPE</span> <span class="nx">html</span><span class="o">&gt;</span>
-<span class="o">&lt;</span><span class="nx">html</span> <span class="nx">lang</span><span class="o">=</span><span class="s2">&quot;{{ str_replace(&#39;_&#39;, &#39;-&#39;, app()-&gt;getLocale()) }}&quot;</span><span class="o">&gt;</span>
-    <span class="o">&lt;</span><span class="nx">head</span><span class="o">&gt;</span>
-        <span class="o">&lt;</span><span class="nx">meta</span> <span class="nx">charset</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="o">&gt;</span>
-        <span class="o">&lt;</span><span class="nx">meta</span> <span class="nx">name</span><span class="o">=</span><span class="s2">&quot;viewport&quot;</span> <span class="nx">content</span><span class="o">=</span><span class="s2">&quot;width=device-width, initial-scale=1&quot;</span><span class="o">&gt;</span>
-        <span class="o">&lt;</span><span class="nx">meta</span> <span class="nx">name</span><span class="o">=</span><span class="s2">&quot;csrf-token&quot;</span> <span class="nx">content</span><span class="o">=</span><span class="s2">&quot;{{ csrf_token() }}&quot;</span><span class="o">&gt;</span>
+<span class="normal">30</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;!DOCTYPE html&gt;</span>
+<span class="p">&lt;</span><span class="nt">html</span> <span class="na">lang</span><span class="o">=</span><span class="s">&quot;{{ str_replace(&#39;_&#39;, &#39;-&#39;, app()-&gt;getLocale()) }}&quot;</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">&quot;utf-8&quot;</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;viewport&quot;</span> <span class="na">content</span><span class="o">=</span><span class="s">&quot;width=device-width, initial-scale=1&quot;</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;csrf-token&quot;</span> <span class="na">content</span><span class="o">=</span><span class="s">&quot;{{ csrf_token() }}&quot;</span><span class="p">&gt;</span>
 
-        <span class="o">&lt;</span><span class="nx">title</span><span class="o">&gt;</span><span class="p">{{</span> <span class="nx">config</span><span class="p">(</span><span class="s1">&#39;app.name&#39;</span><span class="p">,</span> <span class="s1">&#39;Laravel&#39;</span><span class="p">)</span> <span class="p">}}</span><span class="o">&lt;/</span><span class="nx">title</span><span class="o">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>{{ config(&#39;app.name&#39;, &#39;Laravel&#39;) }}<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
 
-        <span class="o">&lt;!--</span> <span class="nx">Fonts</span> <span class="o">--&gt;</span>
-        <span class="o">&lt;</span><span class="nb">link</span> <span class="nx">rel</span><span class="o">=</span><span class="s2">&quot;preconnect&quot;</span> <span class="nx">href</span><span class="o">=</span><span class="s2">&quot;https://fonts.bunny.net&quot;</span><span class="o">&gt;</span>
-        <span class="o">&lt;</span><span class="nb">link</span> <span class="nx">href</span><span class="o">=</span><span class="s2">&quot;https://fonts.bunny.net/css?family=figtree:400,500,600&amp;display=swap&quot;</span> <span class="nx">rel</span><span class="o">=</span><span class="s2">&quot;stylesheet&quot;</span> <span class="o">/&gt;</span>
+        <span class="cm">&lt;!-- Fonts --&gt;</span>
+        <span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">&quot;preconnect&quot;</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;https://fonts.bunny.net&quot;</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">link</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;https://fonts.bunny.net/css?family=figtree:400,500,600&amp;display=swap&quot;</span> <span class="na">rel</span><span class="o">=</span><span class="s">&quot;stylesheet&quot;</span> <span class="p">/&gt;</span>
 
-        <span class="o">&lt;!--</span> <span class="nx">Scripts</span> <span class="o">--&gt;</span>
-        <span class="o">@</span><span class="nx">vite</span><span class="p">([</span><span class="s1">&#39;resources/css/app.css&#39;</span><span class="p">,</span> <span class="s1">&#39;resources/js/app.js&#39;</span><span class="p">])</span>
-    <span class="o">&lt;/</span><span class="nx">head</span><span class="o">&gt;</span>
-    <span class="o">&lt;</span><span class="nx">body</span> <span class="nx">class</span><span class="o">=</span><span class="s2">&quot;font-sans text-gray-900 antialiased&quot;</span><span class="o">&gt;</span>
-        <span class="o">&lt;</span><span class="nx">div</span> <span class="nx">class</span><span class="o">=</span><span class="s2">&quot;min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100&quot;</span><span class="o">&gt;</span>
-            <span class="o">&lt;</span><span class="nx">div</span><span class="o">&gt;</span>
-                <span class="o">&lt;</span><span class="nx">a</span> <span class="nx">href</span><span class="o">=</span><span class="s2">&quot;/&quot;</span><span class="o">&gt;</span>
-                    <span class="o">&lt;</span><span class="nx">x</span><span class="o">-</span><span class="nx">application</span><span class="o">-</span><span class="nx">logo</span> <span class="nx">class</span><span class="o">=</span><span class="s2">&quot;w-20 h-20 fill-current text-gray-500&quot;</span> <span class="o">/&gt;</span>
-                <span class="o">&lt;/</span><span class="nx">a</span><span class="o">&gt;</span>
-            <span class="o">&lt;/</span><span class="nx">div</span><span class="o">&gt;</span>
+        <span class="cm">&lt;!-- Scripts --&gt;</span>
+        @vite([&#39;resources/css/app.css&#39;, &#39;resources/js/app.js&#39;])
+    <span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">body</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;font-sans text-gray-900 antialiased&quot;</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100&quot;</span><span class="p">&gt;</span>
+            <span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
+                <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;/&quot;</span><span class="p">&gt;</span>
+                    <span class="p">&lt;</span><span class="nt">x-application-logo</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;w-20 h-20 fill-current text-gray-500&quot;</span> <span class="p">/&gt;</span>
+                <span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+            <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 
-            <span class="o">&lt;</span><span class="nx">div</span> <span class="nx">class</span><span class="o">=</span><span class="s2">&quot;w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg&quot;</span><span class="o">&gt;</span>
-                <span class="p">{{</span> <span class="nv">$slot</span> <span class="p">}}</span>
-            <span class="o">&lt;/</span><span class="nx">div</span><span class="o">&gt;</span>
-        <span class="o">&lt;/</span><span class="nx">div</span><span class="o">&gt;</span>
-    <span class="o">&lt;/</span><span class="nx">body</span><span class="o">&gt;</span>
-<span class="o">&lt;/</span><span class="nx">html</span><span class="o">&gt;</span>
+            <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg&quot;</span><span class="p">&gt;</span>
+                {{ $slot }}
+            <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+        <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
 </code></pre></div></td></tr></table></div>
 <h2 id="67-quan-usar-cada-sintaxi">6.7. Quan usar cada sintaxi<a class="headerlink" href="#67-quan-usar-cada-sintaxi" title="Permanent link">&para;</a></h2>
 <p>Triar entre sintaxi tradicional i components depén del context del teu projecte, les teues necessitats i la teua familiaritat amb cada enfocament. Ací t'ajudem a decidir.</p>
@@ -5540,18 +5519,16 @@
 <span class="normal"> 7</span>
 <span class="normal"> 8</span>
 <span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
-<span class="p">{{</span> <span class="o">--</span> <span class="nx">Layout</span> <span class="nx">simple</span> <span class="nx">para</span> <span class="nx">landing</span> <span class="nx">page</span> <span class="o">--</span> <span class="p">}}</span>
-<span class="o">@</span><span class="k">extends</span><span class="p">(</span><span class="s1">&#39;layouts.landing&#39;</span><span class="p">)</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code>{<del class="critic"> Layout simple para landing page </del>}
+@extends(&#39;layouts.landing&#39;)
 
-<span class="o">@</span><span class="nx">section</span><span class="p">(</span><span class="s1">&#39;hero&#39;</span><span class="p">)</span>
-    <span class="o">&lt;</span><span class="nx">h1</span><span class="o">&gt;</span><span class="nx">Bienvenido</span> <span class="nx">a</span> <span class="nx">Mi</span> <span class="nx">Tienda</span><span class="o">&lt;/</span><span class="nx">h1</span><span class="o">&gt;</span>
-<span class="o">@</span><span class="nx">endsection</span>
+@section(&#39;hero&#39;)
+    <span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Bienvenido a Mi Tienda<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+@endsection
 
-<span class="o">@</span><span class="nx">section</span><span class="p">(</span><span class="s1">&#39;content&#39;</span><span class="p">)</span>
-    <span class="o">&lt;!--</span> <span class="nx">Contenido</span> <span class="nx">de</span> <span class="nx">la</span> <span class="nx">landing</span> <span class="o">--&gt;</span>
-<span class="o">@</span><span class="nx">endsection</span>
+@section(&#39;content&#39;)
+    <span class="cm">&lt;!-- Contenido de la landing --&gt;</span>
+@endsection
 </code></pre></div></td></tr></table></div>
 </details>
 <h3 id="672-usa-sintaxi-de-components-x-app-layout">6.7.2. Usa sintaxi de components (<code>&lt;x-app-layout&gt;</code>)<a class="headerlink" href="#672-usa-sintaxi-de-components-x-app-layout" title="Permanent link">&para;</a></h3>
@@ -5576,22 +5553,24 @@
 <span class="normal"> 9</span>
 <span class="normal">10</span>
 <span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
-<span class="p">{{</span> <span class="o">--</span> <span class="nx">Layout</span> <span class="nx">con</span> <span class="nx">lógica</span> <span class="nx">compleja</span> <span class="o">--</span> <span class="p">}}</span>
-<span class="o">&lt;</span><span class="nx">x</span><span class="o">-</span><span class="nx">app</span><span class="o">-</span><span class="nx">layout</span> <span class="o">:</span><span class="nx">show</span><span class="o">-</span><span class="nx">sidebar</span><span class="o">=</span><span class="s2">&quot;true&quot;</span> <span class="o">:</span><span class="nx">theme</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">$userTheme</span><span class="s2">&quot;</span><span class="o">&gt;</span>
-    <span class="o">&lt;</span><span class="nx">x</span><span class="o">-</span><span class="nx">slot</span> <span class="nx">name</span><span class="o">=</span><span class="s2">&quot;header&quot;</span><span class="o">&gt;</span>
-        <span class="o">&lt;</span><span class="nx">h2</span><span class="o">&gt;</span><span class="nx">Dashboard</span><span class="o">&lt;/</span><span class="nx">h2</span><span class="o">&gt;</span>
-    <span class="o">&lt;/</span><span class="nx">x</span><span class="o">-</span><span class="nx">slot</span><span class="o">&gt;</span>
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code>{<del class="critic"> Layout con lógica compleja </del>}
+<span class="p">&lt;</span><span class="nt">x-app-layout</span> <span class="na">:show-sidebar</span><span class="o">=</span><span class="s">&quot;true&quot;</span> <span class="na">:theme</span><span class="o">=</span><span class="s">&quot;$userTheme&quot;</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">x-slot</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;header&quot;</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;</span>Dashboard<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">x-slot</span><span class="p">&gt;</span>
 
-    <span class="o">&lt;!--</span> <span class="nx">Contenido</span> <span class="nx">principal</span> <span class="o">--&gt;</span>
+    <span class="cm">&lt;!-- Contenido principal --&gt;</span>
 
-    <span class="o">&lt;</span><span class="nx">x</span><span class="o">-</span><span class="nx">slot</span> <span class="nx">name</span><span class="o">=</span><span class="s2">&quot;sidebar&quot;</span><span class="o">&gt;</span>
-        <span class="o">&lt;!--</span> <span class="nx">Sidebar</span> <span class="nx">dinámico</span> <span class="o">--&gt;</span>
-    <span class="o">&lt;/</span><span class="nx">x</span><span class="o">-</span><span class="nx">slot</span><span class="o">&gt;</span>
-<span class="o">&lt;/</span><span class="nx">x</span><span class="o">-</span><span class="nx">app</span><span class="o">-</span><span class="nx">layout</span><span class="o">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">x-slot</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;sidebar&quot;</span><span class="p">&gt;</span>
+        <span class="cm">&lt;!-- Sidebar dinámico --&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">x-slot</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">x-app-layout</span><span class="p">&gt;</span>
 </code></pre></div></td></tr></table></div>
 </details>
+<div class="admonition tenencuenta">
+<p class="admonition-title">Propietats del component</p>
+<p>Perquè <code>&lt;x-app-layout :show-sidebar="true" :theme="$userTheme"&gt;</code> funcione, el component ha de declarar estes propietats. En un component anònim es fa amb <code>@props(['showSidebar' =&gt; false, 'theme' =&gt; 'light'])</code>; en un de classe, amb paràmetres del constructor.</p>
+</div>
 
 
 

@@ -3281,7 +3281,7 @@
   <span class="md-ellipsis">
     
   
-    9.4. Autenticación básica
+    9.4. Autenticación y autorización
   
 
     
@@ -3763,10 +3763,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#3-anadir-enlaces-de-administracion-al-menu-de-navegacion" class="md-nav__link">
+  <a href="#3-solo-los-administradores-pueden-gestionar-la-tienda" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Añadir enlaces de administración al menú de navegación
+        3. Solo los administradores pueden gestionar la tienda
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-anadir-enlaces-de-administracion-al-menu-de-navegacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Añadir enlaces de administración al menú de navegación
       
     </span>
   </a>
@@ -4036,7 +4047,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#3-anadir-enlaces-de-administracion-al-menu-de-navegacion_1" class="md-nav__link">
+  <a href="#3-anadir-enlaces-de-administracion-al-menu-de-navegacion" class="md-nav__link">
     <span class="md-ellipsis">
       
         3. Añadir enlaces de Administración al menú de navegación
@@ -5685,10 +5696,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#3-anadir-enlaces-de-administracion-al-menu-de-navegacion" class="md-nav__link">
+  <a href="#3-solo-los-administradores-pueden-gestionar-la-tienda" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Añadir enlaces de administración al menú de navegación
+        3. Solo los administradores pueden gestionar la tienda
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-anadir-enlaces-de-administracion-al-menu-de-navegacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Añadir enlaces de administración al menú de navegación
       
     </span>
   </a>
@@ -5958,7 +5980,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#3-anadir-enlaces-de-administracion-al-menu-de-navegacion_1" class="md-nav__link">
+  <a href="#3-anadir-enlaces-de-administracion-al-menu-de-navegacion" class="md-nav__link">
     <span class="md-ellipsis">
       
         3. Añadir enlaces de Administración al menú de navegación
@@ -7316,7 +7338,13 @@ Bye
 <span class="normal">71</span>
 <span class="normal">72</span>
 <span class="normal">73</span>
-<span class="normal">74</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="normal">74</span>
+<span class="normal">75</span>
+<span class="normal">76</span>
+<span class="normal">77</span>
+<span class="normal">78</span>
+<span class="normal">79</span>
+<span class="normal">80</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">use</span> <span class="nx">Illuminate\Support\Facades\Route</span><span class="p">;</span>
 <span class="k">use</span> <span class="nx">App\Http\Controllers\ProductController</span><span class="p">;</span>
@@ -7351,6 +7379,10 @@ Bye
 <span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;/products-on-sale&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">ProductController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;onSale&#39;</span><span class="p">])</span><span class="o">-&gt;</span><span class="na">name</span><span class="p">(</span><span class="s1">&#39;products.on-sale&#39;</span><span class="p">);</span>
 <span class="nx">Route</span><span class="o">::</span><span class="na">resource</span><span class="p">(</span><span class="s1">&#39;products&#39;</span><span class="p">,</span> <span class="nx">ProductController</span><span class="o">::</span><span class="na">class</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">only</span><span class="p">([</span><span class="s1">&#39;index&#39;</span><span class="p">,</span> <span class="s1">&#39;show&#39;</span><span class="p">]);</span>
 
+<span class="c1">// Gestión de ofertas (CRUD de la práctica 3, FASE 10): solo administradores (paso 3).</span>
+<span class="c1">// Va ANTES de las rutas públicas para que /offers/create no lo capture /offers/{offer}.</span>
+<span class="nx">Route</span><span class="o">::</span><span class="na">resource</span><span class="p">(</span><span class="s1">&#39;offers&#39;</span><span class="p">,</span> <span class="nx">OfferController</span><span class="o">::</span><span class="na">class</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">except</span><span class="p">([</span><span class="s1">&#39;index&#39;</span><span class="p">,</span> <span class="s1">&#39;show&#39;</span><span class="p">])</span><span class="o">-&gt;</span><span class="na">middleware</span><span class="p">([</span><span class="s1">&#39;auth&#39;</span><span class="p">,</span> <span class="s1">&#39;can:admin&#39;</span><span class="p">]);</span>
+
 <span class="c1">// Rutas de ofertas (solo lectura)</span>
 <span class="nx">Route</span><span class="o">::</span><span class="na">resource</span><span class="p">(</span><span class="s1">&#39;offers&#39;</span><span class="p">,</span> <span class="nx">OfferController</span><span class="o">::</span><span class="na">class</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">only</span><span class="p">([</span><span class="s1">&#39;index&#39;</span><span class="p">,</span> <span class="s1">&#39;show&#39;</span><span class="p">]);</span>
 
@@ -7381,9 +7413,11 @@ Bye
 <span class="c1">// ===========================================</span>
 
 <span class="nx">Route</span><span class="o">::</span><span class="na">middleware</span><span class="p">(</span><span class="s1">&#39;auth&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">prefix</span><span class="p">(</span><span class="s1">&#39;admin&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">name</span><span class="p">(</span><span class="s1">&#39;admin.&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">group</span><span class="p">(</span><span class="k">function</span> <span class="p">()</span> <span class="p">{</span>
-    <span class="c1">// Rutas de gestión de productos</span>
-    <span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;/products&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">ProductController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;adminIndex&#39;</span><span class="p">])</span><span class="o">-&gt;</span><span class="na">name</span><span class="p">(</span><span class="s1">&#39;products.index&#39;</span><span class="p">);</span>
-    <span class="nx">Route</span><span class="o">::</span><span class="na">resource</span><span class="p">(</span><span class="s1">&#39;products&#39;</span><span class="p">,</span> <span class="nx">ProductController</span><span class="o">::</span><span class="na">class</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">except</span><span class="p">([</span><span class="s1">&#39;index&#39;</span><span class="p">,</span> <span class="s1">&#39;show&#39;</span><span class="p">]);</span>
+    <span class="c1">// Gestión de productos: solo administradores (Gate &#39;admin&#39;)</span>
+    <span class="nx">Route</span><span class="o">::</span><span class="na">middleware</span><span class="p">(</span><span class="s1">&#39;can:admin&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">group</span><span class="p">(</span><span class="k">function</span> <span class="p">()</span> <span class="p">{</span>
+        <span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;/products&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">ProductController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;adminIndex&#39;</span><span class="p">])</span><span class="o">-&gt;</span><span class="na">name</span><span class="p">(</span><span class="s1">&#39;products.index&#39;</span><span class="p">);</span>
+        <span class="nx">Route</span><span class="o">::</span><span class="na">resource</span><span class="p">(</span><span class="s1">&#39;products&#39;</span><span class="p">,</span> <span class="nx">ProductController</span><span class="o">::</span><span class="na">class</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">except</span><span class="p">([</span><span class="s1">&#39;index&#39;</span><span class="p">,</span> <span class="s1">&#39;show&#39;</span><span class="p">]);</span>
+    <span class="p">});</span>
 
     <span class="c1">// NOTA: Las rutas de wishlist se añadirán en FASE 11</span>
 <span class="p">});</span>
@@ -7397,7 +7431,8 @@ Bye
 <ul>
 <li><strong><code>prefix('admin')</code></strong>: añade <code>/admin/</code> a la URL de todas las rutas del grupo (ej: <code>/admin/products</code>).</li>
 <li><strong><code>name('admin.')</code></strong>: añade <code>admin.</code> al nombre de todas las rutas del grupo (ej: <code>admin.products.index</code>).</li>
-<li><strong><code>middleware('auth')</code></strong>: por ahora solo protegemos con autenticación. En FASE 12 añadiremos middleware de logging.</li>
+<li><strong><code>middleware('auth')</code></strong>: solo entran usuarios autenticados. En FASE 12 añadiremos middleware de logging.</li>
+<li><strong><code>middleware('can:admin')</code></strong>: dentro del grupo, la gestión de productos solo la pueden usar los administradores. La Gate <code>admin</code> la definimos en el paso 3. La lista de deseos (FASE 11) quedará fuera de este subgrupo, porque es para todos los clientes.</li>
 <li><strong><code>adminIndex</code></strong>: usaremos este nuevo método en los controladores para mostrar la tabla de gestión.</li>
 <li><strong><code>except(['index', 'show'])</code></strong>: reutilizamos el <code>resource</code> para las rutas <code>create</code>, <code>store</code>, <code>edit</code>, <code>update</code> y <code>destroy</code>, pero excluimos <code>index</code> y <code>show</code> que ya usamos para la parte pública.</li>
 </ul>
@@ -7405,7 +7440,104 @@ Bye
 <p class="admonition-title">&nbsp;</p>
 <p>En este punto deberías tener todas las rutas necesarias definidas correctamente. Puedes probar a navegar por la tienda pública y verificar que las rutas funcionan.</p>
 </div>
-<h4 id="3-anadir-enlaces-de-administracion-al-menu-de-navegacion">3. Añadir enlaces de administración al menú de navegación<a class="headerlink" href="#3-anadir-enlaces-de-administracion-al-menu-de-navegacion" title="Permanent link">&para;</a></h4>
+<h4 id="3-solo-los-administradores-pueden-gestionar-la-tienda">3. Solo los administradores pueden gestionar la tienda<a class="headerlink" href="#3-solo-los-administradores-pueden-gestionar-la-tienda" title="Permanent link">&para;</a></h4>
+<p>Con <code>auth</code>, <strong>cualquier usuario registrado</strong> podría entrar en <code>/admin/products</code> y crear o borrar productos (y el registro está abierto a todo el mundo). Estar autenticado no significa tener permiso: eso es la <strong>autorización</strong> (apartado 9.4.10). Vamos a distinguir administradores y clientes.</p>
+<div class="admonition questionlaravel">
+<p class="admonition-title">Crear la migración</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>sail<span class="w"> </span>artisan<span class="w"> </span>make:migration<span class="w"> </span>add_role_to_users_table<span class="w"> </span>--table<span class="o">=</span>users
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="admonition questionlaravel">
+<p class="admonition-title">Completar la migración</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">public function up(): void</span>
+<span class="x">{</span>
+<span class="x">    Schema::table(&#39;users&#39;, function (Blueprint $table) {</span>
+<span class="x">        // &#39;user&#39; para los clientes, &#39;admin&#39; para los administradores</span>
+<span class="x">        $table-&gt;string(&#39;role&#39;)-&gt;default(&#39;user&#39;)-&gt;after(&#39;email&#39;);</span>
+<span class="x">    });</span>
+<span class="x">}</span>
+
+<span class="x">public function down(): void</span>
+<span class="x">{</span>
+<span class="x">    Schema::table(&#39;users&#39;, function (Blueprint $table) {</span>
+<span class="x">        $table-&gt;dropColumn(&#39;role&#39;);</span>
+<span class="x">    });</span>
+<span class="x">}</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="admonition questionlaravel">
+<p class="admonition-title">Ejecutar la migración</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>sail<span class="w"> </span>artisan<span class="w"> </span>migrate
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">No añadas <code>role</code> a <code>$fillable</code></p>
+<p>Si <code>role</code> estuviera en el <code>$fillable</code> del modelo <code>User</code>, alguien podría añadir un campo oculto <code>role=admin</code> al formulario de registro y hacerse administrador (<em>mass assignment</em>). El rol solo se cambia desde código de confianza, como Tinker o un seeder.</p>
+</div>
+<div class="admonition questionlaravel">
+<p class="admonition-title">Convertir al usuario de la FASE 4 en administrador</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>sail<span class="w"> </span>artisan<span class="w"> </span>tinker
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">App\Models\User::where(&#39;email&#39;, &#39;admin@tienda.com&#39;)-&gt;update([&#39;role&#39; =&gt; &#39;admin&#39;]);</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="admonition questionlaravel">
+<p class="admonition-title">Definir la Gate <code>admin</code> en <code>app/Providers/AppServiceProvider.php</code></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
+
+<span class="k">namespace</span> <span class="nx">App\Providers</span><span class="p">;</span>
+
+<span class="k">use</span> <span class="nx">App\Models\User</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">Illuminate\Support\Facades\Gate</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">Illuminate\Support\ServiceProvider</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">AppServiceProvider</span> <span class="k">extends</span> <span class="nx">ServiceProvider</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">boot</span><span class="p">()</span><span class="o">:</span> <span class="nx">void</span>
+    <span class="p">{</span>
+        <span class="c1">// ¿Puede este usuario administrar la tienda?</span>
+        <span class="nx">Gate</span><span class="o">::</span><span class="na">define</span><span class="p">(</span><span class="s1">&#39;admin&#39;</span><span class="p">,</span> <span class="nx">fn</span> <span class="p">(</span><span class="nx">User</span> <span class="nv">$user</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="nv">$user</span><span class="o">-&gt;</span><span class="na">role</span> <span class="o">===</span> <span class="s1">&#39;admin&#39;</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<p>El middleware <strong><code>can:admin</code></strong> que hemos puesto en las rutas consulta esta Gate: si devuelve <code>false</code>, Laravel responde con un error <strong>403 (Forbidden)</strong>.</p>
+<div class="admonition questionlaravel">
+<p class="admonition-title">Comprobar</p>
+<ol>
+<li>Inicia sesión con el usuario que registraste en la FASE 4 (rol <code>user</code>) y visita <code>/admin/products</code>: debe aparecer el error <strong>403</strong>.</li>
+<li>Inicia sesión con <code>admin@tienda.com</code> y vuelve a visitar <code>/admin/products</code>: ahora sí puedes entrar (la vista la crearemos en la FASE 8).</li>
+</ol>
+</div>
+<h4 id="4-anadir-enlaces-de-administracion-al-menu-de-navegacion">4. Añadir enlaces de administración al menú de navegación<a class="headerlink" href="#4-anadir-enlaces-de-administracion-al-menu-de-navegacion" title="Permanent link">&para;</a></h4>
 <p>Ahora para llegar desde la tienda pública al login o registro, necesitamos una forma de navegar a ella. Para ello, vamos a añadir un enlace en el menú de navegación en <code>partials/navigation.blade.php</code>.</p>
 <div class="admonition questionlaravel">
 <p class="admonition-title">Añadir código en <code>navigation.blade.php</code></p>
@@ -8716,7 +8848,7 @@ dl
 <span class="x">&lt;/x-app-layout&gt;</span>
 </code></pre></div></td></tr></table></div></p>
 </div>
-<h4 id="3-anadir-enlaces-de-administracion-al-menu-de-navegacion_1">3. Añadir enlaces de Administración al menú de navegación<a class="headerlink" href="#3-anadir-enlaces-de-administracion-al-menu-de-navegacion_1" title="Permanent link">&para;</a></h4>
+<h4 id="3-anadir-enlaces-de-administracion-al-menu-de-navegacion">3. Añadir enlaces de Administración al menú de navegación<a class="headerlink" href="#3-anadir-enlaces-de-administracion-al-menu-de-navegacion" title="Permanent link">&para;</a></h4>
 <p>Ahora que tenemos la vista del panel de administración, necesitamos una forma de navegar a ella. Laravel Breeze ya nos proporciona un menú de navegación en <code>layouts/navigation.blade.php</code>. Vamos a aprovecharlo añadiendo enlaces de administración.</p>
 <div class="admonition questionlaravel">
 <p class="admonition-title">Modificar archivo <code>navigation.blade.php</code></p>
@@ -8829,7 +8961,11 @@ dl
 <span class="normal">105</span>
 <span class="normal">106</span>
 <span class="normal">107</span>
-<span class="normal">108</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">&lt;</span><span class="nt">nav</span> <span class="na">x-data</span><span class="o">=</span><span class="s">&quot;{ open: false }&quot;</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;bg-white border-b border-gray-100&quot;</span><span class="p">&gt;</span>
+<span class="normal">108</span>
+<span class="normal">109</span>
+<span class="normal">110</span>
+<span class="normal">111</span>
+<span class="normal">112</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">&lt;</span><span class="nt">nav</span> <span class="na">x-data</span><span class="o">=</span><span class="s">&quot;{ open: false }&quot;</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;bg-white border-b border-gray-100&quot;</span><span class="p">&gt;</span>
     <span class="cm">&lt;!-- Primary Navigation Menu --&gt;</span>
     <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;max-w-7xl mx-auto px-4 sm:px-6 lg:px-8&quot;</span><span class="p">&gt;</span>
         <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;flex justify-between h-16&quot;</span><span class="p">&gt;</span>
@@ -8843,14 +8979,16 @@ dl
 
                 <span class="cm">&lt;!-- Navigation Links --&gt;</span>
                 <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;hidden space-x-8 sm:-my-px sm:ms-10 sm:flex&quot;</span><span class="p">&gt;</span>
-    <span class="p">&lt;</span><span class="nt">x-nav-link</span> <span class="na">:href</span><span class="o">=</span><span class="s">&quot;route(&#39;dashboard&#39;)&quot;</span> <span class="na">:active</span><span class="o">=</span><span class="s">&quot;request()-&gt;routeIs(&#39;dashboard&#39;)&quot;</span><span class="p">&gt;</span>
-        {{ __(&#39;Dashboard&#39;) }}
-    <span class="p">&lt;/</span><span class="nt">x-nav-link</span><span class="p">&gt;</span>
-    <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
-    <span class="cm">&lt;!-- Enlaces de Administración --&gt;</span>
-    <span class="p">&lt;</span><span class="nt">x-nav-link</span> <span class="na">:href</span><span class="o">=</span><span class="s">&quot;route(&#39;admin.products.index&#39;)&quot;</span> <span class="na">:active</span><span class="o">=</span><span class="s">&quot;request()-&gt;routeIs(&#39;admin.products.*&#39;)&quot;</span><span class="p">&gt;</span>
-        {{ __(&#39;Productos&#39;) }}
-    <span class="p">&lt;/</span><span class="nt">x-nav-link</span><span class="p">&gt;</span>
+                    <span class="p">&lt;</span><span class="nt">x-nav-link</span> <span class="na">:href</span><span class="o">=</span><span class="s">&quot;route(&#39;dashboard&#39;)&quot;</span> <span class="na">:active</span><span class="o">=</span><span class="s">&quot;request()-&gt;routeIs(&#39;dashboard&#39;)&quot;</span><span class="p">&gt;</span>
+                        {{ __(&#39;Dashboard&#39;) }}
+                    <span class="p">&lt;/</span><span class="nt">x-nav-link</span><span class="p">&gt;</span>
+                    <span class="cm">&lt;!-- Enlaces de Administración: solo para administradores --&gt;</span>
+                    @can(&#39;admin&#39;)
+                        <span class="p">&lt;</span><span class="nt">x-nav-link</span> <span class="na">:href</span><span class="o">=</span><span class="s">&quot;route(&#39;admin.products.index&#39;)&quot;</span> <span class="na">:active</span><span class="o">=</span><span class="s">&quot;request()-&gt;routeIs(&#39;admin.products.*&#39;)&quot;</span><span class="p">&gt;</span>
+                            {{ __(&#39;Productos&#39;) }}
+                        <span class="p">&lt;/</span><span class="nt">x-nav-link</span><span class="p">&gt;</span>
+                    @endcan
+                <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
             <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 
             <span class="cm">&lt;!-- Settings Dropdown --&gt;</span>
@@ -8905,11 +9043,13 @@ dl
             <span class="p">&lt;</span><span class="nt">x-responsive-nav-link</span> <span class="na">:href</span><span class="o">=</span><span class="s">&quot;route(&#39;dashboard&#39;)&quot;</span> <span class="na">:active</span><span class="o">=</span><span class="s">&quot;request()-&gt;routeIs(&#39;dashboard&#39;)&quot;</span><span class="p">&gt;</span>
                 {{ __(&#39;Dashboard&#39;) }}
             <span class="p">&lt;/</span><span class="nt">x-responsive-nav-link</span><span class="p">&gt;</span>
-            <span class="cm">&lt;!-- Enlaces de Administración --&gt;</span>
-            <span class="p">&lt;</span><span class="nt">x-responsive-nav-link</span> <span class="na">:href</span><span class="o">=</span><span class="s">&quot;route(&#39;admin.products.index&#39;)&quot;</span> <span class="na">:active</span><span class="o">=</span><span class="s">&quot;request()-&gt;routeIs(&#39;admin.products.*&#39;)&quot;</span><span class="p">&gt;</span>
-                {{ __(&#39;Productos&#39;) }}
-            <span class="p">&lt;/</span><span class="nt">x-responsive-nav-link</span><span class="p">&gt;</span>
-                <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+            <span class="cm">&lt;!-- Enlaces de Administración: solo para administradores --&gt;</span>
+            @can(&#39;admin&#39;)
+                <span class="p">&lt;</span><span class="nt">x-responsive-nav-link</span> <span class="na">:href</span><span class="o">=</span><span class="s">&quot;route(&#39;admin.products.index&#39;)&quot;</span> <span class="na">:active</span><span class="o">=</span><span class="s">&quot;request()-&gt;routeIs(&#39;admin.products.*&#39;)&quot;</span><span class="p">&gt;</span>
+                    {{ __(&#39;Productos&#39;) }}
+                <span class="p">&lt;/</span><span class="nt">x-responsive-nav-link</span><span class="p">&gt;</span>
+            @endcan
+        <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 
         <span class="cm">&lt;!-- Responsive Settings Options --&gt;</span>
         <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;pt-4 pb-1 border-t border-gray-200&quot;</span><span class="p">&gt;</span>
@@ -8939,7 +9079,7 @@ dl
 <span class="p">&lt;/</span><span class="nt">nav</span><span class="p">&gt;</span>
 </code></pre></div></td></tr></table></div></p>
 </div>
-<p>Con esta modificación, el menú de navegación superior ahora incluye el enlace a la gestión de productos, visible solo para usuarios autenticados.</p>
+<p>Con esta modificación, el menú de navegación superior ahora incluye el enlace a la gestión de productos. La directiva <strong><code>@can('admin')</code></strong> consulta la misma Gate que las rutas, así que solo lo ven los administradores.</p>
 <div class="admonition prpr">
 <p class="admonition-title">(3) Captura de pantalla requerida</p>
 <p>Realiza una captura de pantalla del <strong>panel de administración</strong> mostrando:</p>
@@ -10094,7 +10234,7 @@ INFO<span class="w">  </span>Controller<span class="w"> </span><span class="o">[
 <p>Ahora que tenemos el controlador, necesitamos registrar las rutas para que sean accesibles.</p>
 <div class="admonition questionlaravel">
 <p class="admonition-title">Añadir las rutas de wishlist</p>
-<p>Abre <code>routes/web.php</code> y añade las rutas de wishlist <strong>dentro del grupo de administración</strong>. Busca el grupo de rutas admin y añade las rutas de wishlist:
+<p>Abre <code>routes/web.php</code> y añade las rutas de wishlist <strong>dentro del grupo de administración, pero fuera del subgrupo <code>can:admin</code></strong> (la lista de deseos es para todos los clientes):
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
 <span class="normal"> 2</span>
 <span class="normal"> 3</span>
@@ -10104,10 +10244,14 @@ INFO<span class="w">  </span>Controller<span class="w"> </span><span class="o">[
 <span class="normal"> 7</span>
 <span class="normal"> 8</span>
 <span class="normal"> 9</span>
-<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">Route::middleware(&#39;auth&#39;)-&gt;prefix(&#39;admin&#39;)-&gt;name(&#39;admin.&#39;)-&gt;group(function () {</span>
-<span class="x">    // Rutas de gestión de productos</span>
-<span class="x">    Route::get(&#39;/products&#39;, [ProductController::class, &#39;adminIndex&#39;])-&gt;name(&#39;products.index&#39;);</span>
-<span class="x">    Route::resource(&#39;products&#39;, ProductController::class)-&gt;except([&#39;index&#39;, &#39;show&#39;]);</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">Route::middleware(&#39;auth&#39;)-&gt;prefix(&#39;admin&#39;)-&gt;name(&#39;admin.&#39;)-&gt;group(function () {</span>
+<span class="x">    // Gestión de productos: solo administradores (Gate &#39;admin&#39;)</span>
+<span class="x">    Route::middleware(&#39;can:admin&#39;)-&gt;group(function () {</span>
+<span class="x">        Route::get(&#39;/products&#39;, [ProductController::class, &#39;adminIndex&#39;])-&gt;name(&#39;products.index&#39;);</span>
+<span class="x">        Route::resource(&#39;products&#39;, ProductController::class)-&gt;except([&#39;index&#39;, &#39;show&#39;]);</span>
+<span class="x">    });</span>
 
 <span class="x">    // Rutas para la lista de deseos (Wishlist) ← AÑADIR ESTAS LÍNEAS</span>
 <span class="x">    Route::get(&#39;/wishlist&#39;, [WishlistController::class, &#39;index&#39;])-&gt;name(&#39;wishlist.index&#39;);</span>
@@ -10446,7 +10590,11 @@ INFO<span class="w">  </span>Controller<span class="w"> </span><span class="o">[
 <span class="normal">117</span>
 <span class="normal">118</span>
 <span class="normal">119</span>
-<span class="normal">120</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">&lt;</span><span class="nt">nav</span> <span class="na">x-data</span><span class="o">=</span><span class="s">&quot;{ open: false }&quot;</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;bg-white border-b border-gray-100&quot;</span><span class="p">&gt;</span>
+<span class="normal">120</span>
+<span class="normal">121</span>
+<span class="normal">122</span>
+<span class="normal">123</span>
+<span class="normal">124</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">&lt;</span><span class="nt">nav</span> <span class="na">x-data</span><span class="o">=</span><span class="s">&quot;{ open: false }&quot;</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;bg-white border-b border-gray-100&quot;</span><span class="p">&gt;</span>
     <span class="cm">&lt;!-- Primary Navigation Menu --&gt;</span>
     <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;max-w-7xl mx-auto px-4 sm:px-6 lg:px-8&quot;</span><span class="p">&gt;</span>
         <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;flex justify-between h-16&quot;</span><span class="p">&gt;</span>
@@ -10466,10 +10614,12 @@ INFO<span class="w">  </span>Controller<span class="w"> </span><span class="o">[
                     <span class="p">&lt;</span><span class="nt">x-nav-link</span> <span class="na">:href</span><span class="o">=</span><span class="s">&quot;route(&#39;dashboard&#39;)&quot;</span> <span class="na">:active</span><span class="o">=</span><span class="s">&quot;request()-&gt;routeIs(&#39;dashboard&#39;)&quot;</span><span class="p">&gt;</span>
                         {{ __(&#39;Dashboard&#39;) }}
                     <span class="p">&lt;/</span><span class="nt">x-nav-link</span><span class="p">&gt;</span>
-                    <span class="cm">&lt;!-- Enlaces de Administración --&gt;</span>
-                    <span class="p">&lt;</span><span class="nt">x-nav-link</span> <span class="na">:href</span><span class="o">=</span><span class="s">&quot;route(&#39;admin.products.index&#39;)&quot;</span> <span class="na">:active</span><span class="o">=</span><span class="s">&quot;request()-&gt;routeIs(&#39;admin.products.*&#39;)&quot;</span><span class="p">&gt;</span>
-                        {{ __(&#39;Productos&#39;) }}
-                    <span class="p">&lt;/</span><span class="nt">x-nav-link</span><span class="p">&gt;</span>
+                    <span class="cm">&lt;!-- Enlaces de Administración: solo para administradores --&gt;</span>
+                    @can(&#39;admin&#39;)
+                        <span class="p">&lt;</span><span class="nt">x-nav-link</span> <span class="na">:href</span><span class="o">=</span><span class="s">&quot;route(&#39;admin.products.index&#39;)&quot;</span> <span class="na">:active</span><span class="o">=</span><span class="s">&quot;request()-&gt;routeIs(&#39;admin.products.*&#39;)&quot;</span><span class="p">&gt;</span>
+                            {{ __(&#39;Productos&#39;) }}
+                        <span class="p">&lt;/</span><span class="nt">x-nav-link</span><span class="p">&gt;</span>
+                    @endcan
                     <span class="p">&lt;</span><span class="nt">x-nav-link</span> <span class="na">:href</span><span class="o">=</span><span class="s">&quot;route(&#39;admin.wishlist.index&#39;)&quot;</span> <span class="na">:active</span><span class="o">=</span><span class="s">&quot;request()-&gt;routeIs(&#39;admin.wishlist.*&#39;)&quot;</span><span class="p">&gt;</span>
                         {{ __(&#39;❤️ Lista de Deseos&#39;) }}
                     <span class="p">&lt;/</span><span class="nt">x-nav-link</span><span class="p">&gt;</span>
@@ -10531,10 +10681,12 @@ INFO<span class="w">  </span>Controller<span class="w"> </span><span class="o">[
             <span class="p">&lt;</span><span class="nt">x-responsive-nav-link</span> <span class="na">:href</span><span class="o">=</span><span class="s">&quot;route(&#39;dashboard&#39;)&quot;</span> <span class="na">:active</span><span class="o">=</span><span class="s">&quot;request()-&gt;routeIs(&#39;dashboard&#39;)&quot;</span><span class="p">&gt;</span>
                 {{ __(&#39;Dashboard&#39;) }}
             <span class="p">&lt;/</span><span class="nt">x-responsive-nav-link</span><span class="p">&gt;</span>
-            <span class="cm">&lt;!-- Enlaces de Administración --&gt;</span>
-            <span class="p">&lt;</span><span class="nt">x-responsive-nav-link</span> <span class="na">:href</span><span class="o">=</span><span class="s">&quot;route(&#39;admin.products.index&#39;)&quot;</span> <span class="na">:active</span><span class="o">=</span><span class="s">&quot;request()-&gt;routeIs(&#39;admin.products.*&#39;)&quot;</span><span class="p">&gt;</span>
-                {{ __(&#39;Productos&#39;) }}
-            <span class="p">&lt;/</span><span class="nt">x-responsive-nav-link</span><span class="p">&gt;</span>
+            <span class="cm">&lt;!-- Enlaces de Administración: solo para administradores --&gt;</span>
+            @can(&#39;admin&#39;)
+                <span class="p">&lt;</span><span class="nt">x-responsive-nav-link</span> <span class="na">:href</span><span class="o">=</span><span class="s">&quot;route(&#39;admin.products.index&#39;)&quot;</span> <span class="na">:active</span><span class="o">=</span><span class="s">&quot;request()-&gt;routeIs(&#39;admin.products.*&#39;)&quot;</span><span class="p">&gt;</span>
+                    {{ __(&#39;Productos&#39;) }}
+                <span class="p">&lt;/</span><span class="nt">x-responsive-nav-link</span><span class="p">&gt;</span>
+            @endcan
             <span class="p">&lt;</span><span class="nt">x-responsive-nav-link</span> <span class="na">:href</span><span class="o">=</span><span class="s">&quot;route(&#39;admin.wishlist.index&#39;)&quot;</span> <span class="na">:active</span><span class="o">=</span><span class="s">&quot;request()-&gt;routeIs(&#39;admin.wishlist.*&#39;)&quot;</span><span class="p">&gt;</span>
                 {{ __(&#39;❤️ Lista de Deseos&#39;) }}
             <span class="p">&lt;/</span><span class="nt">x-responsive-nav-link</span><span class="p">&gt;</span>
@@ -10743,14 +10895,18 @@ INFO<span class="w">  </span>Middleware<span class="w"> </span><span class="o">[
 <span class="normal">11</span>
 <span class="normal">12</span>
 <span class="normal">13</span>
-<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">// ===========================================</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">// ===========================================</span>
 <span class="x">// RUTAS DE ADMINISTRACIÓN (Protegidas + Logging)</span>
 <span class="x">// ===========================================</span>
 
 <span class="x">Route::middleware([&#39;auth&#39;, &#39;log.activity&#39;])-&gt;prefix(&#39;admin&#39;)-&gt;name(&#39;admin.&#39;)-&gt;group(function () {</span>
-<span class="x">    // Rutas de gestión de productos</span>
-<span class="x">    Route::get(&#39;/products&#39;, [ProductController::class, &#39;adminIndex&#39;])-&gt;name(&#39;products.index&#39;);</span>
-<span class="x">    Route::resource(&#39;products&#39;, ProductController::class)-&gt;except([&#39;index&#39;, &#39;show&#39;]);</span>
+<span class="x">    // Gestión de productos: solo administradores (Gate &#39;admin&#39;)</span>
+<span class="x">    Route::middleware(&#39;can:admin&#39;)-&gt;group(function () {</span>
+<span class="x">        Route::get(&#39;/products&#39;, [ProductController::class, &#39;adminIndex&#39;])-&gt;name(&#39;products.index&#39;);</span>
+<span class="x">        Route::resource(&#39;products&#39;, ProductController::class)-&gt;except([&#39;index&#39;, &#39;show&#39;]);</span>
+<span class="x">    });</span>
 
 <span class="x">    // Rutas para la lista de deseos (Wishlist)</span>
 <span class="x">    Route::get(&#39;/wishlist&#39;, [WishlistController::class, &#39;index&#39;])-&gt;name(&#39;wishlist.index&#39;);</span>
@@ -10795,6 +10951,8 @@ INFO<span class="w">  </span>Middleware<span class="w"> </span><span class="o">[
 <ul>
 <li>[ ] Registro, Login, Logout funcionan correctamente.</li>
 <li>[ ] Rutas <code>/admin/*</code> son inaccesibles para usuarios no autenticados.</li>
+<li>[ ] Un usuario con rol <code>user</code> recibe un error 403 en <code>/admin/products</code> y no ve el enlace «Productos» del menú.</li>
+<li>[ ] Un usuario con rol <code>admin</code> puede gestionar los productos y las ofertas.</li>
 </ul>
 <h5 id="crud-de-productos-admin">CRUD de productos (Admin)<a class="headerlink" href="#crud-de-productos-admin" title="Permanent link">&para;</a></h5>
 <ul>

@@ -3422,7 +3422,7 @@
   <span class="md-ellipsis">
     
   
-    9.4. Autenticación básica
+    9.4. Autenticación y autorización
   
 
     
@@ -4538,7 +4538,7 @@
 <p>Esta unidad se enfoca en la interacción segura y eficiente entre la aplicación Laravel y los usuarios finales, dominando las técnicas más importantes para crear interfaces robustas y seguras. </p>
 <p>Se aprende a diseñar y gestionar <strong>formularios HTML</strong> seguros que protejan contra ataques como CSRF, implementando <strong>validación</strong> robusta de datos en múltiples capas. </p>
 <p>Se domina el <strong>sistema de sesiones</strong> para mantener el estado del usuario entre peticiones, implementando carritos de compra y notificaciones flash. </p>
-<p>Se implementa <strong>autenticación completa</strong> con Laravel Breeze para proteger rutas y recursos sensibles. </p>
+<p>Se implementa <strong>autenticación completa</strong> con Laravel Breeze y se <strong>autoriza</strong> a cada usuario con <em>Gates</em> y <em>Policies</em>, de forma que solo los administradores gestionan la tienda. </p>
 <p>Se explora el <strong>almacenamiento de archivos</strong> para gestionar imágenes de productos de forma segura. Se crean <strong>middleware personalizados</strong> para logging y validaciones específicas. </p>
 <p>Se comprende la coexistencia de <strong>layouts tradicionales y componentes Blade</strong> en proyectos reales. </p>
 <p>El objetivo es crear aplicaciones web completas y seguras que manejen la entrada del usuario de manera profesional.</p>
@@ -4547,7 +4547,7 @@
 <li><strong>Formularios Seguros con Laravel</strong> Se estudian los conceptos básicos de los formularios HTML y se crean formularios seguros usando las herramientas de Laravel, implementando protección CSRF automática y mejores prácticas de seguridad.</li>
 <li><strong>Sistema de Validación</strong> Se domina el sistema de validación robusto de Laravel, aprendiendo a crear reglas personalizadas, manejar errores y proporcionar mensajes claros al usuario tanto en frontend como backend.</li>
 <li><strong>Manejo de Sesiones y Estado</strong> Se gestionan sesiones de usuario y cookies para mantener el estado entre peticiones, implementando sistemas de notificaciones y manejo de errores elegantes.</li>
-<li><strong>Autenticación Básica</strong> Se implementan sistemas de autenticación simples, aprendiendo sobre login, logout, registro de usuarios y protección de rutas sensibles.</li>
+<li><strong>Autenticación y autorización</strong> Se implementan sistemas de autenticación sencillos (login, logout, registro y protección de rutas) y se decide qué puede hacer cada usuario con roles, <em>Gates</em> y <em>Policies</em>.</li>
 <li><strong>Middleware Personalizado</strong> Se crea middleware personalizado para aplicar lógica común como logging, rate limiting y validaciones específicas, manteniendo el código organizado y reutilizable.</li>
 <li><strong>Blade Components para Layouts</strong> Se exploran las dos sintaxis de layouts en Laravel (tradicional con @extends y moderna con componentes), comprendiendo el concepto de $slot, slots nombrados, y cómo ambas sintaxis conviven en proyectos reales.</li>
 <li><strong>Sistema de Almacenamiento de Archivos</strong> Se domina el sistema de almacenamiento de Laravel para gestionar archivos de forma segura. Se aprende a configurar discos de almacenamiento, crear enlaces simbólicos, validar y guardar archivos subidos, y eliminar archivos antiguos.</li>
@@ -4557,7 +4557,7 @@
 <li><strong>Objetivo 1</strong>: Comprender los fundamentos de los formularios web y crear formularios seguros con Laravel, implementando protección CSRF y mejores prácticas de seguridad.</li>
 <li><strong>Objetivo 2</strong>: Dominar el sistema de validación de Laravel, creando reglas personalizadas, validando archivos subidos y manejando errores de manera elegante tanto en frontend como backend.</li>
 <li><strong>Objetivo 3</strong>: Gestionar sesiones y estado del usuario de manera segura, implementando carritos de compra, listas de deseos y sistemas de notificaciones flash.</li>
-<li><strong>Objetivo 4</strong>: Implementar sistemas de autenticación completos con Laravel Breeze para proteger rutas y recursos sensibles, gestionando login, registro y logout.</li>
+<li><strong>Objetivo 4</strong>: Implementar sistemas de autenticación completos con Laravel Breeze para proteger rutas y recursos sensibles, gestionando login, registro y logout, y controlar qué puede hacer cada usuario con <em>Gates</em> y <em>Policies</em>.</li>
 <li><strong>Objetivo 5</strong>: Crear middleware personalizado para aplicar lógica común como logging de actividad, rate limiting y validaciones específicas.</li>
 <li><strong>Objetivo 6</strong>: Comprender la coexistencia de sintaxis tradicional (@extends) y moderna (componentes) en layouts Blade, entendiendo el concepto de $slot y slots nombrados.</li>
 <li><strong>Objetivo 7</strong>: Dominar el sistema de almacenamiento de archivos de Laravel, configurando discos, creando enlaces simbólicos y gestionando archivos de forma segura.</li>
@@ -4585,7 +4585,7 @@
 </tr>
 <tr>
 <td><strong>Objetivo General 2</strong></td>
-<td><strong>Objetivo 4</strong>: Implementar autenticación</td>
+<td><strong>Objetivo 4</strong>: Implementar autenticación y autorización</td>
 </tr>
 <tr>
 <td><strong>Objetivo General 2</strong></td>
@@ -4636,7 +4636,7 @@
 <li><strong>Lista de deseos (wishlist)</strong> persistente en base de datos para usuarios autenticados</li>
 <li><strong>Middleware personalizado</strong> para logging de actividad de administradores</li>
 <li><strong>Mensajes flash</strong> para feedback consistente al usuario</li>
-<li><strong>Panel de administración</strong> protegido con middleware de autenticación</li>
+<li><strong>Panel de administración</strong> protegido: solo entran los administradores (Gate <code>admin</code>)</li>
 <li><strong>Separación de layouts</strong> públicos (sintaxis tradicional) y privados (componentes Blade)</li>
 <li><strong>Validación de archivos</strong> con tipos MIME y tamaños máximos</li>
 <li><strong>Manejo elegante de errores</strong> con mensajes personalizados en español</li>

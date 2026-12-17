@@ -3285,7 +3285,7 @@
   <span class="md-ellipsis">
     
   
-    9.4. Autenticació bàsica
+    9.4. Autenticació i autorització
   
 
     
@@ -5140,7 +5140,7 @@
 <h1 id="97-sistema-demmagatzematge-de-fitxers"><img src="../../../img/laravel_azul.svg" width="40"> 9.7. Sistema d'emmagatzematge de fitxers<a class="headerlink" href="#97-sistema-demmagatzematge-de-fitxers" title="Permanent link">&para;</a></h1>
 <details class="race-box ies" data-race-module="0613"><summary>En esta pàgina treballes 2 criteris d&#x27;avaluació (RA5, RA8)</summary><ul><li data-race-row="RA5.e"><span class="race-code">RA5.e</span> S&#x27;han identificat i aplicat els paràmetres relatius a la configuració de l&#x27;aplicació web. <small>(Emmagatzematge d&#x27;arxius)</small> <label class="race-check" title="Marca-ho si ja saps fer-ho"><input type="checkbox" data-race-ce="RA5.e"> <span>Ja sé fer-ho</span></label></li><li data-race-row="RA8.e"><span class="race-code">RA8.e</span> S&#x27;han utilitzat estes tecnologies i frameworks, per a generar pàgines web que incloguen verificació de formularis. <small>(Emmagatzematge d&#x27;arxius)</small> <label class="race-check" title="Marca-ho si ja saps fer-ho"><input type="checkbox" data-race-ce="RA8.e"> <span>Ja sé fer-ho</span></label></li></ul><p class="race-note">Autoavaluació guardada només en este navegador · <a href="../../ra-ce/">Mostra tot el que he de saber fer</a>.</p></details>
 
-<p>En les sessions anteriors vas aprendre a gestionar formularis, validar dades i autenticar usuaris. Però què passa quan els usuaris pugen <strong>fitxers</strong> com ara imatges de perfil, fotos de productes o documents?</p>
+<p>En els apartats anteriors vas aprendre a gestionar formularis, validar dades i autenticar usuaris. Però què passa quan els usuaris pugen <strong>fitxers</strong> com ara imatges de perfil, fotos de productes o documents?</p>
 <p>L'emmagatzematge de fitxers és una necessitat fonamental en aplicacions web modernes. Laravel proporciona un sistema d'emmagatzematge robust, segur i fàcil d'usar a través de la seua facade <code>Storage</code>.</p>
 <h2 id="71-per-que-necessitem-un-sistema-demmagatzematge">7.1. Per què necessitem un sistema d'emmagatzematge?<a class="headerlink" href="#71-per-que-necessitem-un-sistema-demmagatzematge" title="Permanent link">&para;</a></h2>
 <p>Quan els usuaris pugen fitxers a la teua aplicació (imatges, documents, vídeos), estos fitxers han de:</p>
@@ -5166,9 +5166,9 @@
 <tbody>
 <tr>
 <td><strong>local</strong></td>
-<td><code>storage/app/</code></td>
+<td><code>storage/app/private/</code></td>
 <td>❌ No</td>
-<td>Fitxers privats, logs interns</td>
+<td>Fitxers privats</td>
 </tr>
 <tr>
 <td><strong>public</strong></td>
@@ -5215,7 +5215,8 @@
 <span class="normal">27</span>
 <span class="normal">28</span>
 <span class="normal">29</span>
-<span class="normal">30</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="normal">30</span>
+<span class="normal">31</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">return</span> <span class="p">[</span>
     <span class="s1">&#39;default&#39;</span> <span class="o">=&gt;</span> <span class="nx">env</span><span class="p">(</span><span class="s1">&#39;FILESYSTEM_DISK&#39;</span><span class="p">,</span> <span class="s1">&#39;local&#39;</span><span class="p">),</span>
@@ -5223,7 +5224,8 @@
     <span class="s1">&#39;disks&#39;</span> <span class="o">=&gt;</span> <span class="p">[</span>
         <span class="s1">&#39;local&#39;</span> <span class="o">=&gt;</span> <span class="p">[</span>
             <span class="s1">&#39;driver&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;local&#39;</span><span class="p">,</span>
-            <span class="s1">&#39;root&#39;</span> <span class="o">=&gt;</span> <span class="nx">storage_path</span><span class="p">(</span><span class="s1">&#39;app&#39;</span><span class="p">),</span>
+            <span class="s1">&#39;root&#39;</span> <span class="o">=&gt;</span> <span class="nx">storage_path</span><span class="p">(</span><span class="s1">&#39;app/private&#39;</span><span class="p">),</span> <span class="c1">// Desde Laravel 11 (antes: storage/app)</span>
+            <span class="s1">&#39;serve&#39;</span> <span class="o">=&gt;</span> <span class="k">true</span><span class="p">,</span>
             <span class="s1">&#39;throw&#39;</span> <span class="o">=&gt;</span> <span class="k">false</span><span class="p">,</span>
         <span class="p">],</span>
 
@@ -5280,7 +5282,7 @@
 <p>Un <strong>enllaç simbòlic</strong> (<em>symbolic link</em>) és com un "portal" que connecta dues ubicacions:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Crear el enlace simbólico</span>
-php<span class="w"> </span>artisan<span class="w"> </span>storage:link
+sail<span class="w"> </span>artisan<span class="w"> </span>storage:link
 </code></pre></div></td></tr></table></div>
 <p><strong>Resultat:</strong></p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -5308,7 +5310,7 @@ storage/app/public/products/iphone.jpg
 </code></pre></div></td></tr></table></div>
 <div class="admonition tenencuenta">
 <p class="admonition-title">Quan crear l'enllaç simbòlic</p>
-<p>Sempre has d'executar <strong><code>php artisan storage:link</code></strong> després de:</p>
+<p>Sempre has d'executar <strong><code>sail artisan storage:link</code></strong> després de:</p>
 <ul>
 <li>Clonar el projecte per primera vegada.</li>
 <li>Configurar un nou entorn de desenvolupament.</li>
@@ -5317,7 +5319,7 @@ storage/app/public/products/iphone.jpg
 <p><strong>Sense l'enllaç simbòlic, les imatges no es mostraran en el navegador.</strong></p>
 </div>
 <h3 id="733-verificar-lenllac">7.3.3. Verificar l'enllaç<a class="headerlink" href="#733-verificar-lenllac" title="Permanent link">&para;</a></h3>
-<p>Pots verificar si l'enllaç simbòlic ja existix executant el comandament novament. Si existix, Laravel t'ho indicarà per a evitar conflictes.</p>
+<p>Pots verificar si l'enllaç simbòlic ja existix executant l'ordre novament. Si existix, Laravel t'ho indicarà per a evitar conflictes.</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span>
@@ -5385,7 +5387,7 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
 
         <span class="c1">// Guardar el archivo en storage/app/public/products/</span>
         <span class="nv">$path</span> <span class="o">=</span> <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">file</span><span class="p">(</span><span class="s1">&#39;image&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">store</span><span class="p">(</span><span class="s1">&#39;products&#39;</span><span class="p">,</span> <span class="s1">&#39;public&#39;</span><span class="p">);</span>
-        <span class="c1">// $path: contiene la ruta relativa (products/abc123def456.jpg&gt;)</span>
+        <span class="c1">// $path: contiene la ruta relativa (products/abc123def456.jpg)</span>
 
         <span class="c1">// Guardar la ruta en la base de datos</span>
         <span class="nv">$product</span> <span class="o">=</span> <span class="nx">Product</span><span class="o">::</span><span class="na">create</span><span class="p">([</span>
@@ -5403,14 +5405,18 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
 <li>El resultat (<code>$path</code>) és una ruta relativa dins del disc, per exemple: "products/abc123def456.jpg".</li>
 </ul>
 <p>En el sistema de fitxers real, això va a: <code>storage/app/public/products/abc123def456.jpg</code></p>
-<p>I a través de l'enllaç simbòlic public/storage (si has fet php artisan storage:link) s'hi podrà accedir com: <code>http://tu-app.test/storage/products/abc123def456.jpg</code></p>
+<p>I a través de l'enllaç simbòlic public/storage (si has fet sail artisan storage:link) s'hi podrà accedir com: <code>http://tu-app.test/storage/products/abc123def456.jpg</code></p>
 <p><strong>Amb nom personalitzat:</strong></p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span>
 <span class="normal">4</span>
-<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Guardar con nombre original</span>
+<span class="c1">// ⚠️ Lo decide el usuario: puede repetirse o contener caracteres problemáticos.</span>
+<span class="c1">//    Mejor un nombre generado (store() o los ejemplos siguientes).</span>
 <span class="nv">$path</span> <span class="o">=</span> <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">file</span><span class="p">(</span><span class="s1">&#39;image&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">storeAs</span><span class="p">(</span><span class="s1">&#39;products&#39;</span><span class="p">,</span>
                                          <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">file</span><span class="p">(</span><span class="s1">&#39;image&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">getClientOriginalName</span><span class="p">(),</span>
                                          <span class="s1">&#39;public&#39;</span> <span class="p">);</span>
@@ -5424,7 +5430,7 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
 <span class="nv">$path</span> <span class="o">=</span> <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">file</span><span class="p">(</span><span class="s1">&#39;image&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">storeAs</span><span class="p">(</span><span class="s1">&#39;products&#39;</span><span class="p">,</span> <span class="nv">$fileName</span><span class="p">,</span> <span class="s1">&#39;public&#39;</span><span class="p">);</span>
 </code></pre></div></td></tr></table></div>
 <h3 id="742-llegirobtindre-fitxers">7.4.2. Llegir/Obtindre fitxers<a class="headerlink" href="#742-llegirobtindre-fitxers" title="Permanent link">&para;</a></h3>
-<p>Per a mostrar fitxers guardats en <code>storage</code> necessites obtindre la seua URL pública. Laravel proporciona el mètode <strong><code>Storage::url()</code></strong> i el helper <strong><code>asset()</code></strong> per a generar URL accessibles.</p>
+<p>Per a mostrar fitxers guardats en <code>storage</code> necessites obtindre la seua URL pública. Laravel proporciona el mètode <strong><code>Storage::disk('public')-&gt;url()</code></strong> i el helper <strong><code>asset()</code></strong> per a generar URL accessibles.</p>
 <p><strong>Obtindre la URL pública:</strong></p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
@@ -5432,20 +5438,16 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
 <span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// En el controlador</span>
 <span class="nv">$product</span> <span class="o">=</span> <span class="nx">Product</span><span class="o">::</span><span class="na">find</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
-<span class="nv">$url</span> <span class="o">=</span> <span class="nx">Storage</span><span class="o">::</span><span class="na">url</span><span class="p">(</span><span class="nv">$product</span><span class="o">-&gt;</span><span class="na">image</span><span class="p">);</span>  <span class="c1">// $url = &quot;/storage/products/abc123def456.jpg&quot;</span>
+<span class="nv">$url</span> <span class="o">=</span> <span class="nx">Storage</span><span class="o">::</span><span class="na">disk</span><span class="p">(</span><span class="s1">&#39;public&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">url</span><span class="p">(</span><span class="nv">$product</span><span class="o">-&gt;</span><span class="na">image</span><span class="p">);</span>  <span class="c1">// $url = &quot;/storage/products/abc123def456.jpg&quot;</span>
 </code></pre></div></td></tr></table></div>
 <p><strong>En Blade:</strong></p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
-<span class="p">{{</span> <span class="o">--</span> <span class="nx">Mostrar</span> <span class="nx">imagen</span> <span class="nx">desde</span> <span class="nx">Storage</span> <span class="o">--</span> <span class="p">}}</span>
-<span class="o">&lt;</span><span class="nx">img</span> <span class="nx">src</span><span class="o">=</span><span class="s2">&quot;{{ asset(&#39;storage/&#39; . </span><span class="si">$product-&gt;image</span><span class="s2">) }}&quot;</span> <span class="nx">alt</span><span class="o">=</span><span class="s2">&quot;{{ </span><span class="si">$product-&gt;name</span><span class="s2"> }}&quot;</span><span class="o">&gt;</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>{<del class="critic"> Mostrar imagen desde Storage </del>}
+<span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;{{ asset(&#39;storage/&#39; . $product-&gt;image) }}&quot;</span> <span class="na">alt</span><span class="o">=</span><span class="s">&quot;{{ $product-&gt;name }}&quot;</span><span class="p">&gt;</span>
 </code></pre></div></td></tr></table></div>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
-<span class="p">{{</span> <span class="o">--</span> <span class="nx">ó</span> <span class="nx">usando</span> <span class="nx">el</span> <span class="nx">helper</span> <span class="nx">Storage</span><span class="o">::</span><span class="na">url</span><span class="p">()</span> <span class="o">--</span> <span class="p">}}</span>
-<span class="o">&lt;</span><span class="nx">img</span> <span class="nx">src</span><span class="o">=</span><span class="s2">&quot;{{ Storage::url(</span><span class="si">$product-&gt;image</span><span class="s2">) }}&quot;</span> <span class="nx">alt</span><span class="o">=</span><span class="s2">&quot;{{ </span><span class="si">$product-&gt;name</span><span class="s2"> }}&quot;</span><span class="o">&gt;</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>{<del class="critic"> ó usando el helper Storage::disk(&#39;public&#39;)-&gt;url() </del>}
+<span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;{{ Storage::disk(&#39;public&#39;)-&gt;url($product-&gt;image) }}&quot;</span> <span class="na">alt</span><span class="o">=</span><span class="s">&quot;{{ $product-&gt;name }}&quot;</span><span class="p">&gt;</span>
 </code></pre></div></td></tr></table></div>
 <p><strong>Verificar si un fitxer existix:</strong></p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -5458,7 +5460,7 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
 <span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="k">if</span> <span class="p">(</span><span class="nx">Storage</span><span class="o">::</span><span class="na">disk</span><span class="p">(</span><span class="s1">&#39;public&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">exists</span><span class="p">(</span><span class="nv">$product</span><span class="o">-&gt;</span><span class="na">image</span><span class="p">))</span> <span class="p">{</span>
     <span class="c1">// El archivo existe</span>
-    <span class="nv">$url</span> <span class="o">=</span> <span class="nx">Storage</span><span class="o">::</span><span class="na">url</span><span class="p">(</span><span class="nv">$product</span><span class="o">-&gt;</span><span class="na">image</span><span class="p">);</span>
+    <span class="nv">$url</span> <span class="o">=</span> <span class="nx">Storage</span><span class="o">::</span><span class="na">disk</span><span class="p">(</span><span class="s1">&#39;public&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">url</span><span class="p">(</span><span class="nv">$product</span><span class="o">-&gt;</span><span class="na">image</span><span class="p">);</span>
 <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
     <span class="c1">// Usar imagen placeholder</span>
     <span class="nv">$url</span> <span class="o">=</span> <span class="nx">asset</span><span class="p">(</span><span class="s1">&#39;images/placeholder.jpg&#39;</span><span class="p">);</span>
@@ -5695,7 +5697,7 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
 <span class="c1">// Guardar en el disco &#39;local&#39; (privado)</span>
 <span class="nv">$documentPath</span> <span class="o">=</span> <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">file</span><span class="p">(</span><span class="s1">&#39;invoice&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">store</span><span class="p">(</span><span class="s1">&#39;invoices&#39;</span><span class="p">,</span> <span class="s1">&#39;local&#39;</span><span class="p">);</span>
 
-<span class="c1">// Se guarda en: storage/app/invoices/</span>
+<span class="c1">// Se guarda en: storage/app/private/invoices/</span>
 <span class="c1">// NO es accesible desde el navegador</span>
 </code></pre></div></td></tr></table></div>
 <h3 id="763-servir-fitxers-privats-amb-control-dacces">7.6.3. Servir fitxers privats amb control d'accés<a class="headerlink" href="#763-servir-fitxers-privats-amb-control-dacces" title="Permanent link">&para;</a></h3>
@@ -5774,7 +5776,7 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
         <span class="nv">$invoice</span> <span class="o">=</span> <span class="nx">Invoice</span><span class="o">::</span><span class="na">findOrFail</span><span class="p">(</span><span class="nv">$id</span><span class="p">);</span>
 
         <span class="c1">// 2. Verificar que el usuario tiene permiso</span>
-        <span class="k">if</span> <span class="p">(</span><span class="nx">auth</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">id</span><span class="p">()</span> <span class="o">!==</span> <span class="nv">$invoice</span><span class="o">-&gt;</span><span class="na">user_id</span> <span class="o">&amp;&amp;</span> <span class="o">!</span><span class="nx">auth</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">user</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">isAdmin</span><span class="p">())</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nx">auth</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">id</span><span class="p">()</span> <span class="o">!==</span> <span class="nv">$invoice</span><span class="o">-&gt;</span><span class="na">user_id</span> <span class="o">&amp;&amp;</span> <span class="nx">auth</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">user</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">role</span> <span class="o">!==</span> <span class="s1">&#39;admin&#39;</span><span class="p">)</span> <span class="p">{</span>
             <span class="nx">abort</span><span class="p">(</span><span class="mi">403</span><span class="p">,</span> <span class="s1">&#39;No tienes permiso para acceder a este archivo.&#39;</span><span class="p">);</span>
         <span class="p">}</span>
 
@@ -5798,7 +5800,7 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
         <span class="nv">$invoice</span> <span class="o">=</span> <span class="nx">Invoice</span><span class="o">::</span><span class="na">findOrFail</span><span class="p">(</span><span class="nv">$id</span><span class="p">);</span>
 
         <span class="c1">// Verificar permisos</span>
-        <span class="k">if</span> <span class="p">(</span><span class="nx">auth</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">id</span><span class="p">()</span> <span class="o">!==</span> <span class="nv">$invoice</span><span class="o">-&gt;</span><span class="na">user_id</span> <span class="o">&amp;&amp;</span> <span class="o">!</span><span class="nx">auth</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">user</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">isAdmin</span><span class="p">())</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nx">auth</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">id</span><span class="p">()</span> <span class="o">!==</span> <span class="nv">$invoice</span><span class="o">-&gt;</span><span class="na">user_id</span> <span class="o">&amp;&amp;</span> <span class="nx">auth</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">user</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">role</span> <span class="o">!==</span> <span class="s1">&#39;admin&#39;</span><span class="p">)</span> <span class="p">{</span>
             <span class="nx">abort</span><span class="p">(</span><span class="mi">403</span><span class="p">,</span> <span class="s1">&#39;No tienes permiso para acceder a este archivo.&#39;</span><span class="p">);</span>
         <span class="p">}</span>
 
@@ -5810,6 +5812,10 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
     <span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div></td></tr></table></div>
+<div class="admonition tip">
+<p class="admonition-title">Amb una Policy</p>
+<p>La comprovació manual del pas 2 és just el que resol una <strong>Policy</strong> (apartat 9.4.10). Amb una <code>InvoicePolicy</code>, el pas 2 quedaria en una sola línia: <code>Gate::authorize('view', $invoice);</code></p>
+</div>
 <p><strong>Definir la ruta:</strong></p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
@@ -5841,20 +5847,18 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
 <span class="normal"> 9</span>
 <span class="normal">10</span>
 <span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
-<span class="p">{{</span> <span class="o">--</span> <span class="nx">Enlace</span> <span class="nx">para</span> <span class="nx">descargar</span> <span class="nx">factura</span> <span class="nx">privada</span> <span class="o">--</span> <span class="p">}}</span>
-<span class="o">&lt;</span><span class="nx">a</span> <span class="nx">href</span><span class="o">=</span><span class="s2">&quot;{{ route(&#39;invoices.download&#39;, </span><span class="si">$invoice-&gt;id</span><span class="s2">) }}&quot;</span> 
-   <span class="nx">class</span><span class="o">=</span><span class="s2">&quot;btn btn-primary&quot;</span><span class="o">&gt;</span>
-    <span class="nx">Descargar</span> <span class="nx">Factura</span>
-<span class="o">&lt;/</span><span class="nx">a</span><span class="o">&gt;</span>
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code>{<del class="critic"> Enlace para descargar factura privada </del>}
+<span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;{{ route(&#39;invoices.download&#39;, $invoice-&gt;id) }}&quot;</span> 
+   <span class="na">class</span><span class="o">=</span><span class="s">&quot;btn btn-primary&quot;</span><span class="p">&gt;</span>
+    Descargar Factura
+<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
 
-<span class="p">{{</span> <span class="o">--</span> <span class="nx">Enlace</span> <span class="nx">para</span> <span class="nx">ver</span> <span class="nx">en</span> <span class="nx">el</span> <span class="nx">navegador</span> <span class="o">--</span> <span class="p">}}</span>
-<span class="o">&lt;</span><span class="nx">a</span> <span class="nx">href</span><span class="o">=</span><span class="s2">&quot;{{ route(&#39;invoices.view&#39;, </span><span class="si">$invoice-&gt;id</span><span class="s2">) }}&quot;</span> 
-   <span class="nx">target</span><span class="o">=</span><span class="s2">&quot;_blank&quot;</span>
-   <span class="nx">class</span><span class="o">=</span><span class="s2">&quot;btn btn-secondary&quot;</span><span class="o">&gt;</span>
-    <span class="nx">Ver</span> <span class="nx">Factura</span>
-<span class="o">&lt;/</span><span class="nx">a</span><span class="o">&gt;</span>
+{<del class="critic"> Enlace para ver en el navegador </del>}
+<span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;{{ route(&#39;invoices.view&#39;, $invoice-&gt;id) }}&quot;</span> 
+   <span class="na">target</span><span class="o">=</span><span class="s">&quot;_blank&quot;</span>
+   <span class="na">class</span><span class="o">=</span><span class="s">&quot;btn btn-secondary&quot;</span><span class="p">&gt;</span>
+    Ver Factura
+<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
 </code></pre></div></td></tr></table></div>
 <p><strong>Diferència: download() vs response()</strong></p>
 <ul>
@@ -5911,6 +5915,9 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
 <li>
 <p><strong>Valida el tipus MIME</strong>: <code>mimes:jpeg,png,jpg,gif</code> verifica el contingut real.</p>
 </li>
+<li>
+<p><strong>Compte amb els SVG</strong>: un SVG pot contindre JavaScript. Des de Laravel 12, la regla <code>image</code> ja no els accepta si no hi poses <code>image:allow_svg</code>.</p>
+</li>
 </ol>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
@@ -5949,8 +5956,8 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
 <span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// ❌ Malo: Todos los archivos en el mismo directorio</span>
 
-<span class="nx">Storage</span><span class="o">::</span><span class="na">disk</span><span class="p">(</span><span class="s1">&#39;public&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">put</span><span class="p">(</span><span class="s1">&#39;image.jpg&#39;</span><span class="p">,</span> <span class="nv">$file</span><span class="p">);</span>
-<span class="c1">// storage/app/public/image.jpg</span>
+<span class="nv">$request</span><span class="o">-&gt;</span><span class="na">file</span><span class="p">(</span><span class="s1">&#39;image&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">store</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="s1">&#39;public&#39;</span><span class="p">);</span>
+<span class="c1">// storage/app/public/abc123.jpg</span>
 </code></pre></div></td></tr></table></div>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
@@ -5959,8 +5966,8 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
 <span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// ✅ Bueno: Organizar por tipo</span>
 
-<span class="nx">Storage</span><span class="o">::</span><span class="na">disk</span><span class="p">(</span><span class="s1">&#39;public&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">put</span><span class="p">(</span><span class="s1">&#39;products/image.jpg&#39;</span><span class="p">,</span> <span class="nv">$file</span><span class="p">);</span>
-<span class="c1">// storage/app/public/products/image.jpg</span>
+<span class="nv">$request</span><span class="o">-&gt;</span><span class="na">file</span><span class="p">(</span><span class="s1">&#39;image&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">store</span><span class="p">(</span><span class="s1">&#39;products&#39;</span><span class="p">,</span> <span class="s1">&#39;public&#39;</span><span class="p">);</span>
+<span class="c1">// storage/app/public/products/abc123.jpg</span>
 </code></pre></div></td></tr></table></div>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
@@ -5971,8 +5978,8 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
 <span class="c1">// ✅ Mejor: Organizar por fecha</span>
 
 <span class="nv">$date</span> <span class="o">=</span> <span class="nx">now</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">format</span><span class="p">(</span><span class="s1">&#39;Y/m&#39;</span><span class="p">);</span>
-<span class="nx">Storage</span><span class="o">::</span><span class="na">disk</span><span class="p">(</span><span class="s1">&#39;public&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">put</span><span class="p">(</span><span class="s2">&quot;products/</span><span class="si">{</span><span class="nv">$date</span><span class="si">}</span><span class="s2">/image.jpg&quot;</span><span class="p">,</span> <span class="nv">$file</span><span class="p">);</span>
-<span class="c1">// storage/app/public/products/2025/01/image.jpg</span>
+<span class="nv">$request</span><span class="o">-&gt;</span><span class="na">file</span><span class="p">(</span><span class="s1">&#39;image&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">store</span><span class="p">(</span><span class="s2">&quot;products/</span><span class="si">{</span><span class="nv">$date</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s1">&#39;public&#39;</span><span class="p">);</span>
+<span class="c1">// storage/app/public/products/2025/01/abc123.jpg</span>
 </code></pre></div></td></tr></table></div>
 <h3 id="774-eliminar-fitxers-orfes">7.7.4. Eliminar fitxers orfes<a class="headerlink" href="#774-eliminar-fitxers-orfes" title="Permanent link">&para;</a></h3>
 <p>Elimina sempre el fitxer quan elimines el registre:</p>
@@ -6042,11 +6049,9 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
 <p>Gestiona sempre el cas d'imatges que falten o que s'han eliminat mostrant una imatge <em>placeholder</em>. Això evita enllaços trencats i millora l'experiència d'usuari.</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
-<span class="p">{{</span> <span class="o">--</span> <span class="nx">❌</span> <span class="nx">Malo</span><span class="o">:</span> <span class="nx">Error</span> <span class="nx">si</span> <span class="nx">la</span> <span class="nx">imagen</span> <span class="nx">no</span> <span class="nx">existe</span> <span class="o">--</span> <span class="p">}}</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>{<del class="critic"> ❌ Malo: Error si la imagen no existe </del>}
 
-<span class="o">&lt;</span><span class="nx">img</span> <span class="nx">src</span><span class="o">=</span><span class="s2">&quot;{{ asset(&#39;storage/&#39; . </span><span class="si">$product-&gt;image</span><span class="s2">) }}&quot;</span><span class="o">&gt;</span>
+<span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;{{ asset(&#39;storage/&#39; . $product-&gt;image) }}&quot;</span><span class="p">&gt;</span>
 </code></pre></div></td></tr></table></div>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
@@ -6054,23 +6059,19 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
 <span class="normal">4</span>
 <span class="normal">5</span>
 <span class="normal">6</span>
-<span class="normal">7</span>
-<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
-<span class="p">{{</span> <span class="o">--</span> <span class="nx">✅</span> <span class="nx">Bueno</span><span class="o">:</span> <span class="nx">Verificar</span> <span class="nx">primero</span> <span class="o">--</span> <span class="p">}}</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code>{<del class="critic"> ✅ Bueno: Verificar primero </del>}
 
-<span class="o">@</span><span class="k">if</span><span class="p">(</span><span class="nv">$product</span><span class="o">-&gt;</span><span class="na">image</span> <span class="o">&amp;&amp;</span> <span class="nx">Storage</span><span class="o">::</span><span class="na">disk</span><span class="p">(</span><span class="s1">&#39;public&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">exists</span><span class="p">(</span><span class="nv">$product</span><span class="o">-&gt;</span><span class="na">image</span><span class="p">))</span>
-    <span class="o">&lt;</span><span class="nx">img</span> <span class="nx">src</span><span class="o">=</span><span class="s2">&quot;{{ asset(&#39;storage/&#39; . </span><span class="si">$product-&gt;image</span><span class="s2">) }}&quot;</span> <span class="nx">alt</span><span class="o">=</span><span class="s2">&quot;{{ </span><span class="si">$product-&gt;name</span><span class="s2"> }}&quot;</span><span class="o">&gt;</span>
-<span class="o">@</span><span class="k">else</span>
-    <span class="o">&lt;</span><span class="nx">img</span> <span class="nx">src</span><span class="o">=</span><span class="s2">&quot;{{ asset(&#39;images/placeholder.jpg&#39;) }}&quot;</span> <span class="nx">alt</span><span class="o">=</span><span class="s2">&quot;Sin imagen&quot;</span><span class="o">&gt;</span>
-<span class="o">@</span><span class="k">endif</span>
+@if($product-&gt;image <span class="err">&amp;&amp;</span> Storage::disk(&#39;public&#39;)-&gt;exists($product-&gt;image))
+    <span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;{{ asset(&#39;storage/&#39; . $product-&gt;image) }}&quot;</span> <span class="na">alt</span><span class="o">=</span><span class="s">&quot;{{ $product-&gt;name }}&quot;</span><span class="p">&gt;</span>
+@else
+    <span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;{{ asset(&#39;images/placeholder.jpg&#39;) }}&quot;</span> <span class="na">alt</span><span class="o">=</span><span class="s">&quot;Sin imagen&quot;</span><span class="p">&gt;</span>
+@endif
 </code></pre></div></td></tr></table></div>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
-<span class="p">{{</span> <span class="o">--</span> <span class="nx">✅</span> <span class="nx">Mejor</span><span class="o">:</span> <span class="nx">Usar</span> <span class="nx">un</span> <span class="nx">accessor</span> <span class="nx">en</span> <span class="nx">el</span> <span class="nx">modelo</span> <span class="o">--</span> <span class="p">}}</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>{<del class="critic"> ✅ Mejor: Usar un accessor en el modelo </del>}
 
-<span class="o">&lt;</span><span class="nx">img</span> <span class="nx">src</span><span class="o">=</span><span class="s2">&quot;{{ </span><span class="si">$product-&gt;image_url</span><span class="s2"> }}&quot;</span> <span class="nx">alt</span><span class="o">=</span><span class="s2">&quot;{{ </span><span class="si">$product-&gt;name</span><span class="s2"> }}&quot;</span><span class="o">&gt;</span>
+<span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;{{ $product-&gt;image_url }}&quot;</span> <span class="na">alt</span><span class="o">=</span><span class="s">&quot;{{ $product-&gt;name }}&quot;</span><span class="p">&gt;</span>
 </code></pre></div></td></tr></table></div>
 <p><strong>Accessor en el model:</strong></p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
@@ -6155,31 +6156,29 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
 <span class="normal">20</span>
 <span class="normal">21</span>
 <span class="normal">22</span>
-<span class="normal">23</span>
-<span class="normal">24</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
-<span class="p">{{</span> <span class="o">--</span> <span class="nx">resources</span><span class="o">/</span><span class="nx">views</span><span class="o">/</span><span class="nx">admin</span><span class="o">/</span><span class="nx">products</span><span class="o">/</span><span class="nx">create</span><span class="o">.</span><span class="nx">blade</span><span class="o">.</span><span class="nx">php</span> <span class="o">--</span> <span class="p">}}</span>
+<span class="normal">23</span></pre></div></td><td class="code"><div><pre><span></span><code>{<del class="critic"> resources/views/admin/products/create.blade.php </del>}
 
-<span class="o">&lt;</span><span class="nx">form</span> <span class="nx">action</span><span class="o">=</span><span class="s2">&quot;{{ route(&#39;admin.products.store&#39;) }}&quot;</span> <span class="nx">method</span><span class="o">=</span><span class="s2">&quot;POST&quot;</span> <span class="nx">enctype</span><span class="o">=</span><span class="s2">&quot;multipart/form-data&quot;</span><span class="o">&gt;</span>
-    <span class="o">@</span><span class="nx">csrf</span>
+<span class="p">&lt;</span><span class="nt">form</span> <span class="na">action</span><span class="o">=</span><span class="s">&quot;{{ route(&#39;admin.products.store&#39;) }}&quot;</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;POST&quot;</span> <span class="na">enctype</span><span class="o">=</span><span class="s">&quot;multipart/form-data&quot;</span><span class="p">&gt;</span>
+    @csrf
 
-    <span class="o">&lt;</span><span class="nx">div</span><span class="o">&gt;</span>
-        <span class="o">&lt;</span><span class="nx">label</span> <span class="k">for</span><span class="o">=</span><span class="s2">&quot;name&quot;</span><span class="o">&gt;</span><span class="nx">Nombre</span> <span class="nx">del</span> <span class="nx">Producto</span><span class="o">&lt;/</span><span class="nx">label</span><span class="o">&gt;</span>
-        <span class="o">&lt;</span><span class="nx">input</span> <span class="nx">type</span><span class="o">=</span><span class="s2">&quot;text&quot;</span> <span class="nx">id</span><span class="o">=</span><span class="s2">&quot;name&quot;</span> <span class="nx">name</span><span class="o">=</span><span class="s2">&quot;name&quot;</span> <span class="nx">value</span><span class="o">=</span><span class="s2">&quot;{{ old(&#39;name&#39;) }}&quot;</span> <span class="nx">required</span><span class="o">&gt;</span>
-        <span class="o">@</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;name&#39;</span><span class="p">)</span>
-            <span class="o">&lt;</span><span class="nx">p</span> <span class="nx">class</span><span class="o">=</span><span class="s2">&quot;text-red-500&quot;</span><span class="o">&gt;</span><span class="p">{{</span> <span class="nv">$message</span> <span class="p">}}</span><span class="o">&lt;/</span><span class="nx">p</span><span class="o">&gt;</span>
-        <span class="o">@</span><span class="nx">enderror</span>
-    <span class="o">&lt;/</span><span class="nx">div</span><span class="o">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">&quot;name&quot;</span><span class="p">&gt;</span>Nombre del Producto<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;text&quot;</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;name&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;name&quot;</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;{{ old(&#39;name&#39;) }}&quot;</span> <span class="na">required</span><span class="p">&gt;</span>
+        @error(&#39;name&#39;)
+            <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;text-red-500&quot;</span><span class="p">&gt;</span>{{ $message }}<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+        @enderror
+    <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 
-    <span class="o">&lt;</span><span class="nx">div</span><span class="o">&gt;</span>
-        <span class="o">&lt;</span><span class="nx">label</span> <span class="k">for</span><span class="o">=</span><span class="s2">&quot;image&quot;</span><span class="o">&gt;</span><span class="nx">Imagen</span> <span class="nx">del</span> <span class="nx">Producto</span><span class="o">&lt;/</span><span class="nx">label</span><span class="o">&gt;</span>
-        <span class="o">&lt;</span><span class="nx">input</span> <span class="nx">type</span><span class="o">=</span><span class="s2">&quot;file&quot;</span> <span class="nx">id</span><span class="o">=</span><span class="s2">&quot;image&quot;</span> <span class="nx">name</span><span class="o">=</span><span class="s2">&quot;image&quot;</span> <span class="nx">accept</span><span class="o">=</span><span class="s2">&quot;image/*&quot;</span> <span class="nx">required</span><span class="o">&gt;</span>
-        <span class="o">@</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;image&#39;</span><span class="p">)</span>
-            <span class="o">&lt;</span><span class="nx">p</span> <span class="nx">class</span><span class="o">=</span><span class="s2">&quot;text-red-500&quot;</span><span class="o">&gt;</span><span class="p">{{</span> <span class="nv">$message</span> <span class="p">}}</span><span class="o">&lt;/</span><span class="nx">p</span><span class="o">&gt;</span>
-        <span class="o">@</span><span class="nx">enderror</span>
-    <span class="o">&lt;/</span><span class="nx">div</span><span class="o">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">&quot;image&quot;</span><span class="p">&gt;</span>Imagen del Producto<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;file&quot;</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;image&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;image&quot;</span> <span class="na">accept</span><span class="o">=</span><span class="s">&quot;image/*&quot;</span> <span class="na">required</span><span class="p">&gt;</span>
+        @error(&#39;image&#39;)
+            <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;text-red-500&quot;</span><span class="p">&gt;</span>{{ $message }}<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+        @enderror
+    <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 
-    <span class="o">&lt;</span><span class="nx">button</span> <span class="nx">type</span><span class="o">=</span><span class="s2">&quot;submit&quot;</span><span class="o">&gt;</span><span class="nx">Crear</span> <span class="nx">Producto</span><span class="o">&lt;/</span><span class="nx">button</span><span class="o">&gt;</span>
-<span class="o">&lt;/</span><span class="nx">form</span><span class="o">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;submit&quot;</span><span class="p">&gt;</span>Crear Producto<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
 </code></pre></div></td></tr></table></div>
 <h3 id="782-controlador">7.8.2. Controlador<a class="headerlink" href="#782-controlador" title="Permanent link">&para;</a></h3>
 <p>El controlador valida el fitxer, el guarda en storage i emmagatzema la ruta en la base de dades. També inclou mètodes per a actualitzar i eliminar imatges correctament.</p>
@@ -6390,28 +6389,24 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
 <span class="normal">15</span>
 <span class="normal">16</span>
 <span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="normal">18</span></pre></div></td><td class="code"><div><pre><span></span><code>{<del class="critic"> resources/views/products/show.blade.php </del>}
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;product-card&quot;</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;product-image&quot;</span><span class="p">&gt;</span>
+        @if($product-&gt;image <span class="err">&amp;&amp;</span> Storage::disk(&#39;public&#39;)-&gt;exists($product-&gt;image))
+            <span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;{{ asset(&#39;storage/&#39; . $product-&gt;image) }}&quot;</span> 
+                 <span class="na">alt</span><span class="o">=</span><span class="s">&quot;{{ $product-&gt;name }}&quot;</span>
+                 <span class="na">class</span><span class="o">=</span><span class="s">&quot;w-full h-64 object-cover&quot;</span><span class="p">&gt;</span>
+        @else
+            <span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;{{ asset(&#39;images/placeholder.jpg&#39;) }}&quot;</span> 
+                 <span class="na">alt</span><span class="o">=</span><span class="s">&quot;Sin imagen&quot;</span>
+                 <span class="na">class</span><span class="o">=</span><span class="s">&quot;w-full h-64 object-cover&quot;</span><span class="p">&gt;</span>
+        @endif
+    <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 
-<span class="p">{{</span> <span class="o">--</span> <span class="nx">resources</span><span class="o">/</span><span class="nx">views</span><span class="o">/</span><span class="nx">products</span><span class="o">/</span><span class="nx">show</span><span class="o">.</span><span class="nx">blade</span><span class="o">.</span><span class="nx">php</span> <span class="o">--</span> <span class="p">}}</span>
-<span class="o">&lt;</span><span class="nx">div</span> <span class="nx">class</span><span class="o">=</span><span class="s2">&quot;product-card&quot;</span><span class="o">&gt;</span>
-    <span class="o">&lt;</span><span class="nx">div</span> <span class="nx">class</span><span class="o">=</span><span class="s2">&quot;product-image&quot;</span><span class="o">&gt;</span>
-        <span class="o">@</span><span class="k">if</span><span class="p">(</span><span class="nv">$product</span><span class="o">-&gt;</span><span class="na">image</span> <span class="o">&amp;&amp;</span> <span class="nx">Storage</span><span class="o">::</span><span class="na">disk</span><span class="p">(</span><span class="s1">&#39;public&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">exists</span><span class="p">(</span><span class="nv">$product</span><span class="o">-&gt;</span><span class="na">image</span><span class="p">))</span>
-            <span class="o">&lt;</span><span class="nx">img</span> <span class="nx">src</span><span class="o">=</span><span class="s2">&quot;{{ asset(&#39;storage/&#39; . </span><span class="si">$product-&gt;image</span><span class="s2">) }}&quot;</span> 
-                 <span class="nx">alt</span><span class="o">=</span><span class="s2">&quot;{{ </span><span class="si">$product-&gt;name</span><span class="s2"> }}&quot;</span>
-                 <span class="nx">class</span><span class="o">=</span><span class="s2">&quot;w-full h-64 object-cover&quot;</span><span class="o">&gt;</span>
-        <span class="o">@</span><span class="k">else</span>
-            <span class="o">&lt;</span><span class="nx">img</span> <span class="nx">src</span><span class="o">=</span><span class="s2">&quot;{{ asset(&#39;images/placeholder.jpg&#39;) }}&quot;</span> 
-                 <span class="nx">alt</span><span class="o">=</span><span class="s2">&quot;Sin imagen&quot;</span>
-                 <span class="nx">class</span><span class="o">=</span><span class="s2">&quot;w-full h-64 object-cover&quot;</span><span class="o">&gt;</span>
-        <span class="o">@</span><span class="k">endif</span>
-    <span class="o">&lt;/</span><span class="nx">div</span><span class="o">&gt;</span>
-
-    <span class="o">&lt;</span><span class="nx">div</span> <span class="nx">class</span><span class="o">=</span><span class="s2">&quot;product-info&quot;</span><span class="o">&gt;</span>
-        <span class="o">&lt;</span><span class="nx">h2</span><span class="o">&gt;</span><span class="p">{{</span> <span class="nv">$product</span><span class="o">-&gt;</span><span class="na">name</span> <span class="p">}}</span><span class="o">&lt;/</span><span class="nx">h2</span><span class="o">&gt;</span>
-    <span class="o">&lt;/</span><span class="nx">div</span><span class="o">&gt;</span>
-<span class="o">&lt;/</span><span class="nx">div</span><span class="o">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;product-info&quot;</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;</span>{{ $product-&gt;name }}<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 </code></pre></div></td></tr></table></div>
 
 
