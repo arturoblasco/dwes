@@ -3142,7 +3142,7 @@
   <a href="#334-paginacio-simple-i-avancada" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3.3.4 Paginació simple i avançada
+        3.3.4. Paginació simple i avançada
       
     </span>
   </a>
@@ -3150,10 +3150,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#34-consultes-avancades" class="md-nav__link">
+  <a href="#335-consultes-avancades" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3.4. Consultes avançades
+        3.3.5. Consultes avançades
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#336-route-model-binding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3.6. Route model binding
       
     </span>
   </a>
@@ -3295,10 +3306,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#372-metodes-essencials-de-collection" class="md-nav__link">
+  <a href="#371-metodes-essencials-de-collection" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3.7.2. Mètodes essencials de Collection
+        3.7.1. Mètodes essencials de Collection
       
     </span>
   </a>
@@ -3306,10 +3317,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#373-us-en-controladors-i-vistes" class="md-nav__link">
+  <a href="#372-us-en-controladors-i-vistes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3.7.3. Ús en controladors i vistes
+        3.7.2. Ús en controladors i vistes
       
     </span>
   </a>
@@ -3373,6 +3384,34 @@
     
   
     8.5. Seeders i Factories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../306/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8.6. Consultes eficients
   
 
     
@@ -4711,7 +4750,7 @@
   <a href="#334-paginacio-simple-i-avancada" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3.3.4 Paginació simple i avançada
+        3.3.4. Paginació simple i avançada
       
     </span>
   </a>
@@ -4719,10 +4758,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#34-consultes-avancades" class="md-nav__link">
+  <a href="#335-consultes-avancades" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3.4. Consultes avançades
+        3.3.5. Consultes avançades
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#336-route-model-binding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3.6. Route model binding
       
     </span>
   </a>
@@ -4864,10 +4914,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#372-metodes-essencials-de-collection" class="md-nav__link">
+  <a href="#371-metodes-essencials-de-collection" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3.7.2. Mètodes essencials de Collection
+        3.7.1. Mètodes essencials de Collection
       
     </span>
   </a>
@@ -4875,10 +4925,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#373-us-en-controladors-i-vistes" class="md-nav__link">
+  <a href="#372-us-en-controladors-i-vistes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3.7.3. Ús en controladors i vistes
+        3.7.2. Ús en controladors i vistes
       
     </span>
   </a>
@@ -4910,7 +4960,7 @@
 <h1 id="83-crud-amb-eloquent"><img src="../../../img/laravel_azul.svg" width="40"> 8.3. CRUD amb Eloquent<a class="headerlink" href="#83-crud-amb-eloquent" title="Permanent link">&para;</a></h1>
 <p>Per a gestionar les dades en una aplicació, és fonamental dominar les operacions CRUD: Crear (Create), Llegir (Read), Actualitzar (Update) i Eliminar (Delete). Eloquent ORM de Laravel simplifica enormement estes operacions, i proporciona mètodes intuïtius i potents per a interactuar amb la base de dades.</p>
 <h2 id="31-que-son-les-operacions-crud">3.1. Què són les operacions CRUD?<a class="headerlink" href="#31-que-son-les-operacions-crud" title="Permanent link">&para;</a></h2>
-<p>Com es va veure en la sessió 2, amb els controladors de tipus resource, Laravel ja proporciona una estructura bàsica per a gestionar les operacions CRUD. No obstant això, Eloquent porta això al nivell següent en oferir mètodes específics i optimitzats per a cada operació.</p>
+<p>Com es va veure en la unitat U07, amb els controladors de tipus resource, Laravel ja proporciona una estructura bàsica per a gestionar les operacions CRUD. No obstant això, Eloquent porta això al nivell següent en oferir mètodes específics i optimitzats per a cada operació.</p>
 <p>Els models compten amb mètodes integrats que faciliten la interacció amb la base de dades, i permeten realitzar operacions CRUD de manera senzilla i elegant.</p>
 <p>Algunes de les operacions CRUD més comunes inclouen:</p>
 <table>
@@ -4934,12 +4984,12 @@
 </tr>
 <tr>
 <td><strong>Update</strong></td>
-<td><code>Model::update()</code></td>
+<td><code>$model-&gt;update()</code>, <code>$model-&gt;save()</code></td>
 <td><code>UPDATE</code></td>
 </tr>
 <tr>
 <td><strong>Delete</strong></td>
-<td><code>Model::delete()</code></td>
+<td><code>$model-&gt;delete()</code>, <code>Model::destroy()</code></td>
 <td><code>DELETE</code></td>
 </tr>
 </tbody>
@@ -4951,8 +5001,8 @@
 
         CREATE[📝 CREATE&lt;br/&gt;Model::create]
         READ[🔍 READ&lt;br/&gt;Model::find/all/where]
-        UPDATE[✏️ UPDATE&lt;br/&gt;Model::update]
-        DELETE[🗑️ DELETE&lt;br/&gt;Model::delete]
+        UPDATE["✏️ UPDATE&lt;br/&gt;$model-&gt;update()"]
+        DELETE["🗑️ DELETE&lt;br/&gt;$model-&gt;delete()"]
 
         CREATE --&gt; DB[(🗄️ Base de dades&lt;br/&gt;products)]
         READ --&gt; DB
@@ -5026,26 +5076,28 @@
 <p><strong>Assignació massiva i seguretat</strong></p>
 <p>Cal assegurar-se que el model tinga la propietat <code>$fillable</code> o <code>$guarded</code> correctament configurada per a permetre l'assignació massiva quan s'usa <code>create()</code> o <code>make()</code>.</p>
 <h3 id="322-crear-multiples-registres">3.2.2. Crear múltiples registres<a class="headerlink" href="#322-crear-multiples-registres" title="Permanent link">&para;</a></h3>
-<p>També és possible crear múltiples registres alhora. Per a això es pot usar un array d'arrays:</p>
+<p>També és possible crear múltiples registres alhora. Cal tindre en compte que <code>create()</code> només crea <strong>un</strong> registre: si li passes un array d'arrays, no funciona. Les opcions correctes són:</p>
 <div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
 
-<span class="c1">// crear múltiples productos</span>
-<span class="nv">$products</span> <span class="o">=</span> <span class="nx">Product</span><span class="o">::</span><span class="na">create</span><span class="p">([</span>
-    <span class="p">[</span>
-        <span class="s1">&#39;name&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;iPhone 15&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;price&#39;</span> <span class="o">=&gt;</span> <span class="mf">999.99</span><span class="p">,</span>
-        <span class="s1">&#39;category_id&#39;</span> <span class="o">=&gt;</span> <span class="mi">1</span>
-    <span class="p">],</span>
-    <span class="p">[</span>
-        <span class="s1">&#39;name&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;Samsung Galaxy&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;price&#39;</span> <span class="o">=&gt;</span> <span class="mf">899.99</span><span class="p">,</span>
-        <span class="s1">&#39;category_id&#39;</span> <span class="o">=&gt;</span> <span class="mi">1</span>
-    <span class="p">],</span>
-    <span class="p">[</span>
-        <span class="s1">&#39;name&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;iPad Pro&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;price&#39;</span> <span class="o">=&gt;</span> <span class="mf">1099.99</span><span class="p">,</span>
-        <span class="s1">&#39;category_id&#39;</span> <span class="o">=&gt;</span> <span class="mi">1</span>
-    <span class="p">]</span>
+<span class="nv">$data</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">[</span><span class="s1">&#39;name&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;iPhone 15&#39;</span><span class="p">,</span> <span class="s1">&#39;description&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;Smartphone&#39;</span><span class="p">,</span> <span class="s1">&#39;price&#39;</span> <span class="o">=&gt;</span> <span class="mf">999.99</span><span class="p">,</span> <span class="s1">&#39;category_id&#39;</span> <span class="o">=&gt;</span> <span class="mi">1</span><span class="p">],</span>
+    <span class="p">[</span><span class="s1">&#39;name&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;Samsung Galaxy&#39;</span><span class="p">,</span> <span class="s1">&#39;description&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;Smartphone&#39;</span><span class="p">,</span> <span class="s1">&#39;price&#39;</span> <span class="o">=&gt;</span> <span class="mf">899.99</span><span class="p">,</span> <span class="s1">&#39;category_id&#39;</span> <span class="o">=&gt;</span> <span class="mi">1</span><span class="p">],</span>
+    <span class="p">[</span><span class="s1">&#39;name&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;iPad Pro&#39;</span><span class="p">,</span> <span class="s1">&#39;description&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;Tablet&#39;</span><span class="p">,</span> <span class="s1">&#39;price&#39;</span> <span class="o">=&gt;</span> <span class="mf">1099.99</span><span class="p">,</span> <span class="s1">&#39;category_id&#39;</span> <span class="o">=&gt;</span> <span class="mi">1</span><span class="p">],</span>
+<span class="p">];</span>
+
+<span class="c1">// Opción 1: recorrer el array y usar create() (rellena created_at/updated_at)</span>
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$data</span> <span class="k">as</span> <span class="nv">$item</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">Product</span><span class="o">::</span><span class="na">create</span><span class="p">(</span><span class="nv">$item</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="c1">// Opción 2: insert() (una sola consulta, pero NO rellena los timestamps)</span>
+<span class="nx">Product</span><span class="o">::</span><span class="na">insert</span><span class="p">(</span><span class="nv">$data</span><span class="p">);</span>
+
+<span class="c1">// Opción 3: a través de una relación (asigna category_id automáticamente)</span>
+<span class="nv">$category</span> <span class="o">=</span> <span class="nx">Category</span><span class="o">::</span><span class="na">find</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<span class="nv">$category</span><span class="o">-&gt;</span><span class="na">products</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">createMany</span><span class="p">([</span>
+    <span class="p">[</span><span class="s1">&#39;name&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;iPhone 15&#39;</span><span class="p">,</span> <span class="s1">&#39;description&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;Smartphone&#39;</span><span class="p">,</span> <span class="s1">&#39;price&#39;</span> <span class="o">=&gt;</span> <span class="mf">999.99</span><span class="p">],</span>
+    <span class="p">[</span><span class="s1">&#39;name&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;Samsung Galaxy&#39;</span><span class="p">,</span> <span class="s1">&#39;description&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;Smartphone&#39;</span><span class="p">,</span> <span class="s1">&#39;price&#39;</span> <span class="o">=&gt;</span> <span class="mf">899.99</span><span class="p">],</span>
 <span class="p">]);</span>
 </code></pre></div>
 <h2 id="33-operacio-read-llegir">3.3. Operació READ (llegir)<a class="headerlink" href="#33-operacio-read-llegir" title="Permanent link">&para;</a></h2>
@@ -5066,7 +5118,7 @@
 <span class="c1">// Obtener el primer registro</span>
 <span class="nv">$product</span> <span class="o">=</span> <span class="nx">Product</span><span class="o">::</span><span class="na">first</span><span class="p">();</span>
 
-<span class="c1">// Se posiciona en el último registro y lo obtiene</span>
+<span class="c1">// Obtener el registro más reciente (ordena por created_at descendente)</span>
 <span class="nv">$product</span> <span class="o">=</span> <span class="nx">Product</span><span class="o">::</span><span class="na">latest</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">first</span><span class="p">();</span>
 
 <span class="c1">// Contar registros</span>
@@ -5133,7 +5185,7 @@
                    <span class="o">-&gt;</span><span class="na">take</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
                    <span class="o">-&gt;</span><span class="na">get</span><span class="p">();</span>
 </code></pre></div>
-<h3 id="334-paginacio-simple-i-avancada">3.3.4 Paginació simple i avançada<a class="headerlink" href="#334-paginacio-simple-i-avancada" title="Permanent link">&para;</a></h3>
+<h3 id="334-paginacio-simple-i-avancada">3.3.4. Paginació simple i avançada<a class="headerlink" href="#334-paginacio-simple-i-avancada" title="Permanent link">&para;</a></h3>
 <p>Laravel oferix dos mètodes de paginació per a gestionar grans conjunts de dades. La diferència rau en la quantitat d'informació que s'obté segons el mètode utilitzat.</p>
 <div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
 
@@ -5175,15 +5227,13 @@
 </tbody>
 </table>
 <p>Per a mostrar els enllaços de paginació en la vista Blade, s'utilitza el mètode <code>links()</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><pre><span></span><code>@foreach($products as $product)
+    {<del class="critic"> Contenido </del>}
+@endforeach
 
-<span class="o">@</span><span class="k">foreach</span><span class="p">(</span><span class="nv">$products</span> <span class="k">as</span> <span class="nv">$product</span><span class="p">)</span>
-    <span class="p">{{</span> <span class="o">--</span> <span class="nx">Contenido</span> <span class="o">--</span> <span class="p">}}</span>
-<span class="o">@</span><span class="k">endforeach</span>
-
-<span class="p">{{</span> <span class="nv">$products</span><span class="o">-&gt;</span><span class="na">links</span><span class="p">()</span> <span class="p">}}</span> <span class="p">{{</span> <span class="o">--</span> <span class="nx">Genera</span> <span class="nx">los</span> <span class="nx">enlaces</span> <span class="nx">automáticamente</span> <span class="o">--</span> <span class="p">}}</span>
+{{ $products-&gt;links() }} {<del class="critic"> Genera los enlaces automáticamente </del>}
 </code></pre></div>
-<h3 id="34-consultes-avancades">3.4. Consultes avançades<a class="headerlink" href="#34-consultes-avancades" title="Permanent link">&para;</a></h3>
+<h3 id="335-consultes-avancades">3.3.5. Consultes avançades<a class="headerlink" href="#335-consultes-avancades" title="Permanent link">&para;</a></h3>
 <p>Eloquent també admet consultes més avançades com seleccions específiques, agrupaments, unions i subconsultes. Encara que estes són menys comunes, són molt útils en casos específics.</p>
 <div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
 
@@ -5195,9 +5245,10 @@
                    <span class="o">-&gt;</span><span class="na">selectRaw</span><span class="p">(</span><span class="s1">&#39;category_id, count(*) as total&#39;</span><span class="p">)</span>
                    <span class="o">-&gt;</span><span class="na">get</span><span class="p">();</span>
 
-<span class="c1">// HAVING</span>
-<span class="nv">$products</span> <span class="o">=</span> <span class="nx">Product</span><span class="o">::</span><span class="na">groupBy</span><span class="p">(</span><span class="s1">&#39;category_id&#39;</span><span class="p">)</span>
-                   <span class="o">-&gt;</span><span class="na">having</span><span class="p">(</span><span class="s1">&#39;count&#39;</span><span class="p">,</span> <span class="s1">&#39;&gt;&#39;</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="c1">// HAVING (categorías con más de 5 productos)</span>
+<span class="nv">$products</span> <span class="o">=</span> <span class="nx">Product</span><span class="o">::</span><span class="na">selectRaw</span><span class="p">(</span><span class="s1">&#39;category_id, count(*) as total&#39;</span><span class="p">)</span>
+                   <span class="o">-&gt;</span><span class="na">groupBy</span><span class="p">(</span><span class="s1">&#39;category_id&#39;</span><span class="p">)</span>
+                   <span class="o">-&gt;</span><span class="na">having</span><span class="p">(</span><span class="s1">&#39;total&#39;</span><span class="p">,</span> <span class="s1">&#39;&gt;&#39;</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
                    <span class="o">-&gt;</span><span class="na">get</span><span class="p">();</span>
 
 <span class="c1">// JOIN</span>
@@ -5211,6 +5262,52 @@
           <span class="o">-&gt;</span><span class="na">from</span><span class="p">(</span><span class="s1">&#39;products&#39;</span><span class="p">);</span>
 <span class="p">})</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">();</span>
 </code></pre></div>
+<h3 id="336-route-model-binding">3.3.6. Route model binding<a class="headerlink" href="#336-route-model-binding" title="Permanent link">&para;</a></h3>
+<p>Quan una ruta rep l'identificador d'un registre, és molt habitual buscar-lo en el controlador amb <code>find()</code> i tornar un 404 si no existix. Laravel pot fer-ho automàticament amb el <strong>route model binding</strong> (vinculació de models a rutes): si el paràmetre de la ruta i l'argument del controlador tenen el mateix nom, i l'argument té com a tipus un model, Laravel busca el registre per la clau primària i, si no el troba, torna un error 404.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">❌ Sense route model binding</label><label for="__tabbed_1_2">✅ Amb route model binding</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+
+<span class="c1">// routes/web.php</span>
+<span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;/products/{id}&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">ProductController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;show&#39;</span><span class="p">]);</span>
+
+<span class="c1">// ProductController</span>
+<span class="k">public</span> <span class="k">function</span> <span class="nf">show</span><span class="p">(</span><span class="nx">string</span> <span class="nv">$id</span><span class="p">)</span><span class="o">:</span> <span class="nx">View</span>
+<span class="p">{</span>
+    <span class="nv">$product</span> <span class="o">=</span> <span class="nx">Product</span><span class="o">::</span><span class="na">find</span><span class="p">(</span><span class="nv">$id</span><span class="p">);</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="nv">$product</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nx">abort</span><span class="p">(</span><span class="mi">404</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="k">return</span> <span class="nx">view</span><span class="p">(</span><span class="s1">&#39;products.show&#39;</span><span class="p">,</span> <span class="nb">compact</span><span class="p">(</span><span class="s1">&#39;product&#39;</span><span class="p">));</span>
+<span class="p">}</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+
+<span class="c1">// routes/web.php</span>
+<span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;/products/{product}&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">ProductController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;show&#39;</span><span class="p">]);</span>
+
+<span class="c1">// ProductController</span>
+<span class="k">public</span> <span class="k">function</span> <span class="nf">show</span><span class="p">(</span><span class="nx">Product</span> <span class="nv">$product</span><span class="p">)</span><span class="o">:</span> <span class="nx">View</span>
+<span class="p">{</span>
+    <span class="c1">// $product ya es el modelo (si no existe, Laravel ha devuelto un 404)</span>
+    <span class="nv">$product</span><span class="o">-&gt;</span><span class="na">load</span><span class="p">([</span><span class="s1">&#39;category&#39;</span><span class="p">,</span> <span class="s1">&#39;offer&#39;</span><span class="p">]);</span>
+
+    <span class="k">return</span> <span class="nx">view</span><span class="p">(</span><span class="s1">&#39;products.show&#39;</span><span class="p">,</span> <span class="nb">compact</span><span class="p">(</span><span class="s1">&#39;product&#39;</span><span class="p">));</span>
+<span class="p">}</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>Les rutes generades amb <code>Route::resource()</code> ja utilitzen el nom del model en singular com a paràmetre (<code>{product}</code>, <code>{offer}</code>...), de manera que només cal canviar el tipus de l'argument en el controlador.</p>
+<div class="admonition tenencuenta">
+<p class="admonition-title">Buscar per un altre camp</p>
+<p>Per a buscar per una columna diferent de <code>id</code> (per exemple, el <code>slug</code>), s'indica en la ruta: <code>Route::get('/categories/{category:slug}', ...)</code>. Així, la URL <code>/categories/electronica</code> carrega la categoria amb eixe slug.</p>
+</div>
 <h2 id="34-operacio-update-actualitzar">3.4. Operació UPDATE (actualitzar)<a class="headerlink" href="#34-operacio-update-actualitzar" title="Permanent link">&para;</a></h2>
 <p>Per a actualitzar registres existents, Eloquent proporciona mètodes que permeten modificar un o diversos registres de manera senzilla.</p>
 <p>Bàsicament, és molt semblant a l'operació CREATE, però en este cas es treballa amb registres que ja existixen. La principal diferència en cridar el mètode <code>save()</code> és que Eloquent detecta si el model ja existix en la base de dades (té un ID) i realitza una operació <code>UPDATE</code> en lloc d'<code>INSERT</code>.</p>
@@ -5295,9 +5392,29 @@
 </code></pre></div>
 <p><strong>Soft Deletes (eliminació suau)</strong></p>
 <p>Els <strong>Soft Deletes</strong> permeten "eliminar" registres sense esborrar-los físicament (es marquen amb <code>deleted_at</code>). Això és útil per a mantindre un historial i poder restaurar dades si cal. Per a usar Soft Deletes, cal afegir el trait <code>SoftDeletes</code> al model i assegurar-se que la taula tinga una columna <code>deleted_at</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+
+<span class="c1">// En la migración</span>
+<span class="nv">$table</span><span class="o">-&gt;</span><span class="na">softDeletes</span><span class="p">();</span> <span class="c1">// crea la columna deleted_at (nullable)</span>
+
+<span class="c1">// En el modelo</span>
+<span class="k">use</span> <span class="nx">Illuminate\Database\Eloquent\SoftDeletes</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">Product</span> <span class="k">extends</span> <span class="nx">Model</span>
+<span class="p">{</span>
+    <span class="k">use</span> <span class="nx">SoftDeletes</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// Uso</span>
+<span class="nv">$product</span><span class="o">-&gt;</span><span class="na">delete</span><span class="p">();</span>                       <span class="c1">// rellena deleted_at (no borra la fila)</span>
+<span class="nx">Product</span><span class="o">::</span><span class="na">all</span><span class="p">();</span>                           <span class="c1">// excluye automáticamente los eliminados</span>
+<span class="nx">Product</span><span class="o">::</span><span class="na">withTrashed</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">();</span>            <span class="c1">// incluye los eliminados</span>
+<span class="nx">Product</span><span class="o">::</span><span class="na">onlyTrashed</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">find</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">restore</span><span class="p">();</span> <span class="c1">// recupera un registro eliminado</span>
+<span class="nv">$product</span><span class="o">-&gt;</span><span class="na">forceDelete</span><span class="p">();</span>                  <span class="c1">// borrado físico definitivo</span>
+</code></pre></div>
 <h3 id="352-eliminar-amb-relacions">3.5.2. Eliminar amb relacions<a class="headerlink" href="#352-eliminar-amb-relacions" title="Permanent link">&para;</a></h3>
 <p>Quan es treballa amb relacions, és important gestionar les eliminacions de manera adequada per a mantindre la integritat referencial.</p>
-<p>Cal definir el comportament de les relacions en els models (per exemple, <code>onDelete('cascade')</code> en les migracions) perquè, en eliminar un registre, s'eliminen o s'actualitzen els registres relacionats segons siga necessari.</p>
+<p>Este comportament es definix en les claus foranes de les migracions (per exemple, <code>onDelete('cascade')</code> o <code>onDelete('set null')</code>): així, en eliminar un registre, la base de dades elimina o actualitza automàticament els registres relacionats.</p>
 <div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="c1">// Eliminar en cascada (definido en migración)</span>
@@ -5306,10 +5423,10 @@
 
 <span class="c1">// Eliminar con verificación</span>
 <span class="nv">$product</span> <span class="o">=</span> <span class="nx">Product</span><span class="o">::</span><span class="na">find</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
-<span class="k">if</span> <span class="p">(</span><span class="nv">$product</span><span class="o">-&gt;</span><span class="na">orders</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">count</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
+<span class="k">if</span> <span class="p">(</span><span class="o">!</span> <span class="nv">$product</span><span class="o">-&gt;</span><span class="na">users</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">exists</span><span class="p">())</span> <span class="p">{</span>
     <span class="nv">$product</span><span class="o">-&gt;</span><span class="na">delete</span><span class="p">();</span>
 <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
-    <span class="c1">// No se puede eliminar, tiene pedidos</span>
+    <span class="c1">// No se elimina: el producto está en el carrito de algún usuario</span>
 <span class="p">}</span>
 </code></pre></div>
 <h2 id="36-bones-practiques">3.6. Bones pràctiques<a class="headerlink" href="#36-bones-practiques" title="Permanent link">&para;</a></h2>
@@ -5317,8 +5434,8 @@
 <p>De vegades, les consultes poden tornar-se ineficients si no s'optimitzen correctament. Per exemple, el problema N+1 ocorre quan es fan múltiples consultes addicionals per a carregar relacions.</p>
 <p>En este cas s'arrepleguen tots els productes i després, per a cada producte, es fa una consulta addicional per a obtindre'n la categoria. Això pot generar moltes consultes innecessàries.</p>
 <p>La solució és usar <strong>Eager Loading</strong> amb el mètode <code>with()</code> per a carregar les relacions de manera anticipada en una sola consulta. En este cas, es carrega la categoria de tots els productes en una sola consulta addicional.</p>
-<p>A més, es pot optimitzar encara més seleccionant només els camps necessaris en lloc de carregar totes les dades, ja que això reduïx la quantitat de dades transferides, millora el rendiment i assegura la privacitat de les dades.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">❌ Problema N+1</label><label for="__tabbed_1_2">✅ Eager Loading</label><label for="__tabbed_1_3">🔝 Seleccionar només els camps necessaris</label></div>
+<p>A més, es pot optimitzar encara més seleccionant només els camps necessaris en lloc de carregar totes les dades, ja que això reduïx la quantitat de dades transferides, millora el rendiment i evita exposar camps que no calen.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:3"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">❌ Problema N+1</label><label for="__tabbed_2_2">✅ Eager Loading</label><label for="__tabbed_2_3">🔝 Seleccionar només els camps necessaris</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
@@ -5350,7 +5467,7 @@
 </div>
 <h2 id="37-treball-amb-collections">3.7. Treball amb Collections<a class="headerlink" href="#37-treball-amb-collections" title="Permanent link">&para;</a></h2>
 <p>Quan es fan consultes amb Eloquent, el resultat no és un array simple, sinó una <strong>Collection</strong> (col·lecció). Les Collections són objectes potents que oferixen mètodes útils per a manipular i verificar dades.</p>
-<h3 id="372-metodes-essencials-de-collection">3.7.2. Mètodes essencials de Collection<a class="headerlink" href="#372-metodes-essencials-de-collection" title="Permanent link">&para;</a></h3>
+<h3 id="371-metodes-essencials-de-collection">3.7.1. Mètodes essencials de Collection<a class="headerlink" href="#371-metodes-essencials-de-collection" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="c1">// Obtener productos (devuelve una Collection)</span>
@@ -5394,7 +5511,7 @@
 <span class="c1">// Obtener valores únicos</span>
 <span class="nv">$uniqueCategories</span> <span class="o">=</span> <span class="nv">$products</span><span class="o">-&gt;</span><span class="na">pluck</span><span class="p">(</span><span class="s1">&#39;category_id&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">unique</span><span class="p">();</span>
 </code></pre></div>
-<h3 id="373-us-en-controladors-i-vistes">3.7.3. Ús en controladors i vistes<a class="headerlink" href="#373-us-en-controladors-i-vistes" title="Permanent link">&para;</a></h3>
+<h3 id="372-us-en-controladors-i-vistes">3.7.2. Ús en controladors i vistes<a class="headerlink" href="#372-us-en-controladors-i-vistes" title="Permanent link">&para;</a></h3>
 <p><strong>En el controlador:</strong></p>
 <div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
 
@@ -5408,7 +5525,7 @@
 <span class="p">}</span>
 </code></pre></div>
 <p><strong>En les vistes Blade:</strong></p>
-<div class="highlight"><pre><span></span><code>{{ -- Verificar si hay productos usando Collection -- }}
+<div class="highlight"><pre><span></span><code>{<del class="critic"> Verificar si hay productos usando Collection </del>}
 @if($products-&gt;isNotEmpty())
     <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;grid&quot;</span><span class="p">&gt;</span>
         @foreach($products as $product)
@@ -5419,10 +5536,10 @@
     <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>No hay productos disponibles<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
 @endif
 
-{{ -- Mostrar contador -- }}
+{<del class="critic"> Mostrar contador </del>}
 <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Total de productos: {{ $products-&gt;count() }}<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
 
-{{ -- Verificar si está vacío -- }}
+{<del class="critic"> Verificar si está vacío </del>}
 @if($products-&gt;isEmpty())
     <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;alert&quot;</span><span class="p">&gt;</span>
         No se encontraron productos

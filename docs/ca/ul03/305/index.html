@@ -14,7 +14,7 @@
         <link rel="prev" href="../304/">
       
       
-        <link rel="next" href="../30p/">
+        <link rel="next" href="../306/">
       
       
         
@@ -3106,10 +3106,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#521-comandament-per-a-crear-seeders" class="md-nav__link">
+  <a href="#521-ordre-per-a-crear-seeders" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5.2.1. Comandament per a crear Seeders
+        5.2.1. Ordre per a crear Seeders
       
     </span>
   </a>
@@ -3178,10 +3178,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#541-comandament-per-a-crear-factories" class="md-nav__link">
+  <a href="#541-ordre-per-a-crear-factories" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5.4.1. Comandament per a crear Factories
+        5.4.1. Ordre per a crear Factories
       
     </span>
   </a>
@@ -3245,15 +3245,15 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#553-factories-en-seeders" class="md-nav__link">
+  <a href="#551-factories-en-seeders" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5.5.3. Factories en Seeders
+        5.5.1. Factories en Seeders
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="5.5.3. Factories en Seeders">
+    <nav class="md-nav" aria-label="5.5.1. Factories en Seeders">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -3292,6 +3292,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../306/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8.6. Consultes eficients
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -4530,10 +4558,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#521-comandament-per-a-crear-seeders" class="md-nav__link">
+  <a href="#521-ordre-per-a-crear-seeders" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5.2.1. Comandament per a crear Seeders
+        5.2.1. Ordre per a crear Seeders
       
     </span>
   </a>
@@ -4602,10 +4630,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#541-comandament-per-a-crear-factories" class="md-nav__link">
+  <a href="#541-ordre-per-a-crear-factories" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5.4.1. Comandament per a crear Factories
+        5.4.1. Ordre per a crear Factories
       
     </span>
   </a>
@@ -4669,15 +4697,15 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#553-factories-en-seeders" class="md-nav__link">
+  <a href="#551-factories-en-seeders" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5.5.3. Factories en Seeders
+        5.5.1. Factories en Seeders
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="5.5.3. Factories en Seeders">
+    <nav class="md-nav" aria-label="5.5.1. Factories en Seeders">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -4733,10 +4761,10 @@
 <p>Una vegada que s'ha aprés a gestionar l'estructura de la base de dades amb migracions i a interactuar amb les dades per mitjà d'Eloquent ORM, el pas següent és omplir la base de dades amb dades inicials i de prova. Això s'aconseguix utilitzant <strong>seeders</strong> i <strong>factories</strong>, eines que permeten automatitzar la creació de grans quantitats de dades realistes per a facilitar el desenvolupament i les proves.</p>
 <h2 id="51-que-son-els-seeders">5.1. Què són els Seeders?<a class="headerlink" href="#51-que-son-els-seeders" title="Permanent link">&para;</a></h2>
 <p>Els <strong>seeders</strong> són classes que definixen dades inicials per a omplir la base de dades amb informació fixa o de prova. Permeten establir un estat inicial consistent de la base de dades per a desenvolupament i testing.</p>
-<p>Els seeders són com el pla d'adquisició inicial que assegura que la teua biblioteca tinga tot allò essencial des del primer dia!</p>
+<p>Els seeders són com l'estoc inicial que omple les prestatgeries de la botiga abans d'obrir les portes.</p>
 <h2 id="52-creacio-de-seeders">5.2. Creació de Seeders<a class="headerlink" href="#52-creacio-de-seeders" title="Permanent link">&para;</a></h2>
-<h3 id="521-comandament-per-a-crear-seeders">5.2.1. Comandament per a crear Seeders<a class="headerlink" href="#521-comandament-per-a-crear-seeders" title="Permanent link">&para;</a></h3>
-<p>Per a crear un seeder, s'utilitza el comandament Artisan <strong><code>make:seeder</code></strong> seguit del nom del seeder.</p>
+<h3 id="521-ordre-per-a-crear-seeders">5.2.1. Ordre per a crear Seeders<a class="headerlink" href="#521-ordre-per-a-crear-seeders" title="Permanent link">&para;</a></h3>
+<p>Per a crear un seeder, s'utilitza l'ordre Artisan <strong><code>make:seeder</code></strong> seguit del nom del seeder.</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Crear un seeder básico</span>
 sail<span class="w"> </span>artisan<span class="w"> </span>make:seeder<span class="w"> </span>CategorySeeder
 </code></pre></div>
@@ -4799,7 +4827,7 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:seeder<span clas
 </code></pre></div>
 <h3 id="524-seeder-amb-relacions">5.2.4. Seeder amb relacions<a class="headerlink" href="#524-seeder-amb-relacions" title="Permanent link">&para;</a></h3>
 <p>Els seeders també poden crear dades que depenguen d'altres registres, respectant les relacions definides en la base de dades.</p>
-<p>Per exemple, un <code>ProductSeeder</code> que crea productes associats a categories i ofertes existents. A continuació es mostra un exemple d'un seeder que crea categories, productes i ofertes, respectant les relacions entre ells.</p>
+<p>Per exemple, un <code>ProductSeeder</code> que crea productes associats a categories i ofertes. Com que la taula <code>products</code> té les claus foranes <code>category_id</code> i <code>offer_id</code>, cal crear primer les categories i les ofertes, i després els productes.</p>
 <div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">Database\Seeders</span><span class="p">;</span>
@@ -4824,27 +4852,28 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:seeder<span clas
             <span class="s1">&#39;slug&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;ropa&#39;</span>
         <span class="p">]);</span>
 
+        <span class="c1">// Crear una oferta (antes que los productos que la usan)</span>
+        <span class="nv">$spring</span> <span class="o">=</span> <span class="nx">Offer</span><span class="o">::</span><span class="na">create</span><span class="p">([</span>
+            <span class="s1">&#39;name&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;Descuento Primavera&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;slug&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;descuento-primavera&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;discount_percentage&#39;</span> <span class="o">=&gt;</span> <span class="mi">20</span><span class="p">,</span>
+            <span class="s1">&#39;description&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;Descuentos de temporada&#39;</span>
+        <span class="p">]);</span>
+
         <span class="c1">// Crear productos</span>
-        <span class="nv">$iphone</span> <span class="o">=</span> <span class="nx">Product</span><span class="o">::</span><span class="na">create</span><span class="p">([</span>
+        <span class="nx">Product</span><span class="o">::</span><span class="na">create</span><span class="p">([</span>
             <span class="s1">&#39;name&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;iPhone 15&#39;</span><span class="p">,</span>
             <span class="s1">&#39;description&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;Último modelo de iPhone&#39;</span><span class="p">,</span>
             <span class="s1">&#39;price&#39;</span> <span class="o">=&gt;</span> <span class="mf">999.99</span><span class="p">,</span>
-            <span class="s1">&#39;category_id&#39;</span> <span class="o">=&gt;</span> <span class="nv">$electronics</span><span class="o">-&gt;</span><span class="na">id</span>
+            <span class="s1">&#39;category_id&#39;</span> <span class="o">=&gt;</span> <span class="nv">$electronics</span><span class="o">-&gt;</span><span class="na">id</span><span class="p">,</span>
+            <span class="s1">&#39;offer_id&#39;</span> <span class="o">=&gt;</span> <span class="nv">$spring</span><span class="o">-&gt;</span><span class="na">id</span>      <span class="c1">// producto con oferta</span>
         <span class="p">]);</span>
 
-        <span class="c1">// Crear oferta para el iPhone</span>
-        <span class="nx">Offer</span><span class="o">::</span><span class="na">create</span><span class="p">([</span>
-            <span class="s1">&#39;product_id&#39;</span> <span class="o">=&gt;</span> <span class="nv">$iphone</span><span class="o">-&gt;</span><span class="na">id</span><span class="p">,</span>
-            <span class="s1">&#39;discount_price&#39;</span> <span class="o">=&gt;</span> <span class="mf">799.99</span><span class="p">,</span>
-            <span class="s1">&#39;start_date&#39;</span> <span class="o">=&gt;</span> <span class="nx">now</span><span class="p">(),</span>
-            <span class="s1">&#39;end_date&#39;</span> <span class="o">=&gt;</span> <span class="nx">now</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">addDays</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
-        <span class="p">]);</span>
-
-        <span class="nv">$shirt</span> <span class="o">=</span> <span class="nx">Product</span><span class="o">::</span><span class="na">create</span><span class="p">([</span>
+        <span class="nx">Product</span><span class="o">::</span><span class="na">create</span><span class="p">([</span>
             <span class="s1">&#39;name&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;Camiseta Premium&#39;</span><span class="p">,</span>
             <span class="s1">&#39;description&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;Camiseta de algodón orgánico&#39;</span><span class="p">,</span>
             <span class="s1">&#39;price&#39;</span> <span class="o">=&gt;</span> <span class="mf">29.99</span><span class="p">,</span>
-            <span class="s1">&#39;category_id&#39;</span> <span class="o">=&gt;</span> <span class="nv">$clothing</span><span class="o">-&gt;</span><span class="na">id</span>
+            <span class="s1">&#39;category_id&#39;</span> <span class="o">=&gt;</span> <span class="nv">$clothing</span><span class="o">-&gt;</span><span class="na">id</span> <span class="c1">// sin oferta (offer_id = null)</span>
         <span class="p">]);</span>
     <span class="p">}</span>
 <span class="p">}</span>
@@ -4856,11 +4885,11 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:seeder<span clas
 <h2 id="53-que-son-les-factories">5.3. Què són les Factories?<a class="headerlink" href="#53-que-son-les-factories" title="Permanent link">&para;</a></h2>
 <p>Quan els seeders necessiten crear grans quantitats de dades que no són fixes, les factories són l'eina ideal per a generar estes dades, ja que permeten definir patrons i variacions en les dades generades.</p>
 <p>Les <strong>factories</strong> són classes que generen dades de prova realistes de forma automatitzada. Utilitzen la llibreria <code>Faker</code> per a crear dades variades i creïbles per a desenvolupament i testing.</p>
-<p>Les factories són la teua impremta automàtica que omple la biblioteca amb contingut realista per a provar tot el sistema!</p>
+<p>Les factories són com una fàbrica de productes de mostra: generen tants registres realistes com necessites per a provar tot el sistema.</p>
 <h2 id="54-creacio-de-factories">5.4. Creació de Factories<a class="headerlink" href="#54-creacio-de-factories" title="Permanent link">&para;</a></h2>
-<h3 id="541-comandament-per-a-crear-factories">5.4.1. Comandament per a crear Factories<a class="headerlink" href="#541-comandament-per-a-crear-factories" title="Permanent link">&para;</a></h3>
-<p>Per a crear una factory, s'utilitza el comandament Artisan <strong><code>make:factory</code></strong> seguit del nom de la factory i, opcionalment, del model associat.</p>
-<p>Si s'especifica el model, la factory es vincula automàticament a eixe model, la qual cosa facilita la creació d'instàncies d'este.</p>
+<h3 id="541-ordre-per-a-crear-factories">5.4.1. Ordre per a crear Factories<a class="headerlink" href="#541-ordre-per-a-crear-factories" title="Permanent link">&para;</a></h3>
+<p>Per a crear una factory, s'utilitza l'ordre Artisan <strong><code>make:factory</code></strong> seguit del nom de la factory i, opcionalment, del model associat.</p>
+<p>Si s'especifica el model, la factory es vincula automàticament a eixe model, la qual cosa facilita la creació d'instàncies d'eixe model.</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Crear un factory básico</span>
 sail<span class="w"> </span>artisan<span class="w"> </span>make:factory<span class="w"> </span>ProductFactory
 
@@ -4919,9 +4948,14 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:factory<span cla
     <span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
+<div class="admonition tenencuenta">
+<p class="admonition-title">Atenció</p>
+<p>Esta factory suposa que la taula <code>products</code> té les columnes <code>image</code> i <code>is_active</code>. Si la teua taula no les té (com en la pràctica guiada), elimina eixes dues línies.</p>
+<p>En lloc de <code>$this-&gt;faker</code>, també pots utilitzar l'helper global <code>fake()</code>, que és equivalent: <code>fake()-&gt;paragraph(3)</code>.</p>
+</div>
 <h4 id="faker">Faker<a class="headerlink" href="#faker" title="Permanent link">&para;</a></h4>
 <p>Faker és una llibreria que genera dades falses però realistes, com ara noms, adreces, textos, números, dates, etc. Laravel la integra per a facilitar la creació de dades de prova.</p>
-<p>Més informació: <a href="https://fakerphp.github.io/" target="blank"><strong>Faker PHP</strong></a>.</p>
+<p>Més informació: <a href="https://fakerphp.github.io/" target="_blank"><strong>Faker PHP</strong></a>.</p>
 <details class="teolaravel">
 <summary>Taula dels mètodes de Faker més comuns</summary>
 <table>
@@ -4939,14 +4973,14 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:factory<span cla
 <td><strong>Text bàsic</strong></td>
 <td><code>$this-&gt;faker-&gt;word()</code></td>
 <td>string</td>
-<td><code>"mesa"</code></td>
+<td><code>"voluptas"</code></td>
 <td>Paraula solta, útil per a noms curts de productes o categories.</td>
 </tr>
 <tr>
 <td></td>
 <td><code>$this-&gt;faker-&gt;sentence()</code></td>
 <td>string</td>
-<td><code>"El producto es de gran calidad."</code></td>
+<td><code>"Dolores et quia sit amet."</code></td>
 <td>Una frase aleatòria; ideal per a descripcions.</td>
 </tr>
 <tr>
@@ -4960,11 +4994,19 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:factory<span cla
 <td></td>
 <td><code>$this-&gt;faker-&gt;text(100)</code></td>
 <td>string</td>
-<td><code>"Innovador sistema de ahorro de energía..."</code></td>
+<td><code>"Quia ut et eius dolorem sit..."</code></td>
 <td>Text de longitud controlada.</td>
+</tr>
+<tr>
+<td></td>
+<td><code>$this-&gt;faker-&gt;realText(100)</code></td>
+<td>string</td>
+<td><code>"En un lugar de la Mancha..."</code></td>
+<td>Text real en l'idioma configurat (<code>es_ES</code>).</td>
 </tr>
 </tbody>
 </table>
+<p><code>word()</code>, <code>sentence()</code>, <code>paragraph()</code> i <code>text()</code> generen text <em>lorem ipsum</em> (en llatí) encara que canvies l'idioma de Faker. Si vols text en castellà, utilitza <code>realText()</code>.</p>
 <table>
 <thead>
 <tr>
@@ -5015,14 +5057,14 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:factory<span cla
 <td></td>
 <td><code>$this-&gt;faker-&gt;title()</code></td>
 <td>string</td>
-<td><code>"Sr"</code> / "Sra."`</td>
+<td><code>"Sr."</code> / <code>"Sra."</code></td>
 <td>Títol aleatori.</td>
 </tr>
 <tr>
 <td></td>
 <td><code>$this-&gt;faker-&gt;titleMale()</code></td>
 <td>string</td>
-<td><code>"Sr"</code></td>
+<td><code>"Sr."</code></td>
 <td>Títol masculí.</td>
 </tr>
 <tr>
@@ -5050,7 +5092,7 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:factory<span cla
 <td></td>
 <td><code>$this-&gt;faker-&gt;safeEmail()</code></td>
 <td>string</td>
-<td><code>"maria@test.com"</code></td>
+<td><code>"maria@example.org"</code></td>
 <td>Correu segur (no real).</td>
 </tr>
 <tr>
@@ -5403,11 +5445,11 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:factory<span cla
 <p>Si volem canviar l'idioma d'anglés a espanyol en la creació de factories, hem de fer els canvis següents:</p>
 <ul>
 <li>En el fitxer <code>config/app.php</code>:
-<div class="highlight"><pre><span></span><code><span class="s1">&#39;locale&#39;</span><span class="w"> </span><span class="o">=</span>&gt;<span class="w"> </span>env<span class="o">(</span><span class="s1">&#39;APP_LOCALE&#39;</span>,<span class="w"> </span><span class="s1">&#39;es&#39;</span><span class="o">)</span>,
+<div class="highlight"><pre><span></span><code><span class="x">&#39;locale&#39; =&gt; env(&#39;APP_LOCALE&#39;, &#39;es&#39;),</span>
 
-<span class="s1">&#39;fallback_locale&#39;</span><span class="w"> </span><span class="o">=</span>&gt;<span class="w"> </span>env<span class="o">(</span><span class="s1">&#39;APP_FALLBACK_LOCALE&#39;</span>,<span class="w"> </span><span class="s1">&#39;es&#39;</span><span class="o">)</span>,
+<span class="x">&#39;fallback_locale&#39; =&gt; env(&#39;APP_FALLBACK_LOCALE&#39;, &#39;es&#39;),</span>
 
-<span class="s1">&#39;faker_locale&#39;</span><span class="w"> </span><span class="o">=</span>&gt;<span class="w"> </span>env<span class="o">(</span><span class="s1">&#39;APP_FAKER_LOCALE&#39;</span>,<span class="w"> </span><span class="s1">&#39;es_ES&#39;</span><span class="o">)</span>,
+<span class="x">&#39;faker_locale&#39; =&gt; env(&#39;APP_FAKER_LOCALE&#39;, &#39;es_ES&#39;),</span>
 </code></pre></div></li>
 <li>En el fitxer <code>.env</code>:
 <div class="highlight"><pre><span></span><code><span class="nv">APP_LOCALE</span><span class="o">=</span>es
@@ -5415,12 +5457,12 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:factory<span cla
 <span class="nv">APP_FAKER_LOCALE</span><span class="o">=</span>es_ES
 </code></pre></div></li>
 <li>Netejar la memòria cau de configuració perquè Laravel la torne a llegir: 
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>config:clear
-php<span class="w"> </span>artisan<span class="w"> </span>cache:clear
-php<span class="w"> </span>artisan<span class="w"> </span>optimize:clear
+<div class="highlight"><pre><span></span><code>sail<span class="w"> </span>artisan<span class="w"> </span>config:clear
+sail<span class="w"> </span>artisan<span class="w"> </span>cache:clear
+sail<span class="w"> </span>artisan<span class="w"> </span>optimize:clear
 </code></pre></div></li>
 <li>Després pots comprovar quin idioma està actiu:
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>tinker
+<div class="highlight"><pre><span></span><code>sail<span class="w"> </span>artisan<span class="w"> </span>tinker
 &gt;&gt;&gt;<span class="w"> </span>config<span class="o">(</span><span class="s1">&#39;app.faker_locale&#39;</span><span class="o">)</span><span class="p">;</span>
 <span class="o">=</span>&gt;<span class="w"> </span><span class="s2">&quot;es_ES&quot;</span>
 </code></pre></div></li>
@@ -5448,7 +5490,7 @@ php<span class="w"> </span>artisan<span class="w"> </span>optimize:clear
 <span class="x">// Crear productos sin guardar en base de datos</span>
 <span class="x">$products = Product::factory(10)-&gt;make();</span>
 </code></pre></div>
-<h3 id="553-factories-en-seeders">5.5.3. Factories en Seeders<a class="headerlink" href="#553-factories-en-seeders" title="Permanent link">&para;</a></h3>
+<h3 id="551-factories-en-seeders">5.5.1. Factories en Seeders<a class="headerlink" href="#551-factories-en-seeders" title="Permanent link">&para;</a></h3>
 <p>Les factories s'utilitzen dins dels seeders per a crear registres en la base de dades. Per tant, el més habitual és veure'n l'ús dins del mètode <code>run()</code> dels seeders.</p>
 <p>En este exemple es mostra un seeder que utilitza factories per a crear categories, productes i ofertes, i per a assignar productes a usuaris.</p>
 <div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
@@ -5465,18 +5507,18 @@ php<span class="w"> </span>artisan<span class="w"> </span>optimize:clear
 <span class="p">{</span>
     <span class="k">public</span> <span class="k">function</span> <span class="nf">run</span><span class="p">()</span><span class="o">:</span> <span class="nx">void</span>
     <span class="p">{</span>
-        <span class="c1">// Crear categorías</span>
+        <span class="c1">// Crear categorías y ofertas</span>
         <span class="nv">$categories</span> <span class="o">=</span> <span class="nx">Category</span><span class="o">::</span><span class="na">factory</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">create</span><span class="p">();</span>
+        <span class="nv">$offers</span> <span class="o">=</span> <span class="nx">Offer</span><span class="o">::</span><span class="na">factory</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">create</span><span class="p">();</span>
 
-        <span class="c1">// Crear productos</span>
-        <span class="nv">$products</span> <span class="o">=</span> <span class="nx">Product</span><span class="o">::</span><span class="na">factory</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">create</span><span class="p">();</span>
-
-        <span class="c1">// Crear ofertas para algunos productos</span>
-        <span class="nv">$products</span><span class="o">-&gt;</span><span class="na">random</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">each</span><span class="p">(</span><span class="k">function</span> <span class="p">(</span><span class="nv">$product</span><span class="p">)</span> <span class="p">{</span>
-            <span class="nx">Offer</span><span class="o">::</span><span class="na">factory</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">create</span><span class="p">([</span>
-                <span class="s1">&#39;product_id&#39;</span> <span class="o">=&gt;</span> <span class="nv">$product</span><span class="o">-&gt;</span><span class="na">id</span>
-            <span class="p">]);</span>
-        <span class="p">});</span>
+        <span class="c1">// Crear productos reutilizando las categorías creadas</span>
+        <span class="c1">// y asignando una oferta existente al 30% de ellos</span>
+        <span class="nv">$products</span> <span class="o">=</span> <span class="nx">Product</span><span class="o">::</span><span class="na">factory</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span>
+            <span class="o">-&gt;</span><span class="na">recycle</span><span class="p">(</span><span class="nv">$categories</span><span class="p">)</span>
+            <span class="o">-&gt;</span><span class="na">state</span><span class="p">(</span><span class="nx">fn</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">[</span>
+                <span class="s1">&#39;offer_id&#39;</span> <span class="o">=&gt;</span> <span class="nx">fake</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">boolean</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span> <span class="o">?</span> <span class="nv">$offers</span><span class="o">-&gt;</span><span class="na">random</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">id</span> <span class="o">:</span> <span class="k">null</span><span class="p">,</span>
+            <span class="p">])</span>
+            <span class="o">-&gt;</span><span class="na">create</span><span class="p">();</span>
 
         <span class="c1">// Asignar productos a usuarios (carrito/favoritos)</span>
         <span class="nv">$users</span> <span class="o">=</span> <span class="nx">User</span><span class="o">::</span><span class="na">factory</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">create</span><span class="p">();</span>
@@ -5492,9 +5534,10 @@ php<span class="w"> </span>artisan<span class="w"> </span>optimize:clear
 <h4 id="funcions-avancades">Funcions avançades<a class="headerlink" href="#funcions-avancades" title="Permanent link">&para;</a></h4>
 <p>La funció <code>each()</code> permet iterar sobre una col·lecció i aplicar una funció a cada element, la qual cosa facilita la creació de relacions i dades addicionals de forma dinàmica.</p>
 <p>D'altra banda, <code>pluck()</code> extrau un array amb els valors d'una columna específica de la col·lecció, útil per a obtindre IDs o altres atributs.</p>
+<p>Finalment, <code>recycle($categories)</code> fa que la factory reutilitze les categories ja creades. Sense <code>recycle()</code>, cada producte en crearia una de nova, perquè <code>ProductFactory</code> definix <code>'category_id' =&gt; Category::factory()</code>. Al seu torn, <code>state(fn () =&gt; [...])</code> s'executa per a cada producte i permet decidir a l'atzar si té oferta o no.</p>
 <h2 id="56-seeder-principal">5.6. Seeder principal<a class="headerlink" href="#56-seeder-principal" title="Permanent link">&para;</a></h2>
 <p>Quan es treballa amb bases de dades relacionals amb claus foranes, <strong>l'orde d'execució dels seeders és crucial</strong>. Cal crear primer les entitats "pare" abans que les entitats "filla" que en depenen.</p>
-<p>Per a això cal assegurar-se que les taules que no tinguen claus foranes s'executen primer, i que les taules que depenen d'altres (per exemple, productes que depenen de categories) s'executen després.</p>
+<p>Per a això, cal executar primer els seeders de les taules que no tenen claus foranes i, després, els de les taules que depenen d'altres (per exemple, els productes, que depenen de les categories i de les ofertes).</p>
 <p>Per a executar els seeders i omplir la base de dades, s'utilitza el seeder principal <code>DatabaseSeeder</code>, que al seu torn crida la resta de seeders en l'orde definit.</p>
 <div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="k">namespace</span> <span class="nx">Database\Seeders</span><span class="p">;</span>
@@ -5610,13 +5653,13 @@ php<span class="w"> </span>artisan<span class="w"> </span>optimize:clear
         
         
           
-          <a href="../30p/" class="md-footer__link md-footer__link--next" aria-label="Següent: Pràctica guiada">
+          <a href="../306/" class="md-footer__link md-footer__link--next" aria-label="Següent: 8.6. Consultes eficients">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Següent
               </span>
               <div class="md-ellipsis">
-                Pràctica guiada
+                8.6. Consultes eficients
               </div>
             </div>
             <div class="md-footer__button md-icon">

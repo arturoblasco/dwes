@@ -3067,10 +3067,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#relacions-polimorfiques" class="md-nav__link">
+  <a href="#411-relacions-polimorfiques" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Relacions polimòrfiques
+        4.1.1. Relacions polimòrfiques
       
     </span>
   </a>
@@ -3105,15 +3105,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#44-relacio-molts-a-molts-nn" class="md-nav__link">
+  <a href="#44-relacio-molts-a-molts-nm" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4.4. Relació molts a molts (N:N)
+        4.4. Relació molts a molts (N:M)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="4.4. Relació molts a molts (N:N)">
+    <nav class="md-nav" aria-label="4.4. Relació molts a molts (N:M)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -3128,17 +3128,22 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#444-accedir-a-dades-pivot-en-controladors-i-vistes" class="md-nav__link">
+  <a href="#442-accedir-a-dades-pivot-en-controladors-i-vistes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4.4.4. Accedir a dades pivot en controladors i vistes
+        4.4.2. Accedir a dades pivot en controladors i vistes
       
     </span>
   </a>
   
 </li>
         
-          <li class="md-nav__item">
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#45-usar-relacions" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3158,11 +3163,6 @@
       
     </span>
   </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
         
@@ -3195,6 +3195,34 @@
     
   
     8.5. Seeders i Factories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../306/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8.6. Consultes eficients
   
 
     
@@ -4430,10 +4458,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#relacions-polimorfiques" class="md-nav__link">
+  <a href="#411-relacions-polimorfiques" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Relacions polimòrfiques
+        4.1.1. Relacions polimòrfiques
       
     </span>
   </a>
@@ -4468,15 +4496,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#44-relacio-molts-a-molts-nn" class="md-nav__link">
+  <a href="#44-relacio-molts-a-molts-nm" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4.4. Relació molts a molts (N:N)
+        4.4. Relació molts a molts (N:M)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="4.4. Relació molts a molts (N:N)">
+    <nav class="md-nav" aria-label="4.4. Relació molts a molts (N:M)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -4491,17 +4519,22 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#444-accedir-a-dades-pivot-en-controladors-i-vistes" class="md-nav__link">
+  <a href="#442-accedir-a-dades-pivot-en-controladors-i-vistes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4.4.4. Accedir a dades pivot en controladors i vistes
+        4.4.2. Accedir a dades pivot en controladors i vistes
       
     </span>
   </a>
   
 </li>
         
-          <li class="md-nav__item">
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#45-usar-relacions" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4528,11 +4561,6 @@
     </nav>
   
 </li>
-        
-      </ul>
-    </nav>
-  
-</li>
       
     </ul>
   
@@ -4552,13 +4580,13 @@
 
 
 <h1 id="84-relacions-eloquent"><img src="../../../img/laravel_azul.svg" width="40"> 8.4. Relacions Eloquent<a class="headerlink" href="#84-relacions-eloquent" title="Permanent link">&para;</a></h1>
-<p>Com es va veure en el primer apartat, s'implementen relacions entre models (u a u, u a molts, molts a molts), i s'aprén a navegar entre dades relacionades de manera elegant i eficient.</p>
+<p>Com es va veure en el primer apartat, les taules es poden relacionar de tres maneres: u a u, u a molts i molts a molts. En este apartat s'implementen eixes relacions en els models i s'aprén a navegar entre dades relacionades de manera elegant i eficient.</p>
 <p>Eloquent ORM facilita la definició i la gestió de relacions entre models, i permet accedir a dades relacionades amb una sintaxi intuïtiva i expressiva.</p>
 <h2 id="41-que-son-les-relacions-en-eloquent">4.1. Què són les relacions en Eloquent?<a class="headerlink" href="#41-que-son-les-relacions-en-eloquent" title="Permanent link">&para;</a></h2>
 <p>Les <strong>relacions</strong> en Eloquent definixen com els models estan connectats entre si, i permeten navegar entre dades relacionades de manera elegant i eficient sense escriure SQL complex.</p>
-<p>Les relacions Eloquent són com el sistema de referències creuades que connecta tota la informació de la biblioteca!</p>
-<h4 id="relacions-polimorfiques">Relacions polimòrfiques<a class="headerlink" href="#relacions-polimorfiques" title="Permanent link">&para;</a></h4>
-<p>A més de les relacions bàsiques, Eloquent també admet <strong>relacions polimòrfiques</strong>. Estes permeten que un model es relacione amb múltiples tipus de models (p. ex.: Comentaris → Posts/Vídeos). Per a això utilitza una estructura especial en la base de dades amb camps <code>*_type</code> i <code>*_id</code> per a identificar el model relacionat i el seu identificador.</p>
+<p>Les relacions Eloquent funcionen com els enllaços d'una botiga en línia: des d'un producte pots anar a la seua categoria, a la seua oferta o als carrets on apareix.</p>
+<h3 id="411-relacions-polimorfiques">4.1.1. Relacions polimòrfiques<a class="headerlink" href="#411-relacions-polimorfiques" title="Permanent link">&para;</a></h3>
+<p>A més de les relacions bàsiques, Eloquent també admet <strong>relacions polimòrfiques</strong>. Estes permeten que un model es relacione amb múltiples tipus de models (p. ex.: Comentaris → Posts/Vídeos). Per a això utilitza una estructura especial en la base de dades amb camps <code>*_type</code> i <code>*_id</code> per a identificar el model relacionat i el seu identificador. Per defecte, el camp <code>*_type</code> guarda el nom complet de la classe (per exemple, <code>App\Models\Post</code>).</p>
 <div class="mermaid">erDiagram
    COMMENTS {
        bigint id PK "Identificador únic"
@@ -4582,26 +4610,31 @@
        string url
    }
 
-   COMMENTS ||--o{ POSTS : "commentable_type = 'Post'"
-   COMMENTS ||--o{ VIDEOS : "commentable_type = 'Video'"</div>
+   POSTS ||--o{ COMMENTS : "commentable_type = Post"
+   VIDEOS ||--o{ COMMENTS : "commentable_type = Video"</div>
 <figcaption class="figure-caption-small">🖼️ Figura 8.5: Exemple d'estructura de taula polimòrfica - Comentaris</figcaption>
 
 <p>Este tipus de relació és més complexa i durant el curs no es veurà en detall. Però és bo saber que existix.</p>
+<div class="admonition tenencuenta">
+<p class="admonition-title">Tipus de retorn de les relacions</p>
+<p>En tots els exemples d'este apartat, cada mètode de relació declara el seu <strong>tipus de retorn</strong> (<code>HasOne</code>, <code>HasMany</code>, <code>BelongsTo</code>, <code>BelongsToMany</code>...), igual que fa la documentació oficial de Laravel 12. No és obligatori, però deixa clar quin tipus de relació és, millora l'autocompletat de l'editor i permet que eines com PHPStan detecten errors. Cada tipus s'importa des de l'espai de noms <code>Illuminate\Database\Eloquent\Relations</code>.</p>
+</div>
 <h2 id="42-relacio-u-a-u-11">4.2. Relació u a u (1:1)<a class="headerlink" href="#42-relacio-u-a-u-11" title="Permanent link">&para;</a></h2>
 <p>Per a definir una relació u a u, s'utilitzen els mètodes <strong><code>hasOne()</code></strong> i <strong><code>belongsTo()</code></strong> en els models corresponents.</p>
-<p>S'afegirà <code>hasOne()</code> en el model que "té" la relació i <code>belongsTo()</code> en el model que "pertany" a un altre.</p>
+<p>S'afegirà <code>hasOne()</code> en el model que "té" la relació i <code>belongsTo()</code> en el model que "pertany" a un altre, que és sempre el model la taula del qual conté la clau forana (ací, <code>inventories.product_id</code>).</p>
 <div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Models</span><span class="p">;</span>
 
 <span class="k">use</span> <span class="nx">Illuminate\Database\Eloquent\Model</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">Illuminate\Database\Eloquent\Relations\HasOne</span><span class="p">;</span>
 
 <span class="k">class</span> <span class="nc">Product</span> <span class="k">extends</span> <span class="nx">Model</span>
 <span class="p">{</span>
-    <span class="c1">// Un producto tiene una oferta</span>
-    <span class="k">public</span> <span class="k">function</span> <span class="nf">offer</span><span class="p">()</span>
+    <span class="c1">// Un producto tiene un registro de inventario</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">inventory</span><span class="p">()</span><span class="o">:</span> <span class="nx">HasOne</span>
     <span class="p">{</span>
-        <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">hasOne</span><span class="p">(</span><span class="nx">Offer</span><span class="o">::</span><span class="na">class</span><span class="p">);</span>
+        <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">hasOne</span><span class="p">(</span><span class="nx">Inventory</span><span class="o">::</span><span class="na">class</span><span class="p">);</span>
     <span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -4610,11 +4643,12 @@
 <span class="k">namespace</span> <span class="nx">App\Models</span><span class="p">;</span>
 
 <span class="k">use</span> <span class="nx">Illuminate\Database\Eloquent\Model</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">Illuminate\Database\Eloquent\Relations\BelongsTo</span><span class="p">;</span>
 
-<span class="k">class</span> <span class="nc">Offer</span> <span class="k">extends</span> <span class="nx">Model</span>
+<span class="k">class</span> <span class="nc">Inventory</span> <span class="k">extends</span> <span class="nx">Model</span>
 <span class="p">{</span>
-    <span class="c1">// Una oferta pertenece a un producto</span>
-    <span class="k">public</span> <span class="k">function</span> <span class="nf">product</span><span class="p">()</span>
+    <span class="c1">// Un inventario pertenece a un producto (la tabla inventories tiene product_id)</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">product</span><span class="p">()</span><span class="o">:</span> <span class="nx">BelongsTo</span>
     <span class="p">{</span>
         <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">belongsTo</span><span class="p">(</span><span class="nx">Product</span><span class="o">::</span><span class="na">class</span><span class="p">);</span>
     <span class="p">}</span>
@@ -4629,11 +4663,12 @@
 <span class="k">namespace</span> <span class="nx">App\Models</span><span class="p">;</span>
 
 <span class="k">use</span> <span class="nx">Illuminate\Database\Eloquent\Model</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">Illuminate\Database\Eloquent\Relations\HasMany</span><span class="p">;</span>
 
 <span class="k">class</span> <span class="nc">Category</span> <span class="k">extends</span> <span class="nx">Model</span>
 <span class="p">{</span>
     <span class="c1">// Una categoría tiene muchos productos</span>
-    <span class="k">public</span> <span class="k">function</span> <span class="nf">products</span><span class="p">()</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">products</span><span class="p">()</span><span class="o">:</span> <span class="nx">HasMany</span>
     <span class="p">{</span>
         <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">hasMany</span><span class="p">(</span><span class="nx">Product</span><span class="o">::</span><span class="na">class</span><span class="p">);</span>
     <span class="p">}</span>
@@ -4644,17 +4679,18 @@
 <span class="k">namespace</span> <span class="nx">App\Models</span><span class="p">;</span>
 
 <span class="k">use</span> <span class="nx">Illuminate\Database\Eloquent\Model</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">Illuminate\Database\Eloquent\Relations\BelongsTo</span><span class="p">;</span>
 
 <span class="k">class</span> <span class="nc">Product</span> <span class="k">extends</span> <span class="nx">Model</span>
 <span class="p">{</span>
     <span class="c1">// Un producto pertenece a una categoría</span>
-    <span class="k">public</span> <span class="k">function</span> <span class="nf">category</span><span class="p">()</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">category</span><span class="p">()</span><span class="o">:</span> <span class="nx">BelongsTo</span>
     <span class="p">{</span>
         <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">belongsTo</span><span class="p">(</span><span class="nx">Category</span><span class="o">::</span><span class="na">class</span><span class="p">);</span>
     <span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<h2 id="44-relacio-molts-a-molts-nn">4.4. Relació molts a molts (N:N)<a class="headerlink" href="#44-relacio-molts-a-molts-nn" title="Permanent link">&para;</a></h2>
+<h2 id="44-relacio-molts-a-molts-nm">4.4. Relació molts a molts (N:M)<a class="headerlink" href="#44-relacio-molts-a-molts-nm" title="Permanent link">&para;</a></h2>
 <p>La relació molts a molts permet que múltiples registres d'una taula estiguen relacionats amb múltiples registres d'una altra taula.</p>
 <p>Per a definir una relació molts a molts, s'utilitza el mètode <strong><code>belongsToMany()</code></strong> en els dos models.</p>
 <div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
@@ -4662,11 +4698,12 @@
 <span class="k">namespace</span> <span class="nx">App\Models</span><span class="p">;</span>
 
 <span class="k">use</span> <span class="nx">Illuminate\Database\Eloquent\Model</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">Illuminate\Database\Eloquent\Relations\BelongsToMany</span><span class="p">;</span>
 
 <span class="k">class</span> <span class="nc">Product</span> <span class="k">extends</span> <span class="nx">Model</span>
 <span class="p">{</span>
     <span class="c1">// Un producto puede estar en el carrito de muchos usuarios</span>
-    <span class="k">public</span> <span class="k">function</span> <span class="nf">users</span><span class="p">()</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">users</span><span class="p">()</span><span class="o">:</span> <span class="nx">BelongsToMany</span>
     <span class="p">{</span>
         <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">belongsToMany</span><span class="p">(</span><span class="nx">User</span><span class="o">::</span><span class="na">class</span><span class="p">);</span>
     <span class="p">}</span>
@@ -4676,12 +4713,13 @@
 
 <span class="k">namespace</span> <span class="nx">App\Models</span><span class="p">;</span>
 
-<span class="k">use</span> <span class="nx">Illuminate\Database\Eloquent\Model</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">Illuminate\Foundation\Auth\User</span> <span class="k">as</span> <span class="nx">Authenticatable</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">Illuminate\Database\Eloquent\Relations\BelongsToMany</span><span class="p">;</span>
 
-<span class="k">class</span> <span class="nc">User</span> <span class="k">extends</span> <span class="nx">Model</span>
+<span class="k">class</span> <span class="nc">User</span> <span class="k">extends</span> <span class="nx">Authenticatable</span>
 <span class="p">{</span>
     <span class="c1">// Un usuario puede tener muchos productos en su carrito/favoritos</span>
-    <span class="k">public</span> <span class="k">function</span> <span class="nf">products</span><span class="p">()</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">products</span><span class="p">()</span><span class="o">:</span> <span class="nx">BelongsToMany</span>
     <span class="p">{</span>
         <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">belongsToMany</span><span class="p">(</span><span class="nx">Product</span><span class="o">::</span><span class="na">class</span><span class="p">);</span>
     <span class="p">}</span>
@@ -4695,10 +4733,16 @@
 <p>Sovint, les taules pivot necessiten emmagatzemar informació addicional més enllà de les claus foranes. Per exemple, en un carret de la compra, cal saber la <strong>quantitat</strong> de cada producte.</p>
 <p>Per a això, es poden definir camps addicionals en la migració de la taula pivot i després accedir-hi usant el mètode <code>withPivot()</code> en la definició de la relació.</p>
 <div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+
+<span class="k">namespace</span> <span class="nx">App\Models</span><span class="p">;</span>
+
+<span class="k">use</span> <span class="nx">Illuminate\Foundation\Auth\User</span> <span class="k">as</span> <span class="nx">Authenticatable</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">Illuminate\Database\Eloquent\Relations\BelongsToMany</span><span class="p">;</span>
+
 <span class="c1">// Modelo User con acceso a campos pivot</span>
-<span class="k">class</span> <span class="nc">User</span> <span class="k">extends</span> <span class="nx">Model</span>
+<span class="k">class</span> <span class="nc">User</span> <span class="k">extends</span> <span class="nx">Authenticatable</span>
 <span class="p">{</span>
-    <span class="k">public</span> <span class="k">function</span> <span class="nf">products</span><span class="p">()</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">products</span><span class="p">()</span><span class="o">:</span> <span class="nx">BelongsToMany</span>
     <span class="p">{</span>
         <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">belongsToMany</span><span class="p">(</span><span class="nx">Product</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;product_user&#39;</span><span class="p">)</span>
             <span class="o">-&gt;</span><span class="na">withPivot</span><span class="p">(</span><span class="s1">&#39;quantity&#39;</span><span class="p">)</span>      <span class="c1">// Incluir campo quantity</span>
@@ -4711,11 +4755,12 @@
 <span class="k">namespace</span> <span class="nx">App\Models</span><span class="p">;</span>
 
 <span class="k">use</span> <span class="nx">Illuminate\Database\Eloquent\Model</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">Illuminate\Database\Eloquent\Relations\BelongsToMany</span><span class="p">;</span>
 
 <span class="c1">// Modelo Product (relación inversa)</span>
 <span class="k">class</span> <span class="nc">Product</span> <span class="k">extends</span> <span class="nx">Model</span>
 <span class="p">{</span>
-    <span class="k">public</span> <span class="k">function</span> <span class="nf">users</span><span class="p">()</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">users</span><span class="p">()</span><span class="o">:</span> <span class="nx">BelongsToMany</span>
     <span class="p">{</span>
         <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">belongsToMany</span><span class="p">(</span><span class="nx">User</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;product_user&#39;</span><span class="p">)</span>
             <span class="o">-&gt;</span><span class="na">withPivot</span><span class="p">(</span><span class="s1">&#39;quantity&#39;</span><span class="p">)</span>
@@ -4723,47 +4768,53 @@
     <span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<h3 id="444-accedir-a-dades-pivot-en-controladors-i-vistes">4.4.4. Accedir a dades pivot en controladors i vistes<a class="headerlink" href="#444-accedir-a-dades-pivot-en-controladors-i-vistes" title="Permanent link">&para;</a></h3>
+<h3 id="442-accedir-a-dades-pivot-en-controladors-i-vistes">4.4.2. Accedir a dades pivot en controladors i vistes<a class="headerlink" href="#442-accedir-a-dades-pivot-en-controladors-i-vistes" title="Permanent link">&para;</a></h3>
 <p>Una vegada definida la relació amb <code>withPivot()</code>, es pot accedir a les dades addicionals de la taula pivot a través de l'objecte <code>pivot</code>.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
-<span class="p">{{</span> <span class="o">--</span> <span class="nx">Mostrar</span> <span class="nx">productos</span> <span class="nx">del</span> <span class="nx">carrito</span> <span class="nx">con</span> <span class="nx">cantidad</span> <span class="o">--</span> <span class="p">}}</span>
-<span class="o">@</span><span class="k">foreach</span><span class="p">(</span><span class="nv">$cartProducts</span> <span class="k">as</span> <span class="nv">$product</span><span class="p">)</span>
-    <span class="o">&lt;</span><span class="nx">div</span> <span class="nx">class</span><span class="o">=</span><span class="s2">&quot;cart-item&quot;</span><span class="o">&gt;</span>
-        <span class="o">&lt;</span><span class="nx">h3</span><span class="o">&gt;</span><span class="p">{{</span> <span class="nv">$product</span><span class="o">-&gt;</span><span class="na">name</span> <span class="p">}}</span><span class="o">&lt;/</span><span class="nx">h3</span><span class="o">&gt;</span>
-        <span class="o">&lt;</span><span class="nx">p</span><span class="o">&gt;</span><span class="nx">Precio</span><span class="o">:</span> <span class="nx">€</span><span class="p">{{</span> <span class="nv">$product</span><span class="o">-&gt;</span><span class="na">price</span> <span class="p">}}</span><span class="o">&lt;/</span><span class="nx">p</span><span class="o">&gt;</span>
+<div class="highlight"><pre><span></span><code>{<del class="critic"> Mostrar productos del carrito con cantidad </del>}
+@foreach($cartProducts as $product)
+    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;cart-item&quot;</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">h3</span><span class="p">&gt;</span>{{ $product-&gt;name }}<span class="p">&lt;/</span><span class="nt">h3</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Precio: €{{ $product-&gt;price }}<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
 
-        <span class="p">{{</span>  <span class="o">--</span> <span class="nx">Acceder</span> <span class="nx">al</span> <span class="nx">campo</span> <span class="nx">quantity</span> <span class="nx">de</span> <span class="nx">la</span> <span class="nx">tabla</span> <span class="nx">pivot</span> <span class="o">--</span>  <span class="p">}}</span>
-        <span class="o">&lt;</span><span class="nx">p</span><span class="o">&gt;</span><span class="nx">Cantidad</span><span class="o">:</span> <span class="p">{{</span> <span class="nv">$product</span><span class="o">-&gt;</span><span class="na">pivot</span><span class="o">-&gt;</span><span class="na">quantity</span> <span class="p">}}</span><span class="o">&lt;/</span><span class="nx">p</span><span class="o">&gt;</span>
+        {<del class="critic"> Acceder al campo quantity de la tabla pivot </del>}
+        <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Cantidad: {{ $product-&gt;pivot-&gt;quantity }}<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
 
-        <span class="p">{{</span>  <span class="o">--</span> <span class="nx">Calcular</span> <span class="nx">subtotal</span> <span class="o">--</span>  <span class="p">}}</span>
-        <span class="o">@</span><span class="nx">php</span>
-            <span class="nv">$subtotal</span> <span class="o">=</span> <span class="nv">$product</span><span class="o">-&gt;</span><span class="na">price</span> <span class="o">*</span> <span class="nv">$product</span><span class="o">-&gt;</span><span class="na">pivot</span><span class="o">-&gt;</span><span class="na">quantity</span><span class="p">;</span>
-        <span class="o">@</span><span class="nx">endphp</span>
-        <span class="o">&lt;</span><span class="nx">p</span><span class="o">&gt;</span><span class="nx">Subtotal</span><span class="o">:</span> <span class="nx">€</span><span class="p">{{</span> <span class="nb">number_format</span><span class="p">(</span><span class="nv">$subtotal</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="p">}}</span><span class="o">&lt;/</span><span class="nx">p</span><span class="o">&gt;</span>
+        {<del class="critic"> Calcular subtotal </del>}
+        @php
+            $subtotal = $product-&gt;price * $product-&gt;pivot-&gt;quantity;
+        @endphp
+        <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Subtotal: €{{ number_format($subtotal, 2) }}<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
 
-        <span class="p">{{</span>  <span class="o">--</span> <span class="nx">Fecha</span> <span class="nx">de</span> <span class="nx">añadido</span> <span class="p">(</span><span class="nx">timestamps</span><span class="p">)</span> <span class="o">--</span>  <span class="p">}}</span>
-        <span class="o">&lt;</span><span class="nx">small</span><span class="o">&gt;</span><span class="nx">Añadido</span><span class="o">:</span> <span class="p">{{</span> <span class="nv">$product</span><span class="o">-&gt;</span><span class="na">pivot</span><span class="o">-&gt;</span><span class="na">created_at</span><span class="o">-&gt;</span><span class="na">format</span><span class="p">(</span><span class="s1">&#39;d/m/Y&#39;</span><span class="p">)</span> <span class="p">}}</span><span class="o">&lt;/</span><span class="nx">small</span><span class="o">&gt;</span>
-    <span class="o">&lt;/</span><span class="nx">div</span><span class="o">&gt;</span>
-<span class="o">@</span><span class="k">endforeach</span>
+        {<del class="critic"> Fecha de añadido (timestamps) </del>}
+        <span class="p">&lt;</span><span class="nt">small</span><span class="p">&gt;</span>Añadido: {{ $product-&gt;pivot-&gt;created_at-&gt;format(&#39;d/m/Y&#39;) }}<span class="p">&lt;/</span><span class="nt">small</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+@endforeach
 </code></pre></div>
-<h3 id="45-usar-relacions">4.5. Usar relacions<a class="headerlink" href="#45-usar-relacions" title="Permanent link">&para;</a></h3>
+<h2 id="45-usar-relacions">4.5. Usar relacions<a class="headerlink" href="#45-usar-relacions" title="Permanent link">&para;</a></h2>
 <p>Per a obtindre dades de les relacions només cal cridar-les com si foren una propietat més.</p>
 <div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="nv">$category</span> <span class="o">=</span> <span class="nx">Category</span><span class="o">::</span><span class="na">find</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span> <span class="c1">// Se obtiene la categoría con ID 1</span>
 <span class="nv">$products</span> <span class="o">=</span> <span class="nv">$category</span><span class="o">-&gt;</span><span class="na">products</span><span class="p">;</span> <span class="c1">// Llama a la relación 1:N</span>
 
-<span class="nv">$product</span> <span class="o">=</span> <span class="nv">$products</span><span class="o">::</span><span class="na">first</span><span class="p">();</span> <span class="c1">// Se obtiene el primer producto de la categoría</span>
-<span class="nv">$offer</span> <span class="o">=</span> <span class="nv">$product</span><span class="o">-&gt;</span><span class="na">offer</span><span class="p">;</span> <span class="c1">// Llama a la relación 1:1</span>
+<span class="nv">$product</span> <span class="o">=</span> <span class="nv">$products</span><span class="o">-&gt;</span><span class="na">first</span><span class="p">();</span> <span class="c1">// Se obtiene el primer producto de la categoría (de la Collection)</span>
+<span class="nv">$inventory</span> <span class="o">=</span> <span class="nv">$product</span><span class="o">-&gt;</span><span class="na">inventory</span><span class="p">;</span> <span class="c1">// Llama a la relación 1:1</span>
 
-<span class="nv">$users</span> <span class="o">=</span> <span class="nv">$product</span><span class="o">-&gt;</span><span class="na">users</span><span class="p">;</span> <span class="c1">// Llama a la relación N:N</span>
+<span class="nv">$users</span> <span class="o">=</span> <span class="nv">$product</span><span class="o">-&gt;</span><span class="na">users</span><span class="p">;</span> <span class="c1">// Llama a la relación N:M</span>
 </code></pre></div>
 <p>Si es vol filtrar la consulta de la relació, es pot cridar com un mètode (amb parèntesis) per a obtindre el constructor de consultes i aplicar condicions.</p>
 <div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="nv">$category</span> <span class="o">=</span> <span class="nx">Category</span><span class="o">::</span><span class="na">find</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
-<span class="nv">$products</span> <span class="o">=</span> <span class="nv">$category</span><span class="o">-&gt;</span><span class="na">products</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">where</span><span class="p">(</span><span class="s1">&#39;price&#39;</span><span class="p">,</span> <span class="s1">&#39;&gt;&#39;</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">();</span> <span class="c1">// Necesita el parentesis</span>
+<span class="nv">$products</span> <span class="o">=</span> <span class="nv">$category</span><span class="o">-&gt;</span><span class="na">products</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">where</span><span class="p">(</span><span class="s1">&#39;price&#39;</span><span class="p">,</span> <span class="s1">&#39;&gt;&#39;</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">();</span> <span class="c1">// Necesita los paréntesis</span>
 </code></pre></div>
-<p>Si es vol modificar la informació de les dades relacionades, amb les relacions 1:1 i 1:N es pot usar el mètode <strong><code>save()</code></strong> o <strong><code>create()</code></strong> en la relació. Però amb les relacions N:N s'usen els mètodes <strong><code>attach()</code></strong>, <strong><code>detach()</code></strong> i <strong><code>sync()</code></strong>.</p>
+<p>Si es vol modificar la informació de les dades relacionades, amb les relacions 1:1 i 1:N es pot usar el mètode <strong><code>save()</code></strong> o <strong><code>create()</code></strong> en la relació. Des del model que "pertany" (<code>belongsTo</code>) s'usa <strong><code>associate()</code></strong>. Amb les relacions N:M s'usen els mètodes <strong><code>attach()</code></strong>, <strong><code>detach()</code></strong> i <strong><code>sync()</code></strong>.</p>
 <div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="c1">// 1:N desde el lado &quot;padre&quot;: create() rellena category_id automáticamente</span>
+<span class="nv">$category</span><span class="o">-&gt;</span><span class="na">products</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">create</span><span class="p">([</span><span class="s1">&#39;name&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;iPad&#39;</span><span class="p">,</span> <span class="s1">&#39;description&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;Tablet&#39;</span><span class="p">,</span> <span class="s1">&#39;price&#39;</span> <span class="o">=&gt;</span> <span class="mi">599</span><span class="p">]);</span>
+
+<span class="c1">// 1:N desde el lado &quot;hijo&quot; (belongsTo): associate() asigna la clave foránea</span>
+<span class="nv">$product</span><span class="o">-&gt;</span><span class="na">category</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">associate</span><span class="p">(</span><span class="nv">$category</span><span class="p">);</span>
+<span class="nv">$product</span><span class="o">-&gt;</span><span class="na">save</span><span class="p">();</span>
+
 <span class="c1">// Añadir productos a la pivot (product_user)</span>
 <span class="nv">$user</span> <span class="o">=</span> <span class="nx">User</span><span class="o">::</span><span class="na">find</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
 <span class="nv">$user</span><span class="o">-&gt;</span><span class="na">products</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">attach</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]);</span> <span class="c1">// Se añaden productos con ID 1, 2 y 3 al usuario</span>

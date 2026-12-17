@@ -3204,6 +3204,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../ul03/306/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8.6. Consultes eficients
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../ul03/30p/" class="md-nav__link">
         
   
@@ -4530,7 +4558,7 @@
 
 
 <h1 id="71-viatge-duna-peticio"><img src="../../../img/laravel_azul.svg" width="40"> 7.1. Viatge d'una petició<a class="headerlink" href="#71-viatge-duna-peticio" title="Permanent link">&para;</a></h1>
-<p>En la <strong>sessió 1</strong> es van assentar les bases fonamentals del desenvolupament web amb Laravel. Es va explorar l'<strong>arquitectura client-servidor</strong>, comprenent com funciona el protocol <strong>HTTP/HTTPS</strong>, els <strong>mètodes HTTP</strong> (GET, POST, PUT, DELETE) que corresponen a operacions <strong>CRUD</strong>, i el concepte de <strong>stateless</strong>. També es van conéixer els <strong>servidors web</strong> (Nginx/Apache) que actuen com a "porters" de les aplicacions i els diferents <strong>tipus d'allotjament (hosting)</strong> (Compartit, VPS, Dedicat, IaaS/Núvol).</p>
+<p>En la <strong>unitat U06</strong> es van assentar les bases fonamentals del desenvolupament web amb Laravel. Es va explorar l'<strong>arquitectura client-servidor</strong>, comprenent com funciona el protocol <strong>HTTP/HTTPS</strong>, els <strong>mètodes HTTP</strong> (GET, POST, PUT, DELETE) que corresponen a operacions <strong>CRUD</strong>, i el concepte de <strong>stateless</strong>. També es van conéixer els <strong>servidors web</strong> (Nginx/Apache) que actuen com a "porters" de les aplicacions i els diferents <strong>tipus d'allotjament (hosting)</strong> (Compartit, VPS, Dedicat, IaaS/Núvol).</p>
 <p>Es va introduir <strong>Laravel</strong> com a framework "opinat" de PHP, explorant el seu ecosistema complet: <strong>Artisan</strong> (la CLI per a generar components), <strong>Tinker</strong> (la consola interactiva REPL) i el <strong>Service Container</strong> (el cervell organitzador que resol dependències automàticament). Es va configurar un <strong>entorn de desenvolupament professional</strong> amb eines essencials com <strong>CLI/Terminal</strong> (WSL2 en Windows), editors de codi, gestors de dependències (<strong>Composer</strong> i <strong>npm</strong>), control de versions (<strong>Git</strong>), gestors de versions (<strong>NVM</strong>) i contenidorització amb <strong>Docker i Laravel Sail</strong>. També es van integrar eines de qualitat de codi (<strong>PHPStan</strong>, <strong>PHP_CodeSniffer</strong>, <strong>Laravel Pint</strong>) i de depuració (<strong>Laravel Telescope</strong>).</p>
 <p>A més, es van conéixer les eines modernes de frontend: <strong>Vite</strong> com a compilador ultraràpid (amb els seus modes de desenvolupament i producció) i <strong>Tailwind CSS</strong> com a framework "utility-first" amb el seu procés de <strong>purge</strong> per a CSS ultraoptimitzat. Finalment, es va explorar l'<strong>anatomia de Laravel</strong>: la seua estructura de directoris (app/, routes/, resources/, database/, public/), fitxers clau com <strong>.env</strong>, i el patró <strong>MVC</strong> (Model-Vista-Controlador) amb el flux complet de petició-resposta.</p>
 <p>Ara és moment d'aprofundir en el <strong>cicle de vida de les peticions</strong>. S'explorarà en detall com Laravel processa cada petició HTTP des que arriba al servidor fins que torna la resposta al client, comprenent el <strong>middleware</strong>, aprofundint en el <strong>Service Container</strong> i la <strong>injecció de dependències</strong>, i analitzant el flux intern complet que transforma una simple URL en una pàgina web dinàmica.</p>
@@ -4573,7 +4601,7 @@
 <h2 id="2-el-service-container-i-la-injeccio-de-dependencies">2. El Service Container i la injecció de dependències<a class="headerlink" href="#2-el-service-container-i-la-injeccio-de-dependencies" title="Permanent link">&para;</a></h2>
 <p>Una de les característiques més potents de Laravel és el seu <strong>Service Container</strong>, també conegut com a contenidor de dependències. Este sistema gestiona automàticament la creació i la resolució d'objectes en tota l'aplicació.</p>
 <h3 id="21-que-es-el-service-container">2.1. Què és el Service Container?<a class="headerlink" href="#21-que-es-el-service-container" title="Permanent link">&para;</a></h3>
-<p>En la <strong>Sessió 1: Introducció a Laravel</strong> es va introduir el concepte bàsic del <em>Service Container</em> com a "assistent personal". Quan Laravel necessita crear un objecte (com un controlador, un model, o qualsevol classe), el contenidor s'encarrega de:</p>
+<p>En la <strong>unitat U06: Introducció a Laravel</strong> es va introduir el concepte bàsic del <em>Service Container</em> com a "assistent personal". Quan Laravel necessita crear un objecte (com un controlador, un model, o qualsevol classe), el contenidor s'encarrega de:</p>
 <ol>
 <li><strong>Crear la instància</strong> de l'objecte.</li>
 <li><strong>Resoldre les seues dependències</strong> automàticament.</li>

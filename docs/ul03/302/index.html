@@ -3233,6 +3233,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../306/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8.6. Consultas eficientes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../30p/" class="md-nav__link">
         
   
@@ -4608,12 +4636,52 @@
 <p>Cada tabla tiene un modelo correspondiente, que es una clase PHP que extiende <code>Illuminate\Database\Eloquent\Model</code>. Este modelo contiene la lógica para interactuar con esa tabla específica.</p>
 <div class="admonition tenencuenta">
 <p class="admonition-title">&nbsp;</p>
-<p>Las tablas pivote no tienen un modelo propio, sino que se manejan a través de las relaciones definidas en los modelos principales.</p>
+<p>Normalmente, las tablas pivote no tienen un modelo propio, sino que se manejan a través de las relaciones <code>belongsToMany()</code> definidas en los modelos principales.</p>
 </div>
 <p><strong>Excepción: La Agregación</strong></p>
 <p>Es posible definir una tabla pivote con un modelo propio si encuentras una agregación. La agregación se utiliza cuando la relación (la tabla pivote) necesita participar en otra relación con una tercera entidad.</p>
-<p>Por ejemplo, si tienes una tabla pivote <code>product_user</code> para la relación muchos a muchos entre <code>products</code> y <code>users</code>, pero además supongamos que la plataforma necesita que un Agente de Soporte <code>agents</code> revise y verifique ciertos productos del usuario para sacar estadísticas o ofrecerle mejores recomendaciones.</p>
-<p>El agente de soporte no está verificando al usuario por un lado y al producto por otro. Está verificando la relación que une al usuario y al producto (la tabla pivote), por lo que en este caso sí tendría sentido crear un modelo <code>ProductUser</code> para manejar esa lógica adicional.</p>
+<p>Por ejemplo, tienes la tabla pivote <code>product_user</code> para la relación muchos a muchos entre <code>products</code> y <code>users</code>. Supongamos, además, que la plataforma necesita que un agente de soporte (<code>agents</code>) revise y verifique ciertos productos del usuario para sacar estadísticas o ofrecerle mejores recomendaciones.</p>
+<p>El agente de soporte no está verificando al usuario por un lado y al producto por otro. Está verificando la relación que une al usuario y al producto (la tabla pivote), por lo que en este caso sí tendría sentido crear un modelo <code>ProductUser</code> para manejar esa lógica adicional. Este modelo extiende la clase <code>Illuminate\Database\Eloquent\Relations\Pivot</code> y se indica en la relación con <code>-&gt;using(ProductUser::class)</code>.</p>
+<p>Para este ejemplo, la tabla <code>product_user</code> debería tener también una columna <code>agent_id</code> (clave foránea hacia <code>agents</code>). El modelo de la tabla pivot se crea con la opción <code>--pivot</code>:</p>
+<div class="highlight"><pre><span></span><code>sail<span class="w"> </span>artisan<span class="w"> </span>make:model<span class="w"> </span>ProductUser<span class="w"> </span>--pivot
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+
+<span class="k">namespace</span> <span class="nx">App\Models</span><span class="p">;</span>
+
+<span class="k">use</span> <span class="nx">Illuminate\Database\Eloquent\Relations\BelongsTo</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">Illuminate\Database\Eloquent\Relations\Pivot</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">ProductUser</span> <span class="k">extends</span> <span class="nx">Pivot</span>
+<span class="p">{</span>
+    <span class="k">protected</span> <span class="nv">$table</span> <span class="o">=</span> <span class="s1">&#39;product_user&#39;</span><span class="p">;</span>
+
+    <span class="c1">// La tabla pivot tiene su propia columna id autoincremental</span>
+    <span class="k">public</span> <span class="nv">$incrementing</span> <span class="o">=</span> <span class="k">true</span><span class="p">;</span>
+
+    <span class="c1">// La relación producto-usuario es revisada por un agente de soporte</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">agent</span><span class="p">()</span><span class="o">:</span> <span class="nx">BelongsTo</span>
+    <span class="p">{</span>
+        <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">belongsTo</span><span class="p">(</span><span class="nx">Agent</span><span class="o">::</span><span class="na">class</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+
+<span class="c1">// En el modelo User</span>
+<span class="k">public</span> <span class="k">function</span> <span class="nf">products</span><span class="p">()</span><span class="o">:</span> <span class="nx">BelongsToMany</span>
+<span class="p">{</span>
+    <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">belongsToMany</span><span class="p">(</span><span class="nx">Product</span><span class="o">::</span><span class="na">class</span><span class="p">)</span>
+        <span class="o">-&gt;</span><span class="na">using</span><span class="p">(</span><span class="nx">ProductUser</span><span class="o">::</span><span class="na">class</span><span class="p">)</span>              <span class="c1">// usar el modelo pivot propio</span>
+        <span class="o">-&gt;</span><span class="na">withPivot</span><span class="p">([</span><span class="s1">&#39;id&#39;</span><span class="p">,</span> <span class="s1">&#39;quantity&#39;</span><span class="p">,</span> <span class="s1">&#39;agent_id&#39;</span><span class="p">])</span>
+        <span class="o">-&gt;</span><span class="na">withTimestamps</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="c1">// Uso: $product-&gt;pivot ahora es un objeto ProductUser, con sus propias relaciones</span>
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$user</span><span class="o">-&gt;</span><span class="na">products</span> <span class="k">as</span> <span class="nv">$product</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">echo</span> <span class="nv">$product</span><span class="o">-&gt;</span><span class="na">pivot</span><span class="o">-&gt;</span><span class="na">agent</span><span class="o">?-&gt;</span><span class="na">name</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
 <h3 id="231-comando-para-crear-modelos">2.3.1. Comando para crear modelos<a class="headerlink" href="#231-comando-para-crear-modelos" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="c1"># crear un modelo básico</span>
 sail<span class="w"> </span>artisan<span class="w"> </span>make:model<span class="w"> </span>Product
@@ -4622,12 +4690,17 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:model<span class
 <p>Puedes combinar varias opciones al crear un modelo. </p>
 <ul>
 <li><code>-m</code> (crea también la migración)</li>
+<li><code>-f</code> (crea también la factory)</li>
 <li><code>-s</code> (crea también el seeder)</li>
 <li><code>-c</code> (crea también el controlador)</li>
+<li><code>--all</code> o <code>-a</code> (lo crea todo: migración, factory, seeder, policy, controlador resource y form requests)</li>
 </ul>
 <p>Puedes crear todo lo necesario para un modelo de una sola vez:</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># crear modelo con migración, seeder y controlador</span>
-sail<span class="w"> </span>artisan<span class="w"> </span>make:model<span class="w"> </span>Product<span class="w"> </span>-msc
+<div class="highlight"><pre><span></span><code><span class="c1"># crear modelo con migración, factory, seeder y controlador</span>
+sail<span class="w"> </span>artisan<span class="w"> </span>make:model<span class="w"> </span>Product<span class="w"> </span>-mfsc
+
+<span class="c1"># crear modelo con TODO (migración, factory, seeder, policy, controlador resource...)</span>
+sail<span class="w"> </span>artisan<span class="w"> </span>make:model<span class="w"> </span>Product<span class="w"> </span>--all
 </code></pre></div>
 <h3 id="232-estructura-basica-de-un-modelo">2.3.2. Estructura básica de un modelo<a class="headerlink" href="#232-estructura-basica-de-un-modelo" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
@@ -4672,6 +4745,7 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:model<span class
     <span class="k">public</span> <span class="nv">$incrementing</span> <span class="o">=</span> <span class="k">true</span><span class="p">;</span>
 
     <span class="c1">// Campos que se pueden asignar masivamente</span>
+    <span class="c1">// (alternativa: $guarded, pero nunca las dos a la vez)</span>
     <span class="k">protected</span> <span class="nv">$fillable</span> <span class="o">=</span> <span class="p">[</span>
         <span class="s1">&#39;name&#39;</span><span class="p">,</span>
         <span class="s1">&#39;description&#39;</span><span class="p">,</span>
@@ -4679,24 +4753,20 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:model<span class
         <span class="s1">&#39;category_id&#39;</span>
     <span class="p">];</span>
 
-    <span class="c1">// Campos que NO se pueden asignar masivamente</span>
-    <span class="k">protected</span> <span class="nv">$guarded</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="s1">&#39;id&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;created_at&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;updated_at&#39;</span>
-    <span class="p">];</span>
-
-    <span class="c1">// Campos que deben ser tratados como fechas</span>
-    <span class="k">protected</span> <span class="nv">$dates</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="s1">&#39;created_at&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;updated_at&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;deleted_at&#39;</span>
-    <span class="p">];</span>
+    <span class="c1">// Conversión automática de tipos al leer/escribir</span>
+    <span class="c1">// (sustituye a la antigua propiedad $dates, eliminada en Laravel 10)</span>
+    <span class="k">protected</span> <span class="k">function</span> <span class="nf">casts</span><span class="p">()</span><span class="o">:</span> <span class="k">array</span>
+    <span class="p">{</span>
+        <span class="k">return</span> <span class="p">[</span>
+            <span class="s1">&#39;price&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;decimal:2&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;published_at&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;datetime&#39;</span><span class="p">,</span>
+        <span class="p">];</span>
+    <span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
 <h3 id="242-fillable-vs-guarded">2.4.2. Fillable vs Guarded<a class="headerlink" href="#242-fillable-vs-guarded" title="Permanent link">&para;</a></h3>
 <p>La asignación masiva (Mass Assignment) permite crear o actualizar modelos usando arrays de datos. Para proteger contra asignaciones no autorizadas, se usan las propiedades <code>$fillable</code> y <code>$guarded</code>.</p>
-<p>La propiedad <strong><code>$fillable</code></strong> define qué campos pueden ser asignados masivamente, mientras que <strong><code>$guarded</code></strong> define qué campos no pueden ser asignados. <strong>Solo se necesita usar una de las dos</strong>.</p>
+<p>La propiedad <strong><code>$fillable</code></strong> define qué campos pueden ser asignados masivamente, mientras que <strong><code>$guarded</code></strong> define qué campos no pueden ser asignados. <strong>Solo se necesita usar una de las dos</strong>: en un mismo modelo se usa <code>$fillable</code> o <code>$guarded</code>, pero no ambas a la vez.</p>
 <div class="highlight"><pre><span></span><code><span class="x">// Opción 1: Usar fillable (recomendado)</span>
 <span class="x">protected $fillable = [</span>
 <span class="x">    &#39;name&#39;,</span>
@@ -4711,17 +4781,17 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:model<span class
 <span class="x">    &#39;updated_at&#39;</span>
 <span class="x">];</span>
 
-<span class="x">// Opción 3: Guarded vacío (permite todo excepto id, timestamps)</span>
+<span class="x">// Opción 3: Guarded vacío (permite asignar TODOS los campos, incluido id: ¡cuidado!)</span>
 <span class="x">protected $guarded = [];</span>
 </code></pre></div>
 <p><strong>Seguridad con Mass Assignment</strong></p>
-<p><strong>Siempre</strong> define <code>$fillable</code> o <code>$guarded</code> para proteger contra asignación masiva no autorizada. Esto previene que usuarios maliciosos modifiquen campos sensibles.</p>
+<p>Por defecto, un modelo no permite ninguna asignación masiva: si llamas a <code>create()</code> sin haber definido <code>$fillable</code> o <code>$guarded</code>, Laravel lanza una <code>MassAssignmentException</code>. Define <strong>siempre</strong> una de las dos propiedades, con solo los campos necesarios, para evitar que usuarios maliciosos modifiquen campos sensibles (por ejemplo, un campo <code>is_admin</code>).</p>
 <h2 id="25-accessors-y-mutators-transformando-datos">2.5. Accessors y Mutators: transformando datos<a class="headerlink" href="#25-accessors-y-mutators-transformando-datos" title="Permanent link">&para;</a></h2>
-<p>Los <strong>accessors</strong> y <strong>mutators</strong> son características de Eloquent que permiten transformar datos automáticamente cuando se leen o escriben en el modelo, manteniendo la lógica de negocio dentro del modelo (principio "<em>Fat Models, Skinny Controller</em>s").</p>
+<p>Los <strong>accessors</strong> y <strong>mutators</strong> son características de Eloquent que permiten transformar datos automáticamente cuando se leen o escriben en el modelo, manteniendo la lógica de negocio dentro del modelo (principio "<em>Fat Models, Skinny Controllers</em>").</p>
 <p>¡Los accessors y mutators son tus traductores automáticos que mantienen los datos limpios en la base de datos pero los presentan elegantemente al usuario!</p>
 <h3 id="251-accessors-transformar-datos-al-leerlos">2.5.1. Accessors: transformar datos al leerlos<a class="headerlink" href="#251-accessors-transformar-datos-al-leerlos" title="Permanent link">&para;</a></h3>
 <p>Un <strong>accessor</strong> es un método que transforma un atributo del modelo cuando se accede a él. Se utiliza para formatear, calcular o modificar datos antes de mostrarlos.</p>
-<p><strong>Sintaxis en Laravel 11+:</strong></p>
+<p><strong>Sintaxis actual (desde Laravel 9):</strong></p>
 <div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Models</span><span class="p">;</span>
@@ -4753,12 +4823,21 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:model<span class
 <span class="x">$product = Product::with(&#39;offer&#39;)-&gt;find(1);</span>
 <span class="x">echo $product-&gt;final_price;  // 799.99 (calculado automáticamente)</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="x">// Base de datos: &quot;1234567890&quot;</span>
-<span class="x">echo $user-&gt;phone;  // Muestra: &quot;+34 123 456 7890&quot;</span>
+<p>Otro uso habitual es formatear un valor que se guarda sin formato, como un número de teléfono:</p>
+<div class="highlight"><pre><span></span><code><span class="x">// En el modelo User</span>
+<span class="x">protected function phone(): Attribute</span>
+<span class="x">{</span>
+<span class="x">    return Attribute::make(</span>
+<span class="x">        get: fn ($value) =&gt; &#39;+34 &#39; . trim(chunk_split($value, 3, &#39; &#39;)),</span>
+<span class="x">    );</span>
+<span class="x">}</span>
+
+<span class="x">// Base de datos: &quot;612345678&quot;</span>
+<span class="x">echo $user-&gt;phone;  // Muestra: &quot;+34 612 345 678&quot;</span>
 </code></pre></div>
 <h3 id="252-mutators-transformar-datos-al-escribirlos">2.5.2. Mutators: transformar datos al escribirlos<a class="headerlink" href="#252-mutators-transformar-datos-al-escribirlos" title="Permanent link">&para;</a></h3>
 <p>Un <strong>mutator</strong> es un método que transforma un atributo del modelo cuando se asigna un valor. Se utiliza para normalizar, limpiar o procesar datos antes de guardarlos en la base de datos.</p>
-<p><strong>Sintaxis en Laravel 11+:</strong></p>
+<p><strong>Sintaxis actual (desde Laravel 9):</strong></p>
 <div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Models</span><span class="p">;</span>
@@ -4792,12 +4871,26 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:model<span class
 <span class="x">// Al leer</span>
 <span class="x">echo $product-&gt;name;  // Muestra: &quot;Iphone 15 pro&quot; (primera letra mayúscula)</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="x">$user-&gt;email = &quot;GUILLERMO@EXAMPLE.COM&quot;;  // Escribes en mayúsculas</span>
+<p>Del mismo modo, un mutator en el modelo <code>User</code> puede normalizar los correos electrónicos:</p>
+<div class="highlight"><pre><span></span><code><span class="x">// En el modelo User</span>
+<span class="x">protected function email(): Attribute</span>
+<span class="x">{</span>
+<span class="x">    return Attribute::make(</span>
+<span class="x">        set: fn ($value) =&gt; strtolower($value),</span>
+<span class="x">    );</span>
+<span class="x">}</span>
+
+<span class="x">$user-&gt;email = &quot;GUILLERMO@EXAMPLE.COM&quot;;  // Escribes en mayúsculas</span>
 <span class="x">// Base de datos guarda: &quot;guillermo@example.com&quot; ✨</span>
 </code></pre></div>
 <div class="admonition tenencuenta">
 <p class="admonition-title">Nota sobre rendimiento</p>
 <p>Los accessors se ejecutan cada vez que accedes al atributo. Si tienes un accessor costoso y lo usas en un bucle con muchos registros, puede afectar el rendimiento. En esos casos, considera:</p>
+<ul>
+<li>Cargar por adelantado las relaciones que usa el accessor (por ejemplo, <code>Product::with('offer')</code>) para evitar el problema N+1.</li>
+<li>Añadir <code>-&gt;shouldCache()</code> a <code>Attribute::make(...)</code> para que el valor se calcule una sola vez por instancia.</li>
+<li>Guardar el valor calculado en una columna de la tabla si se consulta muy a menudo.</li>
+</ul>
 <p>Los accessors y mutators son herramientas poderosas que mantienen tus modelos inteligentes y tus controladores simples, siguiendo las mejores prácticas de Laravel para un código limpio y mantenible.</p>
 </div>
 
