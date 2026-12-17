@@ -67,6 +67,10 @@
     
       <link rel="stylesheet" href="../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4632,7 +4636,14 @@
 <h1 id="25-funciones"><img src="../../img/php_azul.svg" width="40"> 2.5. Funciones<a class="headerlink" href="#25-funciones" title="Permanent link">&para;</a></h1>
 <p>Al no declararse los tipos de datos, los parámetros de las funciones no tienen tipo ni se indica el tipo de dato que devuelven. </p>
 <p>El <strong>paso de parámetros</strong> se realiza <strong>por valor</strong>, es decir, se realiza una copia de la variable.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
   <span class="k">function</span> <span class="nf">nombreFuncion</span><span class="p">(</span><span class="nv">$par1</span><span class="p">,</span> <span class="nv">$par2</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="p">{</span>
       <span class="c1">// código</span>
       <span class="k">return</span> <span class="nv">$valor</span><span class="p">;</span>
@@ -4640,11 +4651,21 @@
 
   <span class="nv">$resultado</span> <span class="o">=</span> <span class="nx">nombreFuncion</span><span class="p">(</span><span class="nv">$arg1</span><span class="p">,</span> <span class="nv">$arg2</span><span class="p">,</span> <span class="nx">…</span><span class="p">);</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Ejemplo función</label><label for="__tabbed_1_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
   <span class="k">function</span> <span class="nf">diaSemana</span><span class="p">()</span> <span class="p">{</span>
       <span class="nv">$semana</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">&quot;lunes&quot;</span><span class="p">,</span> <span class="s2">&quot;martes&quot;</span><span class="p">,</span> <span class="s2">&quot;miércoles&quot;</span><span class="p">,</span>
                   <span class="s2">&quot;jueves&quot;</span><span class="p">,</span> <span class="s2">&quot;viernes&quot;</span><span class="p">,</span> <span class="s2">&quot;sábado&quot;</span><span class="p">,</span> <span class="s2">&quot;domingo&quot;</span> <span class="p">];</span>
@@ -4655,7 +4676,7 @@
   <span class="nv">$diaCine</span> <span class="o">=</span> <span class="nx">diaSemana</span><span class="p">();</span>
   <span class="k">echo</span> <span class="s2">&quot;El próximo </span><span class="si">$diaCine</span><span class="s2"> voy al cine.&quot;</span><span class="p">;</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p><div style="text-align: center;"><figure><img src="../../img/ut02/ut02_prova251.png" alt="prova 251" style="zoom:100%;border: 2px solid #83abd4;" /><figcaption class="figure-caption-small">🖼️ Figura 2.23: Ejemplo uso de funciones en php</figcaption></figure></div></p>
@@ -4667,7 +4688,29 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Ejemplo argumentos por referencia</label><label for="__tabbed_2_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
       <span class="k">function</span> <span class="nf">duplicarPorValor</span><span class="p">(</span><span class="nv">$argumento</span><span class="p">)</span> <span class="p">{</span>
             <span class="nv">$argumento</span> <span class="o">=</span> <span class="nv">$argumento</span> <span class="o">*</span> <span class="mi">2</span><span class="p">;</span>
             <span class="k">echo</span> <span class="s2">&quot;Dentro de la función: </span><span class="si">$argumento</span><span class="s2">.&lt;br&gt;&quot;</span><span class="p">;</span>
@@ -4690,7 +4733,7 @@
       <span class="nx">duplicarPorReferencia</span><span class="p">(</span><span class="nv">$numero2</span><span class="p">);</span>
       <span class="k">echo</span> <span class="s2">&quot;Después de llamar: </span><span class="si">$numero2</span><span class="s2">.&lt;br&gt;&quot;</span><span class="p">;</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p><div style="text-align: center;"><figure><img src="../../img/ut02/ut02_prova252.png" alt="prova 252" style="zoom:100%;border: 2px solid #83abd4;" /><figcaption class="figure-caption-small">🖼️ Figura 2.24: Ejemplo uso de parámetros por referencia en funciones</figcaption></figure></div></p>
@@ -4702,7 +4745,22 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Ejemplo argumentos por defecto</label><label for="__tabbed_3_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
    <span class="k">function</span> <span class="nf">obtenerCapital</span><span class="p">(</span><span class="nv">$pais</span> <span class="o">=</span> <span class="s2">&quot;todos&quot;</span><span class="p">)</span> <span class="p">{</span>
          <span class="nv">$capitales</span> <span class="o">=</span> <span class="k">array</span><span class="p">(</span><span class="s2">&quot;Italia&quot;</span> <span class="o">=&gt;</span> <span class="s2">&quot;Roma&quot;</span><span class="p">,</span>
                             <span class="s2">&quot;Francia&quot;</span> <span class="o">=&gt;</span> <span class="s2">&quot;Paris&quot;</span><span class="p">,</span>
@@ -4718,7 +4776,7 @@
    <span class="nb">print_r</span><span class="p">(</span><span class="nx">obtenerCapital</span><span class="p">());</span>
    <span class="k">echo</span> <span class="s2">&quot;&lt;br/&gt;&quot;</span><span class="p">;</span>
    <span class="k">echo</span> <span class="nx">obtenerCapital</span><span class="p">(</span><span class="s2">&quot;Francia&quot;</span><span class="p">);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p><div style="text-align: center;"><figure><img src="../../img/ut02/ut02_prova253.png" alt="prova 253" style="zoom:100%;border: 2px solid #83abd4;" /><figcaption class="figure-caption-small">🖼️ Figura 2.25: Ejemplo de paso de parámetros en funciones por referencia</figcaption></figure></div></p>
@@ -4729,7 +4787,14 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Ejemplo orden argumentos</label><label for="__tabbed_4_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
    <span class="k">function</span> <span class="nf">saluda</span><span class="p">(</span><span class="nv">$nombre</span><span class="p">,</span> <span class="nv">$prefijo</span> <span class="o">=</span> <span class="s2">&quot;Sr&quot;</span><span class="p">)</span> <span class="p">{</span>
         <span class="k">echo</span> <span class="s2">&quot;Hola &quot;</span><span class="o">.</span><span class="nv">$prefijo</span><span class="o">.</span><span class="s2">&quot; &quot;</span><span class="o">.</span><span class="nv">$nombre</span><span class="o">.</span><span class="s2">&quot;&lt;br/&gt;&quot;</span><span class="p">;</span>
    <span class="p">}</span>
@@ -4737,7 +4802,7 @@
    <span class="nx">saluda</span><span class="p">(</span><span class="s2">&quot;Aitor&quot;</span><span class="p">,</span> <span class="s2">&quot;Mr&quot;</span><span class="p">);</span>
    <span class="nx">saluda</span><span class="p">(</span><span class="s2">&quot;Aitor&quot;</span><span class="p">);</span>
    <span class="nx">saluda</span><span class="p">(</span><span class="s2">&quot;Marina&quot;</span><span class="p">,</span> <span class="s2">&quot;Srta&quot;</span><span class="p">);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p><div style="text-align: center;"><figure><img src="../../img/ut02/ut02_prova254.png" alt="prova 254" style="zoom:100%;border: 2px solid #83abd4;" /><figcaption class="figure-caption-small">🖼️ Figura 2.26: Orden (después de otros tipos de parámetros) de los parámetros por defecto</figcaption></figure></div></p>
@@ -4755,7 +4820,23 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">Ejemplo argumentos variables</label><label for="__tabbed_5_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="k">function</span> <span class="nf">sumaParametros</span><span class="p">()</span> <span class="p">{</span>
         <span class="k">if</span> <span class="p">(</span><span class="nb">func_num_args</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
             <span class="k">return</span> <span class="k">false</span><span class="p">;</span>
@@ -4772,7 +4853,7 @@
 
     <span class="k">echo</span> <span class="nx">sumaParametros</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">9</span><span class="p">);</span> <span class="c1">// 15</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p><div style="text-align: center;"><figure><img src="../../img/ut02/ut02_prova255.png" alt="prova 255" style="zoom:100%;border: 2px solid #83abd4;" /><figcaption class="figure-caption-small">🖼️ Figura 2.27: Ejemplo de uso de parámetros variables en funciones</figcaption></figure></div></p>
@@ -4784,7 +4865,22 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">Ejemplo <em>variadics</em></label><label for="__tabbed_6_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="k">function</span> <span class="nf">sumaParametrosMejor</span><span class="p">(</span><span class="o">...</span><span class="nv">$numeros</span><span class="p">)</span> <span class="p">{</span>
         <span class="k">if</span> <span class="p">(</span><span class="nb">count</span><span class="p">(</span><span class="nv">$numeros</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
             <span class="k">return</span> <span class="k">false</span><span class="p">;</span>
@@ -4800,7 +4896,7 @@
 
     <span class="k">echo</span> <span class="nx">sumaParametrosMejor</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">9</span><span class="p">);</span> <span class="c1">// 15</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p><div style="text-align: center;"><figure><img src="../../img/ut02/ut02_prova256.png" alt="prova 256" style="zoom:100%;border: 2px solid #83abd4;" /><figcaption class="figure-caption-small">🖼️ Figura 2.28: Ejemplo uso del operador variadic (...) para convertir los parámetros en un array</figcaption></figure></div></p>
@@ -4813,7 +4909,16 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="7:2"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio" /><input id="__tabbed_7_2" name="__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="__tabbed_7_1">Php</label><label for="__tabbed_7_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="k">function</span> <span class="nf">suma</span><span class="p">(</span><span class="nv">$a</span><span class="p">,</span> <span class="nv">$b</span><span class="p">)</span> <span class="p">{</span>
   <span class="k">return</span> <span class="nv">$a</span> <span class="o">+</span> <span class="nv">$b</span><span class="p">;</span>
 <span class="p">}</span>
@@ -4823,7 +4928,7 @@
 <span class="nv">$a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">];</span>
 <span class="k">echo</span> <span class="nx">suma</span><span class="p">(</span><span class="o">...</span><span class="nv">$a</span><span class="p">);</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p><div style="text-align: center;"><figure><img src="../../img/ut02/ut02_prova257.png" alt="prova 257" style="zoom:100%;border: 2px solid #83abd4;" /><figcaption class="figure-caption-small">🖼️ Figura 2.29: Ejemplo inverso de uso de variadic</figcaption></figure></div></p>
@@ -4847,13 +4952,18 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="8:2"><input checked="checked" id="__tabbed_8_1" name="__tabbed_8" type="radio" /><input id="__tabbed_8_2" name="__tabbed_8" type="radio" /><div class="tabbed-labels"><label for="__tabbed_8_1">Ejemplo argumentos por nombre</label><label for="__tabbed_8_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="k">function</span> <span class="nf">funcionArgumentosNombre</span><span class="p">(</span><span class="nv">$a</span><span class="p">,</span> <span class="nv">$b</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span> <span class="nv">$c</span> <span class="o">=</span> <span class="mi">4</span><span class="p">)</span> <span class="p">{</span>
         <span class="k">echo</span> <span class="s2">&quot;</span><span class="si">$a</span><span class="s2"> </span><span class="si">$b</span><span class="s2"> </span><span class="si">$c</span><span class="s2">&quot;</span><span class="p">;</span>
     <span class="p">}</span>
 
     <span class="nx">funcionArgumentosNombre</span><span class="p">(</span><span class="nx">c</span><span class="o">:</span> <span class="mi">3</span><span class="p">,</span> <span class="nx">a</span><span class="o">:</span> <span class="mi">1</span><span class="p">);</span> <span class="c1">// &quot;1 2 3&quot;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p><div style="text-align: center;"><figure><img src="../../img/ut02/ut02_prova258.png" alt="prova 258" style="zoom:100%;border: 2px solid #83abd4;" /><figcaption class="figure-caption-small">🖼️ Figura 2.30: Ejemplo uso de parámetros con nombre</figcaption></figure></div></p>
@@ -4864,9 +4974,10 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="9:2"><input checked="checked" id="__tabbed_9_1" name="__tabbed_9" type="radio" /><input id="__tabbed_9_2" name="__tabbed_9" type="radio" /><div class="tabbed-labels"><label for="__tabbed_9_1">Ejemplo orden argumentos</label><label for="__tabbed_9_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="nx">funcionArgumentosNombre</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nx">c</span><span class="o">:</span> <span class="mi">3</span><span class="p">);</span> <span class="c1">// &quot;1 2 3&quot;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p><div style="text-align: center;"><figure><img src="../../img/ut02/ut02_prova258.png" alt="prova 258" style="zoom:100%;border: 2px solid #83abd4;" /><figcaption class="figure-caption-small">🖼️ Figura 2.31: Orden de los parámetros con nombre (después de los que no tienen nombre)</figcaption></figure></div></p>
@@ -4875,15 +4986,27 @@
 </div>
 <h2 id="5-funciones-tipadas">5. Funciones tipadas<a class="headerlink" href="#5-funciones-tipadas" title="Permanent link">&para;</a></h2>
 <p>Desde PHP7 en las funciones, tanto los <strong>parámetros</strong> como su <strong>valor de retorno</strong>, permiten la definición de tipos. Esto se conoce como <code>strict_types</code> (tipificación estricta) y hay que definirlo en la primera línea de cada archivo <code>.php</code> para que el propio interprete PHP compruebe los tipos y lance errores si los tipos son incorrectos, mediante la sentencia:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="k">declare</span><span class="p">(</span><span class="nx">strict_types</span><span class="o">=</span><span class="mi">1</span><span class="p">);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Así pues, vamos a definir los tipos de los parámetros y de los valores devueltos mediante los tipos: <code>int</code>, <code>float</code>, <code>string</code>, <code>bool</code>, <code>object</code> y <code>array</code>.</p>
 <p>Si una función no devuelve nada se indica mediante el tipo <code>void</code>.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="10:2"><input checked="checked" id="__tabbed_10_1" name="__tabbed_10" type="radio" /><input id="__tabbed_10_2" name="__tabbed_10" type="radio" /><div class="tabbed-labels"><label for="__tabbed_10_1">Ejemplo función tipada</label><label for="__tabbed_10_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="k">declare</span><span class="p">(</span><span class="nx">strict_types</span><span class="o">=</span><span class="mi">1</span><span class="p">);</span>
 
     <span class="k">function</span> <span class="nf">suma</span><span class="p">(</span><span class="nx">int</span> <span class="nv">$a</span><span class="p">,</span> <span class="nx">int</span> <span class="nv">$b</span><span class="p">)</span> <span class="o">:</span> <span class="nx">int</span> <span class="p">{</span>
@@ -4895,7 +5018,7 @@
     <span class="k">echo</span> <span class="nx">suma</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="nv">$num</span><span class="p">)</span><span class="o">.</span> <span class="s2">&quot;&lt;br /&gt;&quot;</span><span class="p">;</span>
     <span class="k">echo</span> <span class="nx">suma</span><span class="p">(</span><span class="s2">&quot;10&quot;</span><span class="p">,</span> <span class="mi">30</span><span class="p">);</span> <span class="c1">// error por tipificación estricta, si no daría 40</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p><div style="text-align: center;"><figure><img src="../../img/ut02/ut02_prova259.png" alt="prova 259" style="zoom:100%;border: 2px solid #83abd4;" /><figcaption class="figure-caption-small">🖼️ Figura 2.32: Ejemplo de función tipada</figcaption></figure></div></p>
@@ -4905,7 +5028,18 @@
 <details class="examplephp">
 <summary>Ejemplo 1</summary>
 <p>¿Qué ocurre si enviamos un número y una cadena sin utilizar <code>strict</code>:
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="k">declare</span><span class="p">(</span><span class="nx">strict_types</span><span class="o">=</span><span class="mi">1</span><span class="p">);</span>
 
 <span class="k">function</span> <span class="nf">sumaNumeros</span><span class="p">(</span><span class="nx">int</span> <span class="nv">$a</span><span class="p">,</span> <span class="nx">int</span> <span class="nv">$b</span><span class="p">)</span> <span class="p">{</span>
@@ -4917,12 +5051,22 @@
 <span class="k">echo</span> <span class="nx">sumaNumeros</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="s2">&quot;2 tablas&quot;</span><span class="p">);</span>
 
 <span class="cp">?&gt;</span>
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 </details>
 <details class="examplephp">
 <summary>Ejemplo 2</summary>
 <p>Si queremos retornar un valor de un tipo diferente al de los argumentos, deberemos asegurarnos que retorna el tipo correcto (en este ejemplo haciendo un <em>cast</em>):
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="k">declare</span><span class="p">(</span><span class="nx">strict_types</span><span class="o">=</span><span class="mi">1</span><span class="p">);</span>
 
 <span class="k">function</span> <span class="nf">sumaNumeros</span><span class="p">(</span><span class="nx">float</span> <span class="nv">$a</span><span class="p">,</span> <span class="nx">float</span> <span class="nv">$b</span><span class="p">)</span> <span class="o">:</span> <span class="nx">int</span> <span class="p">{</span>
@@ -4933,7 +5077,7 @@
 <span class="k">echo</span> <span class="nx">sumaNumeros</span><span class="p">(</span><span class="mf">3.3</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">);</span>
 
 <span class="cp">?&gt;</span>
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 </details>
 <h2 id="6-alcance">6. Alcance<a class="headerlink" href="#6-alcance" title="Permanent link">&para;</a></h2>
 <p>Las variables definidas fuera de las funciones tienen alcance <strong>global</strong>: accesibles desde cualquier función.</p>
@@ -4942,7 +5086,17 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="11:2"><input checked="checked" id="__tabbed_11_1" name="__tabbed_11" type="radio" /><input id="__tabbed_11_2" name="__tabbed_11" type="radio" /><div class="tabbed-labels"><label for="__tabbed_11_1">Ejemplo alcance local</label><label for="__tabbed_11_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="k">function</span> <span class="nf">miCiudad</span><span class="p">()</span> <span class="p">{</span>
         <span class="nv">$ciudad</span> <span class="o">=</span> <span class="s2">&quot;Elche&quot;</span><span class="p">;</span>
         <span class="k">echo</span> <span class="s2">&quot;Dentro de la función: </span><span class="si">$ciudad</span><span class="s2">.&lt;br&gt;&quot;</span><span class="p">;</span>
@@ -4953,7 +5107,7 @@
     <span class="nx">miCiudad</span><span class="p">();</span>
     <span class="k">echo</span> <span class="s2">&quot;Después de la función: </span><span class="si">$ciudad</span><span class="s2">.&lt;br&gt;&quot;</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p><div style="text-align: center;"><figure><img src="../../img/ut02/ut02_prova25a.png" alt="prova 25a" style="zoom:100%;border: 2px solid #83abd4;" /><figcaption class="figure-caption-small">🖼️ Figura 2.33: Ejemplo de alcance local de las variables</figcaption></figure></div></p>
@@ -4964,7 +5118,18 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="12:2"><input checked="checked" id="__tabbed_12_1" name="__tabbed_12" type="radio" /><input id="__tabbed_12_2" name="__tabbed_12" type="radio" /><div class="tabbed-labels"><label for="__tabbed_12_1">Ejemplo alcance global</label><label for="__tabbed_12_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="k">function</span> <span class="nf">miCiudad</span><span class="p">()</span> <span class="p">{</span>
         <span class="k">global</span> <span class="nv">$ciudad</span><span class="p">;</span>
         <span class="nv">$ciudad</span> <span class="o">=</span> <span class="s2">&quot;Elche&quot;</span><span class="p">;</span>
@@ -4976,7 +5141,7 @@
     <span class="nx">miCiudad</span><span class="p">();</span>
     <span class="k">echo</span> <span class="s2">&quot;Después de llamar: </span><span class="si">$ciudad</span><span class="s2">.&lt;br&gt;&quot;</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p><div style="text-align: center;"><figure><img src="../../img/ut02/ut02_prova25b.png" alt="prova 25b" style="zoom:100%;border: 2px solid #83abd4;" /><figcaption class="figure-caption-small">🖼️ Figura 2.34: Ejemplo de alcance global de las variables</figcaption></figure></div></p>
@@ -4992,14 +5157,20 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="13:2"><input checked="checked" id="__tabbed_13_1" name="__tabbed_13" type="radio" /><input id="__tabbed_13_2" name="__tabbed_13" type="radio" /><div class="tabbed-labels"><label for="__tabbed_13_1">Ejemplo tipos <em>nullables</em></label><label for="__tabbed_13_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="k">function</span> <span class="nf">obtenerNombre</span><span class="p">(</span><span class="o">?</span><span class="nx">string</span> <span class="nv">$nombre</span><span class="p">)</span><span class="o">:</span> <span class="nx">string</span> <span class="p">{</span>
     <span class="k">return</span> <span class="nv">$nombre</span> <span class="o">?</span> <span class="nv">$nombre</span> <span class="o">:</span> <span class="s2">&quot;Invitado&quot;</span><span class="p">;</span>
 <span class="p">}</span>
 
 <span class="k">echo</span> <span class="nx">obtenerNombre</span><span class="p">(</span><span class="k">null</span><span class="p">);</span> <span class="c1">// Imprime &quot;Invitado&quot;</span>
 <span class="k">echo</span> <span class="nx">obtenerNombre</span><span class="p">(</span><span class="s2">&quot;Juan&quot;</span><span class="p">);</span> <span class="c1">// Imprime &quot;Juan&quot;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p>En este caso, el parámetro <code>$nombre</code> puede ser un <code>string</code> o <code>null</code>. Si es null, la función retorna "Invitado".</p>
@@ -5011,14 +5182,20 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="14:2"><input checked="checked" id="__tabbed_14_1" name="__tabbed_14" type="radio" /><input id="__tabbed_14_2" name="__tabbed_14" type="radio" /><div class="tabbed-labels"><label for="__tabbed_14_1">Ejemplos unión de tipos</label><label for="__tabbed_14_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="k">function</span> <span class="nf">obtenerValor</span><span class="p">(</span><span class="nx">int</span><span class="o">|</span><span class="nx">string</span> <span class="nv">$valor</span><span class="p">)</span><span class="o">:</span> <span class="nx">string</span> <span class="p">{</span>
         <span class="k">return</span> <span class="p">(</span><span class="nx">string</span><span class="p">)</span> <span class="nv">$valor</span><span class="p">;</span>
     <span class="p">}</span>
 
     <span class="k">echo</span> <span class="nx">obtenerValor</span><span class="p">(</span><span class="mi">10</span><span class="p">);</span>     <span class="c1">// Imprime &quot;10&quot;</span>
     <span class="k">echo</span> <span class="nx">obtenerValor</span><span class="p">(</span><span class="s2">&quot;diez&quot;</span><span class="p">);</span> <span class="c1">// Imprime &quot;diez&quot;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p>En este caso, el parámetro <code>$valor</code> puede ser un <code>int</code> o un <code>string</code>.</p>
@@ -5034,20 +5211,28 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="15:3"><input checked="checked" id="__tabbed_15_1" name="__tabbed_15" type="radio" /><input id="__tabbed_15_2" name="__tabbed_15" type="radio" /><input id="__tabbed_15_3" name="__tabbed_15" type="radio" /><div class="tabbed-labels"><label for="__tabbed_15_1">Sintaxis</label><label for="__tabbed_15_2">Ejemplo</label><label for="__tabbed_15_3">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="nv">$nombreFuncion</span> <span class="o">=</span> <span class="s1">&#39;nombreDeLaFuncion&#39;</span><span class="p">;</span>
     <span class="nv">$nombreFuncion</span><span class="p">();</span> <span class="c1">// Llama a nombreDeLaFuncion()</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="k">function</span> <span class="nf">sumar</span> <span class="p">(</span><span class="nv">$a</span><span class="p">,</span> <span class="nv">$b</span><span class="p">){</span>
         <span class="k">return</span> <span class="nv">$a</span> <span class="o">+</span> <span class="nv">$b</span><span class="p">;</span>
     <span class="p">}</span>
     <span class="nv">$funcion</span> <span class="o">=</span> <span class="s2">&quot;sumar&quot;</span><span class="p">;</span>
     <span class="k">echo</span> <span class="nv">$funcion</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">);</span> <span class="c1">// invoca a la función suma</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p>Aquí, la variable <code>$operacion</code> almacena el nombre de la función <code>sumar</code>, y al llamarla con los argumentos (3, 4), realiza la operación y devuelve el resultado.</p>
@@ -5060,7 +5245,30 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="16:2"><input checked="checked" id="__tabbed_16_1" name="__tabbed_16" type="radio" /><input id="__tabbed_16_2" name="__tabbed_16" type="radio" /><div class="tabbed-labels"><label for="__tabbed_16_1">Ejemplo función anónima</label><label for="__tabbed_16_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="nv">$anonima</span> <span class="o">=</span> <span class="k">function</span><span class="p">()</span> <span class="p">{</span>
         <span class="k">echo</span> <span class="s2">&quot;Hola&quot;</span><span class="o">.</span><span class="s2">&quot;&lt;br/&gt;&quot;</span><span class="p">;</span>
     <span class="p">};</span>
@@ -5084,7 +5292,7 @@
     <span class="p">};</span>
     <span class="nv">$holaPHP</span><span class="p">(</span><span class="s2">&quot;PHP&quot;</span><span class="p">);</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p><div style="text-align: center;"><figure><img src="../../img/ut02/ut02_prova25c.png" alt="prova 25c" style="zoom:100%;border: 2px solid #83abd4;" /><figcaption class="figure-caption-small">🖼️ Figura 2.35: Ejemplos de uso de función anónima en php</figcaption></figure></div></p>
@@ -5106,7 +5314,15 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="17:3"><input checked="checked" id="__tabbed_17_1" name="__tabbed_17" type="radio" /><input id="__tabbed_17_2" name="__tabbed_17" type="radio" /><input id="__tabbed_17_3" name="__tabbed_17" type="radio" /><div class="tabbed-labels"><label for="__tabbed_17_1"><code>biblioteca.php</code></label><label for="__tabbed_17_2">Php</label><label for="__tabbed_17_3">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="k">function</span> <span class="nf">suma</span><span class="p">(</span><span class="nx">int</span> <span class="nv">$a</span><span class="p">,</span> <span class="nx">int</span> <span class="nv">$b</span><span class="p">)</span> <span class="o">:</span> <span class="nx">int</span> <span class="p">{</span>
         <span class="k">return</span> <span class="nv">$a</span> <span class="o">+</span> <span class="nv">$b</span><span class="p">;</span>
     <span class="p">}</span>
@@ -5115,15 +5331,19 @@
         <span class="k">return</span> <span class="nv">$a</span> <span class="o">-</span> <span class="nv">$b</span><span class="p">;</span>
     <span class="p">}</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="k">include_once</span><span class="p">(</span><span class="s2">&quot;biblioteca.php&quot;</span><span class="p">);</span>
     <span class="k">echo</span> <span class="nx">suma</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="mi">20</span><span class="p">);</span>
     <span class="k">echo</span> <span class="nx">resta</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span><span class="mi">20</span><span class="p">);</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p><div style="text-align: center;"><figure><img src="../../img/ut02/ut02_prova25d.png" alt="prova 25d" style="zoom:100%;border: 2px solid #83abd4;" /><figcaption class="figure-caption-small">🖼️ Figura 2.36: Ejemplo de uso de biblibotecas en php</figcaption></figure></div></p>
@@ -5136,7 +5356,14 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="18:4"><input checked="checked" id="__tabbed_18_1" name="__tabbed_18" type="radio" /><input id="__tabbed_18_2" name="__tabbed_18" type="radio" /><input id="__tabbed_18_3" name="__tabbed_18" type="radio" /><input id="__tabbed_18_4" name="__tabbed_18" type="radio" /><div class="tabbed-labels"><label for="__tabbed_18_1">Parte superior en <code>header.php</code></label><label for="__tabbed_18_2">Parte inferior en <code>footer.html</code></label><label for="__tabbed_18_3">Página utilizando <em>include</em></label><label for="__tabbed_18_4">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="x">&lt;!DOCTYPE html&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">&lt;!DOCTYPE html&gt;</span>
 <span class="x">&lt;html lang=&quot;es&quot;&gt;</span>
 <span class="x">&lt;head&gt;</span>
 <span class="x">    &lt;meta charset=&quot;UTF-8&quot;&gt;</span>
@@ -5144,17 +5371,28 @@
 <span class="x">    &lt;title&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nv">$titulo</span> <span class="cp">?&gt;</span><span class="x">&lt;/title&gt;</span>
 <span class="x">&lt;/head&gt;</span>
 <span class="x">&lt;body&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>    <span class="p">&lt;</span><span class="nt">footer</span><span class="p">&gt;</span>Profesor/a X<span class="p">&lt;/</span><span class="nt">footer</span><span class="p">&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>    <span class="p">&lt;</span><span class="nt">footer</span><span class="p">&gt;</span>Profesor/a X<span class="p">&lt;/</span><span class="nt">footer</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p>Y luego nos centramos únicamente en el contenido que cambia en <code>pagina.php</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="nv">$titulo</span> <span class="o">=</span> <span class="s2">&quot;Página con includes&quot;</span><span class="p">;</span>
     <span class="k">include</span><span class="p">(</span><span class="s2">&quot;header.php&quot;</span><span class="p">);</span>
 <span class="cp">?&gt;</span>
@@ -5164,7 +5402,7 @@
 <span class="cp">&lt;?php</span>
     <span class="k">include</span><span class="p">(</span><span class="s2">&quot;footer.html&quot;</span><span class="p">);</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p><div style="text-align: center;"><figure><img src="../../img/ut02/ut02_prova25e.png" alt="prova 25e" style="zoom:100%;border: 2px solid #83abd4;" /><figcaption class="figure-caption-small">🖼️ Figura 2.37: Ejemplo de uso de plantilla mediante include()</figcaption></figure></div></p>
@@ -5316,6 +5554,8 @@
         <script src="../../javascripts/ra_ce.js"></script>
       
         <script src="../../javascripts/pdf.js"></script>
+      
+        <script src="../../javascripts/sidebar.js"></script>
       
     
   </body>

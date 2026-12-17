@@ -67,6 +67,10 @@
     
       <link rel="stylesheet" href="../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4498,15 +4502,29 @@
 <h1 id="57-php-data-object"><img src="../../img/php_azul.svg" width="40"> 5.7. Php Data Object<a class="headerlink" href="#57-php-data-object" title="Permanent link">&para;</a></h1>
 <p>De la misma manera que hemos visto con <em>mysqli</em>, PHP Data Objects (o <code>PDO</code>) es un driver de PHP que se utiliza para trabajar bajo una interfaz de objetos con la base de datos. A día de hoy, es lo que más se utiliza para manejar información desde una base de datos, ya sea relacional o no relacional.</p>
 <p>De igual manera que pasaba con los objetos en PHP nativos, en la interfaz de MySQL el momento de la conexión es distinta:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
    <span class="nv">$conexion</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">PDO</span><span class="p">(</span><span class="s1">&#39;mysql:host=localhost; dbname=pruebadb&#39;</span><span class="p">,</span> <span class="s1">&#39;usuario&#39;</span><span class="p">,</span> <span class="s1">&#39;1234&#39;</span><span class="p">);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <div class="admonition warning">
 <p class="admonition-title">En Docker</p>
 <p>Recordar cambiar el valor de <strong>host</strong> de <em>localhost</em> por <strong>ID del contenedor mysql:8.0.</strong></p>
 </div>
 <p>Además, con PDO podemos usar las excepciones con <code>try</code>/<code>catch</code> para gestionar los errores que se produzcan en nuestra aplicación. Para ello, como hacíamos antes, debemos encapsular el código entre bloques try / catch:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="nv">$host</span> <span class="o">=</span> <span class="s2">&quot;localhost&quot;</span><span class="p">;</span>
     <span class="nv">$db</span> <span class="o">=</span> <span class="s2">&quot;prueba&quot;</span><span class="p">;</span>
     <span class="c1">// dsn (Nombre del Origen de Datos, DSN)</span>
@@ -4520,7 +4538,7 @@
    <span class="p">}</span> <span class="k">catch</span> <span class="p">(</span><span class="nx">PDOException</span> <span class="nv">$e</span><span class="p">)</span> <span class="p">{</span>
         <span class="k">echo</span> <span class="s1">&#39;Fallo en la conexión: &#39;</span> <span class="o">.</span> <span class="nv">$e</span><span class="o">-&gt;</span><span class="na">getMessage</span><span class="p">();</span>
    <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Los pasos a seguir han sigo:</p>
 <p>1º ) Creamos la conexión con la base de datos a través del constructor PDO pasándole la información de la base de datos. </p>
 <p>2º ) Establecemos los parámetros para manejar las excepciones, en este caso hemos utilizado:</p>
@@ -4535,14 +4553,20 @@
 <p>3º ) Cualquier error que se lance a través de PDO, el sistema lanzará una <strong>PDOException</strong>.</p>
 <h2 id="1-fichero-de-configuracion-de-la-bd">1. Fichero de configuración de la BD<a class="headerlink" href="#1-fichero-de-configuracion-de-la-bd" title="Permanent link">&para;</a></h2>
 <p>De la misma manera que creamos nuestro archivo de funciones <code>funciones-php</code> y albergamos todas las funciones que se usan de manera global en la aplicación, podemos establecer un archivo de constantes donde definamos los parámetros de conexión con la base de datos.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="c1">// conexion.php</span>
     <span class="nv">$host</span> <span class="o">=</span> <span class="s2">&quot;localhost&quot;</span><span class="p">;</span>
     <span class="nv">$db</span> <span class="o">=</span> <span class="s2">&quot;prueba&quot;</span><span class="p">;</span>
     <span class="nv">$dsn</span> <span class="o">=</span> <span class="s2">&quot;mysql: host=</span><span class="si">$host</span><span class="s2">; dbname=</span><span class="si">$db</span><span class="s2">&quot;</span><span class="p">;</span> 
     <span class="nv">$usuario</span> <span class="o">=</span> <span class="s2">&quot;dwes&quot;</span><span class="p">;</span>
     <span class="nv">$contrasenya</span> <span class="o">=</span> <span class="s2">&quot;dwes&quot;</span><span class="p">;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <div class="admonition warning">
 <p class="admonition-title">Ojo</p>
 <p>Este archivo contiene información <strong>muy sensible</strong> así que <strong>no es recomendable que subas este archivo a git</strong>.</p>
@@ -4550,9 +4574,10 @@
 <h2 id="2-sentencias-preparadas">2. Sentencias preparadas<a class="headerlink" href="#2-sentencias-preparadas" title="Permanent link">&para;</a></h2>
 <p>Se trata de sentencias que se establecen como si fueran plantillas de la SQL que vamos a lanzar, aceptando parámetros que son establecidos a posteriori de la declaración de la sentencia preparada.</p>
 <p>Las sentencias preparadas evitan la <strong>injección de SQL</strong> (SQL Injection) y mejoran el rendimiento de nuestras aplicaciónes o páginas web.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="nv">$sql</span> <span class="o">=</span> <span class="s2">&quot;INSERT INTO productos VALUES (?, ?, ?)&quot;</span><span class="p">;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Cada interrogante es un parámetro que estableceremos después unas cuantas líneas más abajo.</p>
 <p>Una vez tenemos la plantilla de nuestra consulta, debemos seguir con la preparación junto con 3 métodos más de PHP para su completa ejecución:</p>
 <p>1º ) <strong><code>prepare</code></strong>: prepara la sentencia antes de ser ejecutada.</p>
@@ -4560,7 +4585,31 @@
 <p>3º ) <strong><code>execute</code></strong>: se ejecuta la consulta uniendo la plantilla con las variables o parámetros que hemos establecido.</p>
 <details class="examplephp" open="open">
 <summary>Ejemplo parámetros</summary>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="c1">// Borrado con parámetros</span>
     <span class="k">include</span> <span class="s2">&quot;config/database.inc.php&quot;</span><span class="p">;</span>
 
@@ -4585,12 +4634,38 @@
     <span class="p">}</span>
 
     <span class="nv">$conexion</span> <span class="o">=</span> <span class="k">null</span><span class="p">;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <details class="examplephp" open="open">
 <summary>Ejemplo bindParam</summary>
 <p>Muy parecido a utilizar parámetros pero esta vez la variable está dentro de la sentencia SQL, en este caso la hemos llamado <code>:cant</code></p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="k">include</span> <span class="s2">&quot;config/database.inc.php&quot;</span><span class="p">;</span>
 
     <span class="nv">$conexion</span><span class="o">=</span><span class="k">null</span><span class="p">;</span>
@@ -4617,11 +4692,29 @@
     <span class="p">}</span>
 
     <span class="nv">$conexion</span> <span class="o">=</span> <span class="k">null</span><span class="p">;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <h2 id="3-bindvalue-vs-bindparam">3. bindValue VS bindParam<a class="headerlink" href="#3-bindvalue-vs-bindparam" title="Permanent link">&para;</a></h2>
 <p>Utilizaremos <code>bindValue()</code> cuando tengamos que insertar datos sólo una vez. En cambio, deberemos usar <code>bindParam()</code> cuando tengamos que pasar datos múltiples, como por ejemplo, un array.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
    <span class="c1">// ▒▒▒ FALTA CONEXIÓN A BD ▒▒▒▒</span>
    <span class="c1">// se asignan nombre a los parametros</span>
    <span class="nv">$sql</span> <span class="o">=</span> <span class="s2">&quot;DELETE FROM productos WHERE stock = :cant&quot;</span><span class="p">;</span>
@@ -4640,11 +4733,34 @@
   <span class="nv">$cantidad</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
   <span class="c1">// se eliminan con cant = 1</span>
   <span class="nv">$isOk</span> <span class="o">=</span> <span class="nv">$sentencia</span> <span class="o">-&gt;</span> <span class="na">execute</span><span class="p">();</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Para más información y uso de las variables PDO <a href="https://www.php.net/manual/es/pdo.constants.php" target="_blank"><strong>consulta el manual de PHP</strong></a>.</p>
 <h2 id="4-insertando-registros">4. Insertando registros<a class="headerlink" href="#4-insertando-registros" title="Permanent link">&para;</a></h2>
 <p>A la hora de insertar registros en una base de datos, debemos tener en cuenta que en la tabla puede haber valores autoincrementados. Para salvaguardar esto, lo que debemos hacer es dejar vacío ese campo autoincrementado; pero a la hora de hacer la conexión, debemos recuperarlo con el método <code>lastInsertId()</code>.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
   <span class="k">include</span> <span class="s2">&quot;config/database.inc.php&quot;</span><span class="p">;</span>
 
   <span class="k">try</span><span class="p">{</span>
@@ -4668,7 +4784,7 @@
   <span class="p">}</span> <span class="k">catch</span><span class="p">(</span><span class="nx">PDOException</span> <span class="nv">$e</span><span class="p">){</span>
     <span class="k">echo</span> <span class="nv">$e</span><span class="o">-&gt;</span><span class="na">getMessage</span><span class="p">();</span>
   <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="5-consultando-registros">5. Consultando registros<a class="headerlink" href="#5-consultando-registros" title="Permanent link">&para;</a></h2>
 <p>A la hora de recuperar los resultados de una consulta, bastará con invocar al método <code>PDOStatement::fetch</code> para listar las filas generadas por la consulta.</p>
 <p>Pero debemos elegir el tipo de dato que queremos recibir entre los 3 que hay disponibles:</p>
@@ -4679,7 +4795,33 @@
 </ul>
 <div style="text-align: center;"><figure><img src="../../img/ut05/img07_06-pdo-listado-fetch.png"  style="zoom:60%;" /><figcaption class="figure-caption-small">🖼️ Figura 5.5: Resultado de un FETCH_NUM, un FETCH_ASSOC y un FETCH_BOTH</figcaption</figcaption></figure></div>
 
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
   <span class="c1">// consulta con array asociativo.php</span>
   <span class="k">include</span> <span class="s2">&quot;config/database.inc.php&quot;</span><span class="p">;</span>
 
@@ -4706,9 +4848,37 @@
   <span class="p">}</span>
 
   <span class="nv">$conexion</span> <span class="o">=</span> <span class="k">null</span><span class="p">;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Recuperando datos con una <strong>matriz</strong> como resultado de nuestra consulta:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
   <span class="c1">// consulta con array asociativo</span>
   <span class="k">include</span> <span class="s2">&quot;config/database.inc.php&quot;</span><span class="p">;</span>
 
@@ -4737,9 +4907,35 @@
   <span class="p">}</span>
 
   <span class="nv">$conexion</span> <span class="o">=</span> <span class="k">null</span><span class="p">;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Pero si lo que queremos es leer datos con forma de objeto utilizando <code>PDO::FETCH_OBJ</code>, debemos crear un objeto con propiedades públicas con el mismo nombre que las columnas de la tabla que vayamos a consultar.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
   <span class="c1">// consulta con formato de objeto</span>
   <span class="k">include</span> <span class="s2">&quot;config/database.inc.php&quot;</span><span class="p">;</span>
 
@@ -4766,12 +4962,48 @@
   <span class="p">}</span>
 
   <span class="nv">$conexion</span> <span class="o">=</span> <span class="k">null</span><span class="p">;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="6-consultas-con-modelos">6. Consultas con modelos<a class="headerlink" href="#6-consultas-con-modelos" title="Permanent link">&para;</a></h2>
 <p>Llevamos tiempo creando clases en PHP y las consultas también admiten este tipo de datos mediante el uso de <code>PDO::FETCH_CLASS</code>.</p>
 <p>Si usamos este método, debemos tener en cuenta que los nombres de los atributos privados deben coincidir con los nombres de las columnas de la tabla que vayamos a manejar.</p>
 <p>Así pues, si por lo que sea cambiamos la estructura de la tabla <strong>DEBEMOS CAMBIAR</strong> nuestra clase para que todo siga funcionando.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
   <span class="c1">// clase Producto</span>
   <span class="k">class</span> <span class="nc">Producto</span> <span class="p">{</span>
     <span class="k">private</span> <span class="nx">int</span> <span class="nv">$id</span><span class="p">;</span>
@@ -4808,9 +5040,52 @@
 
     <span class="c1">//var_dump($p);</span>
   <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Pero ¿qué pasa si nuestras clases tienen constructor? pues que debemos indicarle, al método FECTH, que rellene las propiedades después de llamar al constructor y para ello hacemos uso de <code>PDO::FETCH_PROPS_LATE</code>.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
   <span class="c1">// clase Producto</span>
   <span class="k">class</span> <span class="nc">Producto</span> <span class="p">{</span>
     <span class="k">public</span> <span class="k">function</span> <span class="fm">__construct</span> <span class="p">(</span><span class="k">public</span> <span class="nx">int</span> <span class="nv">$id</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> 
@@ -4854,10 +5129,59 @@
   <span class="p">}</span>
 
   <span class="nv">$conexion</span> <span class="o">=</span> <span class="k">null</span><span class="p">;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="7-consultas-con-like">7. Consultas con LIKE<a class="headerlink" href="#7-consultas-con-like" title="Permanent link">&para;</a></h2>
 <p>Para utilizar el comodín LIKE u otros comodines, debemos asociarlo al dato y NUNCA en la propia consulta.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
   <span class="c1">// clase Producto</span>
   <span class="k">class</span> <span class="nc">Producto</span> <span class="p">{</span>
      <span class="k">public</span> <span class="k">function</span> <span class="fm">__construct</span> <span class="p">(</span><span class="k">public</span> <span class="nx">int</span> <span class="nv">$id</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> 
@@ -4907,7 +5231,7 @@
   <span class="p">}</span>
 
   <span class="nv">$conexion</span> <span class="o">=</span> <span class="k">null</span><span class="p">;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <div class="admonition note">
 <p class="admonition-title">Caja abierta que podemos cerrar</p>
 <p>Tenéis una lista de ejemplos muy completa en la <a href="https://phpdelusions.net/pdo/objects" target="_blank"><strong>documentación oficial</strong></a>.</p>
@@ -5052,6 +5376,8 @@
         <script src="../../javascripts/ra_ce.js"></script>
       
         <script src="../../javascripts/pdf.js"></script>
+      
+        <script src="../../javascripts/sidebar.js"></script>
       
     
   </body>

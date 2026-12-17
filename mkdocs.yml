@@ -191,8 +191,7 @@ markdown_extensions:
   - attr_list         # permet afegir atributs a les etiquetes html
   # Bloques de código modernos con colores y nombre de lenguaje
   - pymdownx.highlight:
-      linenums: false
-      anchor_linenums: false
+      linenums: true         # números de línia en tots els blocs de codi
       auto_title: false      # ❌ evita título arriba del bloque
       use_pygments: true     # ✅ activa resaltado de sintaxis
       pygments_style: default
@@ -291,12 +290,15 @@ extra_css:
   - stylesheets/calendario.css
   - stylesheets/ra_ce.css
   - stylesheets/pdf.css
+  - stylesheets/nav.css      # menú de l'esquerra i cercador (estil Laravel)
+  - stylesheets/dark.css     # correccions del mode fosc (ha d'anar després d'extra.css)
 
 extra_javascript:
   - https://unpkg.com/mermaid@10.9.1/dist/mermaid.min.js
   - javascripts/calendario.js
   - javascripts/ra_ce.js
   - javascripts/pdf.js
+  - javascripts/sidebar.js   # cercador a dalt del menú de l'esquerra (Ctrl+K)
 
 # Mapa de RA i CE exportat des del Gestor de RA i CE (ra_ce.json)
 hooks:

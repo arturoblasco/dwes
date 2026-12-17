@@ -67,6 +67,10 @@
     
       <link rel="stylesheet" href="../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4618,7 +4622,21 @@
 <h2 id="42-relacion-uno-a-uno-11">4.2. Relación Uno a Uno (1:1)<a class="headerlink" href="#42-relacion-uno-a-uno-11" title="Permanent link">&para;</a></h2>
 <p>Para definir una relación uno a uno, se utilizan los métodos <strong><code>hasOne()</code></strong> y <strong><code>belongsTo()</code></strong> en los modelos correspondientes.</p>
 <p>Se añadirá <code>hasOne()</code> en el modelo que "tiene" la relación y <code>belongsTo()</code> en el modelo que "pertenece" a otro, que es siempre el modelo cuya tabla contiene la clave foránea (aquí, <code>inventories.product_id</code>).</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Models</span><span class="p">;</span>
 
@@ -4633,8 +4651,22 @@
         <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">hasOne</span><span class="p">(</span><span class="nx">Inventory</span><span class="o">::</span><span class="na">class</span><span class="p">);</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Models</span><span class="p">;</span>
 
@@ -4649,12 +4681,26 @@
         <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">belongsTo</span><span class="p">(</span><span class="nx">Product</span><span class="o">::</span><span class="na">class</span><span class="p">);</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="43-relacion-uno-a-muchos-1n">4.3. Relación Uno a Muchos (1:N)<a class="headerlink" href="#43-relacion-uno-a-muchos-1n" title="Permanent link">&para;</a></h2>
 <p>La relación uno a muchos es una de las más comunes. Un registro en una tabla puede estar relacionado con múltiples registros en otra tabla.</p>
 <p>Para definir una relación uno a muchos, se utilizan los métodos <strong><code>hasMany()</code></strong> y <strong><code>belongsTo()</code></strong> en los modelos correspondientes.</p>
 <p>Como en la relación uno a uno, se añade <code>hasMany()</code> en el modelo que "tiene" la relación y <code>belongsTo()</code> en el modelo que "pertenece" a otro.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Models</span><span class="p">;</span>
 
@@ -4669,8 +4715,22 @@
         <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">hasMany</span><span class="p">(</span><span class="nx">Product</span><span class="o">::</span><span class="na">class</span><span class="p">);</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Models</span><span class="p">;</span>
 
@@ -4685,11 +4745,25 @@
         <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">belongsTo</span><span class="p">(</span><span class="nx">Category</span><span class="o">::</span><span class="na">class</span><span class="p">);</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="44-relacion-muchos-a-muchos-nm">4.4. Relación Muchos a Muchos (N:M)<a class="headerlink" href="#44-relacion-muchos-a-muchos-nm" title="Permanent link">&para;</a></h2>
 <p>La relación muchos a muchos permite que múltiples registros en una tabla estén relacionados con múltiples registros en otra tabla.</p>
 <p>Para definir una relación muchos a muchos, se utilizan los métodos <strong><code>belongsToMany()</code></strong> en ambos modelos.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Models</span><span class="p">;</span>
 
@@ -4704,8 +4778,22 @@
         <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">belongsToMany</span><span class="p">(</span><span class="nx">User</span><span class="o">::</span><span class="na">class</span><span class="p">);</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Models</span><span class="p">;</span>
 
@@ -4720,15 +4808,32 @@
         <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">belongsToMany</span><span class="p">(</span><span class="nx">Product</span><span class="o">::</span><span class="na">class</span><span class="p">);</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Si no se especifica, Eloquent asume que la tabla pivot se llama con los nombres de las tablas en orden alfabético (ej: <code>product_user</code>). Si la tabla tiene un nombre diferente, se puede pasar como segundo parámetro a <code>belongsToMany()</code>.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">belongsToMany</span><span class="p">(</span><span class="nx">Product</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;cart_items&#39;</span><span class="p">);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="441-tabla-pivote-con-campos-adicionales">4.4.1. Tabla pivote con campos adicionales<a class="headerlink" href="#441-tabla-pivote-con-campos-adicionales" title="Permanent link">&para;</a></h3>
 <p>Frecuentemente, las tablas pivot necesitan almacenar información adicional más allá de las claves foráneas. Por ejemplo, en un carrito de compras, se necesita saber la <strong>cantidad</strong> de cada producto.</p>
 <p>Para ello, se pueden definir campos adicionales en la migración de la tabla pivot y luego acceder a ellos usando el método <code>withPivot()</code> en la definición de la relación.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Models</span><span class="p">;</span>
 
@@ -4745,8 +4850,24 @@
             <span class="o">-&gt;</span><span class="na">withTimestamps</span><span class="p">();</span>          <span class="c1">// Incluir created_at y updated_at</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Models</span><span class="p">;</span>
 
@@ -4763,10 +4884,28 @@
             <span class="o">-&gt;</span><span class="na">withTimestamps</span><span class="p">();</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="442-acceder-a-datos-pivot-en-controladores-y-vistas">4.4.2. Acceder a datos pivot en controladores y vistas<a class="headerlink" href="#442-acceder-a-datos-pivot-en-controladores-y-vistas" title="Permanent link">&para;</a></h3>
 <p>Una vez definida la relación con <code>withPivot()</code>, se puede acceder a los datos adicionales de la tabla pivot a través del objeto <code>pivot</code>.</p>
-<div class="highlight"><pre><span></span><code>{<del class="critic"> Mostrar productos del carrito con cantidad </del>}
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span></pre></div></td><td class="code"><div><pre><span></span><code>{<del class="critic"> Mostrar productos del carrito con cantidad </del>}
 @foreach($cartProducts as $product)
     <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;cart-item&quot;</span><span class="p">&gt;</span>
         <span class="p">&lt;</span><span class="nt">h3</span><span class="p">&gt;</span>{{ $product-&gt;name }}<span class="p">&lt;/</span><span class="nt">h3</span><span class="p">&gt;</span>
@@ -4785,10 +4924,17 @@
         <span class="p">&lt;</span><span class="nt">small</span><span class="p">&gt;</span>Añadido: {{ $product-&gt;pivot-&gt;created_at-&gt;format(&#39;d/m/Y&#39;) }}<span class="p">&lt;/</span><span class="nt">small</span><span class="p">&gt;</span>
     <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 @endforeach
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="45-usar-relaciones">4.5. Usar relaciones<a class="headerlink" href="#45-usar-relaciones" title="Permanent link">&para;</a></h2>
 <p>Para obtener datos de las relaciones solo hay que llamarla como si fuese una propiedad más.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="nv">$category</span> <span class="o">=</span> <span class="nx">Category</span><span class="o">::</span><span class="na">find</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span> <span class="c1">// Se obtiene la categoría con ID 1</span>
 <span class="nv">$products</span> <span class="o">=</span> <span class="nv">$category</span><span class="o">-&gt;</span><span class="na">products</span><span class="p">;</span> <span class="c1">// Llama a la relación 1:N</span>
 
@@ -4796,14 +4942,43 @@
 <span class="nv">$inventory</span> <span class="o">=</span> <span class="nv">$product</span><span class="o">-&gt;</span><span class="na">inventory</span><span class="p">;</span> <span class="c1">// Llama a la relación 1:1</span>
 
 <span class="nv">$users</span> <span class="o">=</span> <span class="nv">$product</span><span class="o">-&gt;</span><span class="na">users</span><span class="p">;</span> <span class="c1">// Llama a la relación N:M</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Si se quiere filtrar la consulta de la relación, se puede llamar como un método (con paréntesis) para obtener el constructor de consultas y aplicar condiciones.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="nv">$category</span> <span class="o">=</span> <span class="nx">Category</span><span class="o">::</span><span class="na">find</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
 <span class="nv">$products</span> <span class="o">=</span> <span class="nv">$category</span><span class="o">-&gt;</span><span class="na">products</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">where</span><span class="p">(</span><span class="s1">&#39;price&#39;</span><span class="p">,</span> <span class="s1">&#39;&gt;&#39;</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">();</span> <span class="c1">// Necesita los paréntesis</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Si se quiere modificar la información de los datos relacionados, con las relaciones 1:1 y 1:N se puede usar el método <strong><code>save()</code></strong> o <strong><code>create()</code></strong> en la relación. Desde el modelo que "pertenece" (<code>belongsTo</code>) se usa <strong><code>associate()</code></strong>. Con las relaciones N:M se usan los métodos <strong><code>attach()</code></strong>, <strong><code>detach()</code></strong> y <strong><code>sync()</code></strong>.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// 1:N desde el lado &quot;padre&quot;: create() rellena category_id automáticamente</span>
 <span class="nv">$category</span><span class="o">-&gt;</span><span class="na">products</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">create</span><span class="p">([</span><span class="s1">&#39;name&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;iPad&#39;</span><span class="p">,</span> <span class="s1">&#39;description&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;Tablet&#39;</span><span class="p">,</span> <span class="s1">&#39;price&#39;</span> <span class="o">=&gt;</span> <span class="mi">599</span><span class="p">]);</span>
 
@@ -4831,7 +5006,7 @@
 <span class="nv">$user</span><span class="o">-&gt;</span><span class="na">products</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">updateExistingPivot</span><span class="p">(</span><span class="nv">$productId</span><span class="p">,</span> <span class="p">[</span>
     <span class="s1">&#39;quantity&#39;</span> <span class="o">=&gt;</span> <span class="mi">3</span>
 <span class="p">]);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h4 id="actualizar-datos-pivot">Actualizar datos pivot<a class="headerlink" href="#actualizar-datos-pivot" title="Permanent link">&para;</a></h4>
 <p>El método <code>updateExistingPivot()</code> solo actualiza los datos adicionales en la tabla pivot. No sincroniza la existencia del registro. Si el registro no existe, no se crea.</p>
 
@@ -4966,6 +5141,8 @@
         <script src="../../javascripts/ra_ce.js"></script>
       
         <script src="../../javascripts/pdf.js"></script>
+      
+        <script src="../../javascripts/sidebar.js"></script>
       
     
   </body>

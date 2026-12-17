@@ -67,6 +67,10 @@
     
       <link rel="stylesheet" href="../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4582,7 +4586,17 @@
 <p><strong>Vite</strong> es una herramienta de construcción de frontend moderna que mejora significativamente la experiencia de desarrollo. Su principal ventaja es la <strong>velocidad</strong>. Durante el desarrollo, Vite utiliza el soporte nativo del navegador para módulos de JavaScript (ESM) para servir el código. Esto significa que los cambios en los archivos CSS o JS se reflejan en el navegador de forma casi <strong>instantánea</strong>, sin necesidad de esperar largos tiempos de recarga.</p>
 <h3 id="configuracion-de-vite-en-laravel">Configuración de Vite en Laravel<a class="headerlink" href="#configuracion-de-vite-en-laravel" title="Permanent link">&para;</a></h3>
 <p>En un proyecto Laravel, Vite se configura a través del archivo <code>vite.config.js</code> en la raíz del proyecto. Este archivo define qué recursos deben ser procesados:</p>
-<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">defineConfig</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;vite&#39;</span><span class="p">;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">defineConfig</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;vite&#39;</span><span class="p">;</span>
 <span class="k">import</span><span class="w"> </span><span class="nx">laravel</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;laravel-vite-plugin&#39;</span><span class="p">;</span>
 
 <span class="k">export</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="nx">defineConfig</span><span class="p">({</span>
@@ -4593,10 +4607,10 @@
 <span class="w">        </span><span class="p">}),</span>
 <span class="w">    </span><span class="p">],</span>
 <span class="p">});</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Para incluir los recursos compilados en las vistas de Blade, se usa la directiva <code>@vite</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="x">@vite([&#39;resources/css/app.css&#39;, &#39;resources/js/app.js&#39;])</span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">@vite([&#39;resources/css/app.css&#39;, &#39;resources/js/app.js&#39;])</span>
+</code></pre></div></td></tr></table></div>
 <p>Esta directiva le indica a Laravel que incluya los archivos CSS y JS procesados por Vite en la página HTML.</p>
 <h3 id="el-proceso-de-compilacion-desarrollo-vs-produccion">El proceso de compilación: Desarrollo vs Producción<a class="headerlink" href="#el-proceso-de-compilacion-desarrollo-vs-produccion" title="Permanent link">&para;</a></h3>
 <p>Vite funciona de manera diferente según el entorno:</p>
@@ -4611,8 +4625,8 @@
 <p>Esto hace que los cambios sean instantáneos, pero los archivos no están optimizados.</p>
 <h4 id="modo-produccion-npm-run-build">Modo producción (<code>npm run build</code>)<a class="headerlink" href="#modo-produccion-npm-run-build" title="Permanent link">&para;</a></h4>
 <p>Para producción, Vite <strong>compila y optimiza</strong> todos los assets:</p>
-<div class="highlight"><pre><span></span><code>npm<span class="w"> </span>run<span class="w"> </span>build
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>npm<span class="w"> </span>run<span class="w"> </span>build
+</code></pre></div></td></tr></table></div>
 <p>Este comando:</p>
 <ol>
 <li><strong>Procesa</strong> todos los archivos CSS y JS de <code>resources/</code></li>
@@ -4622,21 +4636,33 @@
 <li><strong>Los guarda en <code>public/build/</code></strong>, que es la carpeta pública accesible desde el navegador</li>
 </ol>
 <p>Estructura resultante:</p>
-<div class="highlight"><pre><span></span><code>public/
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code>public/
 ├── build/
 │   ├── assets/
 │   │   ├── app-a1b2c3d4.css    # CSS compilado y minificado
 │   │   └── app-x7y8z9w0.js     # JS compilado y minificado
 │   └── manifest.json            # Mapa de archivos originales → compilados
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>La directiva <code>@vite</code> es inteligente: en desarrollo enlaza al servidor de Vite, en producción enlaza a los archivos compilados en <code>public/build/</code>.</p>
 <h2 id="52-tailwind-css-enfoque-revolucionario-para-el-css">5.2. Tailwind CSS: Enfoque revolucionario para el CSS<a class="headerlink" href="#52-tailwind-css-enfoque-revolucionario-para-el-css" title="Permanent link">&para;</a></h2>
 <p><strong>Tailwind CSS</strong> es un framework de CSS "utility-first" (centrado en utilidades). En lugar de escribir CSS semántico en archivos separados (por ejemplo, creando una clase <code>.product-card</code>), construyes tus diseños aplicando directamente clases predefinidas en tu HTML.</p>
 <p>Comparativa de Enfoques</p>
 <p><strong>CSS Tradicional:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">button</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;btn btn-primary&quot;</span><span class="p">&gt;</span>Click Me<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="p">.</span><span class="nc">btn</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">&lt;</span><span class="nt">button</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;btn btn-primary&quot;</span><span class="p">&gt;</span>Click Me<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">.</span><span class="nc">btn</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="kt">rem</span><span class="w"> </span><span class="mi">1</span><span class="kt">rem</span><span class="p">;</span>
 <span class="w">  </span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="mf">0.25</span><span class="kt">rem</span><span class="p">;</span>
 <span class="p">}</span>
@@ -4644,12 +4670,14 @@
 <span class="w">  </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="kc">blue</span><span class="p">;</span>
 <span class="w">  </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">white</span><span class="p">;</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>Tailwind CSS:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">button</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;bg-blue-500 text-white font-bold py-2 px-4 rounded&quot;</span><span class="p">&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">&lt;</span><span class="nt">button</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;bg-blue-500 text-white font-bold py-2 px-4 rounded&quot;</span><span class="p">&gt;</span>
   Click Me
 <span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="ventajas-de-tailwind-css">Ventajas de Tailwind CSS<a class="headerlink" href="#ventajas-de-tailwind-css" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Desarrollo Rápido</strong>: No es necesario inventar nombres de clases ni cambiar constantemente entre el HTML y los archivos CSS. El diseño se construye directamente en el marcado.</li>
@@ -4658,7 +4686,16 @@
 </ul>
 <h3 id="configuracion-de-tailwind-en-laravel">Configuración de Tailwind en Laravel<a class="headerlink" href="#configuracion-de-tailwind-en-laravel" title="Permanent link">&para;</a></h3>
 <p>Tailwind CSS se configura mediante el archivo <code>tailwind.config.js</code> en la raíz del proyecto:</p>
-<div class="highlight"><pre><span></span><code><span class="k">export</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">export</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">content</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="s2">&quot;./resources/**/*.blade.php&quot;</span><span class="p">,</span>
 <span class="w">    </span><span class="s2">&quot;./resources/**/*.js&quot;</span><span class="p">,</span>
@@ -4668,12 +4705,14 @@
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nx">plugins</span><span class="o">:</span><span class="w"> </span><span class="p">[],</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>En el archivo <code>resources/css/app.css</code>, se importan las capas base de Tailwind mediante directivas especiales:</p>
-<div class="highlight"><pre><span></span><code><span class="p">@</span><span class="k">tailwind</span><span class="w"> </span><span class="nt">base</span><span class="p">;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">@</span><span class="k">tailwind</span><span class="w"> </span><span class="nt">base</span><span class="p">;</span>
 <span class="p">@</span><span class="k">tailwind</span><span class="w"> </span><span class="nt">components</span><span class="p">;</span>
 <span class="p">@</span><span class="k">tailwind</span><span class="w"> </span><span class="nt">utilities</span><span class="p">;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Esta configuración permite usar todas las clases de utilidad de Tailwind en las vistas de Laravel, facilitando la creación de interfaces modernas y responsivas.</p>
 <h3 id="el-proceso-de-purge-css-ultra-optimizado">El proceso de Purge: CSS Ultra-Optimizado<a class="headerlink" href="#el-proceso-de-purge-css-ultra-optimizado" title="Permanent link">&para;</a></h3>
 <p>Una de las características más poderosas de Tailwind es su sistema de <strong>purge</strong> (purga o limpieza). El problema con frameworks CSS tradicionales es que incluyen miles de clases, aunque solo uses unas pocas, haciendo que el archivo CSS final sea enorme.</p>
@@ -4825,6 +4864,8 @@
         <script src="../../javascripts/ra_ce.js"></script>
       
         <script src="../../javascripts/pdf.js"></script>
+      
+        <script src="../../javascripts/sidebar.js"></script>
       
     
   </body>

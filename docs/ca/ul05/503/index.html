@@ -71,6 +71,10 @@
     
       <link rel="stylesheet" href="../../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4606,7 +4610,60 @@
 </div>
 
 <p>Crea un fitxer <strong><code>notes.rest</code></strong> a l'arrel del projecte. Per a llançar una petició, prem <strong><code>Send Request</code></strong>, que apareix damunt de cadascuna.</p>
-<div class="highlight"><pre><span></span><code><span class="err">@base = http://testear.test/api</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="err">@base = http://testear.test/api</span>
 
 <span class="err">### Listar notas (primera página)</span>
 <span class="err">GET {{base}}/notes</span>
@@ -4660,7 +4717,7 @@
 <span class="err">### Nota inexistente (debe responder 404)</span>
 <span class="err">GET {{base}}/notes/99999</span>
 <span class="err">Accept: application/json</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>En este fitxer cal fixar-se en:</p>
 <ol>
 <li><strong><code>###</code></strong> separa peticions. El text que el seguix és només un comentari.</li>
@@ -4676,10 +4733,18 @@
 <p>Provar a mà està bé mentre es desenvolupa, però quan l'API creix ningú no repetix vint peticions després de cada canvi. Laravel inclou un sistema de tests que <strong>llança les peticions per tu</strong> i comprova les respostes.</p>
 <h3 id="21-dades-de-prova-amb-una-factory">2.1. Dades de prova amb una factory<a class="headerlink" href="#21-dades-de-prova-amb-una-factory" title="Permanent link">&para;</a></h3>
 <p>Els tests necessiten notes. Creem una <em>factory</em> (unitat 8):</p>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:factory<span class="w"> </span>NoteFactory<span class="w"> </span>--model<span class="o">=</span>Note
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:factory<span class="w"> </span>NoteFactory<span class="w"> </span>--model<span class="o">=</span>Note
+</code></pre></div></td></tr></table></div>
 <p>A <code>database/factories/NoteFactory.php</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="x">public function definition(): array</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">public function definition(): array</span>
 <span class="x">{</span>
 <span class="x">    return [</span>
 <span class="x">        &#39;title&#39; =&gt; fake()-&gt;sentence(3),</span>
@@ -4688,13 +4753,68 @@
 <span class="x">        &#39;done&#39; =&gt; fake()-&gt;boolean(),</span>
 <span class="x">    ];</span>
 <span class="x">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>El model <code>Note</code> ha d'utilitzar el trait <code>HasFactory</code>.</p>
 <h3 id="22-escriure-els-tests">2.2. Escriure els tests<a class="headerlink" href="#22-escriure-els-tests" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:test<span class="w"> </span>NoteApiTest
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:test<span class="w"> </span>NoteApiTest
+</code></pre></div></td></tr></table></div>
 <p>A <code>tests/Feature/NoteApiTest.php</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">Tests\Feature</span><span class="p">;</span>
 
@@ -4750,7 +4870,7 @@
         <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">assertDatabaseMissing</span><span class="p">(</span><span class="s1">&#39;notes&#39;</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;id&#39;</span> <span class="o">=&gt;</span> <span class="nv">$note</span><span class="o">-&gt;</span><span class="na">id</span><span class="p">]);</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <table>
 <thead>
 <tr>
@@ -4782,9 +4902,16 @@
 </tbody>
 </table>
 <h3 id="23-executar-els-tests">2.3. Executar els tests<a class="headerlink" href="#23-executar-els-tests" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--filter<span class="o">=</span>NoteApiTest
-</code></pre></div>
-<div class="highlight"><pre><span></span><code>   PASS  Tests\Feature\NoteApiTest
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--filter<span class="o">=</span>NoteApiTest
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code>   PASS  Tests\Feature\NoteApiTest
   ✓ lista las notas paginadas
   ✓ crea una nota
   ✓ rechaza datos no validos
@@ -4792,7 +4919,7 @@
   ✓ elimina una nota
 
   Tests:    5 passed
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <div class="admonition tenencuenta">
 <p class="admonition-title">Els tests no toquen la teua base de dades</p>
 <p><code>RefreshDatabase</code> buida la base de dades en cada test. Per això, a <code>phpunit.xml</code>, Laravel utilitza una base de dades SQLite <strong>en memòria</strong> (<code>DB_CONNECTION=sqlite</code>, <code>DB_DATABASE=:memory:</code>), diferent de la de desenvolupament. Necessites l'extensió <code>pdo_sqlite</code> de PHP (Laragon i Sail ja la inclouen).</p>
@@ -4800,11 +4927,22 @@
 <h2 id="3-documentar-lapi-amb-scribe">3. Documentar l'API amb Scribe<a class="headerlink" href="#3-documentar-lapi-amb-scribe" title="Permanent link">&para;</a></h2>
 <p>Qui haja de consumir l'API (l'equip de frontend, una altra empresa, tu d'ací a sis mesos) necessita saber quines rutes hi ha, quines dades accepten i què tornen. <strong>Scribe</strong> genera esta documentació llegint les rutes, els <em>Form Requests</em> i els comentaris del codi.</p>
 <h3 id="31-installacio">3.1. Instal·lació<a class="headerlink" href="#31-installacio" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code>composer<span class="w"> </span>require<span class="w"> </span>--dev<span class="w"> </span>knuckleswtf/scribe
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>composer<span class="w"> </span>require<span class="w"> </span>--dev<span class="w"> </span>knuckleswtf/scribe
 php<span class="w"> </span>artisan<span class="w"> </span>vendor:publish<span class="w"> </span>--tag<span class="o">=</span>scribe-config
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>A <code>config/scribe.php</code>, revisa com a mínim:</p>
-<div class="highlight"><pre><span></span><code><span class="x">&#39;title&#39; =&gt; &#39;API de notas&#39;,</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">&#39;title&#39; =&gt; &#39;API de notas&#39;,</span>
 <span class="x">&#39;base_url&#39; =&gt; env(&#39;APP_URL&#39;),</span>
 <span class="x">&#39;routes&#39; =&gt; [</span>
 <span class="x">    [</span>
@@ -4815,10 +4953,42 @@ php<span class="w"> </span>artisan<span class="w"> </span>vendor:publish<span cl
 <span class="x">        // ...</span>
 <span class="x">    ],</span>
 <span class="x">],</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="32-descriure-els-metodes">3.2. Descriure els mètodes<a class="headerlink" href="#32-descriure-els-metodes" title="Permanent link">&para;</a></h3>
 <p>Scribe deduïx els paràmetres del cos a partir de les regles de <code>NoteRequest</code>. Amb comentaris al controlador afegim la resta:</p>
-<div class="highlight"><pre><span></span><code><span class="x">/**</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">/**</span>
 <span class="x"> * @group Notas</span>
 <span class="x"> *</span>
 <span class="x"> * Gestión de las notas.</span>
@@ -4851,10 +5021,10 @@ php<span class="w"> </span>artisan<span class="w"> </span>vendor:publish<span cl
 <span class="x">        // ...</span>
 <span class="x">    }</span>
 <span class="x">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="33-generar-la-documentacio">3.3. Generar la documentació<a class="headerlink" href="#33-generar-la-documentacio" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>scribe:generate
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>scribe:generate
+</code></pre></div></td></tr></table></div>
 <p>Scribe genera:</p>
 <ul>
 <li>una <strong>pàgina web</strong> amb la documentació i un botó <em>Try it out</em> per a provar cada petició (segons <code>config/scribe.php</code>, se servix a <code>http://testear.test/docs</code> o s'escriu a <code>public/docs</code>);</li>
@@ -5003,6 +5173,8 @@ php<span class="w"> </span>artisan<span class="w"> </span>vendor:publish<span cl
         <script src="../../../javascripts/ra_ce.js"></script>
       
         <script src="../../../javascripts/pdf.js"></script>
+      
+        <script src="../../../javascripts/sidebar.js"></script>
       
     
   </body>

@@ -67,6 +67,10 @@
     
       <link rel="stylesheet" href="../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4761,12 +4765,29 @@
 <h2 id="52-creacion-de-seeders">5.2. Creación de Seeders<a class="headerlink" href="#52-creacion-de-seeders" title="Permanent link">&para;</a></h2>
 <h3 id="521-comando-para-crear-seeders">5.2.1. Comando para crear Seeders<a class="headerlink" href="#521-comando-para-crear-seeders" title="Permanent link">&para;</a></h3>
 <p>Para crear un seeder, se utiliza el comando Artisan <strong><code>make:seeder</code></strong> seguido del nombre del seeder.</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># Crear un seeder básico</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Crear un seeder básico</span>
 sail<span class="w"> </span>artisan<span class="w"> </span>make:seeder<span class="w"> </span>CategorySeeder
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="522-estructura-basica-de-un-seeder">5.2.2. Estructura básica de un Seeder<a class="headerlink" href="#522-estructura-basica-de-un-seeder" title="Permanent link">&para;</a></h3>
 <p>Una vez creado, un seeder tiene una estructura básica con un método <code>run()</code> donde se define la lógica para insertar datos en la base de datos.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">Database\Seeders</span><span class="p">;</span>
 
@@ -4783,10 +4804,43 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:seeder<span clas
         <span class="c1">// Lógica para poblar la base de datos</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="523-seeder-basico-con-datos-estaticos">5.2.3. Seeder básico con datos estáticos<a class="headerlink" href="#523-seeder-basico-con-datos-estaticos" title="Permanent link">&para;</a></h3>
 <p>Dentro del método <code>run()</code>, se pueden insertar datos manualmente utilizando los modelos Eloquent. Para ello lo mas conveniente es tener un arreglo con los datos y luego iterar sobre él para crear los registros.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">Database\Seeders</span><span class="p">;</span>
 
@@ -4820,11 +4874,59 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:seeder<span clas
         <span class="p">}</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="524-seeder-con-relaciones">5.2.4. Seeder con relaciones<a class="headerlink" href="#524-seeder-con-relaciones" title="Permanent link">&para;</a></h3>
 <p>Los seeders también pueden crear datos que dependan de otros registros, respetando las relaciones definidas en la base de datos.</p>
 <p>Por ejemplo, un <code>ProductSeeder</code> que crea productos asociados a categorías y ofertas. Como la tabla <code>products</code> tiene las claves foráneas <code>category_id</code> y <code>offer_id</code>, hay que crear primero las categorías y las ofertas, y después los productos.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">Database\Seeders</span><span class="p">;</span>
 
@@ -4873,7 +4975,7 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:seeder<span clas
         <span class="p">]);</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <div class="admonition tenencuenta">
 <p class="admonition-title">Atención</p>
 <p>Este seeder crea multiples entidades en un mismo seeder. En aplicaciones reales, <strong>es recomendable separar cada entidad en su propio seeder</strong> para mantener el código limpio y modular.</p>
@@ -4886,15 +4988,35 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:seeder<span clas
 <h3 id="541-comando-para-crear-factories">5.4.1. Comando para crear Factories<a class="headerlink" href="#541-comando-para-crear-factories" title="Permanent link">&para;</a></h3>
 <p>Para crear una factory, se utiliza el comando Artisan <strong><code>make:factory</code></strong> seguido del nombre de la factory y opcionalmente el modelo asociado.</p>
 <p>Si se especifica el modelo, la factory se vincula automáticamente a ese modelo, facilitando la creación de instancias del mismo.</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># Crear un factory básico</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Crear un factory básico</span>
 sail<span class="w"> </span>artisan<span class="w"> </span>make:factory<span class="w"> </span>ProductFactory
 
 <span class="c1"># Crear factory con modelo especificado</span>
 sail<span class="w"> </span>artisan<span class="w"> </span>make:factory<span class="w"> </span>ProductFactory<span class="w"> </span>--model<span class="o">=</span>Product
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="542-estructura-basica-de-una-factory">5.4.2. Estructura básica de una Factory<a class="headerlink" href="#542-estructura-basica-de-una-factory" title="Permanent link">&para;</a></h3>
 <p>Los factories tienen una estructura básica que incluye un método <code>definition()</code> donde se definen los atributos del modelo y cómo se generan sus valores utilizando Faker.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">Database\Factories</span><span class="p">;</span>
 
@@ -4911,11 +5033,38 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:factory<span cla
         <span class="c1">// Definir los atributos con datos generados por Faker</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="543-factory-basico-con-datos-realistas">5.4.3. Factory básico con datos realistas<a class="headerlink" href="#543-factory-basico-con-datos-realistas" title="Permanent link">&para;</a></h3>
 <p>Los factories deben definir atributos con datos generados por Faker para crear registros variados y realistas.</p>
 <p>Por ejemplo, una factory para el modelo <code>Product</code> podría verse así:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">Database\Factories</span><span class="p">;</span>
 
@@ -4943,7 +5092,7 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:factory<span cla
         <span class="p">];</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <div class="admonition tenencuenta">
 <p class="admonition-title">Atención</p>
 <p>Esta factory supone que la tabla <code>products</code> tiene las columnas <code>image</code> e <code>is_active</code>. Si tu tabla no las tiene (como en la práctica guiada), elimina esas dos líneas.</p>
@@ -5441,32 +5590,60 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:factory<span cla
 <p>Si queremos cambiar el idioma de inglés a español en la creación de factories, debemos hacer los siguientes cambios:</p>
 <ul>
 <li>En el fichero <code>config/app.php</code>:
-<div class="highlight"><pre><span></span><code><span class="x">&#39;locale&#39; =&gt; env(&#39;APP_LOCALE&#39;, &#39;es&#39;),</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">&#39;locale&#39; =&gt; env(&#39;APP_LOCALE&#39;, &#39;es&#39;),</span>
 
 <span class="x">&#39;fallback_locale&#39; =&gt; env(&#39;APP_FALLBACK_LOCALE&#39;, &#39;es&#39;),</span>
 
 <span class="x">&#39;faker_locale&#39; =&gt; env(&#39;APP_FAKER_LOCALE&#39;, &#39;es_ES&#39;),</span>
-</code></pre></div></li>
+</code></pre></div></td></tr></table></div></li>
 <li>En el fichero <code>.env</code>:
-<div class="highlight"><pre><span></span><code><span class="nv">APP_LOCALE</span><span class="o">=</span>es
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nv">APP_LOCALE</span><span class="o">=</span>es
 <span class="nv">APP_FALLBACK_LOCALE</span><span class="o">=</span>es
 <span class="nv">APP_FAKER_LOCALE</span><span class="o">=</span>es_ES
-</code></pre></div></li>
+</code></pre></div></td></tr></table></div></li>
 <li>Limpiar la caché de configuración para que Laravel lo vuelva a leer: 
-<div class="highlight"><pre><span></span><code>sail<span class="w"> </span>artisan<span class="w"> </span>config:clear
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>sail<span class="w"> </span>artisan<span class="w"> </span>config:clear
 sail<span class="w"> </span>artisan<span class="w"> </span>cache:clear
 sail<span class="w"> </span>artisan<span class="w"> </span>optimize:clear
-</code></pre></div></li>
+</code></pre></div></td></tr></table></div></li>
 <li>Luego puedes comprobar qué idioma está activo:
-<div class="highlight"><pre><span></span><code>sail<span class="w"> </span>artisan<span class="w"> </span>tinker
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>sail<span class="w"> </span>artisan<span class="w"> </span>tinker
 &gt;&gt;&gt;<span class="w"> </span>config<span class="o">(</span><span class="s1">&#39;app.faker_locale&#39;</span><span class="o">)</span><span class="p">;</span>
 <span class="o">=</span>&gt;<span class="w"> </span><span class="s2">&quot;es_ES&quot;</span>
-</code></pre></div></li>
+</code></pre></div></td></tr></table></div></li>
 </ul>
 </details>
 <h2 id="55-usando-factories">5.5. Usando Factories<a class="headerlink" href="#55-usando-factories" title="Permanent link">&para;</a></h2>
 <p>Se pueden crear registros individuales o múltiples utilizando las factories. A continuación se muestran ejemplos de cómo utilizar las factories.</p>
-<div class="highlight"><pre><span></span><code><span class="x">// Crear un producto</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">// Crear un producto</span>
 <span class="x">$product = Product::factory()-&gt;create();</span>
 
 <span class="x">// Crear un producto con datos específicos</span>
@@ -5485,11 +5662,47 @@ sail<span class="w"> </span>artisan<span class="w"> </span>optimize:clear
 
 <span class="x">// Crear productos sin guardar en base de datos</span>
 <span class="x">$products = Product::factory(10)-&gt;make();</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="551-factories-en-seeders">5.5.1. Factories en Seeders<a class="headerlink" href="#551-factories-en-seeders" title="Permanent link">&para;</a></h3>
 <p>Las factories se utilizan dentro de los seeders para crear registros en la base de datos. Por tanto lo más común es ver su uso dentro del método <code>run()</code> de los seeders.</p>
 <p>En este ejemplo se muestra un seeder que utiliza factories para crear categorías, productos, ofertas y asignar productos a usuarios.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">Database\Seeders</span><span class="p">;</span>
 
@@ -5526,7 +5739,7 @@ sail<span class="w"> </span>artisan<span class="w"> </span>optimize:clear
         <span class="p">});</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h4 id="funciones-avanzadas">Funciones avanzadas<a class="headerlink" href="#funciones-avanzadas" title="Permanent link">&para;</a></h4>
 <p>La función <code>each()</code> permite iterar sobre una colección y aplicar una función a cada elemento, facilitando la creación de relaciones y datos adicionales de forma dinámica.</p>
 <p>Por otro lado, <code>pluck()</code> extrae un array con los valores de una columna específica de la colección, útil para obtener IDs u otros atributos.</p>
@@ -5535,7 +5748,22 @@ sail<span class="w"> </span>artisan<span class="w"> </span>optimize:clear
 <p>Cuando se trabaja con bases de datos relacionales con claves foráneas, <strong>el orden de ejecución de los seeders es crucial</strong>. Se deben crear primero las entidades "padre" antes que las entidades "hijo" que dependen de ellas.</p>
 <p>Para ello, hay que ejecutar primero los seeders de las tablas que no tienen claves foráneas y, después, los de las tablas que dependen de otras (por ejemplo, los productos, que dependen de las categorías y de las ofertas).</p>
 <p>Para ejecutar los seeders y poblar la base de datos, se utiliza el seeder principal <code>DatabaseSeeder</code>, que a su vez llama a los demás seeders en el orden definido.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="k">namespace</span> <span class="nx">Database\Seeders</span><span class="p">;</span>
 <span class="k">use</span> <span class="nx">Illuminate\Database\Seeder</span><span class="p">;</span>
 <span class="k">class</span> <span class="nc">DatabaseSeeder</span> <span class="k">extends</span> <span class="nx">Seeder</span>
@@ -5551,7 +5779,7 @@ sail<span class="w"> </span>artisan<span class="w"> </span>optimize:clear
         <span class="p">]);</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>En el siguiente diagrama se muestra un ejemplo de cómo los seeders y factories trabajan juntos para poblar la base de datos. Estos deben ejecutarse en un orden específico para respetar las relaciones de claves foráneas entre tablas.</p>
 <div class="mermaid">graph TD
     A[👨‍💻 Desarrollador] --&gt;|sail artisan db:seed| B[🎯 DatabaseSeeder]
@@ -5726,6 +5954,8 @@ sail<span class="w"> </span>artisan<span class="w"> </span>optimize:clear
         <script src="../../javascripts/ra_ce.js"></script>
       
         <script src="../../javascripts/pdf.js"></script>
+      
+        <script src="../../javascripts/sidebar.js"></script>
       
     
   </body>

@@ -67,6 +67,10 @@
     
       <link rel="stylesheet" href="../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4707,7 +4711,17 @@
 <h4 id="composer-el-gestor-de-dependencias-de-php">Composer: El gestor de dependencias de PHP<a class="headerlink" href="#composer-el-gestor-de-dependencias-de-php" title="Permanent link">&para;</a></h4>
 <p><strong>Composer</strong> es el gestor de dependencias estándar para PHP y es <strong>absolutamente esencial</strong> en el ecosistema Laravel. Permite declarar las librerías que el proyecto necesita y se encarga de instalarlas automáticamente.</p>
 <p>Algunos comandos fundamentales:</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># Crear un nuevo proyecto Laravel</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Crear un nuevo proyecto Laravel</span>
 composer<span class="w"> </span>create-project<span class="w"> </span>laravel/laravel<span class="w"> </span>nombre-proyecto
 
 <span class="c1"># Instalar todas las dependencias definidas en composer.json</span>
@@ -4718,12 +4732,22 @@ composer<span class="w"> </span>require<span class="w"> </span>nombre/paquete
 
 <span class="c1"># Actualizar todas las dependencias a sus últimas versiones compatibles</span>
 composer<span class="w"> </span>update
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>El archivo <code>composer.json</code> en la raíz del proyecto Laravel define todas las dependencias de PHP que la aplicación necesita. Composer las descarga del repositorio central <a TARGET="Blank" href="https://packagist.org/"><strong>Packagist</strong></a>.</p>
 <h4 id="nodejs-npm-y-gestion-de-assets-frontend">Node.js, Npm y gestión de assets frontend<a class="headerlink" href="#nodejs-npm-y-gestion-de-assets-frontend" title="Permanent link">&para;</a></h4>
 <p>Para el frontend (CSS, JavaScript), Laravel utiliza herramientas del ecosistema Node.js. <strong>npm (Node Package Manager)</strong> es el gestor de paquetes que viene incluido con Node.js y permite instalar librerías JavaScript.</p>
 <p>Algunos comandos esenciales:</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># Instalar todas las dependencias de Node.js definidas en package.json</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Instalar todas las dependencias de Node.js definidas en package.json</span>
 npm<span class="w"> </span>install
 
 <span class="c1"># Añadir una nueva librería JavaScript</span>
@@ -4734,7 +4758,7 @@ npm<span class="w"> </span>run<span class="w"> </span>dev
 
 <span class="c1"># Compilar assets para producción (optimizados)</span>
 npm<span class="w"> </span>run<span class="w"> </span>build
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>El archivo <code>package.json</code> define todas las dependencias de JavaScript/Node.js del proyecto. npm las descarga del repositorio <a href="https://www.npmjs.com/"><strong>npm registry</strong></a>.</p>
 <p><strong>¿Por qué Laravel necesita Node.js si es PHP?</strong></p>
 <p>Laravel (backend) está escrito en PHP, pero las herramientas modernas de frontend (Vite, Tailwind CSS, etc.) están construidas con JavaScript/Node.js. npm gestiona estas herramientas y librerías de frontend que compilan y optimizan los assets (CSS, JS) de la aplicación.</p>
@@ -4744,7 +4768,14 @@ npm<span class="w"> </span>run<span class="w"> </span>build
 <h2 id="45-gestores-de-versiones-de-lenguajes-nvm">4.5. Gestores de versiones de lenguajes (NVM)<a class="headerlink" href="#45-gestores-de-versiones-de-lenguajes-nvm" title="Permanent link">&para;</a></h2>
 <p>¿Qué sucede cuando un proyecto antiguo necesita Node.js 16 y uno nuevo requiere Node.js 20? Instalar y desinstalar versiones manualmente sería un caos. Aquí es donde entran los gestores de versiones.</p>
 <p><strong>NVM (Node Version Manager)</strong> es una herramienta de línea de comandos que permite instalar y cambiar entre múltiples versiones de Node.js en la misma máquina con un simple comando. Esto es crucial para mantener la compatibilidad de cada proyecto sin que interfieran entre sí.</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># Instalar la última versión LTS (Long Term Support) de Node.js</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Instalar la última versión LTS (Long Term Support) de Node.js</span>
 nvm<span class="w"> </span>install<span class="w"> </span>--lts
 
 <span class="c1"># Listar todas las versiones instaladas</span>
@@ -4752,7 +4783,7 @@ nvm<span class="w"> </span>list
 
 <span class="c1"># Cambiar a una versión específica de Node.js</span>
 nvm<span class="w"> </span>use<span class="w"> </span><span class="m">20</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Cada versión de Node.js instalada con NVM incluye su propia versión de npm, garantizando compatibilidad total.</p>
 <h2 id="46-el-entorno-de-desarrollo-docker-y-laravel-sail">4.6. El entorno de desarrollo: Docker y Laravel Sail<a class="headerlink" href="#46-el-entorno-de-desarrollo-docker-y-laravel-sail" title="Permanent link">&para;</a></h2>
 <p>Para que una aplicación Laravel funcione, necesita una <strong>pila de software</strong>: un sistema operativo, un servidor web (como Nginx), una base de datos (como MySQL) y PHP.</p>
@@ -4897,6 +4928,8 @@ nvm<span class="w"> </span>use<span class="w"> </span><span class="m">20</span>
         <script src="../../javascripts/ra_ce.js"></script>
       
         <script src="../../javascripts/pdf.js"></script>
+      
+        <script src="../../javascripts/sidebar.js"></script>
       
     
   </body>

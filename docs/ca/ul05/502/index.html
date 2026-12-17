@@ -71,6 +71,10 @@
     
       <link rel="stylesheet" href="../../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4549,10 +4553,20 @@
 <p>En este apartat construïm l'API de <strong>notes</strong> completa: controlador, rutes, format d'eixida, validació i codis d'estat.</p>
 <div class="admonition tip">
 <p class="admonition-title">Taula <code>notes</code> i model <code>Note</code> (només si encara no els tens)</p>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:model<span class="w"> </span>Note<span class="w"> </span>-m
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:model<span class="w"> </span>Note<span class="w"> </span>-m
+</code></pre></div></td></tr></table></div>
 <p>Migració (<code>database/migrations/xxxx_xx_xx_xxxxxx_create_notes_table.php</code>):
-<div class="highlight"><pre><span></span><code><span class="x">public function up(): void</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">public function up(): void</span>
 <span class="x">{</span>
 <span class="x">    Schema::create(&#39;notes&#39;, function (Blueprint $table) {</span>
 <span class="x">        $table-&gt;id();</span>
@@ -4563,9 +4577,22 @@
 <span class="x">        $table-&gt;timestamps();</span>
 <span class="x">    });</span>
 <span class="x">}</span>
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 <p>Model (<code>app/Models/Note.php</code>):
-<div class="highlight"><pre><span></span><code><span class="x">class Note extends Model</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">class Note extends Model</span>
 <span class="x">{</span>
 <span class="x">    use HasFactory;</span>
 
@@ -4579,28 +4606,30 @@
 <span class="x">        ];</span>
 <span class="x">    }</span>
 <span class="x">}</span>
-</code></pre></div></p>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>migrate
-</code></pre></div>
+</code></pre></div></td></tr></table></div></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>migrate
+</code></pre></div></td></tr></table></div>
 </div>
 <h2 id="1-controlador-api-i-rutes">1. Controlador API i rutes<a class="headerlink" href="#1-controlador-api-i-rutes" title="Permanent link">&para;</a></h2>
 <h3 id="11-generar-el-controlador">1.1. Generar el controlador<a class="headerlink" href="#11-generar-el-controlador" title="Permanent link">&para;</a></h3>
 <p>El <em>flag</em> <strong><code>--api</code></strong> genera un controlador amb els cinc mètodes d'una API (sense <code>create</code> ni <code>edit</code>, que només servixen per a mostrar formularis HTML):</p>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:controller<span class="w"> </span>Api/NoteController<span class="w"> </span>--api<span class="w"> </span>--model<span class="o">=</span>Note
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:controller<span class="w"> </span>Api/NoteController<span class="w"> </span>--api<span class="w"> </span>--model<span class="o">=</span>Note
+</code></pre></div></td></tr></table></div>
 <p>Es crea <code>app/Http/Controllers/Api/NoteController.php</code> amb <code>index</code>, <code>store</code>, <code>show</code>, <code>update</code> i <code>destroy</code>. Com que indiquem <code>--model=Note</code>, els mètodes ja reben <code>Note $note</code> (<em>route model binding</em>).</p>
 <h3 id="12-rutes">1.2. Rutes<a class="headerlink" href="#12-rutes" title="Permanent link">&para;</a></h3>
 <p>A <code>routes/api.php</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="x">use App\Http\Controllers\Api\NoteController;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">use App\Http\Controllers\Api\NoteController;</span>
 
 <span class="x">Route::apiResource(&#39;notes&#39;, NoteController::class);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><code>apiResource</code> crea les cinc rutes REST. Si només en vols algunes, utilitza <code>only</code> o <code>except</code>; per exemple, una API només de lectura:</p>
-<div class="highlight"><pre><span></span><code><span class="x">Route::apiResource(&#39;notes&#39;, NoteController::class)-&gt;only([&#39;index&#39;, &#39;show&#39;]);</span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">Route::apiResource(&#39;notes&#39;, NoteController::class)-&gt;only([&#39;index&#39;, &#39;show&#39;]);</span>
+</code></pre></div></td></tr></table></div>
 <p>Comprova les rutes:</p>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>route:list<span class="w"> </span>--path<span class="o">=</span>api/notes
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>route:list<span class="w"> </span>--path<span class="o">=</span>api/notes
+</code></pre></div></td></tr></table></div>
 <div class="figure-center">
 <figure>
     <img src="../../../img/laravel/laravel_apirest004.png"
@@ -4709,10 +4738,20 @@
 </table>
 <h2 id="3-api-resources-controlar-el-json-deixida">3. API Resources: controlar el JSON d'eixida<a class="headerlink" href="#3-api-resources-controlar-el-json-deixida" title="Permanent link">&para;</a></h2>
 <p>Tornar directament el model (<code>return $note;</code>) exposa <strong>totes</strong> les seues columnes amb els noms interns. Un <strong>API Resource</strong> decidix quins camps ixen i amb quin format. Així el JSON (el <em>contracte</em> amb el client) no canvia encara que canvie la base de dades.</p>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:resource<span class="w"> </span>NoteResource
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:resource<span class="w"> </span>NoteResource
+</code></pre></div></td></tr></table></div>
 <p>A <code>app/Http/Resources/NoteResource.php</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="x">public function toArray(Request $request): array</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">public function toArray(Request $request): array</span>
 <span class="x">{</span>
 <span class="x">    return [</span>
 <span class="x">        &#39;id&#39; =&gt; $this-&gt;id,</span>
@@ -4723,7 +4762,7 @@
 <span class="x">        &#39;creada&#39; =&gt; $this-&gt;created_at-&gt;toIso8601String(),</span>
 <span class="x">    ];</span>
 <span class="x">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <div class="admonition tenencuenta">
 <p class="admonition-title"><code>date_at</code> ha de ser una data</p>
 <p><code>$this-&gt;date_at-&gt;format(...)</code> només funciona si el model convertix <code>date_at</code> en data amb <code>casts()</code> (<code>'date_at' =&gt; 'date'</code>), com en el model del principi de l'apartat.</p>
@@ -4754,26 +4793,43 @@
 <div class="admonition teolaravel">
 <p class="admonition-title">Paginació de franc</p>
 <p>Si passes un paginador a <code>collection()</code>, la resposta inclou <code>links</code> (primera pàgina, anterior, següent i última) i <code>meta</code> (pàgina actual, total, elements per pàgina…). El client demana altres pàgines amb <code>?page=2</code>.
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">{</span>
 <span class="w">    </span><span class="nt">&quot;data&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;titulo&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;...&quot;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">],</span>
 <span class="w">    </span><span class="nt">&quot;links&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;first&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.../api/notes?page=1&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;next&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.../api/notes?page=2&quot;</span><span class="p">,</span><span class="w"> </span><span class="err">...</span><span class="w"> </span><span class="p">},</span>
 <span class="w">    </span><span class="nt">&quot;meta&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;current_page&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;per_page&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;total&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">23</span><span class="p">,</span><span class="w"> </span><span class="err">...</span><span class="w"> </span><span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 </div>
 <p>Si necessites afegir informació al costat de <code>data</code> (per exemple, un missatge), utilitza <code>additional</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="x">return (new NoteResource($note))-&gt;additional([&#39;message&#39; =&gt; &#39;Nota creada correctamente.&#39;]);</span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">return (new NoteResource($note))-&gt;additional([&#39;message&#39; =&gt; &#39;Nota creada correctamente.&#39;]);</span>
+</code></pre></div></td></tr></table></div>
 <h2 id="4-validacio-amb-form-requests">4. Validació amb Form Requests<a class="headerlink" href="#4-validacio-amb-form-requests" title="Permanent link">&para;</a></h2>
 <p>Igual que amb els formularis web, les dades que arriben a l'API es validen <strong>abans</strong> de guardar-les.</p>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:request<span class="w"> </span>NoteRequest
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:request<span class="w"> </span>NoteRequest
+</code></pre></div></td></tr></table></div>
 <div class="admonition tip">
 <p class="admonition-title">Si ja tens un <code>NoteRequest</code></p>
 <p>Si en una pràctica anterior vas crear un <code>NoteRequest</code> per a formularis Blade, el pots reutilitzar: les regles són les mateixes. Laravel ja sap respondre en JSON quan la petició ve de l'API.</p>
 </div>
 <p>A <code>app/Http/Requests/NoteRequest.php</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="x">public function authorize(): bool</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">public function authorize(): bool</span>
 <span class="x">{</span>
 <span class="x">    return true;</span>
 <span class="x">}</span>
@@ -4787,16 +4843,22 @@
 <span class="x">        &#39;done&#39; =&gt; [&#39;sometimes&#39;, &#39;boolean&#39;],</span>
 <span class="x">    ];</span>
 <span class="x">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Si la validació falla, Laravel respon automàticament amb <strong><code>422</code></strong> i els errors per camp (gràcies a la configuració de l'apartat 10.1, encara que el client no envie <code>Accept: application/json</code>):</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">{</span>
 <span class="w">    </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;The title field is required. (and 1 more error)&quot;</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">&quot;errors&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="nt">&quot;title&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;The title field is required.&quot;</span><span class="p">],</span>
 <span class="w">        </span><span class="nt">&quot;date_at&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;The date at field is required.&quot;</span><span class="p">]</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <div class="admonition tenencuenta">
 <p class="admonition-title">Missatges en castellà</p>
 <p>Perquè els missatges de validació isquen en castellà, seguix l'apartat <em>5.7</em> de <a href="../../ul04/402/">9.2. Sistema de validació</a>. Funciona igual per a formularis i per a l'API.</p>
@@ -4807,15 +4869,65 @@
 </div>
 <h3 id="41-validated-en-lloc-dall">4.1. <code>validated()</code> en lloc d'<code>all()</code><a class="headerlink" href="#41-validated-en-lloc-dall" title="Permanent link">&para;</a></h3>
 <p>Al controlador utilitzarem <strong><code>$request-&gt;validated()</code></strong>, que torna <strong>només</strong> els camps que tenen regla de validació. Si un client envia camps de més (per exemple <code>"role": "admin"</code>), es descarten:</p>
-<div class="highlight"><pre><span></span><code><span class="x">$request-&gt;all();</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">$request-&gt;all();</span>
 <span class="x">// [&#39;title&#39; =&gt; &#39;...&#39;, &#39;description&#39; =&gt; &#39;...&#39;, &#39;date_at&#39; =&gt; &#39;...&#39;, &#39;role&#39; =&gt; &#39;admin&#39;]</span>
 
 <span class="x">$request-&gt;validated();</span>
 <span class="x">// [&#39;title&#39; =&gt; &#39;...&#39;, &#39;description&#39; =&gt; &#39;...&#39;, &#39;date_at&#39; =&gt; &#39;...&#39;]</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><code>$fillable</code> al model ja protegix de l'assignació massiva, però <code>validated()</code> afig una segona barrera i deixa clar quines dades s'accepten.</p>
 <h2 id="5-el-controlador-complet">5. El controlador complet<a class="headerlink" href="#5-el-controlador-complet" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Http\Controllers\Api</span><span class="p">;</span>
 
@@ -4862,7 +4974,7 @@
         <span class="k">return</span> <span class="nx">response</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">noContent</span><span class="p">();</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Fixa't que:</p>
 <ul>
 <li><code>show</code>, <code>update</code> i <code>destroy</code> reben <code>Note $note</code>. Si l'ID no existix, Laravel respon <strong><code>404</code></strong> abans d'entrar al mètode: no cal <code>findOrFail</code> ni <code>try</code>/<code>catch</code>.</li>
@@ -5040,6 +5152,8 @@
         <script src="../../../javascripts/ra_ce.js"></script>
       
         <script src="../../../javascripts/pdf.js"></script>
+      
+        <script src="../../../javascripts/sidebar.js"></script>
       
     
   </body>

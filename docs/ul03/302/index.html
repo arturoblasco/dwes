@@ -67,6 +67,10 @@
     
       <link rel="stylesheet" href="../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4625,12 +4629,16 @@
 <p><strong>ORM</strong> (Object-Relational Mapping) es una técnica de programación que permite mapear objetos de un lenguaje de programación a tablas de una base de datos relacional. Facilita la interacción con la base de datos usando objetos en lugar de SQL directo.</p>
 <h2 id="22-que-es-eloquent">2.2. Qué es Eloquent?<a class="headerlink" href="#22-que-es-eloquent" title="Permanent link">&para;</a></h2>
 <p><strong>Eloquent</strong> es el ORM incluido en Laravel que facilita la interacción con la base de datos usando modelos PHP. Cada modelo representa una tabla de la base de datos y permite realizar operaciones de manera intuitiva.</p>
-<div class="highlight"><pre><span></span><code><span class="x">// En lugar de escribir SQL:</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">// En lugar de escribir SQL:</span>
 <span class="x">// SELECT * FROM products WHERE category_id = 1</span>
 
 <span class="x">// Con Eloquent escribes:</span>
 <span class="x">$products = Product::where(&#39;category_id&#39;, 1)-&gt;get();</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="23-creando-modelos-eloquent">2.3. Creando modelos Eloquent<a class="headerlink" href="#23-creando-modelos-eloquent" title="Permanent link">&para;</a></h2>
 <p>Para empezar a usar Eloquent, primero se crean modelos que representan las tablas de la base de datos.</p>
 <p>Cada tabla tiene un modelo correspondiente, que es una clase PHP que extiende <code>Illuminate\Database\Eloquent\Model</code>. Este modelo contiene la lógica para interactuar con esa tabla específica.</p>
@@ -4643,9 +4651,28 @@
 <p>Por ejemplo, tienes la tabla pivote <code>product_user</code> para la relación muchos a muchos entre <code>products</code> y <code>users</code>. Supongamos, además, que la plataforma necesita que un agente de soporte (<code>agents</code>) revise y verifique ciertos productos del usuario para sacar estadísticas o ofrecerle mejores recomendaciones.</p>
 <p>El agente de soporte no está verificando al usuario por un lado y al producto por otro. Está verificando la relación que une al usuario y al producto (la tabla pivote), por lo que en este caso sí tendría sentido crear un modelo <code>ProductUser</code> para manejar esa lógica adicional. Este modelo extiende la clase <code>Illuminate\Database\Eloquent\Relations\Pivot</code> y se indica en la relación con <code>-&gt;using(ProductUser::class)</code>.</p>
 <p>Para este ejemplo, la tabla <code>product_user</code> debería tener también una columna <code>agent_id</code> (clave foránea hacia <code>agents</code>). El modelo de la tabla pivot se crea con la opción <code>--pivot</code>:</p>
-<div class="highlight"><pre><span></span><code>sail<span class="w"> </span>artisan<span class="w"> </span>make:model<span class="w"> </span>ProductUser<span class="w"> </span>--pivot
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>sail<span class="w"> </span>artisan<span class="w"> </span>make:model<span class="w"> </span>ProductUser<span class="w"> </span>--pivot
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Models</span><span class="p">;</span>
 
@@ -4665,8 +4692,22 @@
         <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">belongsTo</span><span class="p">(</span><span class="nx">Agent</span><span class="o">::</span><span class="na">class</span><span class="p">);</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="c1">// En el modelo User</span>
 <span class="k">public</span> <span class="k">function</span> <span class="nf">products</span><span class="p">()</span><span class="o">:</span> <span class="nx">BelongsToMany</span>
@@ -4681,11 +4722,12 @@
 <span class="k">foreach</span> <span class="p">(</span><span class="nv">$user</span><span class="o">-&gt;</span><span class="na">products</span> <span class="k">as</span> <span class="nv">$product</span><span class="p">)</span> <span class="p">{</span>
     <span class="k">echo</span> <span class="nv">$product</span><span class="o">-&gt;</span><span class="na">pivot</span><span class="o">-&gt;</span><span class="na">agent</span><span class="o">?-&gt;</span><span class="na">name</span><span class="p">;</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="231-comando-para-crear-modelos">2.3.1. Comando para crear modelos<a class="headerlink" href="#231-comando-para-crear-modelos" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="c1"># crear un modelo básico</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># crear un modelo básico</span>
 sail<span class="w"> </span>artisan<span class="w"> </span>make:model<span class="w"> </span>Product
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>Opciones útiles del comando</strong></p>
 <p>Puedes combinar varias opciones al crear un modelo. </p>
 <ul>
@@ -4696,14 +4738,30 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:model<span class
 <li><code>--all</code> o <code>-a</code> (lo crea todo: migración, factory, seeder, policy, controlador resource y form requests)</li>
 </ul>
 <p>Puedes crear todo lo necesario para un modelo de una sola vez:</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># crear modelo con migración, factory, seeder y controlador</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># crear modelo con migración, factory, seeder y controlador</span>
 sail<span class="w"> </span>artisan<span class="w"> </span>make:model<span class="w"> </span>Product<span class="w"> </span>-mfsc
 
 <span class="c1"># crear modelo con TODO (migración, factory, seeder, policy, controlador resource...)</span>
 sail<span class="w"> </span>artisan<span class="w"> </span>make:model<span class="w"> </span>Product<span class="w"> </span>--all
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="232-estructura-basica-de-un-modelo">2.3.2. Estructura básica de un modelo<a class="headerlink" href="#232-estructura-basica-de-un-modelo" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Models</span><span class="p">;</span>
 
@@ -4716,12 +4774,53 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:model<span class
 
     <span class="c1">// El modelo está listo para usar</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="24-configuracion-de-modelos">2.4. Configuración de modelos<a class="headerlink" href="#24-configuracion-de-modelos" title="Permanent link">&para;</a></h2>
 <p>Los modelos Eloquent pueden configurarse para adaptarse a las convenciones de la base de datos o a necesidades específicas del proyecto.</p>
 <h3 id="241-propiedades-basicas">2.4.1. Propiedades básicas<a class="headerlink" href="#241-propiedades-basicas" title="Permanent link">&para;</a></h3>
 <p>Por defecto, Eloquent asume ciertas convenciones, pero estas pueden ser personalizadas:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Models</span><span class="p">;</span>
 
@@ -4763,11 +4862,26 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:model<span class
         <span class="p">];</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="242-fillable-vs-guarded">2.4.2. Fillable vs Guarded<a class="headerlink" href="#242-fillable-vs-guarded" title="Permanent link">&para;</a></h3>
 <p>La asignación masiva (Mass Assignment) permite crear o actualizar modelos usando arrays de datos. Para proteger contra asignaciones no autorizadas, se usan las propiedades <code>$fillable</code> y <code>$guarded</code>.</p>
 <p>La propiedad <strong><code>$fillable</code></strong> define qué campos pueden ser asignados masivamente, mientras que <strong><code>$guarded</code></strong> define qué campos no pueden ser asignados. <strong>Solo se necesita usar una de las dos</strong>: en un mismo modelo se usa <code>$fillable</code> o <code>$guarded</code>, pero no ambas a la vez.</p>
-<div class="highlight"><pre><span></span><code><span class="x">// Opción 1: Usar fillable (recomendado)</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">// Opción 1: Usar fillable (recomendado)</span>
 <span class="x">protected $fillable = [</span>
 <span class="x">    &#39;name&#39;,</span>
 <span class="x">    &#39;description&#39;,</span>
@@ -4783,7 +4897,7 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:model<span class
 
 <span class="x">// Opción 3: Guarded vacío (permite asignar TODOS los campos, incluido id: ¡cuidado!)</span>
 <span class="x">protected $guarded = [];</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>Seguridad con Mass Assignment</strong></p>
 <p>Por defecto, un modelo no permite ninguna asignación masiva: si llamas a <code>create()</code> sin haber definido <code>$fillable</code> o <code>$guarded</code>, Laravel lanza una <code>MassAssignmentException</code>. Define <strong>siempre</strong> una de las dos propiedades, con solo los campos necesarios, para evitar que usuarios maliciosos modifiquen campos sensibles (por ejemplo, un campo <code>is_admin</code>).</p>
 <h2 id="25-accessors-y-mutators-transformando-datos">2.5. Accessors y Mutators: transformando datos<a class="headerlink" href="#25-accessors-y-mutators-transformando-datos" title="Permanent link">&para;</a></h2>
@@ -4792,7 +4906,31 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:model<span class
 <h3 id="251-accessors-transformar-datos-al-leerlos">2.5.1. Accessors: transformar datos al leerlos<a class="headerlink" href="#251-accessors-transformar-datos-al-leerlos" title="Permanent link">&para;</a></h3>
 <p>Un <strong>accessor</strong> es un método que transforma un atributo del modelo cuando se accede a él. Se utiliza para formatear, calcular o modificar datos antes de mostrarlos.</p>
 <p><strong>Sintaxis actual (desde Laravel 9):</strong></p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Models</span><span class="p">;</span>
 
@@ -4817,14 +4955,25 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:model<span class
         <span class="p">);</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>Uso del Accessor:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="x">// En el controlador</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">// En el controlador</span>
 <span class="x">$product = Product::with(&#39;offer&#39;)-&gt;find(1);</span>
 <span class="x">echo $product-&gt;final_price;  // 799.99 (calculado automáticamente)</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Otro uso habitual es formatear un valor que se guarda sin formato, como un número de teléfono:</p>
-<div class="highlight"><pre><span></span><code><span class="x">// En el modelo User</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">// En el modelo User</span>
 <span class="x">protected function phone(): Attribute</span>
 <span class="x">{</span>
 <span class="x">    return Attribute::make(</span>
@@ -4834,11 +4983,31 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:model<span class
 
 <span class="x">// Base de datos: &quot;612345678&quot;</span>
 <span class="x">echo $user-&gt;phone;  // Muestra: &quot;+34 612 345 678&quot;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="252-mutators-transformar-datos-al-escribirlos">2.5.2. Mutators: transformar datos al escribirlos<a class="headerlink" href="#252-mutators-transformar-datos-al-escribirlos" title="Permanent link">&para;</a></h3>
 <p>Un <strong>mutator</strong> es un método que transforma un atributo del modelo cuando se asigna un valor. Se utiliza para normalizar, limpiar o procesar datos antes de guardarlos en la base de datos.</p>
 <p><strong>Sintaxis actual (desde Laravel 9):</strong></p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Models</span><span class="p">;</span>
 
@@ -4859,9 +5028,17 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:model<span class
         <span class="p">);</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>Uso del Mutator:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="x">// Al escribir</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">// Al escribir</span>
 <span class="x">$product = new Product();</span>
 <span class="x">$product-&gt;name = &#39;iPHONE 15 PRO&#39;;  // Escribes en mayúsculas</span>
 <span class="x">$product-&gt;save();</span>
@@ -4870,9 +5047,18 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:model<span class
 
 <span class="x">// Al leer</span>
 <span class="x">echo $product-&gt;name;  // Muestra: &quot;Iphone 15 pro&quot; (primera letra mayúscula)</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Del mismo modo, un mutator en el modelo <code>User</code> puede normalizar los correos electrónicos:</p>
-<div class="highlight"><pre><span></span><code><span class="x">// En el modelo User</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">// En el modelo User</span>
 <span class="x">protected function email(): Attribute</span>
 <span class="x">{</span>
 <span class="x">    return Attribute::make(</span>
@@ -4882,7 +5068,7 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:model<span class
 
 <span class="x">$user-&gt;email = &quot;GUILLERMO@EXAMPLE.COM&quot;;  // Escribes en mayúsculas</span>
 <span class="x">// Base de datos guarda: &quot;guillermo@example.com&quot; ✨</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <div class="admonition tenencuenta">
 <p class="admonition-title">Nota sobre rendimiento</p>
 <p>Los accessors se ejecutan cada vez que accedes al atributo. Si tienes un accessor costoso y lo usas en un bucle con muchos registros, puede afectar el rendimiento. En esos casos, considera:</p>
@@ -5025,6 +5211,8 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:model<span class
         <script src="../../javascripts/ra_ce.js"></script>
       
         <script src="../../javascripts/pdf.js"></script>
+      
+        <script src="../../javascripts/sidebar.js"></script>
       
     
   </body>

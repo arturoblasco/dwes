@@ -71,6 +71,10 @@
     
       <link rel="stylesheet" href="../../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4518,10 +4522,12 @@
 </li>
 <li>
 <p><strong>Construcció de la petició HTTP</strong>: El navegador crea el missatge de petició. El fonamental és:</p>
-<p><div class="highlight"><pre><span></span><code><span class="nf">GET</span> <span class="nn">/productos</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
+<p><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nf">GET</span> <span class="nn">/productos</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
 <span class="na">Host</span><span class="o">:</span> <span class="l">miapplaravel.com</span>
 <span class="na">User-Agent</span><span class="o">:</span> <span class="l">Mozilla/5.0...</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
    * Este missatge viatja per Internet fins al teu servidor.</p>
 </li>
 <li>
@@ -4543,12 +4549,16 @@
 </li>
 <li>
 <p><strong>Construcció de la resposta HTTP</strong>: Laravel empaqueta l'HTML generat en una resposta HTTP, encapçalada per un codi d'estat:</p>
-<p><div class="highlight"><pre><span></span><code><span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span> <span class="m">200</span> <span class="ne">OK</span>
+<p><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span> <span class="m">200</span> <span class="ne">OK</span>
 <span class="na">Content-Type</span><span class="o">:</span> <span class="l">text/html; charset=UTF-8</span>
 <span class="err">...</span>
 
 <span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>...<span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 El codi <code>200 OK</code> li diu al navegador que tot ha anat bé.</p>
 </li>
 <li>
@@ -4694,6 +4704,8 @@ El codi <code>200 OK</code> li diu al navegador que tot ha anat bé.</p>
         <script src="../../../javascripts/ra_ce.js"></script>
       
         <script src="../../../javascripts/pdf.js"></script>
+      
+        <script src="../../../javascripts/sidebar.js"></script>
       
     
   </body>

@@ -71,6 +71,10 @@
     
       <link rel="stylesheet" href="../../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4508,35 +4512,80 @@
 <h2 id="1-la-regla-dor-mateix-domini">1. La regla d'or: mateix domini<a class="headerlink" href="#1-la-regla-dor-mateix-domini" title="Permanent link">&para;</a></h2>
 <p>Les galetes de sessió només funcionen si el navegador considera que la SPA i l'API són del <strong>mateix lloc</strong>. Si Vue s'executa a <code>http://localhost:5173</code> i l'API a <code>http://testear.test</code>, són llocs diferents: el navegador no enviarà la galeta de sessió i el login semblarà que funciona, però la petició següent tornarà <code>401</code>.</p>
 <p>En desenvolupament, la solució més senzilla és un <strong>proxy</strong>: el servidor de desenvolupament de Vite rep les peticions a <code>/api</code> i <code>/sanctum</code> i les reenvia a Laravel. Per al navegador, tot ve de <code>http://localhost:5173</code>:</p>
-<div class="highlight"><pre><span></span><code>Navegador ──&gt; http://localhost:5173/            ──&gt; Vite (servix la SPA)
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>Navegador ──&gt; http://localhost:5173/            ──&gt; Vite (servix la SPA)
 Navegador ──&gt; http://localhost:5173/api/...     ──&gt; Vite ──proxy──&gt; http://testear.test/api/...
 Navegador ──&gt; http://localhost:5173/sanctum/... ──&gt; Vite ──proxy──&gt; http://testear.test/sanctum/...
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Avantatges: no cal configurar CORS ni dominis de galetes, i és el mateix que passarà en producció si se servixen la SPA i l'API des del mateix domini. El proxy es configura en Vue (apartat 11.2). En Laravel només cal el següent.</p>
 <h2 id="2-activar-les-peticions-amb-estat-a-apiphp">2. Activar les peticions amb estat a <code>api.php</code><a class="headerlink" href="#2-activar-les-peticions-amb-estat-a-apiphp" title="Permanent link">&para;</a></h2>
 <p>Les rutes d'<code>api.php</code> no tenen sessió. Sanctum la pot activar <strong>només per a les peticions que vénen de la nostra SPA</strong>. A <code>bootstrap/app.php</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="x">-&gt;withMiddleware(function (Middleware $middleware) {</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">-&gt;withMiddleware(function (Middleware $middleware) {</span>
 <span class="hll"><span class="x">    $middleware-&gt;statefulApi();</span>
 </span><span class="x">})</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Amb <code>statefulApi()</code>, quan una petició arriba des d'un domini de confiança, Sanctum hi afig la sessió, les galetes xifrades i la <strong>protecció CSRF</strong>. Les peticions d'altres clients (REST Client, aplicacions) continuen sense estat i poden utilitzar tokens Bearer com en l'apartat 10.4.</p>
 <h2 id="3-dominis-de-confianca">3. Dominis de confiança<a class="headerlink" href="#3-dominis-de-confianca" title="Permanent link">&para;</a></h2>
 <p>Sanctum decidix si una petició ve de la SPA mirant la capçalera <code>Origin</code> o <code>Referer</code> del navegador. A <code>.env</code>:</p>
-<div class="highlight"><pre><span></span><code>SANCTUM_STATEFUL_DOMAINS=localhost:5173
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>SANCTUM_STATEFUL_DOMAINS=localhost:5173
 SESSION_DOMAIN=null
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <ul>
 <li><code>SANCTUM_STATEFUL_DOMAINS</code>: domini i port de la SPA, <strong>sense</strong> <code>http://</code>. Si n'hi ha diversos, separats per comes.</li>
 <li><code>SESSION_DOMAIN=null</code>: la galeta s'associa al domini que veu el navegador (<code>localhost</code>), que és el que volem amb el proxy.</li>
 </ul>
 <p>Després de canviar <code>.env</code>:</p>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>config:clear
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>config:clear
+</code></pre></div></td></tr></table></div>
 <h2 id="4-controlador-de-login-i-logout">4. Controlador de login i logout<a class="headerlink" href="#4-controlador-de-login-i-logout" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:controller<span class="w"> </span>Api/SpaAuthController
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:controller<span class="w"> </span>Api/SpaAuthController
+</code></pre></div></td></tr></table></div>
 <p>A <code>app/Http/Controllers/Api/SpaAuthController.php</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Http\Controllers\Api</span><span class="p">;</span>
 
@@ -4577,7 +4626,7 @@ SESSION_DOMAIN=null
         <span class="k">return</span> <span class="nx">response</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">noContent</span><span class="p">();</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <ul>
 <li><code>Auth::guard('web')-&gt;attempt()</code> comprova les credencials i, si són correctes, guarda l'usuari a la <strong>sessió</strong> (la mateixa autenticació per sessió de la unitat 9).</li>
 <li><code>session()-&gt;regenerate()</code> canvia l'identificador de sessió després del login per a evitar atacs de <em>fixació de sessió</em>.</li>
@@ -4586,7 +4635,24 @@ SESSION_DOMAIN=null
 </ul>
 <h2 id="5-rutes">5. Rutes<a class="headerlink" href="#5-rutes" title="Permanent link">&para;</a></h2>
 <p>A <code>routes/api.php</code>, al costat de les de la unitat 10:</p>
-<div class="highlight"><pre><span></span><code><span class="x">use App\Http\Controllers\Api\NoteController;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">use App\Http\Controllers\Api\NoteController;</span>
 <span class="x">use App\Http\Controllers\Api\SpaAuthController;</span>
 <span class="x">use App\Http\Controllers\Api\TokenAuthController;</span>
 <span class="x">use Illuminate\Http\Request;</span>
@@ -4604,7 +4670,7 @@ SESSION_DOMAIN=null
 <span class="x">    Route::post(&#39;/token/logout&#39;, [TokenAuthController::class, &#39;logout&#39;]);</span>
 <span class="x">    Route::apiResource(&#39;notes&#39;, NoteController::class);</span>
 <span class="x">});</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><code>auth:sanctum</code> accepta <strong>les dues formes</strong> d'autenticació: primer mira si hi ha sessió (petició de la SPA) i, si no, si hi ha un token Bearer. No cal duplicar les rutes protegides.</p>
 <h2 id="6-el-flux-complet">6. El flux complet<a class="headerlink" href="#6-el-flux-complet" title="Permanent link">&para;</a></h2>
 <div class="mermaid">sequenceDiagram
@@ -4790,6 +4856,8 @@ SESSION_DOMAIN=null
         <script src="../../../javascripts/ra_ce.js"></script>
       
         <script src="../../../javascripts/pdf.js"></script>
+      
+        <script src="../../../javascripts/sidebar.js"></script>
       
     
   </body>

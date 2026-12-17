@@ -67,6 +67,10 @@
     
       <link rel="stylesheet" href="../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4298,7 +4302,16 @@
 
 <h1 id="53-estructura-de-bd"><img src="../../img/php_azul.svg" width="40"> 5.3. Estructura de BD<a class="headerlink" href="#53-estructura-de-bd" title="Permanent link">&para;</a></h1>
 <p>Echando un vistazo al módulo de primer curso <em>Bases de Datos</em> sabemos que una base de datos tiene muchos campos con sus nombres y valores; pero además sabemos que la base de datos debe tener un nombre. Por tanto, tendríamos la siguiente estructura para una base de datos:</p>
-<div class="highlight"><pre><span></span><code>NombreBaseDeDatos
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code>NombreBaseDeDatos
 <span class="w">    </span><span class="p">|</span>__Tabla-#1
 <span class="w">    </span><span class="p">|</span><span class="w">         </span><span class="p">|</span>__DatosTabla-#1
 <span class="w">    </span><span class="p">|</span>
@@ -4308,10 +4321,29 @@
 <span class="w">    </span><span class="p">|</span>__Tabla-#3
 <span class="w">    </span><span class="p">|</span><span class="w">         </span><span class="p">|</span>__DatosTabla-#3
 <span class="w">    </span><span class="o">[</span>...<span class="o">]</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <div class="admonition examplephp">
 <p class="admonition-title">Ejemplo real</p>
-<div class="highlight"><pre><span></span><code>Ryanair
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span></pre></div></td><td class="code"><div><pre><span></span><code>Ryanair
 <span class="w">    </span><span class="p">|</span>__pasajero
 <span class="w">    </span><span class="p">|</span><span class="w">     </span><span class="p">|</span>__id<span class="o">[</span>*<span class="o">]</span>
 <span class="w">    </span><span class="p">|</span><span class="w">     </span><span class="p">|</span>__nombre
@@ -4331,7 +4363,7 @@
 
 
 <span class="o">[</span>*<span class="o">]</span><span class="w"> </span>Clave<span class="w"> </span>primaria<span class="w">    </span><span class="o">[</span>^<span class="o">]</span><span class="w"> </span>Clave<span class="w"> </span>Foránea
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><div style="text-align: center;"><figure><img src="../../img/ut05/img02_06-bbdd-estructura.png" style="zoom:70%; border: 2px solid #83abd4;" /><figcaption class="figure-caption-small">🖼️ Figura 5.2: Elementos de una tabla&lt;/figcaption --</figcaption></figure></div></p>
 </div>
 
@@ -4466,6 +4498,8 @@
         <script src="../../javascripts/ra_ce.js"></script>
       
         <script src="../../javascripts/pdf.js"></script>
+      
+        <script src="../../javascripts/sidebar.js"></script>
       
     
   </body>

@@ -67,6 +67,10 @@
     
       <link rel="stylesheet" href="../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -5058,12 +5062,54 @@
 <p>Laravel facilita la creación de middleware personalizado mediante Artisan. Puedes crear middleware para cualquier lógica específica de tu aplicación: logging, validación, transformación de datos, control de acceso y más.</p>
 <h3 id="21-generar-middleware">2.1. Generar middleware<a class="headerlink" href="#21-generar-middleware" title="Permanent link">&para;</a></h3>
 <p>El primer paso para crear middleware personalizado es generarlo usando Artisan. Esto creará una clase base con la estructura necesaria que podrás personalizar según tus necesidades.</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># Crear middleware personalizado</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Crear middleware personalizado</span>
 php<span class="w"> </span>artisan<span class="w"> </span>make:middleware<span class="w"> </span>LogUserActivity
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="22-estructura-del-middleware">2.2. Estructura del middleware<a class="headerlink" href="#22-estructura-del-middleware" title="Permanent link">&para;</a></h3>
 <p>Un middleware típico tiene un método <code>handle()</code> que recibe la petición y una función <code>$next()</code>. Puedes ejecutar lógica antes de llamar a <code>$next()</code> (antes del controlador) y después (después del controlador).</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Http\Middleware</span><span class="p">;</span>
 
@@ -5105,10 +5151,35 @@ php<span class="w"> </span>artisan<span class="w"> </span>make:middleware<span c
         <span class="k">return</span> <span class="nv">$response</span><span class="p">;</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="23-middleware-con-parametros">2.3. Middleware con parámetros<a class="headerlink" href="#23-middleware-con-parametros" title="Permanent link">&para;</a></h3>
 <p>Los middleware pueden aceptar parámetros adicionales para hacerlos más flexibles y reutilizables. Esto te permite crear un solo middleware que se comporta diferente según los parámetros que reciba.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Http\Middleware</span><span class="p">;</span>
 
@@ -5134,12 +5205,30 @@ php<span class="w"> </span>artisan<span class="w"> </span>make:middleware<span c
         <span class="k">return</span> <span class="nv">$next</span><span class="p">(</span><span class="nv">$request</span><span class="p">);</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="3-registrar-middleware">3. Registrar middleware<a class="headerlink" href="#3-registrar-middleware" title="Permanent link">&para;</a></h2>
 <p>Después de crear el middleware, necesitas registrarlo para que Laravel sepa cuándo y cómo aplicarlo. El registro determina si el middleware es global, de grupo o de ruta.</p>
 <h3 id="31-registro-en-bootstrapappphp">3.1. Registro en bootstrap/app.php<a class="headerlink" href="#31-registro-en-bootstrapappphp" title="Permanent link">&para;</a></h3>
 <p>Una vez creado el middleware, debes registrarlo en tu aplicación para que Laravel lo reconozca y pueda aplicarlo. El registro se realiza en el archivo <code>bootstrap/app.php</code> y determina su alcance (global, grupo o ruta específica).</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// bootstrap/app.php</span>
 <span class="o">-&gt;</span><span class="na">withMiddleware</span><span class="p">(</span><span class="k">function</span> <span class="p">(</span><span class="nx">Middleware</span> <span class="nv">$middleware</span><span class="p">)</span> <span class="p">{</span>
     <span class="c1">// Middleware global</span>
@@ -5158,10 +5247,23 @@ php<span class="w"> </span>artisan<span class="w"> </span>make:middleware<span c
         <span class="s1">&#39;log.activity&#39;</span> <span class="o">=&gt;</span> <span class="nx">\App\Http\Middleware\LogUserActivity</span><span class="o">::</span><span class="na">class</span><span class="p">,</span>
     <span class="p">]);</span>
 <span class="p">})</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="32-aplicar-middleware-a-rutas">3.2. Aplicar middleware a rutas<a class="headerlink" href="#32-aplicar-middleware-a-rutas" title="Permanent link">&para;</a></h3>
 <p>Una vez registrado con un alias, puedes aplicar el middleware a rutas individuales o grupos de rutas usando el método <code>middleware()</code>. También puedes combinar múltiples middleware.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Aplicar middleware a rutas específicas</span>
 <span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;/admin&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">AdminController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;index&#39;</span><span class="p">])</span>
     <span class="o">-&gt;</span><span class="na">middleware</span><span class="p">(</span><span class="s1">&#39;role:admin&#39;</span><span class="p">);</span>
@@ -5175,7 +5277,7 @@ php<span class="w"> </span>artisan<span class="w"> </span>make:middleware<span c
     <span class="nx">Route</span><span class="o">::</span><span class="na">post</span><span class="p">(</span><span class="s1">&#39;/admin/users&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">UserController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;store&#39;</span><span class="p">]);</span>
     <span class="nx">Route</span><span class="o">::</span><span class="na">delete</span><span class="p">(</span><span class="s1">&#39;/admin/users/{user}&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">UserController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;destroy&#39;</span><span class="p">]);</span>
 <span class="p">});</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="4-casos-de-uso-comunes">4. Casos de uso comunes<a class="headerlink" href="#4-casos-de-uso-comunes" title="Permanent link">&para;</a></h2>
 <p>El middleware personalizado puede resolver muchos problemas comunes en aplicaciones web: </p>
 <ul>
@@ -5188,7 +5290,46 @@ php<span class="w"> </span>artisan<span class="w"> </span>make:middleware<span c
 <p>Estos ejemplos te muestran patrones útiles que puedes adaptar.</p>
 <h3 id="41-rate-limiting-personalizado">4.1. Rate Limiting personalizado<a class="headerlink" href="#41-rate-limiting-personalizado" title="Permanent link">&para;</a></h3>
 <p>El <em>rate limiting</em> controla cuántas peticiones puede hacer un usuario en un período de tiempo. Crear <em>rate limiting</em> personalizado te permite aplicar diferentes límites según el tipo de usuario, la acción que realiza o el recurso al que accede.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Http\Middleware</span><span class="p">;</span>
 
@@ -5228,10 +5369,47 @@ php<span class="w"> </span>artisan<span class="w"> </span>make:middleware<span c
         <span class="k">return</span> <span class="nv">$response</span><span class="p">;</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="42-middleware-de-validacion-de-api">4.2. Middleware de validación de API<a class="headerlink" href="#42-middleware-de-validacion-de-api" title="Permanent link">&para;</a></h3>
 <p>En APIs REST es común requerir formatos específicos en las peticiones (headers, estructura JSON, autenticación por tokens). Un middleware de validación de API verifica estos requisitos antes de que la petición llegue al controlador.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Http\Middleware</span><span class="p">;</span>
 
@@ -5269,10 +5447,46 @@ php<span class="w"> </span>artisan<span class="w"> </span>make:middleware<span c
         <span class="k">return</span> <span class="nv">$next</span><span class="p">(</span><span class="nv">$request</span><span class="p">);</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="43-middleware-de-transformacion-de-respuesta">4.3. Middleware de transformación de respuesta<a class="headerlink" href="#43-middleware-de-transformacion-de-respuesta" title="Permanent link">&para;</a></h3>
 <p>A veces necesitas transformar todas las respuestas de ciertas rutas a un formato específico, como envolver los datos en una estructura estándar de API o añadir metadatos adicionales. Este middleware actúa después de que el controlador genera la respuesta.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Http\Middleware</span><span class="p">;</span>
 
@@ -5309,12 +5523,51 @@ php<span class="w"> </span>artisan<span class="w"> </span>make:middleware<span c
         <span class="k">return</span> <span class="nv">$response</span><span class="p">;</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="5-middleware-avanzado">5. Middleware avanzado<a class="headerlink" href="#5-middleware-avanzado" title="Permanent link">&para;</a></h2>
 <p>Los middleware avanzados implementan patrones más complejos como caching de respuestas, logging de errores con contexto detallado y sanitización automática de inputs. Estos ejemplos muestran técnicas profesionales de producción.</p>
 <h3 id="51-middleware-de-cache">5.1. Middleware de cache<a class="headerlink" href="#51-middleware-de-cache" title="Permanent link">&para;</a></h3>
 <p>El caching de respuestas puede mejorar drásticamente el rendimiento de tu aplicación al almacenar respuestas completas y servirlas directamente sin ejecutar el controlador. Este middleware verifica si existe una respuesta en caché antes de procesarla.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Http\Middleware</span><span class="p">;</span>
 
@@ -5354,10 +5607,56 @@ php<span class="w"> </span>artisan<span class="w"> </span>make:middleware<span c
         <span class="k">return</span> <span class="nv">$response</span><span class="p">;</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="52-middleware-de-logging-de-errores">5.2. Middleware de Logging de errores<a class="headerlink" href="#52-middleware-de-logging-de-errores" title="Permanent link">&para;</a></h3>
 <p>Capturar y registrar errores de forma centralizada es crucial para el mantenimiento de aplicaciones. Este middleware intercepta excepciones y las registra con contexto adicional antes de que Laravel las maneje.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Http\Middleware</span><span class="p">;</span>
 
@@ -5404,10 +5703,43 @@ php<span class="w"> </span>artisan<span class="w"> </span>make:middleware<span c
         <span class="k">return</span> <span class="nv">$response</span><span class="p">;</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="53-middleware-de-normalizacion-de-entrada">5.3. Middleware de normalización de entrada<a class="headerlink" href="#53-middleware-de-normalizacion-de-entrada" title="Permanent link">&para;</a></h3>
 <p>La normalización de datos de entrada mejora la consistencia (trim de espacios, normalización de formato). Este middleware limpia y normaliza inputs antes de que lleguen al controlador.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Http\Middleware</span><span class="p">;</span>
 
@@ -5441,16 +5773,19 @@ php<span class="w"> </span>artisan<span class="w"> </span>make:middleware<span c
         <span class="k">return</span> <span class="nv">$next</span><span class="p">(</span><span class="nv">$request</span><span class="p">);</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <div class="admonition warning">
 <p class="admonition-title">Antipatrón: NO Uses <code>htmlspecialchars()</code> en la entrada</p>
 <p><strong>NUNCA</strong> uses <code>htmlspecialchars()</code>, <code>strip_tags()</code> o similar en los datos de <strong>entrada</strong> antes de guardarlos en la base de datos.</p>
 <p><strong>❌ Mal (Antipatrón)</strong>:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// NO HACER: Escapar HTML en la entrada</span>
 <span class="nv">$input</span><span class="p">[</span><span class="nv">$key</span><span class="p">]</span> <span class="o">=</span> <span class="nb">htmlspecialchars</span><span class="p">(</span><span class="nv">$value</span><span class="p">,</span> <span class="nx">ENT_QUOTES</span><span class="p">,</span> <span class="s1">&#39;UTF-8&#39;</span><span class="p">);</span>
 <span class="nv">$user</span><span class="o">-&gt;</span><span class="na">name</span> <span class="o">=</span> <span class="nv">$input</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">];</span> <span class="c1">// Guardas &quot;&amp;lt;script&amp;gt;&quot; en lugar de &quot;&lt;script&gt;&quot;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Problemas:</p>
 <ol>
 <li>Pérdida de datos: Si guardas <code>htmlspecialchars("Café &amp; Copas")</code>, se convierte en <code>"Caf&amp;eacute; &amp;amp; Copas"</code></li>
@@ -5458,14 +5793,18 @@ php<span class="w"> </span>artisan<span class="w"> </span>make:middleware<span c
 <li>Datos corruptos: No puedes buscar, ordenar o comparar correctamente.</li>
 </ol>
 <p><strong>✅ Correcto</strong>:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// ✅ GUARDAR: Datos limpios sin escapar</span>
 <span class="nv">$user</span><span class="o">-&gt;</span><span class="na">name</span> <span class="o">=</span> <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">input</span><span class="p">(</span><span class="s1">&#39;name&#39;</span><span class="p">);</span> <span class="c1">// Guardas &quot;&lt;script&gt;&quot; tal cual</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// ✅ MOSTRAR: Blade escapa automáticamente en la salida</span>
 <span class="p">{{</span> <span class="nv">$user</span><span class="o">-&gt;</span><span class="na">name</span> <span class="p">}}</span>  <span class="c1">// Muestra &quot;&amp;lt;script&amp;gt;&quot; (seguro)</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Regla de oro:</p>
 <ul>
 <li><strong>Entrada</strong>: Valida y normaliza (trim, formato), pero <strong>NO escapes HTML</strong>.</li>
@@ -5477,7 +5816,42 @@ php<span class="w"> </span>artisan<span class="w"> </span>make:middleware<span c
 <p>Testear middleware es esencial para asegurar que las capas de seguridad y lógica funcionan correctamente. Laravel proporciona herramientas para simular peticiones y verificar respuestas fácilmente.</p>
 <h3 id="61-test-basico">6.1. Test básico<a class="headerlink" href="#61-test-basico" title="Permanent link">&para;</a></h3>
 <p>Los tests básicos de middleware verifican que las peticiones autorizadas pasen y las no autorizadas sean bloqueadas o redirigidas correctamente.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">Tests\Feature</span><span class="p">;</span>
 
@@ -5513,10 +5887,48 @@ php<span class="w"> </span>artisan<span class="w"> </span>make:middleware<span c
             <span class="o">-&gt;</span><span class="na">assertRedirect</span><span class="p">(</span><span class="s1">&#39;/login&#39;</span><span class="p">);</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="62-test-de-rate-limiting">6.2. Test de Rate Limiting<a class="headerlink" href="#62-test-de-rate-limiting" title="Permanent link">&para;</a></h3>
 <p>Los tests de <em>rate limiting</em> verifican que los límites se apliquen correctamente, contando peticiones y rechazando las que excedan el límite establecido.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">Tests\Feature</span><span class="p">;</span>
 
@@ -5555,12 +5967,30 @@ php<span class="w"> </span>artisan<span class="w"> </span>make:middleware<span c
         <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">assertEquals</span><span class="p">(</span><span class="mi">429</span><span class="p">,</span> <span class="nv">$response</span><span class="o">-&gt;</span><span class="na">getStatusCode</span><span class="p">());</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="7-mejores-practicas">7. Mejores prácticas<a class="headerlink" href="#7-mejores-practicas" title="Permanent link">&para;</a></h2>
 <p>Seguir buenas prácticas en la organización, documentación y configuración de middleware mejora la mantenibilidad del código y facilita el trabajo en equipo.</p>
 <h3 id="71-organizacion-del-codigo">7.1. Organización del código<a class="headerlink" href="#71-organizacion-del-codigo" title="Permanent link">&para;</a></h3>
 <p>Organiza tu middleware en carpetas según su propósito (Auth, API, Logging, Security). Esto facilita encontrar y mantener el código a medida que crece tu aplicación.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Agrupar middleware relacionado</span>
 <span class="nx">app</span><span class="o">/</span><span class="nx">Http</span><span class="o">/</span><span class="nx">Middleware</span><span class="o">/</span>
 <span class="nx">├──</span> <span class="nx">Auth</span><span class="o">/</span>
@@ -5579,10 +6009,36 @@ php<span class="w"> </span>artisan<span class="w"> </span>make:middleware<span c
     <span class="nx">├──</span> <span class="nx">SanitizeInput</span><span class="o">.</span><span class="nx">php</span>
     <span class="nx">├──</span> <span class="nx">PreventXSS</span><span class="o">.</span><span class="nx">php</span>
     <span class="nx">└──</span> <span class="nx">ValidateCSRF</span><span class="o">.</span><span class="nx">php</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="72-documentacion-del-middleware">7.2. Documentación del middleware<a class="headerlink" href="#72-documentacion-del-middleware" title="Permanent link">&para;</a></h3>
 <p>Documenta tus middleware con PHPDoc detallado explicando qué hace, qué parámetros acepta y cómo usarlo. Esto es especialmente útil para middleware complejos o con parámetros.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Http\Middleware</span><span class="p">;</span>
 
@@ -5609,17 +6065,23 @@ php<span class="w"> </span>artisan<span class="w"> </span>make:middleware<span c
         <span class="c1">// Implementación...</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="73-configuracion-flexible">7.3. Configuración flexible<a class="headerlink" href="#73-configuracion-flexible" title="Permanent link">&para;</a></h3>
 <p>Diseña middleware que acepte configuración mediante parámetros. Esto aumenta la reutilización y evita crear múltiples middleware similares para casos ligeramente diferentes.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Configurar middleware con opciones</span>
 <span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;/products&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">ProductController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;index&#39;</span><span class="p">])</span>
     <span class="o">-&gt;</span><span class="na">middleware</span><span class="p">(</span><span class="s1">&#39;cache:30&#39;</span><span class="p">);</span> <span class="c1">// Cache por 30 minutos</span>
 
 <span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;/admin&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">AdminController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;index&#39;</span><span class="p">])</span>
     <span class="o">-&gt;</span><span class="na">middleware</span><span class="p">(</span><span class="s1">&#39;role:admin,moderator&#39;</span><span class="p">);</span> <span class="c1">// Múltiples roles</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 
 
 
@@ -5752,6 +6214,8 @@ php<span class="w"> </span>artisan<span class="w"> </span>make:middleware<span c
         <script src="../../javascripts/ra_ce.js"></script>
       
         <script src="../../javascripts/pdf.js"></script>
+      
+        <script src="../../javascripts/sidebar.js"></script>
       
     
   </body>

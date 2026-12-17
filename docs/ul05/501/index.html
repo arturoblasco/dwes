@@ -67,6 +67,10 @@
     
       <link rel="stylesheet" href="../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4432,8 +4436,8 @@
 <h1 id="101-rutas-api"><img src="../../img/laravel_azul.svg" width="40"> 10.1. Rutas API<a class="headerlink" href="#101-rutas-api" title="Permanent link">&para;</a></h1>
 <h2 id="1-activar-el-sistema-de-rutas-api">1. Activar el sistema de rutas API<a class="headerlink" href="#1-activar-el-sistema-de-rutas-api" title="Permanent link">&para;</a></h2>
 <p>Desde <strong>Laravel 11</strong>, el archivo <code>routes/api.php</code> <strong>no viene incluido por defecto</strong>: la aplicación es más ligera si no vas a construir una API. Para activarlo:</p>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>install:api
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>install:api
+</code></pre></div></td></tr></table></div>
 <p>Este comando:</p>
 <ul>
 <li>Crea el archivo <code>routes/api.php</code> y lo registra en <code>bootstrap/app.php</code>.</li>
@@ -4466,20 +4470,29 @@
 
 <h2 id="2-donde-se-registra-esta-configuracion">2. ¿Dónde se registra esta configuración?<a class="headerlink" href="#2-donde-se-registra-esta-configuracion" title="Permanent link">&para;</a></h2>
 <p>Desde Laravel 11 ya no existe <code>RouteServiceProvider</code>: los archivos de rutas se registran en <strong><code>bootstrap/app.php</code></strong>. Después de <code>install:api</code> verás algo así:</p>
-<div class="highlight"><pre><span></span><code><span class="x">-&gt;withRouting(</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">-&gt;withRouting(</span>
 <span class="x">    web: __DIR__.&#39;/../routes/web.php&#39;,</span>
 <span class="x">    api: __DIR__.&#39;/../routes/api.php&#39;,</span>
 <span class="hll"><span class="x">    commands: __DIR__.&#39;/../routes/console.php&#39;,</span>
 </span><span class="x">    health: &#39;/up&#39;,</span>
 <span class="x">)</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>El prefijo por defecto es <code>api</code>. Si quieres cambiarlo (por ejemplo, para versionar la API), añade la clave <code>apiPrefix</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="x">-&gt;withRouting(</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">-&gt;withRouting(</span>
 <span class="x">    api: __DIR__.&#39;/../routes/api.php&#39;,</span>
 <span class="x">    apiPrefix: &#39;api/v1&#39;,</span>
 <span class="x">    // ...</span>
 <span class="x">)</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="3-webphp-y-apiphp">3. <code>web.php</code> y <code>api.php</code><a class="headerlink" href="#3-webphp-y-apiphp" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -4505,10 +4518,12 @@
 <div class="admonition examplelaravel">
 <p class="admonition-title">Ejemplo del prefijo automático</p>
 <p>En <code>routes/api.php</code>:
-<div class="highlight"><pre><span></span><code><span class="x">Route::get(&#39;/notes&#39;, function () {</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">Route::get(&#39;/notes&#39;, function () {</span>
 <span class="x">    return [&#39;mensaje&#39; =&gt; &#39;Esta es la API de notas&#39;];</span>
 <span class="x">});</span>
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 <p>Accediendo a <code>http://testear.test/api/notes</code> se obtiene <code>{ "mensaje": "Esta es la API de notas" }</code>. Laravel convierte automáticamente los arrays devueltos en JSON.</p>
 <p><div class="figure-center">
 <figure>
@@ -4531,14 +4546,20 @@
 </ul>
 <p>Este es el error más habitual al empezar: una petición de prueba sin <code>Accept: application/json</code> que, en lugar de un <code>422</code> con los errores, recibe un <code>302</code>.</p>
 <p>Para que la API responda <strong>siempre</strong> en JSON, aunque el cliente olvide la cabecera, se configura en <code>bootstrap/app.php</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="x">use Illuminate\Http\Request;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">use Illuminate\Http\Request;</span>
 
 <span class="x">-&gt;withExceptions(function (Exceptions $exceptions) {</span>
 <span class="x">    $exceptions-&gt;shouldRenderJsonWhen(function (Request $request, Throwable $e) {</span>
 <span class="x">        return $request-&gt;is(&#39;api/*&#39;) || $request-&gt;expectsJson();</span>
 <span class="x">    });</span>
 <span class="x">})</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Con esto, cualquier ruta que empiece por <code>/api</code> devolverá sus errores en JSON con el código adecuado:</p>
 <table>
 <thead>
@@ -4574,14 +4595,20 @@
 <div class="admonition tenencuenta">
 <p class="admonition-title">Mensaje propio para el 404</p>
 <p>El mensaje por defecto de un 404 incluye el nombre del modelo (<code>No query results for model [App\\Models\\Note] 9</code>). Si prefieres un mensaje propio para la API, añade en el mismo <code>withExceptions</code>:
-<div class="highlight"><pre><span></span><code><span class="x">use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;</span>
 
 <span class="x">$exceptions-&gt;render(function (NotFoundHttpException $e, Request $request) {</span>
 <span class="x">    if ($request-&gt;is(&#39;api/*&#39;)) {</span>
 <span class="x">        return response()-&gt;json([&#39;message&#39; =&gt; &#39;Recurso no encontrado.&#39;], 404);</span>
 <span class="x">    }</span>
 <span class="x">});</span>
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 </div>
 <p>Así <strong>no hace falta</strong> capturar excepciones con <code>try</code>/<code>catch</code> en cada método del controlador: el manejador de excepciones de Laravel se encarga de todos a la vez.</p>
 
@@ -4716,6 +4743,8 @@
         <script src="../../javascripts/ra_ce.js"></script>
       
         <script src="../../javascripts/pdf.js"></script>
+      
+        <script src="../../javascripts/sidebar.js"></script>
       
     
   </body>

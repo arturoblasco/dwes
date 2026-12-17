@@ -71,6 +71,10 @@
     
       <link rel="stylesheet" href="../../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -5252,7 +5256,16 @@
 </tbody>
 </table>
 <p><strong>Exemple pràctic:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Autenticación: ¿Quién eres?</span>
 <span class="k">if</span> <span class="p">(</span><span class="nx">Auth</span><span class="o">::</span><span class="na">attempt</span><span class="p">([</span><span class="s1">&#39;email&#39;</span> <span class="o">=&gt;</span> <span class="nv">$email</span><span class="p">,</span> <span class="s1">&#39;password&#39;</span> <span class="o">=&gt;</span> <span class="nv">$password</span><span class="p">]))</span> <span class="p">{</span>
     <span class="c1">// Usuario autenticado exitosamente</span>
@@ -5262,7 +5275,7 @@
         <span class="c1">// Puede acceder al panel de administración</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>En resum:</strong></p>
 <ul>
 <li>Primer t'<strong>autentiquen</strong> (demostres qui eres).</li>
@@ -5294,20 +5307,42 @@
 <h2 id="2-sistema-dautenticacio-de-laravel">2. Sistema d'autenticació de Laravel<a class="headerlink" href="#2-sistema-dautenticacio-de-laravel" title="Permanent link">&para;</a></h2>
 <h3 id="21-laravel-breeze">2.1. Laravel Breeze<a class="headerlink" href="#21-laravel-breeze" title="Permanent link">&para;</a></h3>
 <p>Laravel Breeze és un <em>starter kit</em> oficial que proporciona una implementació completa i minimalista del sistema d'autenticació. Inclou login, registre, recuperació de contrasenya, verificació del correu electrònic i gestió del perfil, tot preparat per a usar i personalitzar.</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># Instalar Laravel Breeze</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Instalar Laravel Breeze</span>
 composer<span class="w"> </span>require<span class="w"> </span>laravel/breeze<span class="w"> </span>--dev
 php<span class="w"> </span>artisan<span class="w"> </span>breeze:install<span class="w"> </span>blade
 npm<span class="w"> </span>install
 npm<span class="w"> </span>run<span class="w"> </span>build
 php<span class="w"> </span>artisan<span class="w"> </span>migrate
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <div class="admonition tenencuenta">
 <p class="admonition-title">Breeze en Laravel 12 i 13</p>
 <p>Des de Laravel 12, Breeze ja no rep actualitzacions i no apareix a l'instal·lador (<code>laravel new</code>): per a projectes nous, Laravel recomana els seus nous <em>starter kits</em> (React, Vue o Livewire). Tot i això, Breeze continua instal·lant-se sense problemes amb <code>composer require laravel/breeze --dev</code> en Laravel 12 i 13, i és l'opció més senzilla quan l'aplicació només utilitza <strong>Blade</strong>, com en esta unitat. L'alternativa oficial amb Blade és el <em>starter kit</em> de <strong>Livewire</strong>.</p>
 </div>
 <h3 id="22-estructura-dautenticacio">2.2. Estructura d'autenticació<a class="headerlink" href="#22-estructura-dautenticacio" title="Permanent link">&para;</a></h3>
 <p>Laravel Breeze crea l'estructura següent:</p>
-<div class="highlight"><pre><span></span><code>app/
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span></pre></div></td><td class="code"><div><pre><span></span><code>app/
 ├── Http/Controllers/Auth/
 │   ├── AuthenticatedSessionController.php
 │   ├── ConfirmablePasswordController.php
@@ -5325,10 +5360,41 @@ resources/views/auth/
 ├── register.blade.php
 ├── forgot-password.blade.php
 └── reset-password.blade.php
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="23-model-user">2.3. Model User<a class="headerlink" href="#23-model-user" title="Permanent link">&para;</a></h3>
 <p>El model <code>User</code> és el cor del sistema d'autenticació. Hereta d'<code>Authenticatable</code> i definix quins camps es poden omplir, quins són ocults i com s'han de convertir (cast).</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Models</span><span class="p">;</span>
 
@@ -5360,12 +5426,58 @@ resources/views/auth/
         <span class="p">];</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="3-implementacio-de-login-i-logout">3. Implementació de login i logout<a class="headerlink" href="#3-implementacio-de-login-i-logout" title="Permanent link">&para;</a></h2>
 <p>El procés de login i logout és fonamental en qualsevol sistema d'autenticació. Laravel Breeze proporciona controladors i vistes predefinits que pots usar directament o personalitzar segons les teues necessitats.</p>
 <h3 id="31-controlador-dautenticacio">3.1. Controlador d'autenticació<a class="headerlink" href="#31-controlador-dautenticacio" title="Permanent link">&para;</a></h3>
 <p>L'<strong><code>AuthenticatedSessionController</code></strong> gestiona les peticions de login, la verificació de credencials, la regeneració de la sessió i el logout. Este controlador treballa conjuntament amb <strong><code>LoginRequest</code></strong> per a validar les credencials.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Http\Controllers\Auth</span><span class="p">;</span>
 
@@ -5412,10 +5524,43 @@ resources/views/auth/
         <span class="k">return</span> <span class="nx">redirect</span><span class="p">(</span><span class="s1">&#39;/&#39;</span><span class="p">);</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="32-formulari-de-login">3.2. Formulari de login<a class="headerlink" href="#32-formulari-de-login" title="Permanent link">&para;</a></h3>
 <p>El formulari de login demana el correu electrònic i la contrasenya de l'usuari. Inclou protecció CSRF, l'opció de "recorda'm" i un enllaç per a recuperar la contrasenya.</p>
-<div class="highlight"><pre><span></span><code><span class="cm">&lt;!-- resources/views/auth/login.blade.php --&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cm">&lt;!-- resources/views/auth/login.blade.php --&gt;</span>
 <span class="p">&lt;</span><span class="nt">form</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;POST&quot;</span> <span class="na">action</span><span class="o">=</span><span class="s">&quot;{{ route(&#39;login&#39;) }}&quot;</span><span class="p">&gt;</span>
     @csrf
 
@@ -5449,10 +5594,50 @@ resources/views/auth/
         <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;submit&quot;</span><span class="p">&gt;</span>Iniciar Sesión<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
     <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="33-formulari-de-registre">3.3. Formulari de registre<a class="headerlink" href="#33-formulari-de-registre" title="Permanent link">&para;</a></h3>
 <p>El formulari de registre permet crear usuaris nous. Demana el nom, el correu electrònic, la contrasenya i la confirmació de la contrasenya. La validació assegura que tots els camps siguen correctes.</p>
-<div class="highlight"><pre><span></span><code><span class="cm">&lt;!-- resources/views/auth/register.blade.php --&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cm">&lt;!-- resources/views/auth/register.blade.php --&gt;</span>
 <span class="p">&lt;</span><span class="nt">form</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;POST&quot;</span> <span class="na">action</span><span class="o">=</span><span class="s">&quot;{{ route(&#39;register&#39;) }}&quot;</span><span class="p">&gt;</span>
     @csrf
 
@@ -5493,11 +5678,23 @@ resources/views/auth/
         <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;submit&quot;</span><span class="p">&gt;</span>Registrarse<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
     <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="4-proteccio-de-rutes">4. Protecció de rutes<a class="headerlink" href="#4-proteccio-de-rutes" title="Permanent link">&para;</a></h2>
 <h3 id="41-middleware-dautenticacio">4.1. Middleware d'autenticació<a class="headerlink" href="#41-middleware-dautenticacio" title="Permanent link">&para;</a></h3>
 <p>El middleware <strong><code>auth</code></strong> és la manera principal de protegir rutes en Laravel, i assegura que només els usuaris autenticats puguen accedir a certes pàgines o recursos. Si un usuari no autenticat intenta accedir-hi, serà redirigit automàticament a la pàgina de login.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Rutas protegidas</span>
 <span class="nx">Route</span><span class="o">::</span><span class="na">middleware</span><span class="p">(</span><span class="s1">&#39;auth&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">group</span><span class="p">(</span><span class="k">function</span> <span class="p">()</span> <span class="p">{</span>
     <span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;/dashboard&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">DashboardController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;index&#39;</span><span class="p">]);</span>
@@ -5510,10 +5707,59 @@ resources/views/auth/
 <span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;/&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">HomeController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;index&#39;</span><span class="p">]);</span>
 <span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;/products&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">ProductController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;index&#39;</span><span class="p">]);</span>
 <span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;/products/{id}&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">ProductController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;show&#39;</span><span class="p">]);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="42-verificar-lautenticacio-en-controladors">4.2. Verificar l'autenticació en controladors<a class="headerlink" href="#42-verificar-lautenticacio-en-controladors" title="Permanent link">&para;</a></h3>
 <p>A més de protegir les rutes a <code>web.php</code>, pots indicar el middleware des del mateix controlador. Des de Laravel 11 es fa amb la interfície <strong><code>HasMiddleware</code></strong> i el mètode estàtic <code>middleware()</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Http\Controllers</span><span class="p">;</span>
 
@@ -5563,14 +5809,31 @@ resources/views/auth/
         <span class="k">return</span> <span class="nx">redirect</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">route</span><span class="p">(</span><span class="s1">&#39;products.show&#39;</span><span class="p">,</span> <span class="nv">$product</span><span class="p">);</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <div class="admonition tenencuenta">
 <p class="admonition-title"><code>$this-&gt;middleware()</code> al constructor ja no existix</p>
 <p>En tutorials antics veuràs <code>$this-&gt;middleware('auth')</code> dins del constructor del controlador. Des de Laravel 11, el <code>Controller</code> base està buit i eixe codi dona l'error <code>Call to undefined method</code>. Utilitza <code>HasMiddleware</code> o protegix les rutes a <code>web.php</code>.</p>
 </div>
 <h3 id="43-verificar-lautenticacio-en-vistes">4.3. Verificar l'autenticació en vistes<a class="headerlink" href="#43-verificar-lautenticacio-en-vistes" title="Permanent link">&para;</a></h3>
 <p>Blade proporciona directives com <strong><code>@auth</code></strong> i <strong><code>@guest</code></strong> per a mostrar contingut diferent depenent de l'estat d'autenticació de l'usuari. Això et permet personalitzar la interfície de manera reactiva.</p>
-<div class="highlight"><pre><span></span><code><span class="cm">&lt;!-- Verificar si el usuario está autenticado --&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cm">&lt;!-- Verificar si el usuario está autenticado --&gt;</span>
 @auth
     <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Bienvenido, {{ Auth::user()-&gt;name }}!<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
     <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;{{ route(&#39;dashboard&#39;) }}&quot;</span><span class="p">&gt;</span>Dashboard<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
@@ -5588,7 +5851,7 @@ resources/views/auth/
     <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Por favor, inicia sesión para continuar.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
     <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;{{ route(&#39;login&#39;) }}&quot;</span><span class="p">&gt;</span>Iniciar Sesión<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
 @endguest
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="5-gestio-dusuaris">5. Gestió d'usuaris<a class="headerlink" href="#5-gestio-dusuaris" title="Permanent link">&para;</a></h2>
 <p>Laravel proporciona múltiples maneres de:</p>
 <ul>
@@ -5599,7 +5862,21 @@ resources/views/auth/
 <p>Estes eines et donen un control total sobre el procés d'autenticació.</p>
 <h3 id="51-obtindre-lusuari-autenticat">5.1. Obtindre l'usuari autenticat<a class="headerlink" href="#51-obtindre-lusuari-autenticat" title="Permanent link">&para;</a></h3>
 <p>Una vegada que un usuari s'ha autenticat, pots accedir a les seues dades en qualsevol part de la teua aplicació usant la facade <code>Auth</code>.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Obtener usuario autenticado</span>
 <span class="nv">$user</span> <span class="o">=</span> <span class="nx">Auth</span><span class="o">::</span><span class="na">user</span><span class="p">();</span>
 <span class="nv">$userId</span> <span class="o">=</span> <span class="nx">Auth</span><span class="o">::</span><span class="na">id</span><span class="p">();</span>
@@ -5614,10 +5891,34 @@ resources/views/auth/
 <span class="k">if</span> <span class="p">(</span><span class="nx">Auth</span><span class="o">::</span><span class="na">guest</span><span class="p">())</span> <span class="p">{</span>
     <span class="c1">// Usuario no autenticado</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="52-autenticacio-manual">5.2. Autenticació manual<a class="headerlink" href="#52-autenticacio-manual" title="Permanent link">&para;</a></h3>
 <p>Si estàs creant el teu propi formulari de login o necessites autenticar usuaris de manera programàtica, pots usar <code>Auth::attempt()</code> per a verificar credencials i autenticar usuaris manualment.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Autenticación manual</span>
 <span class="k">if</span> <span class="p">(</span><span class="nx">Auth</span><span class="o">::</span><span class="na">attempt</span><span class="p">([</span><span class="s1">&#39;email&#39;</span> <span class="o">=&gt;</span> <span class="nv">$email</span><span class="p">,</span> <span class="s1">&#39;password&#39;</span> <span class="o">=&gt;</span> <span class="nv">$password</span><span class="p">]))</span> <span class="p">{</span>
     <span class="c1">// ✅ CRÍTICO: Regenerar sesión para prevenir Session Fixation</span>
@@ -5642,7 +5943,7 @@ resources/views/auth/
 
 <span class="nx">Auth</span><span class="o">::</span><span class="na">loginUsingId</span><span class="p">(</span><span class="nv">$userId</span><span class="p">);</span>
 <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">session</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">regenerate</span><span class="p">();</span> <span class="c1">// Siempre regenerar después de login</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <div class="admonition tenencuenta">
 <p class="admonition-title">Session Fixation Attack</p>
 <p><strong>SEMPRE</strong> has de regenerar l'ID de sessió després d'autenticar un usuari amb <strong><code>$request-&gt;session()-&gt;regenerate()</code></strong>.</p>
@@ -5661,7 +5962,14 @@ resources/views/auth/
 <li>regenerar el token CSRF i </li>
 <li>netejar qualsevol informació relacionada amb l'usuari.</li>
 </ul>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Cerrar sesión</span>
 <span class="nx">Auth</span><span class="o">::</span><span class="na">logout</span><span class="p">();</span>
 
@@ -5669,12 +5977,19 @@ resources/views/auth/
 <span class="nx">Auth</span><span class="o">::</span><span class="na">logout</span><span class="p">();</span>
 <span class="nx">request</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">session</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">invalidate</span><span class="p">();</span>
 <span class="nx">request</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">session</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">regenerateToken</span><span class="p">();</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="6-recuperacio-de-la-contrasenya">6. Recuperació de la contrasenya<a class="headerlink" href="#6-recuperacio-de-la-contrasenya" title="Permanent link">&para;</a></h2>
 <p>Laravel Breeze inclou un sistema complet de recuperació de contrasenyes. Els usuaris poden sol·licitar un enllaç de recuperació per correu electrònic i establir una contrasenya nova de manera segura.</p>
 <h3 id="61-configuracio-del-correu-electronic">6.1. Configuració del correu electrònic<a class="headerlink" href="#61-configuracio-del-correu-electronic" title="Permanent link">&para;</a></h3>
 <p>Per a enviar correus de recuperació de contrasenya, necessites configurar el teu servei de correu en el fitxer <code>.env</code>. Pots usar SMTP, Mailgun, SendGrid o altres proveïdors.</p>
-<div class="highlight"><pre><span></span><code>MAIL_MAILER=smtp
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code>MAIL_MAILER=smtp
 MAIL_HOST=smtp.gmail.com
 MAIL_PORT=587
 MAIL_USERNAME=tu-email@gmail.com
@@ -5682,10 +5997,25 @@ MAIL_PASSWORD=tu-contraseña
 MAIL_ENCRYPTION=tls
 MAIL_FROM_ADDRESS=tu-email@gmail.com
 MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="62-formulari-de-recuperacio">6.2. Formulari de recuperació<a class="headerlink" href="#62-formulari-de-recuperacio" title="Permanent link">&para;</a></h3>
 <p>El formulari de recuperació demana el correu electrònic de l'usuari. Laravel enviarà automàticament un enllaç segur amb un token temporal per a restablir la contrasenya.</p>
-<div class="highlight"><pre><span></span><code><span class="cm">&lt;!-- resources/views/auth/forgot-password.blade.php --&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cm">&lt;!-- resources/views/auth/forgot-password.blade.php --&gt;</span>
 <span class="p">&lt;</span><span class="nt">form</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;POST&quot;</span> <span class="na">action</span><span class="o">=</span><span class="s">&quot;{{ route(&#39;password.email&#39;) }}&quot;</span><span class="p">&gt;</span>
     @csrf
 
@@ -5701,10 +6031,33 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
         <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;submit&quot;</span><span class="p">&gt;</span>Enviar Enlace de Recuperación<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
     <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="63-formulari-de-restabliment">6.3. Formulari de restabliment<a class="headerlink" href="#63-formulari-de-restabliment" title="Permanent link">&para;</a></h3>
 <p>Una vegada que l'usuari accedix a l'enllaç del correu, es mostra este formulari, on podrà introduir la seua contrasenya nova. El token temporal verifica que la sol·licitud siga vàlida.</p>
-<div class="highlight"><pre><span></span><code><span class="cm">&lt;!-- resources/views/auth/reset-password.blade.php --&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cm">&lt;!-- resources/views/auth/reset-password.blade.php --&gt;</span>
 <span class="p">&lt;</span><span class="nt">form</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;POST&quot;</span> <span class="na">action</span><span class="o">=</span><span class="s">&quot;{{ route(&#39;password.store&#39;) }}&quot;</span><span class="p">&gt;</span>
     @csrf
     <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;hidden&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;token&quot;</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;{{ $request-&gt;route(&#39;token&#39;) }}&quot;</span><span class="p">&gt;</span>
@@ -5728,12 +6081,19 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
         <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;submit&quot;</span><span class="p">&gt;</span>Restablecer Contraseña<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
     <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="7-verificacio-del-correu-electronic">7. Verificació del correu electrònic<a class="headerlink" href="#7-verificacio-del-correu-electronic" title="Permanent link">&para;</a></h2>
 <p>La verificació del correu electrònic assegura que els usuaris proporcionen una adreça de correu vàlida. Laravel facilita este procés amb funcionalitat integrada per a enviar correus de verificació i protegir rutes.</p>
 <h3 id="71-configurar-la-verificacio">7.1. Configurar la verificació<a class="headerlink" href="#71-configurar-la-verificacio" title="Permanent link">&para;</a></h3>
 <p>Per a activar la verificació del correu electrònic, el model <code>User</code> ha d'implementar la interfície <strong><code>MustVerifyEmail</code></strong>. Això habilita automàticament totes les funcionalitats de verificació.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// app/Models/User.php</span>
 <span class="k">use</span> <span class="nx">Illuminate\Contracts\Auth\MustVerifyEmail</span><span class="p">;</span>
 
@@ -5741,20 +6101,34 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
 <span class="p">{</span>
     <span class="c1">// ...</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="72-middleware-de-verificacio">7.2. Middleware de verificació<a class="headerlink" href="#72-middleware-de-verificacio" title="Permanent link">&para;</a></h3>
 <p>El middleware <strong><code>verified</code></strong> restringix l'accés només als usuaris amb el correu electrònic verificat. Si intenten accedir-hi sense verificar-lo, seran redirigits a una pàgina d'avís.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="c1">// Proteger rutas que requieren email verificado</span>
 <span class="nx">Route</span><span class="o">::</span><span class="na">middleware</span><span class="p">([</span><span class="s1">&#39;auth&#39;</span><span class="p">,</span> <span class="s1">&#39;verified&#39;</span><span class="p">])</span><span class="o">-&gt;</span><span class="na">group</span><span class="p">(</span><span class="k">function</span> <span class="p">()</span> <span class="p">{</span>
     <span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;/dashboard&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">DashboardController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;index&#39;</span><span class="p">]);</span>
     <span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;/profile&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">ProfileController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;edit&#39;</span><span class="p">]);</span>
 <span class="p">});</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="73-verificar-el-correu-electronic-en-vistes">7.3. Verificar el correu electrònic en vistes<a class="headerlink" href="#73-verificar-el-correu-electronic-en-vistes" title="Permanent link">&para;</a></h3>
 <p>Pots mostrar missatges o botons diferents segons si el correu electrònic de l'usuari ha sigut verificat o no, i permetre-li reenviar el correu de verificació si ho necessita.</p>
-<div class="highlight"><pre><span></span><code>@if(Auth::user()-&gt;hasVerifiedEmail())
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code>@if(Auth::user()-&gt;hasVerifiedEmail())
     <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Tu email ha sido verificado.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
 @else
     <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Por favor, verifica tu email.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
@@ -5763,12 +6137,25 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
         <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;submit&quot;</span><span class="p">&gt;</span>Reenviar Email de Verificación<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
     <span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
 @endif
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="8-personalitzacio-de-lautenticacio">8. Personalització de l'autenticació<a class="headerlink" href="#8-personalitzacio-de-lautenticacio" title="Permanent link">&para;</a></h2>
 <p>Encara que Laravel Breeze proporciona una base sòlida, pots personalitzar quasi qualsevol aspecte del sistema d'autenticació: redireccions, validacions, middleware i més.</p>
 <h3 id="81-personalitzar-les-redireccions">8.1. Personalitzar les redireccions<a class="headerlink" href="#81-personalitzar-les-redireccions" title="Permanent link">&para;</a></h3>
 <p>Pots redirigir els usuaris a pàgines diferents segons el seu rol o qualsevol altra condició després del login. Això és especialment útil en aplicacions amb múltiples tipus d'usuaris.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// app/Http/Controllers/Auth/AuthenticatedSessionController.php</span>
 <span class="k">public</span> <span class="k">function</span> <span class="nf">store</span><span class="p">(</span><span class="nx">LoginRequest</span> <span class="nv">$request</span><span class="p">)</span><span class="o">:</span> <span class="nx">RedirectResponse</span>
 <span class="p">{</span>
@@ -5782,10 +6169,26 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
 
     <span class="k">return</span> <span class="nx">redirect</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">intended</span><span class="p">(</span><span class="s1">&#39;/dashboard&#39;</span><span class="p">);</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="82-personalitzar-la-validacio">8.2. Personalitzar la validació<a class="headerlink" href="#82-personalitzar-la-validacio" title="Permanent link">&para;</a></h3>
 <p>Pots modificar les regles de validació del login i del registre segons les necessitats de la teua aplicació, afegint validacions addicionals o personalitzant els missatges d'error.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// app/Http/Requests/Auth/LoginRequest.php</span>
 <span class="k">public</span> <span class="k">function</span> <span class="nf">rules</span><span class="p">()</span><span class="o">:</span> <span class="k">array</span>
 <span class="p">{</span>
@@ -5802,10 +6205,21 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
         <span class="s1">&#39;password.required&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;La contraseña es obligatoria.&#39;</span><span class="p">,</span>
     <span class="p">];</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="83-personalitzar-les-redireccions-del-middleware">8.3. Personalitzar les redireccions del middleware<a class="headerlink" href="#83-personalitzar-les-redireccions-del-middleware" title="Permanent link">&para;</a></h3>
 <p>Quan un usuari autenticat visita <code>/login</code> o <code>/register</code>, el middleware <code>guest</code> el redirigix; quan un convidat visita una ruta protegida amb <code>auth</code>, l'envia al login. Des de Laravel 11 ja no existix el fitxer <code>app/Http/Middleware/RedirectIfAuthenticated.php</code>: estos destins es configuren a <code>bootstrap/app.php</code>.</p>
-<div class="highlight"><pre><span></span><code><span class="x">// bootstrap/app.php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">// bootstrap/app.php</span>
 <span class="x">use Illuminate\Http\Request;</span>
 
 <span class="x">-&gt;withMiddleware(function (Middleware $middleware) {</span>
@@ -5817,12 +6231,24 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
 <span class="x">    // Adónde va un invitado que visita una ruta protegida con &#39;auth&#39;</span>
 <span class="x">    $middleware-&gt;redirectGuestsTo(&#39;/login&#39;);</span>
 <span class="x">})</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="9-seguretat-de-lautenticacio">9. Seguretat de l'autenticació<a class="headerlink" href="#9-seguretat-de-lautenticacio" title="Permanent link">&para;</a></h2>
 <p>La seguretat ha de ser una prioritat en qualsevol sistema d'autenticació. Laravel inclou proteccions contra els atacs més habituals, però és important configurar-les correctament i seguir bones pràctiques.</p>
 <h3 id="91-contrasenyes-segures">9.1. Contrasenyes segures<a class="headerlink" href="#91-contrasenyes-segures" title="Permanent link">&para;</a></h3>
 <p>Imposa polítiques de contrasenyes fortes amb la regla <strong><code>Password</code></strong> de Laravel, que evita escriure expressions regulars a mà:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="k">use</span> <span class="nx">Illuminate\Validation\Rules\Password</span><span class="p">;</span>
 
 <span class="c1">// Validación de contraseña segura</span>
@@ -5835,11 +6261,24 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
         <span class="o">-&gt;</span><span class="na">symbols</span><span class="p">()</span>
         <span class="o">-&gt;</span><span class="na">uncompromised</span><span class="p">(),</span>  <span class="c1">// no aparece en filtraciones conocidas</span>
 <span class="p">],</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Per a no repetir les regles, les pots definir una sola vegada a <code>AppServiceProvider</code> amb <code>Password::defaults(fn () =&gt; Password::min(8)-&gt;mixedCase()-&gt;numbers())</code>. El registre de Breeze ja utilitza <code>Password::defaults()</code>.</p>
 <h3 id="92-logs-de-seguretat">9.2. Logs de seguretat<a class="headerlink" href="#92-logs-de-seguretat" title="Permanent link">&para;</a></h3>
 <p>Registrar els intents de login correctes i fallits et permet detectar patrons sospitosos i respondre ràpidament a possibles amenaces de seguretat.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// app/Http/Requests/Auth/LoginRequest.php (método authenticate de Breeze)</span>
 <span class="k">if</span> <span class="p">(</span><span class="o">!</span> <span class="nx">Auth</span><span class="o">::</span><span class="na">attempt</span><span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">only</span><span class="p">(</span><span class="s1">&#39;email&#39;</span><span class="p">,</span> <span class="s1">&#39;password&#39;</span><span class="p">),</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">boolean</span><span class="p">(</span><span class="s1">&#39;remember&#39;</span><span class="p">)))</span> <span class="p">{</span>
     <span class="nx">RateLimiter</span><span class="o">::</span><span class="na">hit</span><span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">throttleKey</span><span class="p">());</span>
@@ -5853,7 +6292,7 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
         <span class="s1">&#39;email&#39;</span> <span class="o">=&gt;</span> <span class="nx">trans</span><span class="p">(</span><span class="s1">&#39;auth.failed&#39;</span><span class="p">),</span>
     <span class="p">]);</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <div class="admonition tenencuenta">
 <p class="admonition-title">Què no s'ha de fer en registrar els logins</p>
 <ul>
@@ -5996,6 +6435,8 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
         <script src="../../../javascripts/ra_ce.js"></script>
       
         <script src="../../../javascripts/pdf.js"></script>
+      
+        <script src="../../../javascripts/sidebar.js"></script>
       
     
   </body>

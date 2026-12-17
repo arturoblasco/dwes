@@ -71,6 +71,10 @@
     
       <link rel="stylesheet" href="../../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4436,8 +4440,8 @@
 <h1 id="101-rutes-api"><img src="../../../img/laravel_azul.svg" width="40"> 10.1. Rutes API<a class="headerlink" href="#101-rutes-api" title="Permanent link">&para;</a></h1>
 <h2 id="1-activar-el-sistema-de-rutes-api">1. Activar el sistema de rutes API<a class="headerlink" href="#1-activar-el-sistema-de-rutes-api" title="Permanent link">&para;</a></h2>
 <p>Des de <strong>Laravel 11</strong>, el fitxer <code>routes/api.php</code> <strong>no ve inclòs per defecte</strong>: l'aplicació és més lleugera si no construiràs una API. Per a activar-lo:</p>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>install:api
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>install:api
+</code></pre></div></td></tr></table></div>
 <p>Esta ordre:</p>
 <ul>
 <li>Crea el fitxer <code>routes/api.php</code> i el registra a <code>bootstrap/app.php</code>.</li>
@@ -4470,20 +4474,29 @@
 
 <h2 id="2-on-es-registra-esta-configuracio">2. On es registra esta configuració?<a class="headerlink" href="#2-on-es-registra-esta-configuracio" title="Permanent link">&para;</a></h2>
 <p>Des de Laravel 11 ja no existix <code>RouteServiceProvider</code>: els fitxers de rutes es registren a <strong><code>bootstrap/app.php</code></strong>. Després d'<code>install:api</code> hi veuràs una cosa així:</p>
-<div class="highlight"><pre><span></span><code><span class="x">-&gt;withRouting(</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">-&gt;withRouting(</span>
 <span class="x">    web: __DIR__.&#39;/../routes/web.php&#39;,</span>
 <span class="x">    api: __DIR__.&#39;/../routes/api.php&#39;,</span>
 <span class="hll"><span class="x">    commands: __DIR__.&#39;/../routes/console.php&#39;,</span>
 </span><span class="x">    health: &#39;/up&#39;,</span>
 <span class="x">)</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>El prefix per defecte és <code>api</code>. Si el vols canviar (per exemple, per a versionar l'API), afig la clau <code>apiPrefix</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="x">-&gt;withRouting(</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">-&gt;withRouting(</span>
 <span class="x">    api: __DIR__.&#39;/../routes/api.php&#39;,</span>
 <span class="x">    apiPrefix: &#39;api/v1&#39;,</span>
 <span class="x">    // ...</span>
 <span class="x">)</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="3-webphp-i-apiphp">3. <code>web.php</code> i <code>api.php</code><a class="headerlink" href="#3-webphp-i-apiphp" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -4509,10 +4522,12 @@
 <div class="admonition examplelaravel">
 <p class="admonition-title">Exemple del prefix automàtic</p>
 <p>A <code>routes/api.php</code>:
-<div class="highlight"><pre><span></span><code><span class="x">Route::get(&#39;/notes&#39;, function () {</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">Route::get(&#39;/notes&#39;, function () {</span>
 <span class="x">    return [&#39;mensaje&#39; =&gt; &#39;Esta es la API de notas&#39;];</span>
 <span class="x">});</span>
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 <p>Si accedim a <code>http://testear.test/api/notes</code>, obtenim <code>{ "mensaje": "Esta es la API de notas" }</code>. Laravel convertix automàticament en JSON els arrays que es tornen.</p>
 <p><div class="figure-center">
 <figure>
@@ -4535,14 +4550,20 @@
 </ul>
 <p>Este és l'error més habitual en començar: una petició de prova sense <code>Accept: application/json</code> que, en lloc d'un <code>422</code> amb els errors, rep un <code>302</code>.</p>
 <p>Perquè l'API responga <strong>sempre</strong> en JSON, encara que el client oblide la capçalera, es configura a <code>bootstrap/app.php</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="x">use Illuminate\Http\Request;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">use Illuminate\Http\Request;</span>
 
 <span class="x">-&gt;withExceptions(function (Exceptions $exceptions) {</span>
 <span class="x">    $exceptions-&gt;shouldRenderJsonWhen(function (Request $request, Throwable $e) {</span>
 <span class="x">        return $request-&gt;is(&#39;api/*&#39;) || $request-&gt;expectsJson();</span>
 <span class="x">    });</span>
 <span class="x">})</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Amb això, qualsevol ruta que comence per <code>/api</code> tornarà els seus errors en JSON amb el codi adequat:</p>
 <table>
 <thead>
@@ -4578,14 +4599,20 @@
 <div class="admonition tenencuenta">
 <p class="admonition-title">Missatge propi per al 404</p>
 <p>El missatge per defecte d'un 404 inclou el nom del model (<code>No query results for model [App\\Models\\Note] 9</code>). Si preferixes un missatge propi per a l'API, afig en el mateix <code>withExceptions</code>:
-<div class="highlight"><pre><span></span><code><span class="x">use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;</span>
 
 <span class="x">$exceptions-&gt;render(function (NotFoundHttpException $e, Request $request) {</span>
 <span class="x">    if ($request-&gt;is(&#39;api/*&#39;)) {</span>
 <span class="x">        return response()-&gt;json([&#39;message&#39; =&gt; &#39;Recurso no encontrado.&#39;], 404);</span>
 <span class="x">    }</span>
 <span class="x">});</span>
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 </div>
 <p>Així <strong>no cal</strong> capturar excepcions amb <code>try</code>/<code>catch</code> en cada mètode del controlador: el gestor d'excepcions de Laravel se n'encarrega de totes alhora.</p>
 
@@ -4722,6 +4749,8 @@
         <script src="../../../javascripts/ra_ce.js"></script>
       
         <script src="../../../javascripts/pdf.js"></script>
+      
+        <script src="../../../javascripts/sidebar.js"></script>
       
     
   </body>

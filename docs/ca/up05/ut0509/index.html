@@ -71,6 +71,10 @@
     
       <link rel="stylesheet" href="../../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4436,13 +4440,15 @@
 <h1 id="59-acces-a-fitxers"><img src="../../../img/php_azul.svg" width="40"> 5.9. Accés a fitxers<a class="headerlink" href="#59-acces-a-fitxers" title="Permanent link">&para;</a></h1>
 <p>Gràcies a la funció <code>fopen()</code>, des de PHP podem obrir fitxers que es troben en el nostre servidor o en una URL.</p>
 <p>A esta funció cal passar-li 2 paràmetres: el <strong>nom del fitxer</strong> que volem obrir <strong>i</strong> el <strong>mode</strong> en què s'obrirà:</p>
-<div class="highlight"><pre><span></span><code><span class="x">$fp = fopen(&quot;miarchivo.txt&quot;, &quot;r&quot;);</span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">$fp = fopen(&quot;miarchivo.txt&quot;, &quot;r&quot;);</span>
+</code></pre></div></td></tr></table></div>
 <p>Moltes vegades no podem obrir el fitxer perquè no es troba o no hi tenim accés; per això és recomanable comprovar que ho podem fer:</p>
-<div class="highlight"><pre><span></span><code><span class="x">if (!$fp = fopen(&quot;miarchivo.txt&quot;, &quot;r&quot;)){</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">if (!$fp = fopen(&quot;miarchivo.txt&quot;, &quot;r&quot;)){</span>
 <span class="x">    echo &quot;No se ha podido abrir el archivo&quot;;</span>
 <span class="x">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="1-modes-dobertura-de-fitxers">1. Modes d'obertura de fitxers<a class="headerlink" href="#1-modes-dobertura-de-fitxers" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>r</code> : Mode lectura. Punter al principi del fitxer.</li>
@@ -4459,7 +4465,19 @@
 </ul>
 <h2 id="2-operacions-amb-fitxers">2. Operacions amb fitxers<a class="headerlink" href="#2-operacions-amb-fitxers" title="Permanent link">&para;</a></h2>
 <p>Per a poder <strong>llegir</strong> un fitxer necessitem usar la funció <code>fread()</code> de PHP:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="c1">// ▒▒ Abriendo un archivo y leyendo su contenido ▒▒</span>
     <span class="nv">$file</span> <span class="o">=</span> <span class="s2">&quot;miarchivo.txt&quot;</span><span class="p">;</span>
     <span class="nv">$fp</span> <span class="o">=</span> <span class="nb">fopen</span><span class="p">(</span><span class="nv">$file</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">);</span>
@@ -4472,9 +4490,18 @@
     <span class="c1">// Cerramos la conexión con el archivo</span>
     <span class="nb">fclose</span><span class="p">(</span><span class="nv">$fp</span><span class="p">)</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Si el que volem és <strong>escriure</strong> en un fitxer, haurem de fer ús de la funció<code>fwrite()</code> :</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="c1">// ▒▒ Escribiendo en un archivo ▒▒</span>
     <span class="nv">$file</span> <span class="o">=</span> <span class="s2">&quot;miarchivo.txt&quot;</span><span class="p">;</span>
     <span class="nv">$texto</span> <span class="o">=</span> <span class="s2">&quot;Hola qué tal&quot;</span><span class="p">;</span>
@@ -4484,10 +4511,22 @@
     <span class="nb">fwrite</span><span class="p">(</span><span class="nv">$fp</span><span class="p">,</span> <span class="nv">$texto</span><span class="p">);</span>
     <span class="nb">fclose</span><span class="p">(</span><span class="nv">$fp</span><span class="p">);</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="3-informacio-dun-fitxer">3. Informació d'un fitxer<a class="headerlink" href="#3-informacio-dun-fitxer" title="Permanent link">&para;</a></h2>
 <p>Amb PHP i el seu mètode <code>stat()</code> podem obtindre informació sobre els fitxers que li indiquem. Este mètode retorna fins a un total de 12 elements amb informació sobre el nostre fitxer.</p>
-<div class="highlight"><pre><span></span><code>0   dev         número de dispositivo
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code>0   dev         número de dispositivo
 1   ino         número de i-nodo
 2   mode        modo de protección del i-nodo
 3   nlink       número de enlaces
@@ -4500,9 +4539,24 @@
 10  ctime       momento de la última modificación del i-nodo (tiempo Unix)
 11  blksize     tamaño del bloque E/S del sistema de ficheros
 12  blocks      número de bloques de 512 bytes asignados
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Uns quants exemples...</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
   <span class="c1">// ▒▒ Información del archivo ▒▒</span>
 
   <span class="nv">$file</span> <span class="o">=</span> <span class="s2">&quot;miarchivo.txt&quot;</span><span class="p">;</span>
@@ -4518,7 +4572,7 @@
   <span class="k">echo</span> <span class="nv">$datos</span><span class="p">[</span><span class="mi">8</span><span class="p">]</span> <span class="o">.</span> <span class="s2">&quot;&lt;br&gt;&quot;</span><span class="p">;</span> <span class="c1">// Momento de último acceso, 1444138104</span>
   <span class="k">echo</span> <span class="nv">$datos</span><span class="p">[</span><span class="mi">9</span><span class="p">]</span> <span class="o">.</span> <span class="s2">&quot;&lt;br&gt;&quot;</span><span class="p">;</span> <span class="c1">// Momento de última modificación, 1444138251</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Fes una ullada a <a href="https://www.php.net/manual/es/book.dir.php" target="_blank"><strong>les funcions de directoris</strong></a> que té PHP, és molt interessant.</p>
 <h2 id="4-fitxers-pdf">4. Fitxers PDF<a class="headerlink" href="#4-fitxers-pdf" title="Permanent link">&para;</a></h2>
 <p><img src="../../../img/ut05/img09_05-pdf.png" alt="logotip PDF" style="zoom:20%; float:left;" />Amb PHP podem gestionar tota mena de fitxers, com ja hem vist, però <em>què passa si volem generar fitxers PDF amb dades tretes d'una base de dades</em>?</p>
@@ -4531,11 +4585,11 @@
 <div class="tabbed-block">
 <p>1r <strong>inicia Composer</strong><br/>
 Executa el comandament per a inicialitzar un fitxer <code>composer.json</code> en el teu projecte.
-<div class="highlight"><pre><span></span><code>/opt/lampp/bin/php<span class="w"> </span>/usr/local/bin/composer<span class="w"> </span>init
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>/opt/lampp/bin/php<span class="w"> </span>/usr/local/bin/composer<span class="w"> </span>init
+</code></pre></div></td></tr></table></div>
 2n <strong>instal·la una biblioteca per a PDF</strong>, com ara <strong>FPDF</strong> (n'hi ha d'altres, com Dompdf):
-<div class="highlight"><pre><span></span><code>/opt/lampp/bin/php<span class="w"> </span>/usr/local/bin/composer<span class="w"> </span>require<span class="w"> </span>setasign/fpdf
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>/opt/lampp/bin/php<span class="w"> </span>/usr/local/bin/composer<span class="w"> </span>require<span class="w"> </span>setasign/fpdf
+</code></pre></div></td></tr></table></div>
 3r <strong>Verifica la instal·lació</strong><br/>
 Composer descarregarà la biblioteca en la carpeta <code>vendor/</code> i actualitzarà el fitxer <code>composer.json</code> amb les dependències.
 Confirma que s'han creat la carpeta <code>vendor/</code> i el fitxer <code>composer.lock</code>.</p>
@@ -4543,17 +4597,17 @@ Confirma que s'han creat la carpeta <code>vendor/</code> i el fitxer <code>compo
 <div class="tabbed-block">
 <p>1r <strong>inicia Composer</strong><br/>
 Executa el comandament per a inicialitzar un fitxer <code>composer.json</code> en el teu projecte.   <br />
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>C:<span class="se">\x</span>ampp<span class="se">\p</span>hp<span class="se">\c</span>omposer.phar<span class="w"> </span>init
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>C:<span class="se">\x</span>ampp<span class="se">\p</span>hp<span class="se">\c</span>omposer.phar<span class="w"> </span>init
+</code></pre></div></td></tr></table></div>
 O, si Composer està configurat globalment en el teu sistema, pots executar simplement:
-<div class="highlight"><pre><span></span><code>composer<span class="w"> </span>init
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>composer<span class="w"> </span>init
+</code></pre></div></td></tr></table></div>
 2n <strong>Instal·la <code>setasign/fpdf</code></strong> Si Composer està configurat globalment, executa:
-<div class="highlight"><pre><span></span><code>composer<span class="w"> </span>require<span class="w"> </span>setasign/fpdf
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>composer<span class="w"> </span>require<span class="w"> </span>setasign/fpdf
+</code></pre></div></td></tr></table></div>
 Si estàs usant <code>composer.phar</code> en el directori de PHP de XAMPP, utilitza:
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>C:<span class="se">\x</span>ampp<span class="se">\p</span>hp<span class="se">\c</span>omposer.phar<span class="w"> </span>require<span class="w"> </span>setasign/fpdf
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>C:<span class="se">\x</span>ampp<span class="se">\p</span>hp<span class="se">\c</span>omposer.phar<span class="w"> </span>require<span class="w"> </span>setasign/fpdf
+</code></pre></div></td></tr></table></div>
 3r <strong>Verifica la instal·lació</strong><br/>
 Composer descarregarà la biblioteca en la carpeta <code>vendor/</code> i actualitzarà el fitxer <code>composer.json</code> amb les dependències.
 Confirma que s'han creat la carpeta <code>vendor/</code> i el fitxer <code>composer.lock</code>.</p>
@@ -4563,7 +4617,25 @@ Confirma que s'han creat la carpeta <code>vendor/</code> i el fitxer <code>compo
 </div>
 <div class="admonition examplephp">
 <p class="admonition-title">Exemple de <code>Hola Mundo</code> convertit a PDF</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="k">require_once</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s1">&#39;/vendor/autoload.php&#39;</span><span class="p">;</span>
 
 <span class="c1">// Instanciamos la clase</span>
@@ -4582,13 +4654,57 @@ Confirma que s'han creat la carpeta <code>vendor/</code> i el fitxer <code>compo
 <span class="c1">// Terminamos el PDF</span>
 <span class="nv">$pdf</span><span class="o">-&gt;</span><span class="na">Output</span><span class="p">();</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <p>Hi ha molts exemples i tutorials, així com documentació de la classe FPDF, en la pàgina oficial. </p>
 <p>Visita <a href="http://www.fpdf.org/" target="_blank"><strong>la secció de tutorials i el manual</strong></a> per a traure més partit a esta classe.</p>
 <div class="admonition examplephp">
 <p class="admonition-title">Un altre exemple d'FPDF</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="k">require_once</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s1">&#39;/vendor/autoload.php&#39;</span><span class="p">;</span>
 
 <span class="k">class</span> <span class="nc">MiPdf</span> <span class="k">extends</span> <span class="nx">FPDF</span> <span class="p">{</span>
@@ -4633,7 +4749,7 @@ Confirma que s'han creat la carpeta <code>vendor/</code> i el fitxer <code>compo
 <span class="nv">$pdf</span><span class="o">-&gt;</span><span class="na">Output</span><span class="p">(</span><span class="s1">&#39;documento.pdf&#39;</span><span class="p">,</span> <span class="s1">&#39;I&#39;</span><span class="p">);</span>
 
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><div style="text-align: center;"><figure><img src="../../../img/ut05/fpdf.gif"  style="zoom: 100%;" /><figcaption class="figure-caption-small">🖼️ Figura 5.7: Exemple de creació d'un fitxer PDF</figcaption></figure></div></p>
 </div>
 <details class="ies">
@@ -4777,6 +4893,8 @@ Confirma que s'han creat la carpeta <code>vendor/</code> i el fitxer <code>compo
         <script src="../../../javascripts/ra_ce.js"></script>
       
         <script src="../../../javascripts/pdf.js"></script>
+      
+        <script src="../../../javascripts/sidebar.js"></script>
       
     
   </body>

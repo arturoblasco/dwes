@@ -71,6 +71,10 @@
     
       <link rel="stylesheet" href="../../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4620,8 +4624,8 @@
 </tr>
 </tbody>
 </table>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:model<span class="w"> </span>Product<span class="w"> </span>-mf
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:model<span class="w"> </span>Product<span class="w"> </span>-mf
+</code></pre></div></td></tr></table></div>
 <p>Definix <code>$fillable</code> al model i una <code>ProductFactory</code> amb dades realistes. Ompli la taula amb uns 25 productes (amb un <em>seeder</em> o amb Tinker: <code>Product::factory(25)-&gt;create()</code>).</p>
 <h3 id="fase-3-controlador-i-rutes">FASE 3: Controlador i rutes<a class="headerlink" href="#fase-3-controlador-i-rutes" title="Permanent link">&para;</a></h3>
 <ol>
@@ -4631,7 +4635,15 @@
 </ol>
 <h3 id="fase-4-format-deixida-amb-productresource">FASE 4: Format d'eixida amb <code>ProductResource</code><a class="headerlink" href="#fase-4-format-deixida-amb-productresource" title="Permanent link">&para;</a></h3>
 <p>Crea <code>ProductResource</code> amb esta estructura:</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">{</span>
 <span class="w">    </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">&quot;nombre&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Camiseta&quot;</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">&quot;descripcion&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Camiseta de algodón&quot;</span><span class="p">,</span>
@@ -4640,7 +4652,7 @@
 <span class="w">    </span><span class="nt">&quot;stock&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">25</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">&quot;disponible&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <ul>
 <li><code>precio</code> és un número (<code>(float) $this-&gt;price</code>), no un text.</li>
 <li><code>disponible</code> és <code>true</code> si <code>stock &gt; 0</code>.</li>
@@ -4899,6 +4911,8 @@
         <script src="../../../javascripts/ra_ce.js"></script>
       
         <script src="../../../javascripts/pdf.js"></script>
+      
+        <script src="../../../javascripts/sidebar.js"></script>
       
     
   </body>

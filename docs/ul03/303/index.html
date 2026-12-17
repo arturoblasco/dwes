@@ -67,6 +67,10 @@
     
       <link rel="stylesheet" href="../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -5038,7 +5042,15 @@
 <p>La operación CREATE permite insertar nuevos registros en la base de datos. Para esto, Eloquent proporciona varios métodos que facilitan la creación de nuevos registros.</p>
 <h3 id="321-metodos-para-crear-registros">3.2.1. Métodos para crear registros<a class="headerlink" href="#321-metodos-para-crear-registros" title="Permanent link">&para;</a></h3>
 <p>Si solo se necesita crear un registro, se pueden usar los siguientes métodos:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="c1">// Método 1: crear y guardar manualmente</span>
 <span class="nv">$product</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Product</span><span class="p">();</span>
@@ -5047,8 +5059,16 @@
 <span class="nv">$product</span><span class="o">-&gt;</span><span class="na">price</span> <span class="o">=</span> <span class="mf">999.99</span><span class="p">;</span>
 <span class="nv">$product</span><span class="o">-&gt;</span><span class="na">category_id</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
 <span class="nv">$product</span><span class="o">-&gt;</span><span class="na">save</span><span class="p">();</span> <span class="c1">// Hasta que no se llame a save(), no se guarda en la base de datos</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="c1">// Método 2: crear directamente y guardar (create)</span>
 <span class="nv">$product</span> <span class="o">=</span> <span class="nx">Product</span><span class="o">::</span><span class="na">create</span><span class="p">([</span>
@@ -5057,8 +5077,17 @@
     <span class="s1">&#39;price&#39;</span> <span class="o">=&gt;</span> <span class="mf">999.99</span><span class="p">,</span>
     <span class="s1">&#39;category_id&#39;</span> <span class="o">=&gt;</span> <span class="mi">1</span>
 <span class="p">]);</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="c1">// Método 3: crear sin guardar (make)</span>
 <span class="nv">$product</span> <span class="o">=</span> <span class="nx">Product</span><span class="o">::</span><span class="na">make</span><span class="p">([</span>
@@ -5068,12 +5097,33 @@
     <span class="s1">&#39;category_id&#39;</span> <span class="o">=&gt;</span> <span class="mi">1</span>
 <span class="p">]);</span>
 <span class="nv">$product</span><span class="o">-&gt;</span><span class="na">save</span><span class="p">();</span> <span class="c1">// Guardar cuando sea necesario</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>Asignación masiva y seguridad</strong></p>
 <p>Se debe asegurar que el modelo tenga la propiedad <code>$fillable</code> o <code>$guarded</code> correctamente configurada para permitir la asignación masiva cuando se usa <code>create()</code> o <code>make()</code>.</p>
 <h3 id="322-crear-multiples-registros">3.2.2. Crear múltiples registros<a class="headerlink" href="#322-crear-multiples-registros" title="Permanent link">&para;</a></h3>
 <p>También es posible crear múltiples registros a la vez. Hay que tener en cuenta que <code>create()</code> solo crea <strong>un</strong> registro: si le pasas un array de arrays, no funciona. Las opciones correctas son:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="nv">$data</span> <span class="o">=</span> <span class="p">[</span>
     <span class="p">[</span><span class="s1">&#39;name&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;iPhone 15&#39;</span><span class="p">,</span> <span class="s1">&#39;description&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;Smartphone&#39;</span><span class="p">,</span> <span class="s1">&#39;price&#39;</span> <span class="o">=&gt;</span> <span class="mf">999.99</span><span class="p">,</span> <span class="s1">&#39;category_id&#39;</span> <span class="o">=&gt;</span> <span class="mi">1</span><span class="p">],</span>
@@ -5095,12 +5145,30 @@
     <span class="p">[</span><span class="s1">&#39;name&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;iPhone 15&#39;</span><span class="p">,</span> <span class="s1">&#39;description&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;Smartphone&#39;</span><span class="p">,</span> <span class="s1">&#39;price&#39;</span> <span class="o">=&gt;</span> <span class="mf">999.99</span><span class="p">],</span>
     <span class="p">[</span><span class="s1">&#39;name&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;Samsung Galaxy&#39;</span><span class="p">,</span> <span class="s1">&#39;description&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;Smartphone&#39;</span><span class="p">,</span> <span class="s1">&#39;price&#39;</span> <span class="o">=&gt;</span> <span class="mf">899.99</span><span class="p">],</span>
 <span class="p">]);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="33-operacion-read-leer">3.3. Operación READ (Leer)<a class="headerlink" href="#33-operacion-read-leer" title="Permanent link">&para;</a></h2>
 <p>Para leer datos de la base de datos, Eloquent ofrece una variedad de métodos para recuperar registros de manera eficiente.</p>
 <h3 id="331-consultas-basicas">3.3.1. Consultas básicas<a class="headerlink" href="#331-consultas-basicas" title="Permanent link">&para;</a></h3>
 <p>Algunas de las consultas más comunes incluyen:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="c1">// Obtener todos los registros</span>
 <span class="nv">$products</span> <span class="o">=</span> <span class="nx">Product</span><span class="o">::</span><span class="na">all</span><span class="p">();</span>
@@ -5119,10 +5187,38 @@
 
 <span class="c1">// Contar registros</span>
 <span class="nv">$count</span> <span class="o">=</span> <span class="nx">Product</span><span class="o">::</span><span class="na">count</span><span class="p">();</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="332-consultas-con-condiciones">3.3.2. Consultas con condiciones<a class="headerlink" href="#332-consultas-con-condiciones" title="Permanent link">&para;</a></h3>
 <p>Lo más habitual en las consultas es filtrar los resultados con condiciones. Eloquent también proporciona métodos intuitivos para esto:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="c1">// WHERE básico</span>
 <span class="nv">$products</span> <span class="o">=</span> <span class="nx">Product</span><span class="o">::</span><span class="na">where</span><span class="p">(</span><span class="s1">&#39;category_id&#39;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">();</span>
@@ -5151,10 +5247,25 @@
 
 <span class="c1">// Verificar si existe</span>
 <span class="nv">$exists</span> <span class="o">=</span> <span class="nx">Product</span><span class="o">::</span><span class="na">where</span><span class="p">(</span><span class="s1">&#39;name&#39;</span><span class="p">,</span> <span class="s1">&#39;iPhone 15&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">exists</span><span class="p">();</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="333-ordenamiento-y-limitacion">3.3.3. Ordenamiento y limitación<a class="headerlink" href="#333-ordenamiento-y-limitacion" title="Permanent link">&para;</a></h3>
 <p>Por otro lado, es común ordenar y limitar los resultados:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="c1">// Ordenar por un campo</span>
 <span class="nv">$products</span> <span class="o">=</span> <span class="nx">Product</span><span class="o">::</span><span class="na">orderBy</span><span class="p">(</span><span class="s1">&#39;price&#39;</span><span class="p">,</span> <span class="s1">&#39;desc&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">();</span>
@@ -5170,27 +5281,39 @@
 
 <span class="c1">// Saltar un número de registros (offset)</span>
 <span class="nv">$products</span> <span class="o">=</span> <span class="nx">Product</span><span class="o">::</span><span class="na">skip</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">();</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>Encadenamiento de métodos</strong></p>
 <p>Eloquent permite encadenar múltiples métodos para construir consultas complejas de manera legible y fluida.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="nv">$products</span> <span class="o">=</span> <span class="nx">Product</span><span class="o">::</span><span class="na">where</span><span class="p">(</span><span class="s1">&#39;category_id&#39;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
                    <span class="o">-&gt;</span><span class="na">where</span><span class="p">(</span><span class="s1">&#39;price&#39;</span><span class="p">,</span> <span class="s1">&#39;&gt;&#39;</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
                    <span class="o">-&gt;</span><span class="na">orderBy</span><span class="p">(</span><span class="s1">&#39;price&#39;</span><span class="p">,</span> <span class="s1">&#39;desc&#39;</span><span class="p">)</span>
                    <span class="o">-&gt;</span><span class="na">take</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
                    <span class="o">-&gt;</span><span class="na">get</span><span class="p">();</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="334-paginacion-simple-y-avanzada">3.3.4. Paginación simple y avanzada<a class="headerlink" href="#334-paginacion-simple-y-avanzada" title="Permanent link">&para;</a></h3>
 <p>Laravel ofrece dos métodos de paginación para manejar grandes conjuntos de datos. La diferencia reside en la cantidad de información que se obtiene según el método utilizado.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="c1">// Paginación completa con enlaces (anterior, siguiente, números de página)</span>
 <span class="nv">$products</span> <span class="o">=</span> <span class="nx">Product</span><span class="o">::</span><span class="na">paginate</span><span class="p">(</span><span class="mi">15</span><span class="p">);</span>
 
 <span class="c1">// Paginación simple (solo anterior/siguiente, más rápida)</span>
 <span class="nv">$products</span> <span class="o">=</span> <span class="nx">Product</span><span class="o">::</span><span class="na">simplePaginate</span><span class="p">(</span><span class="mi">15</span><span class="p">);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <table>
 <thead>
 <tr>
@@ -5223,15 +5346,44 @@
 </tbody>
 </table>
 <p>Para mostrar los enlaces de paginación en la vista Blade, se utiliza el método <code>links()</code>:</p>
-<div class="highlight"><pre><span></span><code>@foreach($products as $product)
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>@foreach($products as $product)
     {<del class="critic"> Contenido </del>}
 @endforeach
 
 {{ $products-&gt;links() }} {<del class="critic"> Genera los enlaces automáticamente </del>}
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="335-consultas-avanzadas">3.3.5. Consultas avanzadas<a class="headerlink" href="#335-consultas-avanzadas" title="Permanent link">&para;</a></h3>
 <p>Eloquent también soporta consultas más avanzadas como selecciones específicas, agrupamientos, uniones y subconsultas. Aunque estas son menos comunes, son muy útiles en casos específicos.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="c1">// SELECT específico</span>
 <span class="nv">$products</span> <span class="o">=</span> <span class="nx">Product</span><span class="o">::</span><span class="na">select</span><span class="p">(</span><span class="s1">&#39;name&#39;</span><span class="p">,</span> <span class="s1">&#39;price&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">();</span>
@@ -5257,13 +5409,28 @@
     <span class="nv">$query</span><span class="o">-&gt;</span><span class="na">selectRaw</span><span class="p">(</span><span class="s1">&#39;AVG(price)&#39;</span><span class="p">)</span>
           <span class="o">-&gt;</span><span class="na">from</span><span class="p">(</span><span class="s1">&#39;products&#39;</span><span class="p">);</span>
 <span class="p">})</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">();</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="336-route-model-binding">3.3.6. Route model binding<a class="headerlink" href="#336-route-model-binding" title="Permanent link">&para;</a></h3>
 <p>Cuando una ruta recibe el identificador de un registro, es muy habitual buscarlo en el controlador con <code>find()</code> y devolver un 404 si no existe. Laravel puede hacerlo automáticamente con el <strong>route model binding</strong> (vinculación de modelos a rutas): si el parámetro de la ruta y el argumento del controlador tienen el mismo nombre, y el argumento tiene como tipo un modelo, Laravel busca el registro por la clave primaria y, si no lo encuentra, devuelve un error 404.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">❌ Sin route model binding</label><label for="__tabbed_1_2">✅ Con route model binding</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="c1">// routes/web.php</span>
 <span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;/products/{id}&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">ProductController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;show&#39;</span><span class="p">]);</span>
@@ -5279,10 +5446,22 @@
 
     <span class="k">return</span> <span class="nx">view</span><span class="p">(</span><span class="s1">&#39;products.show&#39;</span><span class="p">,</span> <span class="nb">compact</span><span class="p">(</span><span class="s1">&#39;product&#39;</span><span class="p">));</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="c1">// routes/web.php</span>
 <span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;/products/{product}&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">ProductController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;show&#39;</span><span class="p">]);</span>
@@ -5295,7 +5474,7 @@
 
     <span class="k">return</span> <span class="nx">view</span><span class="p">(</span><span class="s1">&#39;products.show&#39;</span><span class="p">,</span> <span class="nb">compact</span><span class="p">(</span><span class="s1">&#39;product&#39;</span><span class="p">));</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 </div>
 </div>
@@ -5308,32 +5487,64 @@
 <p>Para actualizar registros existentes, Eloquent proporciona métodos que permiten modificar uno o varios registros de manera sencilla.</p>
 <p>Basicamente, es muy similar a la operación CREATE, pero en este caso se trabaja con registros ya existentes. La principal diferencia al llamar al método <code>save()</code> es que Eloquent detecta si el modelo ya existe en la base de datos (tiene un ID) y realiza una operación <code>UPDATE</code> en lugar de <code>INSERT</code>.</p>
 <h3 id="341-actualizar-registros-individuales">3.4.1. Actualizar registros individuales<a class="headerlink" href="#341-actualizar-registros-individuales" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="c1">// Método 1: Actualizar por instancia</span>
 <span class="nv">$product</span> <span class="o">=</span> <span class="nx">Product</span><span class="o">::</span><span class="na">find</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
 <span class="nv">$product</span><span class="o">-&gt;</span><span class="na">name</span> <span class="o">=</span> <span class="s1">&#39;iPhone 15 Pro&#39;</span><span class="p">;</span>
 <span class="nv">$product</span><span class="o">-&gt;</span><span class="na">price</span> <span class="o">=</span> <span class="mf">1099.99</span><span class="p">;</span>
 <span class="nv">$product</span><span class="o">-&gt;</span><span class="na">save</span><span class="p">();</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="c1">// Método 2: Actualizar directamente</span>
 <span class="nx">Product</span><span class="o">::</span><span class="na">where</span><span class="p">(</span><span class="s1">&#39;id&#39;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">update</span><span class="p">([</span>
     <span class="s1">&#39;name&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;iPhone 15 Pro&#39;</span><span class="p">,</span>
     <span class="s1">&#39;price&#39;</span> <span class="o">=&gt;</span> <span class="mf">1099.99</span>
 <span class="p">]);</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="c1">// Método 3: Actualizar o crear</span>
 <span class="nv">$product</span> <span class="o">=</span> <span class="nx">Product</span><span class="o">::</span><span class="na">updateOrCreate</span><span class="p">(</span>
     <span class="p">[</span><span class="s1">&#39;name&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;iPhone 15&#39;</span><span class="p">],</span>
     <span class="p">[</span><span class="s1">&#39;price&#39;</span> <span class="o">=&gt;</span> <span class="mf">999.99</span><span class="p">]</span>
 <span class="p">);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="342-actualizar-multiples-registros">3.4.2. Actualizar múltiples registros<a class="headerlink" href="#342-actualizar-multiples-registros" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="c1">// Actualizar múltiples registros</span>
 <span class="nx">Product</span><span class="o">::</span><span class="na">where</span><span class="p">(</span><span class="s1">&#39;category_id&#39;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">update</span><span class="p">([</span>
@@ -5348,10 +5559,25 @@
 <span class="nx">Product</span><span class="o">::</span><span class="na">where</span><span class="p">(</span><span class="s1">&#39;price&#39;</span><span class="p">,</span> <span class="s1">&#39;&lt;&#39;</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">update</span><span class="p">([</span>
     <span class="s1">&#39;is_discounted&#39;</span> <span class="o">=&gt;</span> <span class="k">true</span>
 <span class="p">]);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="343-crear-o-actualizar-upsert">3.4.3. Crear o actualizar (Upsert)<a class="headerlink" href="#343-crear-o-actualizar-upsert" title="Permanent link">&para;</a></h3>
 <p>Esta función combina la creación y actualización en una sola operación. Si el registro existe (basado en condiciones), se actualiza; si no, se crea uno nuevo.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="c1">// crear o actualizar basado en condiciones</span>
 <span class="nv">$product</span> <span class="o">=</span> <span class="nx">Product</span><span class="o">::</span><span class="na">updateOrCreate</span><span class="p">(</span>
@@ -5367,11 +5593,24 @@
     <span class="p">[</span><span class="s1">&#39;name&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;iPhone 15&#39;</span><span class="p">,</span> <span class="s1">&#39;price&#39;</span> <span class="o">=&gt;</span> <span class="mf">999.99</span><span class="p">],</span>
     <span class="p">[</span><span class="s1">&#39;name&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;Samsung Galaxy&#39;</span><span class="p">,</span> <span class="s1">&#39;price&#39;</span> <span class="o">=&gt;</span> <span class="mf">899.99</span><span class="p">]</span>
 <span class="p">],</span> <span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">],</span> <span class="p">[</span><span class="s1">&#39;price&#39;</span><span class="p">]);</span> <span class="c1">// name es la clave única, price se actualiza</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="35-operacion-delete-eliminar">3.5. Operación DELETE (eliminar)<a class="headerlink" href="#35-operacion-delete-eliminar" title="Permanent link">&para;</a></h2>
 <p>La ultima operación CRUD es eliminar registros. Eloquent ofrece métodos para eliminar uno o varios registros de manera segura.</p>
 <h3 id="351-eliminar-registros-individuales">3.5.1. Eliminar registros individuales<a class="headerlink" href="#351-eliminar-registros-individuales" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="c1">// Método 1: Eliminar por instancia</span>
 <span class="nv">$product</span> <span class="o">=</span> <span class="nx">Product</span><span class="o">::</span><span class="na">find</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
@@ -5385,10 +5624,28 @@
 
 <span class="c1">// Método 4: Eliminar con condiciones</span>
 <span class="nx">Product</span><span class="o">::</span><span class="na">where</span><span class="p">(</span><span class="s1">&#39;price&#39;</span><span class="p">,</span> <span class="s1">&#39;&lt;&#39;</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">delete</span><span class="p">();</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>Soft Deletes (eliminación suave)</strong></p>
 <p>Los <strong>Soft Deletes</strong> permiten "eliminar" registros sin borrarlos físicamente (se marcan con <code>deleted_at</code>). Esto es útil para mantener un historial y poder restaurar datos si es necesario. Para usar Soft Deletes, se debe agregar el trait <code>SoftDeletes</code> al modelo y asegurarse de que la tabla tenga una columna <code>deleted_at</code>.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="c1">// En la migración</span>
 <span class="nv">$table</span><span class="o">-&gt;</span><span class="na">softDeletes</span><span class="p">();</span> <span class="c1">// crea la columna deleted_at (nullable)</span>
@@ -5407,11 +5664,23 @@
 <span class="nx">Product</span><span class="o">::</span><span class="na">withTrashed</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">();</span>            <span class="c1">// incluye los eliminados</span>
 <span class="nx">Product</span><span class="o">::</span><span class="na">onlyTrashed</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">find</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">restore</span><span class="p">();</span> <span class="c1">// recupera un registro eliminado</span>
 <span class="nv">$product</span><span class="o">-&gt;</span><span class="na">forceDelete</span><span class="p">();</span>                  <span class="c1">// borrado físico definitivo</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="352-eliminar-con-relaciones">3.5.2. Eliminar con relaciones<a class="headerlink" href="#352-eliminar-con-relaciones" title="Permanent link">&para;</a></h3>
 <p>Cuando se trabaja con relaciones, es importante manejar las eliminaciones de manera adecuada para mantener la integridad referencial.</p>
 <p>Este comportamiento se define en las claves foráneas de las migraciones (por ejemplo, <code>onDelete('cascade')</code> u <code>onDelete('set null')</code>): así, al eliminar un registro, la base de datos elimina o actualiza automáticamente los registros relacionados.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="c1">// Eliminar en cascada (definido en migración)</span>
 <span class="nv">$category</span> <span class="o">=</span> <span class="nx">Category</span><span class="o">::</span><span class="na">find</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
@@ -5424,7 +5693,7 @@
 <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
     <span class="c1">// No se elimina: el producto está en el carrito de algún usuario</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="36-mejores-practicas">3.6. Mejores prácticas<a class="headerlink" href="#36-mejores-practicas" title="Permanent link">&para;</a></h2>
 <h3 id="361-optimizacion-de-consultas">3.6.1. Optimización de consultas<a class="headerlink" href="#361-optimizacion-de-consultas" title="Permanent link">&para;</a></h3>
 <p>En ocasiones, las consultas pueden volverse ineficientes si no se optimizan correctamente. Por ejemplo, el problema N+1 ocurre cuando se realizan múltiples consultas adicionales para cargar relaciones.</p>
@@ -5434,37 +5703,92 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="2:3"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">❌ Problema N+1</label><label for="__tabbed_2_2">✅ Eager Loading</label><label for="__tabbed_2_3">🔝 Seleccionar solo campos necesarios</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="nv">$products</span> <span class="o">=</span> <span class="nx">Product</span><span class="o">::</span><span class="na">all</span><span class="p">();</span>
 <span class="k">foreach</span> <span class="p">(</span><span class="nv">$products</span> <span class="k">as</span> <span class="nv">$product</span><span class="p">)</span> <span class="p">{</span>
     <span class="k">echo</span> <span class="nv">$product</span><span class="o">-&gt;</span><span class="na">category</span><span class="o">-&gt;</span><span class="na">name</span><span class="p">;</span> <span class="c1">// Consulta adicional por cada producto</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="nv">$products</span> <span class="o">=</span> <span class="nx">Product</span><span class="o">::</span><span class="na">with</span><span class="p">(</span><span class="s1">&#39;category&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">();</span>
 <span class="k">foreach</span> <span class="p">(</span><span class="nv">$products</span> <span class="k">as</span> <span class="nv">$product</span><span class="p">)</span> <span class="p">{</span>
     <span class="k">echo</span> <span class="nv">$product</span><span class="o">-&gt;</span><span class="na">category</span><span class="o">-&gt;</span><span class="na">name</span><span class="p">;</span> <span class="c1">// Sin consultas adicionales</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="nv">$products</span> <span class="o">=</span> <span class="nx">Product</span><span class="o">::</span><span class="na">with</span><span class="p">(</span><span class="s1">&#39;category:id,name&#39;</span><span class="p">)</span>
                 <span class="o">-&gt;</span><span class="na">select</span><span class="p">(</span><span class="s1">&#39;id&#39;</span><span class="p">,</span> <span class="s1">&#39;name&#39;</span><span class="p">,</span> <span class="s1">&#39;category_id&#39;</span><span class="p">)</span>
                 <span class="o">-&gt;</span><span class="na">get</span><span class="p">();</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 </div>
 </div>
 <h2 id="37-trabajando-con-collections">3.7. Trabajando con Collections<a class="headerlink" href="#37-trabajando-con-collections" title="Permanent link">&para;</a></h2>
 <p>Cuando se realizan consultas con Eloquent, el resultado no es un array simple, sino una <strong>Collection</strong> (colección). Las Collections son objetos potentes que ofrecen métodos útiles para manipular y verificar datos.</p>
 <h3 id="371-metodos-esenciales-de-collection">3.7.1. Métodos esenciales de Collection<a class="headerlink" href="#371-metodos-esenciales-de-collection" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="c1">// Obtener productos (devuelve una Collection)</span>
 <span class="nv">$products</span> <span class="o">=</span> <span class="nx">Product</span><span class="o">::</span><span class="na">all</span><span class="p">();</span>
@@ -5506,10 +5830,19 @@
 
 <span class="c1">// Obtener valores únicos</span>
 <span class="nv">$uniqueCategories</span> <span class="o">=</span> <span class="nv">$products</span><span class="o">-&gt;</span><span class="na">pluck</span><span class="p">(</span><span class="s1">&#39;category_id&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">unique</span><span class="p">();</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="372-uso-en-controladores-y-vistas">3.7.2. Uso en controladores y vistas<a class="headerlink" href="#372-uso-en-controladores-y-vistas" title="Permanent link">&para;</a></h3>
 <p><strong>En el Controlador:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">public</span> <span class="k">function</span> <span class="nf">index</span><span class="p">()</span>
 <span class="p">{</span>
@@ -5519,9 +5852,28 @@
         <span class="s1">&#39;products&#39;</span> <span class="o">=&gt;</span> <span class="nv">$products</span>
     <span class="p">]);</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>En las vistas Blade:</strong></p>
-<div class="highlight"><pre><span></span><code>{<del class="critic"> Verificar si hay productos usando Collection </del>}
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span></pre></div></td><td class="code"><div><pre><span></span><code>{<del class="critic"> Verificar si hay productos usando Collection </del>}
 @if($products-&gt;isNotEmpty())
     <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;grid&quot;</span><span class="p">&gt;</span>
         @foreach($products as $product)
@@ -5541,7 +5893,7 @@
         No se encontraron productos
     <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 @endif
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 
 
 
@@ -5674,6 +6026,8 @@
         <script src="../../javascripts/ra_ce.js"></script>
       
         <script src="../../javascripts/pdf.js"></script>
+      
+        <script src="../../javascripts/sidebar.js"></script>
       
     
   </body>

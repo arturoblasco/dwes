@@ -71,6 +71,10 @@
     
       <link rel="stylesheet" href="../../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4560,7 +4564,19 @@
 <p>Una <strong>CLI</strong> és una manera d'interactuar amb programes escrivint comandaments de text en compte de fer clic en botons. És com tindre una conversa directa amb l'aplicació Laravel a través de la terminal. Encara que pot paréixer intimidant al principi, és increïblement potent i ràpida quan t'hi acostumes.</p>
 <p>Servix per a accelerar dràsticament el desenvolupament i reduir errors. Amb un simple comandament, Artisan pot generar l'estructura base de components clau de l'aplicació, assegurant que el codi se situe en el lloc correcte i seguisca les convencions del framework.</p>
 <p>Alguns exemples d'accions que s'executen diàriament són:</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># Iniciar el servidor de desarrollo local para ver la aplicación en el navegador.</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Iniciar el servidor de desarrollo local para ver la aplicación en el navegador.</span>
 php<span class="w"> </span>artisan<span class="w"> </span>serve
 
 <span class="c1"># Crear un nuevo controlador para gestionar la lógica de las peticiones.</span>
@@ -4573,7 +4589,7 @@ php<span class="w"> </span>artisan<span class="w"> </span>make:model<span class=
 
 <span class="c1"># Ejecutar las migraciones para construir la estructura de la base de datos.</span>
 php<span class="w"> </span>artisan<span class="w"> </span>migrate
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="112-tinker-la-consola-interactiva-de-laravel">1.1.2. Tinker: La consola interactiva de Laravel<a class="headerlink" href="#112-tinker-la-consola-interactiva-de-laravel" title="Permanent link">&para;</a></h3>
 <p><strong>Laravel Tinker</strong> és una consola interactiva REPL (Read-Eval-Print Loop) que ve inclosa amb Laravel i permet interactuar amb l'aplicació en temps real. És una eina fonamental per a provar codi, consultar la base de dades i experimentar sense necessitat de crear fitxers temporals.</p>
 <h4 id="que-es-un-repl">Què és un REPL?<a class="headerlink" href="#que-es-un-repl" title="Permanent link">&para;</a></h4>
@@ -4587,7 +4603,39 @@ php<span class="w"> </span>artisan<span class="w"> </span>migrate
 <li><strong>Practicar sintaxi PHP</strong> en un entorn segur</li>
 </ul>
 <h4 id="exemples-dus-basic">Exemples d'ús bàsic:<a class="headerlink" href="#exemples-dus-basic" title="Permanent link">&para;</a></h4>
-<div class="highlight"><pre><span></span><code><span class="c1"># Abrir Tinker (dentro del contenedor Docker con Sail)</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Abrir Tinker (dentro del contenedor Docker con Sail)</span>
 sail<span class="w"> </span>artisan<span class="w"> </span>tinker
 
 <span class="c1"># Una vez dentro de Tinker, puedes ejecutar código PHP básico:</span>
@@ -4620,7 +4668,7 @@ sail<span class="w"> </span>artisan<span class="w"> </span>tinker
 <span class="c1"># Probar funciones de Laravel</span>
 &gt;<span class="w"> </span>now<span class="o">()</span>-&gt;format<span class="o">(</span><span class="s1">&#39;d/m/Y&#39;</span><span class="o">)</span>
 <span class="o">=</span><span class="w"> </span><span class="s2">&quot;02/10/2025&quot;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Tinker es convertix en el teu millor aliat durant el desenvolupament, i et permet experimentar i aprendre sense por de trencar res.</p>
 <p><strong>Tinker és el teu espai segur per a practicar, experimentar i inventar abans d'implementar les teues "receptes" en l'aplicació real.</strong></p>
 <h3 id="113-service-container">1.1.3. Service Container<a class="headerlink" href="#113-service-container" title="Permanent link">&para;</a></h3>
@@ -4760,6 +4808,8 @@ sail<span class="w"> </span>artisan<span class="w"> </span>tinker
         <script src="../../../javascripts/ra_ce.js"></script>
       
         <script src="../../../javascripts/pdf.js"></script>
+      
+        <script src="../../../javascripts/sidebar.js"></script>
       
     
   </body>

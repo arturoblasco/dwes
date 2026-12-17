@@ -71,6 +71,10 @@
     
       <link rel="stylesheet" href="../../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -5182,7 +5186,36 @@
 </table>
 <h3 id="722-configuracio-de-discos">7.2.2. Configuració de discos<a class="headerlink" href="#722-configuracio-de-discos" title="Permanent link">&para;</a></h3>
 <p>Els discos es configuren en <strong><code>config/filesystems.php</code></strong>:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">return</span> <span class="p">[</span>
     <span class="s1">&#39;default&#39;</span> <span class="o">=&gt;</span> <span class="nx">env</span><span class="p">(</span><span class="s1">&#39;FILESYSTEM_DISK&#39;</span><span class="p">,</span> <span class="s1">&#39;local&#39;</span><span class="p">),</span>
@@ -5212,12 +5245,21 @@
         <span class="p">],</span>
     <span class="p">],</span>
 <span class="p">];</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="73-el-disc-public-i-lenllac-simbolic">7.3. El disc públic i l'enllaç simbòlic<a class="headerlink" href="#73-el-disc-public-i-lenllac-simbolic" title="Permanent link">&para;</a></h2>
 <p>El disc <code>public</code> és especial perquè ha de ser accessible des de la web, però per defecte està en <code>storage/app/public/</code>, que <strong>no és accessible públicament</strong>.</p>
 <h3 id="731-per-que-existix-este-problema">7.3.1. Per què existix este problema?<a class="headerlink" href="#731-per-que-existix-este-problema" title="Permanent link">&para;</a></h3>
 <p>La carpeta <strong><code>storage/</code></strong> està fora de la carpeta <strong><code>public/</code></strong> per seguretat. Els navegadors només poden accedir a fitxers dins de <code>public/</code>, per la qual cosa els fitxers en <strong><code>storage/app/public/</code> no són accessibles directament</strong>.</p>
-<div class="highlight"><pre><span></span><code>tu-proyecto/
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code>tu-proyecto/
 ├── public/              ←  Carpeta accesible por navegadores (www.tuapp.com/)
 │   ├── index.php
 │   ├── css/
@@ -5227,7 +5269,7 @@
         └── public/      ←← ¿Cómo hacer que esto sea accesible?
             └── products/
                 └── iphone.jpg
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>Problema:</strong></p>
 <ul>
 <li>Els navegadors només poden accedir a fitxers en <code>public/</code></li>
@@ -5236,15 +5278,25 @@
 </ul>
 <h3 id="732-solucio-enllac-simbolic">7.3.2. Solució: enllaç simbòlic<a class="headerlink" href="#732-solucio-enllac-simbolic" title="Permanent link">&para;</a></h3>
 <p>Un <strong>enllaç simbòlic</strong> (<em>symbolic link</em>) és com un "portal" que connecta dues ubicacions:</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># Crear el enlace simbólico</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Crear el enlace simbólico</span>
 php<span class="w"> </span>artisan<span class="w"> </span>storage:link
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>Resultat:</strong></p>
-<div class="highlight"><pre><span></span><code>public/storage → storage/app/public/
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>public/storage → storage/app/public/
    (enlace)        (carpeta real)
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Ara:</p>
-<div class="highlight"><pre><span></span><code>www.tuapp.com/storage/products/iphone.jpg
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code>www.tuapp.com/storage/products/iphone.jpg
 
               ↓
 
@@ -5253,7 +5305,7 @@ public/storage/products/iphone.jpg
               ↓ (enlace simbólico)
 
 storage/app/public/products/iphone.jpg
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <div class="admonition tenencuenta">
 <p class="admonition-title">Quan crear l'enllaç simbòlic</p>
 <p>Sempre has d'executar <strong><code>php artisan storage:link</code></strong> després de:</p>
@@ -5266,7 +5318,14 @@ storage/app/public/products/iphone.jpg
 </div>
 <h3 id="733-verificar-lenllac">7.3.3. Verificar l'enllaç<a class="headerlink" href="#733-verificar-lenllac" title="Permanent link">&para;</a></h3>
 <p>Pots verificar si l'enllaç simbòlic ja existix executant el comandament novament. Si existix, Laravel t'ho indicarà per a evitar conflictes.</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># Verificar si el enlace existe</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Verificar si el enlace existe</span>
 sail<span class="w"> </span>artisan<span class="w"> </span>storage:link
 
 <span class="c1"># Si ya existe, verás:</span>
@@ -5274,13 +5333,41 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link
 
 <span class="c1"># Para forzar la recreación:</span>
 sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span class="w"> </span>--force
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="74-operacions-basiques-amb-storage">7.4. Operacions bàsiques amb Storage<a class="headerlink" href="#74-operacions-basiques-amb-storage" title="Permanent link">&para;</a></h2>
 <p>La facade <strong><code>Storage</code></strong> proporciona mètodes simples per a guardar, llegir, actualitzar i eliminar fitxers. Estes operacions són consistents independentment del disc que uses (<code>local</code>, <code>public</code>, <code>s3</code>).</p>
 <h3 id="741-guardar-fitxers">7.4.1. Guardar fitxers<a class="headerlink" href="#741-guardar-fitxers" title="Permanent link">&para;</a></h3>
 <p>Per a guardar fitxers des d'un formulari, usa el mètode <strong><code>store()</code></strong> o <strong><code>storeAs()</code></strong> del fitxer pujat. Laravel gestiona automàticament el nom i la ubicació del fitxer.</p>
 <p><strong>Des d'un formulari:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Http\Controllers</span><span class="p">;</span>
 
@@ -5309,7 +5396,7 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
         <span class="k">return</span> <span class="nx">redirect</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">route</span><span class="p">(</span><span class="s1">&#39;products.show&#39;</span><span class="p">,</span> <span class="nv">$product</span><span class="p">);</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <ul>
 <li><code>$request-&gt;file('image')</code>: obté el fitxer pujat.</li>
 <li><code>-&gt;store('products', 'public')</code>: el guarda en el disc public (configurat en <code>config/filesystems.php</code>) dins de la carpeta <code>products/</code>. Laravel genera un nom únic per al fitxer.</li>
@@ -5318,36 +5405,57 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
 <p>En el sistema de fitxers real, això va a: <code>storage/app/public/products/abc123def456.jpg</code></p>
 <p>I a través de l'enllaç simbòlic public/storage (si has fet php artisan storage:link) s'hi podrà accedir com: <code>http://tu-app.test/storage/products/abc123def456.jpg</code></p>
 <p><strong>Amb nom personalitzat:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Guardar con nombre original</span>
 <span class="nv">$path</span> <span class="o">=</span> <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">file</span><span class="p">(</span><span class="s1">&#39;image&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">storeAs</span><span class="p">(</span><span class="s1">&#39;products&#39;</span><span class="p">,</span>
                                          <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">file</span><span class="p">(</span><span class="s1">&#39;image&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">getClientOriginalName</span><span class="p">(),</span>
                                          <span class="s1">&#39;public&#39;</span> <span class="p">);</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Guardar con nombre personalizado</span>
 <span class="nv">$fileName</span> <span class="o">=</span> <span class="s1">&#39;product_&#39;</span> <span class="o">.</span> <span class="nb">time</span><span class="p">()</span> <span class="o">.</span> <span class="s1">&#39;.&#39;</span> <span class="o">.</span> <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">file</span><span class="p">(</span><span class="s1">&#39;image&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">extension</span><span class="p">();</span>
 <span class="nv">$path</span> <span class="o">=</span> <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">file</span><span class="p">(</span><span class="s1">&#39;image&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">storeAs</span><span class="p">(</span><span class="s1">&#39;products&#39;</span><span class="p">,</span> <span class="nv">$fileName</span><span class="p">,</span> <span class="s1">&#39;public&#39;</span><span class="p">);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="742-llegirobtindre-fitxers">7.4.2. Llegir/Obtindre fitxers<a class="headerlink" href="#742-llegirobtindre-fitxers" title="Permanent link">&para;</a></h3>
 <p>Per a mostrar fitxers guardats en <code>storage</code> necessites obtindre la seua URL pública. Laravel proporciona el mètode <strong><code>Storage::url()</code></strong> i el helper <strong><code>asset()</code></strong> per a generar URL accessibles.</p>
 <p><strong>Obtindre la URL pública:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// En el controlador</span>
 <span class="nv">$product</span> <span class="o">=</span> <span class="nx">Product</span><span class="o">::</span><span class="na">find</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
 <span class="nv">$url</span> <span class="o">=</span> <span class="nx">Storage</span><span class="o">::</span><span class="na">url</span><span class="p">(</span><span class="nv">$product</span><span class="o">-&gt;</span><span class="na">image</span><span class="p">);</span>  <span class="c1">// $url = &quot;/storage/products/abc123def456.jpg&quot;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>En Blade:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="p">{{</span> <span class="o">--</span> <span class="nx">Mostrar</span> <span class="nx">imagen</span> <span class="nx">desde</span> <span class="nx">Storage</span> <span class="o">--</span> <span class="p">}}</span>
 <span class="o">&lt;</span><span class="nx">img</span> <span class="nx">src</span><span class="o">=</span><span class="s2">&quot;{{ asset(&#39;storage/&#39; . </span><span class="si">$product-&gt;image</span><span class="s2">) }}&quot;</span> <span class="nx">alt</span><span class="o">=</span><span class="s2">&quot;{{ </span><span class="si">$product-&gt;name</span><span class="s2"> }}&quot;</span><span class="o">&gt;</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="p">{{</span> <span class="o">--</span> <span class="nx">ó</span> <span class="nx">usando</span> <span class="nx">el</span> <span class="nx">helper</span> <span class="nx">Storage</span><span class="o">::</span><span class="na">url</span><span class="p">()</span> <span class="o">--</span> <span class="p">}}</span>
 <span class="o">&lt;</span><span class="nx">img</span> <span class="nx">src</span><span class="o">=</span><span class="s2">&quot;{{ Storage::url(</span><span class="si">$product-&gt;image</span><span class="s2">) }}&quot;</span> <span class="nx">alt</span><span class="o">=</span><span class="s2">&quot;{{ </span><span class="si">$product-&gt;name</span><span class="s2"> }}&quot;</span><span class="o">&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>Verificar si un fitxer existix:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="k">if</span> <span class="p">(</span><span class="nx">Storage</span><span class="o">::</span><span class="na">disk</span><span class="p">(</span><span class="s1">&#39;public&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">exists</span><span class="p">(</span><span class="nv">$product</span><span class="o">-&gt;</span><span class="na">image</span><span class="p">))</span> <span class="p">{</span>
     <span class="c1">// El archivo existe</span>
     <span class="nv">$url</span> <span class="o">=</span> <span class="nx">Storage</span><span class="o">::</span><span class="na">url</span><span class="p">(</span><span class="nv">$product</span><span class="o">-&gt;</span><span class="na">image</span><span class="p">);</span>
@@ -5355,7 +5463,7 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
     <span class="c1">// Usar imagen placeholder</span>
     <span class="nv">$url</span> <span class="o">=</span> <span class="nx">asset</span><span class="p">(</span><span class="s1">&#39;images/placeholder.jpg&#39;</span><span class="p">);</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="743-actualitzar-fitxers">7.4.3. Actualitzar fitxers<a class="headerlink" href="#743-actualitzar-fitxers" title="Permanent link">&para;</a></h3>
 <p>Quan actualitzes un registre que té un fitxer, has de:</p>
 <ol>
@@ -5363,7 +5471,37 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
 <li>Guardar el nou fitxer.</li>
 <li>Actualitzar la ruta en la base de dades.</li>
 </ol>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">public</span> <span class="k">function</span> <span class="nf">update</span><span class="p">(</span><span class="nx">Request</span> <span class="nv">$request</span><span class="p">,</span> <span class="nx">Product</span> <span class="nv">$product</span><span class="p">)</span>
 <span class="p">{</span>
@@ -5394,10 +5532,24 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
     <span class="k">return</span> <span class="nx">redirect</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">route</span><span class="p">(</span><span class="s1">&#39;products.show&#39;</span><span class="p">,</span> <span class="nv">$product</span><span class="p">)</span>
         <span class="o">-&gt;</span><span class="na">with</span><span class="p">(</span><span class="s1">&#39;success&#39;</span><span class="p">,</span> <span class="s1">&#39;Producto actualizado exitosamente&#39;</span><span class="p">);</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="744-eliminar-fitxers">7.4.4. Eliminar fitxers<a class="headerlink" href="#744-eliminar-fitxers" title="Permanent link">&para;</a></h3>
 <p>Quan elimines un registre que té fitxers associats, també has d'eliminar els fitxers del disc per a evitar fitxers "orfes" que ocupen espai innecessàriament.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">public</span> <span class="k">function</span> <span class="nf">destroy</span><span class="p">(</span><span class="nx">Product</span> <span class="nv">$product</span><span class="p">)</span>
 <span class="p">{</span>
@@ -5412,12 +5564,24 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
     <span class="k">return</span> <span class="nx">redirect</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">route</span><span class="p">(</span><span class="s1">&#39;products.index&#39;</span><span class="p">)</span>
         <span class="o">-&gt;</span><span class="na">with</span><span class="p">(</span><span class="s1">&#39;success&#39;</span><span class="p">,</span> <span class="s1">&#39;Producto eliminado exitosamente&#39;</span><span class="p">);</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="75-metodes-utils-de-storage">7.5. Mètodes útils de Storage<a class="headerlink" href="#75-metodes-utils-de-storage" title="Permanent link">&para;</a></h2>
 <p>A més de les operacions bàsiques, <code>Storage</code> proporciona mètodes útils per a verificar, gestionar directoris i copiar o moure fitxers.</p>
 <h3 id="751-verificacio-de-fitxers">7.5.1. Verificació de fitxers<a class="headerlink" href="#751-verificacio-de-fitxers" title="Permanent link">&para;</a></h3>
 <p>Verifica l'existència, la grandària i l'última modificació dels fitxers abans de fer operacions sobre ells.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="c1">// Verificar si existe</span>
 <span class="nx">Storage</span><span class="o">::</span><span class="na">disk</span><span class="p">(</span><span class="s1">&#39;public&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">exists</span><span class="p">(</span><span class="s1">&#39;products/image.jpg&#39;</span><span class="p">);</span>
@@ -5430,10 +5594,26 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
 
 <span class="c1">// Obtener última modificación (timestamp)</span>
 <span class="nx">Storage</span><span class="o">::</span><span class="na">disk</span><span class="p">(</span><span class="s1">&#39;public&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">lastModified</span><span class="p">(</span><span class="s1">&#39;products/image.jpg&#39;</span><span class="p">);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="752-gestio-de-directoris">7.5.2. Gestió de directoris<a class="headerlink" href="#752-gestio-de-directoris" title="Permanent link">&para;</a></h3>
 <p>Crea, llista i elimina directoris per a mantindre els teus fitxers organitzats. Estos mètodes faciliten la gestió de l'estructura de carpetes.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="c1">// Listar archivos en un directorio</span>
 <span class="nv">$files</span> <span class="o">=</span> <span class="nx">Storage</span><span class="o">::</span><span class="na">disk</span><span class="p">(</span><span class="s1">&#39;public&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">files</span><span class="p">(</span><span class="s1">&#39;products&#39;</span><span class="p">);</span>
@@ -5450,10 +5630,28 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
 
 <span class="c1">// Eliminar directorio y todo su contenido</span>
 <span class="nx">Storage</span><span class="o">::</span><span class="na">disk</span><span class="p">(</span><span class="s1">&#39;public&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">deleteDirectory</span><span class="p">(</span><span class="s1">&#39;products/old&#39;</span><span class="p">);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="753-copiar-i-moure-fitxers">7.5.3. Copiar i moure fitxers<a class="headerlink" href="#753-copiar-i-moure-fitxers" title="Permanent link">&para;</a></h3>
 <p>Copia o mou fitxers entre directoris sense necessitat de pujar-los de nou. Útil per a reorganitzar contingut o crear còpies de seguretat.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="c1">// Copiar archivo</span>
 <span class="nx">Storage</span><span class="o">::</span><span class="na">disk</span><span class="p">(</span><span class="s1">&#39;public&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">copy</span><span class="p">(</span>
@@ -5472,7 +5670,7 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
     <span class="s1">&#39;products/abc123.jpg&#39;</span><span class="p">,</span>
     <span class="s1">&#39;products/producto-destacado.jpg&#39;</span>
 <span class="p">);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="76-fitxers-privats-opcional">7.6. Fitxers privats (opcional)<a class="headerlink" href="#76-fitxers-privats-opcional" title="Permanent link">&para;</a></h2>
 <p>A diferència del disc <code>public</code>, que és accessible per a qualsevol, el disc <code>local</code> permet emmagatzemar fitxers que <strong>requerixen autenticació</strong> per a ser descarregats.</p>
 <h3 id="761-quan-usar-fitxers-privats">7.6.1. Quan usar fitxers privats?<a class="headerlink" href="#761-quan-usar-fitxers-privats" title="Permanent link">&para;</a></h3>
@@ -5486,17 +5684,77 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
 </ul>
 <h3 id="762-guardar-fitxers-privats">7.6.2. Guardar fitxers privats<a class="headerlink" href="#762-guardar-fitxers-privats" title="Permanent link">&para;</a></h3>
 <p>Els fitxers privats es guarden en el disc <code>local</code>, que no és accessible directament via web. Has de servir estos fitxers a través de controladors que verifiquen permisos.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="c1">// Guardar en el disco &#39;local&#39; (privado)</span>
 <span class="nv">$documentPath</span> <span class="o">=</span> <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">file</span><span class="p">(</span><span class="s1">&#39;invoice&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">store</span><span class="p">(</span><span class="s1">&#39;invoices&#39;</span><span class="p">,</span> <span class="s1">&#39;local&#39;</span><span class="p">);</span>
 
 <span class="c1">// Se guarda en: storage/app/invoices/</span>
 <span class="c1">// NO es accesible desde el navegador</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="763-servir-fitxers-privats-amb-control-dacces">7.6.3. Servir fitxers privats amb control d'accés<a class="headerlink" href="#763-servir-fitxers-privats-amb-control-dacces" title="Permanent link">&para;</a></h3>
 <p>Per a servir fitxers privats, necessites un controlador que verifique els permisos:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Http\Controllers</span><span class="p">;</span>
 
@@ -5551,9 +5809,17 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
         <span class="p">);</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>Definir la ruta:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// routes/web.php</span>
 <span class="nx">Route</span><span class="o">::</span><span class="na">middleware</span><span class="p">(</span><span class="s1">&#39;auth&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">group</span><span class="p">(</span><span class="k">function</span> <span class="p">()</span> <span class="p">{</span>
     <span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;/invoices/{id}/download&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">InvoiceController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;download&#39;</span><span class="p">])</span>
@@ -5562,9 +5828,21 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
     <span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;/invoices/{id}/view&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">InvoiceController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;view&#39;</span><span class="p">])</span>
         <span class="o">-&gt;</span><span class="na">name</span><span class="p">(</span><span class="s1">&#39;invoices.view&#39;</span><span class="p">);</span>
 <span class="p">});</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>En la vista:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="p">{{</span> <span class="o">--</span> <span class="nx">Enlace</span> <span class="nx">para</span> <span class="nx">descargar</span> <span class="nx">factura</span> <span class="nx">privada</span> <span class="o">--</span> <span class="p">}}</span>
 <span class="o">&lt;</span><span class="nx">a</span> <span class="nx">href</span><span class="o">=</span><span class="s2">&quot;{{ route(&#39;invoices.download&#39;, </span><span class="si">$invoice-&gt;id</span><span class="s2">) }}&quot;</span> 
    <span class="nx">class</span><span class="o">=</span><span class="s2">&quot;btn btn-primary&quot;</span><span class="o">&gt;</span>
@@ -5577,7 +5855,7 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
    <span class="nx">class</span><span class="o">=</span><span class="s2">&quot;btn btn-secondary&quot;</span><span class="o">&gt;</span>
     <span class="nx">Ver</span> <span class="nx">Factura</span>
 <span class="o">&lt;/</span><span class="nx">a</span><span class="o">&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>Diferència: download() vs response()</strong></p>
 <ul>
 <li><strong><code>download()</code></strong>: força la descàrrega del fitxer (capçalera <code>Content-Disposition: attachment</code>).</li>
@@ -5587,7 +5865,17 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
 <p>Seguir bones pràctiques en la gestió de fitxers és crucial per a la seguretat, el rendiment i la mantenibilitat de la teua aplicació. Estes recomanacions t'ajudaran a evitar problemes comuns.</p>
 <h3 id="771-validar-sempre-els-fitxers">7.7.1. Validar sempre els fitxers<a class="headerlink" href="#771-validar-sempre-els-fitxers" title="Permanent link">&para;</a></h3>
 <p>Valida el tipus, la grandària i les dimensions dels fitxers pujats per a previndre fitxers maliciosos, excessivament grans o de formats incorrectes.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">validate</span><span class="p">([</span>
     <span class="s1">&#39;image&#39;</span> <span class="o">=&gt;</span> <span class="p">[</span>
@@ -5598,7 +5886,7 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
         <span class="s1">&#39;dimensions:min_width=100,min_height=100&#39;</span><span class="p">,</span>  <span class="c1">// Dimensiones mínimas</span>
     <span class="p">],</span>
 <span class="p">]);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="772-advertencia-de-seguretat-extensions-de-fitxer">7.7.2. Advertència de seguretat: extensions de fitxer<a class="headerlink" href="#772-advertencia-de-seguretat-extensions-de-fitxer" title="Permanent link">&para;</a></h3>
 <p>Confiar només en l'extensió del fitxer és un error greu de seguretat. Els atacants poden manipular extensions per a intentar pujar codi maliciós.</p>
 <div class="admonition warning">
@@ -5624,91 +5912,150 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
 <p><strong>Valida el tipus MIME</strong>: <code>mimes:jpeg,png,jpg,gif</code> verifica el contingut real.</p>
 </li>
 </ol>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="c1">// ✅ BUENO: Validación completa</span>
 
 <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">validate</span><span class="p">([</span>
     <span class="s1">&#39;image&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;required|image|mimes:jpeg,png,jpg,gif|max:2048&#39;</span><span class="p">,</span>
 <span class="p">]);</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="c1">// ❌ MALO: Solo verificar extensión</span>
 
 <span class="k">if</span> <span class="p">(</span><span class="nb">pathinfo</span><span class="p">(</span><span class="nv">$file</span><span class="o">-&gt;</span><span class="na">getClientOriginalName</span><span class="p">(),</span> <span class="nx">PATHINFO_EXTENSION</span><span class="p">)</span> <span class="o">===</span> <span class="s1">&#39;jpg&#39;</span><span class="p">)</span> <span class="p">{</span>
     <span class="c1">// Un atacante puede renombrar virus.php a virus.jpg</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="773-organitzar-fitxers-en-subdirectoris">7.7.3. Organitzar fitxers en subdirectoris<a class="headerlink" href="#773-organitzar-fitxers-en-subdirectoris" title="Permanent link">&para;</a></h3>
 <p>Mantín els teus fitxers organitzats en subdirectoris per tipus o data. Això facilita el manteniment, les còpies de seguretat i evita problemes de rendiment amb molts fitxers.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// ❌ Malo: Todos los archivos en el mismo directorio</span>
 
 <span class="nx">Storage</span><span class="o">::</span><span class="na">disk</span><span class="p">(</span><span class="s1">&#39;public&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">put</span><span class="p">(</span><span class="s1">&#39;image.jpg&#39;</span><span class="p">,</span> <span class="nv">$file</span><span class="p">);</span>
 <span class="c1">// storage/app/public/image.jpg</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// ✅ Bueno: Organizar por tipo</span>
 
 <span class="nx">Storage</span><span class="o">::</span><span class="na">disk</span><span class="p">(</span><span class="s1">&#39;public&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">put</span><span class="p">(</span><span class="s1">&#39;products/image.jpg&#39;</span><span class="p">,</span> <span class="nv">$file</span><span class="p">);</span>
 <span class="c1">// storage/app/public/products/image.jpg</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// ✅ Mejor: Organizar por fecha</span>
 
 <span class="nv">$date</span> <span class="o">=</span> <span class="nx">now</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">format</span><span class="p">(</span><span class="s1">&#39;Y/m&#39;</span><span class="p">);</span>
 <span class="nx">Storage</span><span class="o">::</span><span class="na">disk</span><span class="p">(</span><span class="s1">&#39;public&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">put</span><span class="p">(</span><span class="s2">&quot;products/</span><span class="si">{</span><span class="nv">$date</span><span class="si">}</span><span class="s2">/image.jpg&quot;</span><span class="p">,</span> <span class="nv">$file</span><span class="p">);</span>
 <span class="c1">// storage/app/public/products/2025/01/image.jpg</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="774-eliminar-fitxers-orfes">7.7.4. Eliminar fitxers orfes<a class="headerlink" href="#774-eliminar-fitxers-orfes" title="Permanent link">&para;</a></h3>
 <p>Elimina sempre el fitxer quan elimines el registre:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// ❌ Malo: Solo eliminar el registro</span>
 
 <span class="nv">$product</span><span class="o">-&gt;</span><span class="na">delete</span><span class="p">();</span>
 <span class="c1">// El archivo queda en storage ocupando espacio</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// ✅ Bueno: Eliminar archivo y registro</span>
 
 <span class="k">if</span> <span class="p">(</span><span class="nv">$product</span><span class="o">-&gt;</span><span class="na">image</span> <span class="o">&amp;&amp;</span> <span class="nx">Storage</span><span class="o">::</span><span class="na">disk</span><span class="p">(</span><span class="s1">&#39;public&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">exists</span><span class="p">(</span><span class="nv">$product</span><span class="o">-&gt;</span><span class="na">image</span><span class="p">))</span> <span class="p">{</span>
     <span class="nx">Storage</span><span class="o">::</span><span class="na">disk</span><span class="p">(</span><span class="s1">&#39;public&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">delete</span><span class="p">(</span><span class="nv">$product</span><span class="o">-&gt;</span><span class="na">image</span><span class="p">);</span>
 <span class="p">}</span>
 <span class="nv">$product</span><span class="o">-&gt;</span><span class="na">delete</span><span class="p">();</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="775-usar-noms-de-fitxer-unics">7.7.5. Usar noms de fitxer únics<a class="headerlink" href="#775-usar-noms-de-fitxer-unics" title="Permanent link">&para;</a></h3>
 <p>Genera noms únics per a evitar col·lisions i sobreescriptures accidentals de fitxers quan diversos usuaris pugen fitxers amb el mateix nom.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// ❌ Malo: Nombre predecible</span>
 
 <span class="nv">$fileName</span> <span class="o">=</span> <span class="s1">&#39;product.jpg&#39;</span><span class="p">;</span>
 <span class="c1">// Si varios usuarios suben &#39;product.jpg&#39;, se sobrescriben</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// ✅ Bueno: Nombre único con timestamp</span>
 
 <span class="nv">$fileName</span> <span class="o">=</span> <span class="s1">&#39;product_&#39;</span> <span class="o">.</span> <span class="nb">time</span><span class="p">()</span> <span class="o">.</span> <span class="s1">&#39;.&#39;</span> <span class="o">.</span> <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">file</span><span class="p">(</span><span class="s1">&#39;image&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">extension</span><span class="p">();</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// ✅ Mejor: Nombre único con UUID</span>
 
 <span class="nv">$fileName</span> <span class="o">=</span> <span class="nx">Str</span><span class="o">::</span><span class="na">uuid</span><span class="p">()</span> <span class="o">.</span> <span class="s1">&#39;.&#39;</span> <span class="o">.</span> <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">file</span><span class="p">(</span><span class="s1">&#39;image&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">extension</span><span class="p">();</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// ✅ Automático: Laravel genera nombres únicos con store()</span>
 
 <span class="nv">$path</span> <span class="o">=</span> <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">file</span><span class="p">(</span><span class="s1">&#39;image&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">store</span><span class="p">(</span><span class="s1">&#39;products&#39;</span><span class="p">,</span> <span class="s1">&#39;public&#39;</span><span class="p">);</span>
 <span class="c1">// Laravel genera: &quot;products/abc123def456ghi789.jpg&quot;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="776-gestionar-imatges-que-falten-en-les-vistes">7.7.6. Gestionar imatges que falten en les vistes<a class="headerlink" href="#776-gestionar-imatges-que-falten-en-les-vistes" title="Permanent link">&para;</a></h3>
 <p>Gestiona sempre el cas d'imatges que falten o que s'han eliminat mostrant una imatge <em>placeholder</em>. Això evita enllaços trencats i millora l'experiència d'usuari.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="p">{{</span> <span class="o">--</span> <span class="nx">❌</span> <span class="nx">Malo</span><span class="o">:</span> <span class="nx">Error</span> <span class="nx">si</span> <span class="nx">la</span> <span class="nx">imagen</span> <span class="nx">no</span> <span class="nx">existe</span> <span class="o">--</span> <span class="p">}}</span>
 
 <span class="o">&lt;</span><span class="nx">img</span> <span class="nx">src</span><span class="o">=</span><span class="s2">&quot;{{ asset(&#39;storage/&#39; . </span><span class="si">$product-&gt;image</span><span class="s2">) }}&quot;</span><span class="o">&gt;</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="p">{{</span> <span class="o">--</span> <span class="nx">✅</span> <span class="nx">Bueno</span><span class="o">:</span> <span class="nx">Verificar</span> <span class="nx">primero</span> <span class="o">--</span> <span class="p">}}</span>
 
 <span class="o">@</span><span class="k">if</span><span class="p">(</span><span class="nv">$product</span><span class="o">-&gt;</span><span class="na">image</span> <span class="o">&amp;&amp;</span> <span class="nx">Storage</span><span class="o">::</span><span class="na">disk</span><span class="p">(</span><span class="s1">&#39;public&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">exists</span><span class="p">(</span><span class="nv">$product</span><span class="o">-&gt;</span><span class="na">image</span><span class="p">))</span>
@@ -5716,14 +6063,41 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
 <span class="o">@</span><span class="k">else</span>
     <span class="o">&lt;</span><span class="nx">img</span> <span class="nx">src</span><span class="o">=</span><span class="s2">&quot;{{ asset(&#39;images/placeholder.jpg&#39;) }}&quot;</span> <span class="nx">alt</span><span class="o">=</span><span class="s2">&quot;Sin imagen&quot;</span><span class="o">&gt;</span>
 <span class="o">@</span><span class="k">endif</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="p">{{</span> <span class="o">--</span> <span class="nx">✅</span> <span class="nx">Mejor</span><span class="o">:</span> <span class="nx">Usar</span> <span class="nx">un</span> <span class="nx">accessor</span> <span class="nx">en</span> <span class="nx">el</span> <span class="nx">modelo</span> <span class="o">--</span> <span class="p">}}</span>
 
 <span class="o">&lt;</span><span class="nx">img</span> <span class="nx">src</span><span class="o">=</span><span class="s2">&quot;{{ </span><span class="si">$product-&gt;image_url</span><span class="s2"> }}&quot;</span> <span class="nx">alt</span><span class="o">=</span><span class="s2">&quot;{{ </span><span class="si">$product-&gt;name</span><span class="s2"> }}&quot;</span><span class="o">&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>Accessor en el model:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Models</span><span class="p">;</span>
 
@@ -5748,7 +6122,7 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
         <span class="p">);</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="78-flux-complet-pujada-dimatge-en-un-producte">7.8. Flux complet: pujada d'imatge en un producte<a class="headerlink" href="#78-flux-complet-pujada-dimatge-en-un-producte" title="Permanent link">&para;</a></h2>
 <p>Este exemple complet integra totes les peces: </p>
 <ul>
@@ -5759,7 +6133,30 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
 <p>És el patró típic per a gestionar <em>uploads</em>.</p>
 <h3 id="781-formulari-html">7.8.1. Formulari HTML<a class="headerlink" href="#781-formulari-html" title="Permanent link">&para;</a></h3>
 <p>El formulari ha d'incloure <strong><code>enctype="multipart/form-data"</code></strong> i un input de tipus <strong><code>file</code></strong> per a permetre la pujada de fitxers.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="p">{{</span> <span class="o">--</span> <span class="nx">resources</span><span class="o">/</span><span class="nx">views</span><span class="o">/</span><span class="nx">admin</span><span class="o">/</span><span class="nx">products</span><span class="o">/</span><span class="nx">create</span><span class="o">.</span><span class="nx">blade</span><span class="o">.</span><span class="nx">php</span> <span class="o">--</span> <span class="p">}}</span>
 
 <span class="o">&lt;</span><span class="nx">form</span> <span class="nx">action</span><span class="o">=</span><span class="s2">&quot;{{ route(&#39;admin.products.store&#39;) }}&quot;</span> <span class="nx">method</span><span class="o">=</span><span class="s2">&quot;POST&quot;</span> <span class="nx">enctype</span><span class="o">=</span><span class="s2">&quot;multipart/form-data&quot;</span><span class="o">&gt;</span>
@@ -5783,10 +6180,103 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
 
     <span class="o">&lt;</span><span class="nx">button</span> <span class="nx">type</span><span class="o">=</span><span class="s2">&quot;submit&quot;</span><span class="o">&gt;</span><span class="nx">Crear</span> <span class="nx">Producto</span><span class="o">&lt;/</span><span class="nx">button</span><span class="o">&gt;</span>
 <span class="o">&lt;/</span><span class="nx">form</span><span class="o">&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="782-controlador">7.8.2. Controlador<a class="headerlink" href="#782-controlador" title="Permanent link">&para;</a></h3>
 <p>El controlador valida el fitxer, el guarda en storage i emmagatzema la ruta en la base de dades. També inclou mètodes per a actualitzar i eliminar imatges correctament.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span>
+<span class="normal">59</span>
+<span class="normal">60</span>
+<span class="normal">61</span>
+<span class="normal">62</span>
+<span class="normal">63</span>
+<span class="normal">64</span>
+<span class="normal">65</span>
+<span class="normal">66</span>
+<span class="normal">67</span>
+<span class="normal">68</span>
+<span class="normal">69</span>
+<span class="normal">70</span>
+<span class="normal">71</span>
+<span class="normal">72</span>
+<span class="normal">73</span>
+<span class="normal">74</span>
+<span class="normal">75</span>
+<span class="normal">76</span>
+<span class="normal">77</span>
+<span class="normal">78</span>
+<span class="normal">79</span>
+<span class="normal">80</span>
+<span class="normal">81</span>
+<span class="normal">82</span>
+<span class="normal">83</span>
+<span class="normal">84</span>
+<span class="normal">85</span>
+<span class="normal">86</span>
+<span class="normal">87</span>
+<span class="normal">88</span>
+<span class="normal">89</span>
+<span class="normal">90</span>
+<span class="normal">91</span>
+<span class="normal">92</span>
+<span class="normal">93</span>
+<span class="normal">94</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Http\Controllers</span><span class="p">;</span>
 
@@ -5880,10 +6370,29 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
             <span class="o">-&gt;</span><span class="na">with</span><span class="p">(</span><span class="s1">&#39;success&#39;</span><span class="p">,</span> <span class="s1">&#39;Producto eliminado exitosamente&#39;</span><span class="p">);</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="783-mostrar-imatge-en-la-vista">7.8.3. Mostrar imatge en la vista<a class="headerlink" href="#783-mostrar-imatge-en-la-vista" title="Permanent link">&para;</a></h3>
 <p>En la vista, verifica sempre que la imatge existix abans de mostrar-la. Si no existix, mostra una imatge placeholder per a mantindre una bona experiència d'usuari.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="p">{{</span> <span class="o">--</span> <span class="nx">resources</span><span class="o">/</span><span class="nx">views</span><span class="o">/</span><span class="nx">products</span><span class="o">/</span><span class="nx">show</span><span class="o">.</span><span class="nx">blade</span><span class="o">.</span><span class="nx">php</span> <span class="o">--</span> <span class="p">}}</span>
 <span class="o">&lt;</span><span class="nx">div</span> <span class="nx">class</span><span class="o">=</span><span class="s2">&quot;product-card&quot;</span><span class="o">&gt;</span>
@@ -5903,7 +6412,7 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
         <span class="o">&lt;</span><span class="nx">h2</span><span class="o">&gt;</span><span class="p">{{</span> <span class="nv">$product</span><span class="o">-&gt;</span><span class="na">name</span> <span class="p">}}</span><span class="o">&lt;/</span><span class="nx">h2</span><span class="o">&gt;</span>
     <span class="o">&lt;/</span><span class="nx">div</span><span class="o">&gt;</span>
 <span class="o">&lt;/</span><span class="nx">div</span><span class="o">&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 
 
 
@@ -6038,6 +6547,8 @@ sail<span class="w"> </span>artisan<span class="w"> </span>storage:link<span cla
         <script src="../../../javascripts/ra_ce.js"></script>
       
         <script src="../../../javascripts/pdf.js"></script>
+      
+        <script src="../../../javascripts/sidebar.js"></script>
       
     
   </body>

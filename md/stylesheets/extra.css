@@ -616,6 +616,22 @@
   color: var(--abc-code-lines-fg) !important;
 }
 
+/* Mateixa mida i interlineat que el codi perquè cada número quede alineat amb la seua fila */
+.md-typeset .highlighttable td.linenos {
+  font-size: inherit;
+}
+.md-typeset .highlighttable .linenos pre {
+  font-size: 0.9em;
+  line-height: 1.5;
+  padding-top: 0.7720588em;   /* = padding-top del <code> de Material */
+  padding-bottom: 0.7720588em;
+  user-select: none;          /* en copiar no s'arrepleguen els números */
+}
+.md-typeset .highlighttable td.linenos {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
 
 /* =========================================================
    ENLACES Y NEGRITAS

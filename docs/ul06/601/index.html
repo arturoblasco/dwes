@@ -67,6 +67,10 @@
     
       <link rel="stylesheet" href="../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4493,17 +4497,38 @@
 <p>InfinityFree</p>
 <p>Vamos a utilizar un servidor gratuito como <code>InfinityFree</code> para realizar el despliegue, pero los conceptos son aplicables a cualquier servidor web. En este caso, vamos a utilizar <code>GitHub Actions</code> para automatizar el proceso de despliegue y aprender a configurar un flujo de trabajo básico. Por tanto es indispensable que tengamos una cuenta en GitHub, que tengamos conocimientos básicos de Git y GitHub, y que tengamos el repositorio creado para seguir esta práctica.</p>
 <h2 id="estructura-de-carpetas-en-local">Estructura de carpetas en local<a class="headerlink" href="#estructura-de-carpetas-en-local" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code>phpDeployTest/
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code>phpDeployTest/
 ├── src/
 │   ├── config/
 │       ├── db.php
 │       ├── server.php
 │   ├── public/
 │       ├── index.php
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>El fichero <code>index.php</code> es el punto de entrada de la aplicación y se encargará de cargar la configuración y mostrar información del servidor. Los archivos <code>db.php</code> y <code>server.php</code> son archivos de configuración que se cargarán en el <code>index.php</code>. Nuestro script <code>index.php</code> detectará si se está ejecutando en local o en producción y cargará la configuración adecuada.</p>
 <p>Contenido del archivo <code>index.php</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">if</span> <span class="p">(</span><span class="nb">file_exists</span><span class="p">(</span><span class="no">__DIR__</span> <span class="o">.</span> <span class="s1">&#39;/../config/db.php&#39;</span><span class="p">))</span> <span class="p">{</span>
     <span class="k">echo</span> <span class="s2">&quot;ejecución en local &lt;br&gt;&quot;</span><span class="p">;</span>
@@ -4519,32 +4544,79 @@
 <span class="k">require_once</span> <span class="nv">$configPath</span> <span class="o">.</span> <span class="s1">&#39;server.php&#39;</span><span class="p">;</span>
 
 <span class="nb">phpinfo</span><span class="p">();</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Contenido del archivo <code>db.php</code>:</p>
-<div class="highlight"><pre><span></span><code>&lt;?php
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>&lt;?php
 echo(&quot;cargado db.php... &lt;br&gt;&quot;);
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Contenido del archivo <code>server.php</code>:</p>
-<div class="highlight"><pre><span></span><code>&lt;?php
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>&lt;?php
 echo(&quot;cargado server.php... &lt;br&gt;&quot;);
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="primer-despliegue-primer-contacto-con-github-actions">Primer despliegue, primer contacto con GitHub Actions<a class="headerlink" href="#primer-despliegue-primer-contacto-con-github-actions" title="Permanent link">&para;</a></h2>
 <p>Ahora tenemos que desplegar la aplicación anterior en un servidor compartido remoto, donde se nos obliga a que todas las aplicaciones se suban a una carpeta llamada <code>htdocs</code>. Como habíamos avisado, vamos a utilizar un servidor gratuito de <code>InfinityFree</code>.</p>
 <p>Lo más sencillo sería utilizar FTP y subir los archivos a la carpeta <code>htdocs</code>. Pero para aprender a automatizar el proceso de despliegue, vamos a utilizar GitHub Actions para realizar el despliegue de manera automática.</p>
-<div class="highlight"><pre><span></span><code>phpDeployTest/
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code>phpDeployTest/
 ├── htdocs/
 │   ├── src/
 │       ├── config/
 │           ├── db.php
 │           ├── server.php
 │       ├── index.php
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Como podemos ver el contenido de <code>/src</code> va a una carpeta <code>/src</code> dentro de <code>/htdocs</code> ya que el servidor no nos permite subir ficheros fuera de <code>/htdocs</code>.</p>
 <p>La carpeta <code>public</code> que tiene los archivos que se exponen al público, en este caso <code>index.php</code>, se ha movido a <code>htdocs</code> para que sea accesible desde la web.</p>
 <p>Tenemos que crear la carpeta <code>.github/workflows</code> en la raíz del proyecto para que GitHub Actions pueda detectar el flujo de trabajo. Dentro de esta carpeta creamos el archivo <code>deploy.yml</code> que contendrá la configuración del flujo de trabajo. Cada vez que hagamos un push a la rama <code>main</code>, se ejecutará el flujo de trabajo y se desplegará la aplicación en el servidor remoto. (si queremos que sea otra rama, tenemos que modificar el archivo <code>deploy.yml</code>)</p>
 <p>Todo esto lo tiene que hacer el <code>deploy.yml</code> de manera automática. El contenido del archivo <code>deploy.yml</code> es el siguiente:</p>
 <p>.github/workflows/deploy.yaml</p>
-<p><div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Deploy to InfinityFree</span>
+<p><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Deploy to InfinityFree</span>
 
 <span class="nt">on</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">push</span><span class="p">:</span>
@@ -4584,7 +4656,7 @@ echo(&quot;cargado server.php... &lt;br&gt;&quot;);
 <span class="w">          </span><span class="nt">password</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ secrets.FTP_PASSWORD }}</span>
 <span class="w">          </span><span class="nt">local-dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./temp_src/</span>
 <span class="w">          </span><span class="nt">server-dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/htdocs/src/</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 Hemos tenido que crear los secretos <code>FTP_SERVER</code>, <code>FTP_USERNAME</code> y <code>FTP_PASSWORD</code> en GitHub para que la acción de despliegue pueda acceder al servidor FTP. (los datos son ejemplos de ìnfinityfree.net`)</p>
 <ul>
 <li>secrets.FTP_SERVER: Dirección del servidor FTP. ( <code>ftpupload.net</code>)</li>
@@ -4614,19 +4686,29 @@ Otro error puede ser que el repositorio detecte que estamos subiendo un archivo 
 <p>Permiso activado</p>
 <p><img alt="**Settings en GitHub**" src="../img/imagen04.png" /></p>
 <p>El comando de git para poner o modificar el <code>PAT</code>es:</p>
-<div class="highlight"><pre><span></span><code>git remote set-url origin https://&lt;TOKEN&gt;@github.com/usuario/repositorio.git
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>git remote set-url origin https://&lt;TOKEN&gt;@github.com/usuario/repositorio.git
 # ejemplo
 git remote set-url origin https://jbeteta-ies:ghp_1234567890ABCDEF1234567890ABCDEF1234@github.com/jbeteta-ies/phpSimpleDeployTest.git
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Podemos comprobar que el token se ha puesto correctamente con:</p>
-<div class="highlight"><pre><span></span><code>git remote -v
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>git remote -v
+</code></pre></div></td></tr></table></div>
 <p>Debe comtestar algo como:</p>
-<div class="highlight"><pre><span></span><code>origin  https://jbeteta-ies:ghp_1234567890ABCDEF1234567890ABCDEF1234@github.com/jbeteta-ies/phpSimpleDeployTest.git (fetch)
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>origin  https://jbeteta-ies:ghp_1234567890ABCDEF1234567890ABCDEF1234@github.com/jbeteta-ies/phpSimpleDeployTest.git (fetch)
 origin  https://jbeteta-ies:ghp_1234567890ABCDEF1234567890ABCDEF1234@github.com/jbeteta-ies/phpSimpleDeployTest.git (push)
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Para evitar tener que escribir el token más veces, podemos escribir:</p>
-<div class="highlight"><pre><span></span><code>#En Windows:
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code>#En Windows:
 git config --global credential.helper manager-core
 
 #En macOS:
@@ -4634,7 +4716,7 @@ git config --global credential.helper osxkeychain
 
 #En Linux:
 git config --global credential.helper store
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Con todo esto, ya deberíamos poder hacer <code>git push</code> sin problemas y se ejecutará el flujo de trabajo de <code>GitHub Actions</code> para desplegar la aplicación en el servidor remoto. Luego nos queda acudir a <code>actions</code> y verificar el flujo de trabajo. Si encontramos errores podemos ver los <code>logs</code> para detectar el problema.</p>
 <h3 id="verificacion">Verificación<a class="headerlink" href="#verificacion" title="Permanent link">&para;</a></h3>
 <p>Después de hacer el push, podemos verificar que la aplicación se ha desplegado correctamente.
@@ -4790,6 +4872,8 @@ Para ello tenemos dos vías:</p>
         <script src="../../javascripts/ra_ce.js"></script>
       
         <script src="../../javascripts/pdf.js"></script>
+      
+        <script src="../../javascripts/sidebar.js"></script>
       
     
   </body>

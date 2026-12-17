@@ -67,6 +67,10 @@
     
       <link rel="stylesheet" href="../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4583,8 +4587,8 @@
 </ul>
 <details class="examplephp" open="open">
 <summary>Ejemplo</summary>
-<div class="highlight"><pre><span></span><code>https://ejemplo.com/buscar?nombre<span class="o">=</span>Alba<span class="p">&amp;</span><span class="nv">edad</span><span class="o">=</span><span class="m">2</span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>https://ejemplo.com/buscar?nombre<span class="o">=</span>Alba<span class="p">&amp;</span><span class="nv">edad</span><span class="o">=</span><span class="m">2</span>
+</code></pre></div></td></tr></table></div>
 </details>
 <p><strong><code>POST</code></strong>: parámetros ocultos (aunque no están visibles en la URL los datos no están encriptados; menos probable que los usuarios manipulen manualmente los datos).</p>
 <ul>
@@ -4594,14 +4598,30 @@
 <li>No idempotente (generalmente cambian el estado del servidor, como actualizar una base de datos).</li>
 </ul>
 <p>Así pues, para recoger los datos accederemos al array dependiendo del método del formulario que nos ha invocado:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="nv">$par</span> <span class="o">=</span> <span class="nv">$_GET</span><span class="p">[</span><span class="s2">&quot;parametro&quot;</span><span class="p">]</span>
     <span class="nv">$par</span> <span class="o">=</span> <span class="nv">$_POST</span><span class="p">[</span><span class="s2">&quot;parametro&quot;</span><span class="p">]</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <details class="examplephp" open="open">
 <summary>Ejemplo</summary>
 <p>Para los siguientes apartados nos vamos a basar en el siguiente formulario de <strong>ejemplo</strong>:</p>
-<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">form</span> <span class="na">action</span><span class="o">=</span><span class="s">&quot;formulario.php&quot;</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;GET&quot;</span><span class="p">&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">&lt;</span><span class="nt">form</span> <span class="na">action</span><span class="o">=</span><span class="s">&quot;formulario.php&quot;</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;GET&quot;</span><span class="p">&gt;</span>
     <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>
         <span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">&quot;nombre&quot;</span><span class="p">&gt;</span>Nombre del alumno:<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
         <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;text&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;nombre&quot;</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;nombre&quot;</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;&quot;</span> <span class="p">/&gt;</span>
@@ -4616,7 +4636,7 @@
 <span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
 <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;submit&quot;</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;Enviar&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;enviar&quot;</span> <span class="p">/&gt;</span>
 <span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <h2 id="1-validacion">1. Validación<a class="headerlink" href="#1-validacion" title="Permanent link">&para;</a></h2>
 <p>Respecto a la validación, es conveniente siempre hacer <strong>validación doble</strong>:</p>
@@ -4624,12 +4644,16 @@
 <li>En el cliente mediante JS.</li>
 <li>En servidor, antes de llamar a negocio, es conveniente volver a validar los datos.</li>
 </ul>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="k">if</span> <span class="p">(</span><span class="nb">isset</span><span class="p">(</span><span class="nv">$_GET</span><span class="p">[</span><span class="s2">&quot;parametro&quot;</span><span class="p">]))</span> <span class="p">{</span>
         <span class="nv">$par</span> <span class="o">=</span> <span class="nv">$_GET</span><span class="p">[</span><span class="s2">&quot;parametro&quot;</span><span class="p">];</span>
         <span class="c1">// comprobar si $par tiene el formato adecuado, su valor, etc...</span>
     <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <blockquote>
 <p><strong>Librerías de validación</strong></p>
 <p>Existen diversas librerías que facilitan la validación de los formularios, como son <strong><a href="https://respect-validation.readthedocs.io/en/latest/" target="_blank"><strong>respect/validation</strong></a></strong> o <strong><a href="https://validator.particle-php.com/en/latest/" target="_blank"><strong>particle/validator</strong></a></strong>. Cuando estudiemos Laravel profundizaremos en la validación de forma declarativa.</p>
@@ -4643,7 +4667,19 @@
 <p>Para recoger los datos, el nombre del elemento debe ser un <em>array</em>:</p>
 <details class="examplephp" open="open">
 <summary>Ejemplo</summary>
-<div class="highlight"><pre><span></span><code><span class="cm">&lt;!-- Ejemplo selección múltiple --&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cm">&lt;!-- Ejemplo selección múltiple --&gt;</span>
 <span class="p">&lt;</span><span class="nt">select</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;lenguajes[]&quot;</span> <span class="na">multiple</span><span class="o">=</span><span class="s">&quot;true&quot;</span><span class="p">&gt;</span>
     <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;c&quot;</span><span class="p">&gt;</span>C<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
     <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;java&quot;</span><span class="p">&gt;</span>Java<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
@@ -4656,20 +4692,60 @@
 <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;checkbox&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;lenguajes2[]&quot;</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;java&quot;</span> <span class="p">/&gt;</span>Java<span class="p">&lt;</span><span class="nt">br</span> <span class="p">/&gt;</span>
 <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;checkbox&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;lenguajes2[]&quot;</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;php&quot;</span> <span class="p">/&gt;</span>Php<span class="p">&lt;</span><span class="nt">br</span> <span class="p">/&gt;</span>
 <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;checkbox&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;lenguajes2[]&quot;</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;python&quot;</span> <span class="p">/&gt;</span>Python<span class="p">&lt;</span><span class="nt">br</span> <span class="p">/&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Más tarde, en el fichero de destino, este array se tratará como un array asociativo:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="nv">$lenguajes</span> <span class="o">=</span> <span class="nv">$_GET</span><span class="p">[</span><span class="s2">&quot;lenguajes&quot;</span><span class="p">];</span>
 
     <span class="k">foreach</span> <span class="p">(</span><span class="nv">$lenguajes</span> <span class="k">as</span> <span class="nv">$lenguaje</span><span class="p">)</span> 
     <span class="p">{</span>
         <span class="k">echo</span> <span class="s2">&quot;</span><span class="si">$lenguaje</span><span class="s2"> &lt;br /&gt;&quot;</span><span class="p">;</span>
     <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <h2 id="3-volviendo-a-rellenar-un-formulario">3. Volviendo a rellenar un formulario<a class="headerlink" href="#3-volviendo-a-rellenar-un-formulario" title="Permanent link">&para;</a></h2>
 <p>Un <strong>sticky form</strong> es un formulario que recuerda sus valores. Para ello, hemos de rellenar los atributos <code>value</code> de los elementos HTML con la información que contenían:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
    <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="k">empty</span><span class="p">(</span><span class="nv">$_POST</span><span class="p">[</span><span class="s1">&#39;nombre&#39;</span><span class="p">])</span> <span class="o">&amp;&amp;</span> <span class="o">!</span><span class="k">empty</span><span class="p">(</span><span class="nv">$_POST</span><span class="p">[</span><span class="s1">&#39;modulos&#39;</span><span class="p">]))</span> 
    <span class="p">{</span>
      <span class="c1">// Aquí se incluye el código a ejecutar cuando los datos son correctos</span>
@@ -4704,15 +4780,19 @@
 <span class="cp">&lt;?php</span> 
    <span class="p">}</span> <span class="c1">// cierre del else</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="4-subiendo-archivos">4. Subiendo archivos<a class="headerlink" href="#4-subiendo-archivos" title="Permanent link">&para;</a></h2>
 <p>Se almacenan en el servidor en el array <code>$_FILES</code> con el nombre del campo del tipo <code>file</code> del formulario.</p>
-<div class="highlight"><pre><span></span><code><span class="x">&lt;form enctype=&quot;multipart/form-data&quot; action=&quot;</span><span class="cp">&lt;?php</span> <span class="k">echo</span> <span class="nv">$_SERVER</span><span class="p">[</span><span class="s1">&#39;PHP_SELF&#39;</span><span class="p">];</span> <span class="cp">?&gt;</span><span class="x">&quot;  method=&quot;POST&quot;&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">&lt;form enctype=&quot;multipart/form-data&quot; action=&quot;</span><span class="cp">&lt;?php</span> <span class="k">echo</span> <span class="nv">$_SERVER</span><span class="p">[</span><span class="s1">&#39;PHP_SELF&#39;</span><span class="p">];</span> <span class="cp">?&gt;</span><span class="x">&quot;  method=&quot;POST&quot;&gt;</span>
 <span class="x">    Archivo: &lt;input name=&quot;archivoEnviado&quot; type=&quot;file&quot; /&gt;</span>
 <span class="x">    &lt;br /&gt;</span>
 <span class="x">    &lt;input type=&quot;submit&quot; name=&quot;btnSubir&quot; value=&quot;Subir&quot; /&gt;</span>
 <span class="x">&lt;/form&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Configuración en <code>php.ini</code>:</p>
 <ul>
 <li><code>file_uploads</code>: on / off.</li>
@@ -4728,7 +4808,27 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Formulario y retorno de $_FILES</label><label for="__tabbed_1_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="x">&lt;form enctype=&quot;multipart/form-data&quot; action=&quot;</span><span class="cp">&lt;?php</span> <span class="k">echo</span> <span class="nv">$_SERVER</span><span class="p">[</span><span class="s1">&#39;PHP_SELF&#39;</span><span class="p">];</span> <span class="cp">?&gt;</span><span class="x">&quot;  method=&quot;POST&quot;&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">&lt;form enctype=&quot;multipart/form-data&quot; action=&quot;</span><span class="cp">&lt;?php</span> <span class="k">echo</span> <span class="nv">$_SERVER</span><span class="p">[</span><span class="s1">&#39;PHP_SELF&#39;</span><span class="p">];</span> <span class="cp">?&gt;</span><span class="x">&quot;  method=&quot;POST&quot;&gt;</span>
 <span class="x">    Archivo: &lt;input name=&quot;archivoEnviado&quot; type=&quot;file&quot; /&gt;</span>
 <span class="x">    &lt;br /&gt;</span>
 <span class="x">    &lt;input type=&quot;submit&quot; name=&quot;btnSubir&quot; value=&quot;Subir&quot; /&gt;</span>
@@ -4749,7 +4849,7 @@
     <span class="p">}</span>
 
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p><div style="text-align: center;"><figure><img src="../../img/ut04/files.png" alt="php para $_SERVER" style="zoom:85%;border: 2px solid #83abd4;" /></figure><figcaption class="figure-caption-small">🖼️ Figura 4.3: Parámetros de $_FILES</figcaption></figure></div></p>
@@ -4765,7 +4865,18 @@
 <li><code>error</code>: código de error de la subida, en nuestro caso 0 o UPLOAD_ERR_OK que indica que no se ha producido error alguno. <a href="https://www.php.net/manual/es/features.file-upload.errors.php" target="_blank"><strong>Códigos de error subida de fichero</strong></a>.</li>
 </ul>
 <p>Para cargar los archivos, accedemos al array <code>$_FILES</code>:</p>
-<p><div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<p><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
   <span class="k">if</span> <span class="p">(</span><span class="nb">isset</span><span class="p">(</span><span class="nv">$_POST</span><span class="p">[</span><span class="s1">&#39;btnSubir&#39;</span><span class="p">])</span> <span class="o">&amp;&amp;</span> <span class="nv">$_POST</span><span class="p">[</span><span class="s1">&#39;btnSubir&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;Subir&#39;</span><span class="p">)</span> <span class="p">{</span>
      <span class="k">if</span> <span class="p">(</span><span class="nb">isset</span><span class="p">(</span><span class="nv">$_FILES</span><span class="p">[</span><span class="s1">&#39;archivoEnviado&#39;</span><span class="p">])</span> <span class="o">&amp;&amp;</span> <span class="nb">is_uploaded_file</span><span class="p">(</span><span class="nv">$_FILES</span><span class="p">[</span><span class="s1">&#39;archivoEnviado&#39;</span><span class="p">][</span><span class="s1">&#39;tmp_name&#39;</span><span class="p">]))</span> <span class="p">{</span>
         <span class="c1">// subido con éxito</span>
@@ -4777,7 +4888,7 @@
   <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
         <span class="k">echo</span> <span class="s2">&quot;&lt;p&gt;Error al subir el archivo: &quot;</span> <span class="o">.</span> <span class="nv">$_FILES</span><span class="p">[</span><span class="s1">&#39;archivoEnviado&#39;</span><span class="p">][</span><span class="s1">&#39;error&#39;</span><span class="p">]</span> <span class="o">.</span> <span class="s2">&quot;&lt;/p&gt;&quot;</span><span class="p">;</span>
   <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 Debes tener en cuenta:</p>
 <ul>
 <li>que la carpeta <code>./uploads</code> esté creada préviamente y con permisos de escritura.</li>
@@ -4786,7 +4897,16 @@ Debes tener en cuenta:</p>
 <h3 id="41-filtrado-con-php-de-tipos-de-ficheros-subidos-con-html">4.1. Filtrado con php de tipos de ficheros subidos con html<a class="headerlink" href="#41-filtrado-con-php-de-tipos-de-ficheros-subidos-con-html" title="Permanent link">&para;</a></h3>
 <p>Una vez sabemos cómo acceder a la información de los ficheros subidos, vamos a centrarnos en el filtrado de los tipos de ficheros aceptados. Limitar el tipo de fichero subido es recomendable para evitar posibles problemas de seguridad.</p>
 <p>Para este ejemplo se comprobará que la imagen subida sea en efecto una imagen con una de las extensiones más comunes y que su tamaño sea menor a 1 MB:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="nv">$extensiones</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;image/jpg&#39;</span><span class="p">,</span><span class="s1">&#39;image/jpeg&#39;</span><span class="p">,</span><span class="s1">&#39;image/png&#39;</span><span class="p">];</span>
     <span class="nv">$max_tamanyo</span> <span class="o">=</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">8</span><span class="p">;</span>
     <span class="k">if</span> <span class="p">(</span> <span class="nb">in_array</span><span class="p">(</span><span class="nv">$_FILES</span><span class="p">[</span><span class="s1">&#39;archivoEnviado&#39;</span><span class="p">][</span><span class="s1">&#39;type&#39;</span><span class="p">],</span> <span class="nv">$extensiones</span><span class="p">)</span> <span class="p">)</span> <span class="p">{</span>
@@ -4796,13 +4916,30 @@ Debes tener en cuenta:</p>
          <span class="p">}</span>
     <span class="p">}</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="42-escritura-de-imagenes-en-carpeta-del-servidor">4.2. Escritura de imágenes en carpeta del servidor<a class="headerlink" href="#42-escritura-de-imagenes-en-carpeta-del-servidor" title="Permanent link">&para;</a></h3>
 <p>Una vez tengamos nuestros ficheros filtrados vamos a proceder a guardarlos de forma permanente en una carpeta de nuestro servidor.</p>
 <p>Las imagenes o ficheros subidos mediante los formularios HTML son almacenados siempre en una carpeta temporal del sistema, por lo tanto deberemos moverlos para poder guardarlos permanentemente.</p>
 <p>Para trasladar los ficheros de la carpeta temporal directamente a nuestra carpeta elegida usaremos la  función <a href="https://www.php.net/manual/es/function.move-uploaded-file.php" target="_blank"><strong>move_uploaded_file (origen, destino)</strong></a>.</p>
 <p>El siguiente ejemplo sería un script alojado en la carpeta raiz de nuestra web, p.e. <code>index.php</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
   <span class="nv">$ruta_indexphp</span> <span class="o">=</span> <span class="nb">dirname</span><span class="p">(</span><span class="nb">realpath</span><span class="p">(</span><span class="no">__FILE__</span><span class="p">));</span>
   <span class="nv">$ruta_fichero_origen</span> <span class="o">=</span> <span class="nv">$_FILES</span><span class="p">[</span><span class="s1">&#39;archivoEnviado&#39;</span><span class="p">][</span><span class="s1">&#39;tmp_name&#39;</span><span class="p">];</span>
   <span class="nv">$ruta_nuevo_destino</span> <span class="o">=</span> <span class="nv">$ruta_indexphp</span> <span class="o">.</span> <span class="s1">&#39;/uploads/&#39;</span> <span class="o">.</span> <span class="nv">$_FILES</span><span class="p">[</span><span class="s1">&#39;imagen1&#39;</span><span class="p">][</span><span class="s1">&#39;name&#39;</span><span class="p">];</span>
@@ -4820,7 +4957,7 @@ Debes tener en cuenta:</p>
      <span class="p">}</span>
   <span class="p">}</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <ul>
 <li>El nombre temporal del fichero subido, que se encuentra en la carpeta de temporales, es <code>$ruta_fichero_origen</code>.</li>
 <li>La ruta completa de destino del fichero, que se compone por una parte de la ruta raiz del script donde estamos trabajando (estamos programando en <em>index.php</em>) más el nombre de la carpeta que se ha creado para guardar las imágenes (<em>/uploads</em>) y por último el nombre definitivo que tendrá el fichero (<em>el nombre original del fichero</em>).</li>
@@ -4828,25 +4965,26 @@ Debes tener en cuenta:</p>
 <h3 id="43-seguridad-de-escritura-de-imagenes-en-carpeta-del-servidor">4.3. Seguridad de escritura de imagenes en carpeta del servidor<a class="headerlink" href="#43-seguridad-de-escritura-de-imagenes-en-carpeta-del-servidor" title="Permanent link">&para;</a></h3>
 <p>Al guardar los archivos subidos por los usuarios en nuestro servidor, puede ocurrir que no filtremos los ficheros introducidos, o guardemos ficheros susceptibles de provocar problemas de seguridad. </p>
 <p>Para evitar problemas de este tipo lo mejor será incluir en la carpeta donde almacenamos los archivos (p.e. en la carpeta ./uploads) un pequeño <em>script htaccess</em> que evite la ejecución de código:</p>
-<div class="highlight"><pre><span></span><code>RemoveHandler<span class="w"> </span>.phtml<span class="w"> </span>.php3<span class="w"> </span>.php<span class="w"> </span>.pl<span class="w"> </span>.py<span class="w"> </span>.jsp<span class="w"> </span>.asp<span class="w"> </span>.htm<span class="w"> </span>.shtml<span class="w"> </span>.sh<span class="w"> </span>.cgi<span class="w"> </span>.dat
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>RemoveHandler<span class="w"> </span>.phtml<span class="w"> </span>.php3<span class="w"> </span>.php<span class="w"> </span>.pl<span class="w"> </span>.py<span class="w"> </span>.jsp<span class="w"> </span>.asp<span class="w"> </span>.htm<span class="w"> </span>.shtml<span class="w"> </span>.sh<span class="w"> </span>.cgi<span class="w"> </span>.dat
 RemoveType<span class="w"> </span>.phtml<span class="w"> </span>.php3<span class="w"> </span>.php<span class="w"> </span>.pl<span class="w"> </span>.py<span class="w"> </span>.jsp<span class="w"> </span>.asp<span class="w"> </span>.htm<span class="w"> </span>.shtml<span class="w"> </span>.sh<span class="w"> </span>.cgi<span class="w"> </span>.dat
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Con estas dos líneas en un fichero con extensión <em>.htaccess</em> evitaremos una posible ejecución de código por parte de usuarios malintencionados. Recuerda que debes incluir este fichero en la misma carpeta donde almacenas los ficheros.</p>
 <p>Y ya está, con esto tendríamos terminado un <strong>formulario para subir imagenes con php</strong> totalmente funcional, con comprobaciones de seguridad para evitar subidas de ficheros inesperadas que puedan provocar problemas o hackeos inesperados.</p>
 <blockquote>
 <p><strong>Extra</strong></p>
 <h4 id="extra-1-mostrar-imagenes-subidas-con-html">Extra 1: mostrar imagenes subidas con html<a class="headerlink" href="#extra-1-mostrar-imagenes-subidas-con-html" title="Permanent link">&para;</a></h4>
 <p>Mostrar las imagenes guardadas en nuestra carpeta de almacenamiento es sencillo, tan solo deberemos incluir la ruta hasta el fichero en una etiqueta IMG html:</p>
-<div class="highlight"><pre><span></span><code><span class="x">&lt;a href=&quot;uploads/nombreImagen.jpg&quot;&gt; Descarga de la imagen &lt;/a&gt;</span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">&lt;a href=&quot;uploads/nombreImagen.jpg&quot;&gt; Descarga de la imagen &lt;/a&gt;</span>
+</code></pre></div></td></tr></table></div>
 <h4 id="extra-2-descargar-ficheros-subidos-con-html">Extra 2: descargar ficheros subidos con html<a class="headerlink" href="#extra-2-descargar-ficheros-subidos-con-html" title="Permanent link">&para;</a></h4>
 <p>Si queremos incluir un enlace de descarga para el fichero almacenado,  en vez de utilizar una etiqueta <em>IMG</em> usaremos una etiqueta para enlaces con el atributo <em>HREF</em> la ruta al fichero:</p>
-<div class="highlight"><pre><span></span><code><span class="x">&lt;a href=&quot;uploads/nombreImagen.jpg&quot;&gt; Descarga de la imagen &lt;/a&gt;</span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">&lt;a href=&quot;uploads/nombreImagen.jpg&quot;&gt; Descarga de la imagen &lt;/a&gt;</span>
+</code></pre></div></td></tr></table></div>
 <p>Este enlace producirá que el usuario descargue el fichero en cuestión; no obstante si el archivo es por ejemplo una imagen o pdf, el usuario en vez de lograr una descarga directa visualizará el contenido, teniendo que descargarlo haciendo uso de la opción descargar del menú desplegable con clic derecho.</p>
 <p>Evitar la visualización de ficheros es posible gracias a <em>HTML5</em> y los navegadores más modernos: <em>Chrome</em>, <em>Firefox</em>, <em>Opera</em>. Deberemos incluir el atributo <code>download</code> en la etiqueta de enlace anterior, así, el enlace final para una descarga forzada quedaría así:</p>
-<div class="highlight"><pre><span></span><code><span class="x">&lt;a href=&quot;uploads/nombreImagen.jpg&quot; download=&quot;nombreImagen&quot;&gt;Descarga la imagen&lt;/a&gt;</span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">&lt;a href=&quot;uploads/nombreImagen.jpg&quot; download=&quot;nombreImagen&quot;&gt;Descarga la imagen&lt;/a&gt;</span>
+</code></pre></div></td></tr></table></div>
 </blockquote>
 <details class="ies">
 <summary>Ejercicios a realizar</summary>
@@ -4989,6 +5127,8 @@ RemoveType<span class="w"> </span>.phtml<span class="w"> </span>.php3<span class
         <script src="../../javascripts/ra_ce.js"></script>
       
         <script src="../../javascripts/pdf.js"></script>
+      
+        <script src="../../javascripts/sidebar.js"></script>
       
     
   </body>

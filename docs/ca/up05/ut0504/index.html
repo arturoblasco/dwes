@@ -71,6 +71,10 @@
     
       <link rel="stylesheet" href="../../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4303,15 +4307,18 @@
 <h1 id="54-sql"><img src="../../../img/php_azul.svg" width="40"> 5.4. SQL<a class="headerlink" href="#54-sql" title="Permanent link">&para;</a></h1>
 <p>Utilitzarem el llenguatge de consulta estructurada (<em>Structured Query Language</em>) SQL per a fer les consultes a les nostres bases de dades i per a mostrar el contingut en les diferents interfícies web que creem al llarg de la unitat. Si vols saber-ne més detalls, visita <a href="https://es.wikipedia.org/wiki/SQL" target="_blank"><strong>Wiki SQL</strong></a>.</p>
 <p>Exemple d'una sentència SQL en què seleccionem totes les files i columnes de la nostra taula anomenada <code>pais</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pais</span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pais</span>
+</code></pre></div></td></tr></table></div>
 <p>Estes sentències es poden invocar des de la consola de comandaments mitjançant l'intèrpret <code>mysql</code> (instal·lat prèviament en el sistema) o a través de l'eina <code>phpMyAdmin</code>.</p>
 <p>Les sentències SQL també les podem usar dins del nostre codi PHP, de manera que, quan es carregue la nostra interfície web, llance una sentència SQL per a mostrar les dades que vulguem.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="c1">// Listado de clientes, ordenados por DNI de manera ASCendente</span>
     <span class="nv">$clientesOrdenadosPorDNI</span> <span class="o">=</span> <span class="s2">&quot;SELECT * FROM `pasajero` ORDER BY `dni` ASC&quot;</span><span class="p">;</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 
 
 
@@ -4446,6 +4453,8 @@
         <script src="../../../javascripts/ra_ce.js"></script>
       
         <script src="../../../javascripts/pdf.js"></script>
+      
+        <script src="../../../javascripts/sidebar.js"></script>
       
     
   </body>

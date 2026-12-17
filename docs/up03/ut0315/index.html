@@ -67,6 +67,10 @@
     
       <link rel="stylesheet" href="../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4611,7 +4615,25 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Php</label><label for="__tabbed_1_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="nv">$dividendo</span> <span class="o">=</span> <span class="mi">10</span><span class="p">;</span>
 <span class="nv">$divisor</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
@@ -4630,13 +4652,15 @@
 <span class="p">}</span>
 
 <span class="k">echo</span> <span class="s2">&quot;4. El programa continúa.&lt;br&gt;&quot;</span><span class="p">;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>1. Vamos a realizar la división.
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>1. Vamos a realizar la división.
 3. No se ha podido dividir: El divisor no puede ser cero.
 4. El programa continúa.
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><em>¿Por qué no aparece el mensaje 2?</em></p>
 <p><strong>Cuando se ejecuta <code>throw</code>, se abandona el recorrido normal del <code>try</code></strong> y se busca un <code>catch</code> compatible.</p>
 </div>
@@ -4680,10 +4704,12 @@
 <details class="questionphp" open="open">
 <summary>Antes de ejecutar: ¿qué ocurre si el divisor vale 2?</summary>
 <p>No se ejecuta <code>throw</code> y tampoco se entra en <code>catch</code>.</p>
-<div class="highlight"><pre><span></span><code>1. Vamos a realizar la división.
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>1. Vamos a realizar la división.
 2. Resultado: 5
 4. El programa continúa.
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <div class="admonition warning">
 <p class="admonition-title">Capturar no significa volver al punto del fallo</p>
@@ -4695,7 +4721,24 @@
 <details class="examplephp" open="open">
 <summary>Ejemplo</summary>
 <p>Vamos a calcular el precio de un alquiler:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">function</span> <span class="nf">calcularPrecioAlquiler</span><span class="p">(</span><span class="nx">float</span> <span class="nv">$precioDiario</span><span class="p">,</span> <span class="nx">int</span> <span class="nv">$dias</span><span class="p">)</span><span class="o">:</span> <span class="nx">float</span> <span class="p">{</span>
     <span class="k">if</span> <span class="p">(</span><span class="nv">$dias</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
@@ -4713,13 +4756,13 @@
 <span class="p">}</span> <span class="k">catch</span> <span class="p">(</span><span class="nx">Exception</span> <span class="nv">$e</span><span class="p">)</span> <span class="p">{</span>
     <span class="k">echo</span> <span class="s2">&quot;No se ha registrado el alquiler: &quot;</span> <span class="o">.</span> <span class="nv">$e</span><span class="o">-&gt;</span><span class="na">getMessage</span><span class="p">()</span> <span class="o">.</span> <span class="s2">&quot;&lt;br&gt;&quot;</span><span class="p">;</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>La función <strong>lanza</strong> la excepción y el código que la utiliza la <strong>captura</strong>. La excepción sale de la función y llega al <code>catch</code> que rodea su llamada, se mostrará:</p>
-<div class="highlight"><pre><span></span><code>No se ha registrado el alquiler: El alquiler debe durar al menos un día.
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>No se ha registrado el alquiler: El alquiler debe durar al menos un día.
+</code></pre></div></td></tr></table></div>
 <p>Si cambiamos <code>0</code> por <code>3</code>, la función devuelve <code>7.5</code> y se muestra:</p>
-<div class="highlight"><pre><span></span><code>Precio del alquiler: 7,50 €
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>Precio del alquiler: 7,50 €
+</code></pre></div></td></tr></table></div>
 </details>
 <details class="examplephp" open="open">
 <summary>Relación con el proyecto Videoclub</summary>
@@ -4733,7 +4776,25 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">PHP</label><label for="__tabbed_2_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="nv">$dias</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
 
@@ -4752,14 +4813,17 @@
 <span class="p">}</span>
 
 <span class="k">echo</span> <span class="s2">&quot;Podemos realizar otra solicitud.&lt;br&gt;&quot;</span><span class="p">;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>Comprobando la solicitud de alquiler...
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>Comprobando la solicitud de alquiler...
 Problema: La duración del alquiler no es válida.
 Comprobación finalizada.
 Podemos realizar otra solicitud.
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Si <code>$dias</code> vale <code>3</code>, no se ejecuta el <code>catch</code>, pero <strong>sí se ejecuta el <code>finally</code></strong>.</p>
 </div>
 </div>
@@ -4773,8 +4837,8 @@ Podemos realizar otra solicitud.
 <p>El bloque <code>finally</code> no garantiza ejecutarse si se termina abruptamente el proceso, por ejemplo, mediante <code>exit()</code>.</p>
 <h2 id="4-informacion-de-una-excepcion">4. Información de una excepción<a class="headerlink" href="#4-informacion-de-una-excepcion" title="Permanent link">&para;</a></h2>
 <p>La clase <code>Exception</code> ofrece un constructor con tres parámetros:</p>
-<div class="highlight"><pre><span></span><code><span class="x">new Exception($mensaje, $codigo, $excepcionPrevia);</span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">new Exception($mensaje, $codigo, $excepcionPrevia);</span>
+</code></pre></div></td></tr></table></div>
 <ul>
 <li><strong><code>$mensaje</code></strong>: descripción del problema. Por defecto es una cadena vacía.</li>
 <li><strong><code>$codigo</code></strong>: número entero que podemos utilizar para identificarlo. Por defecto es <code>0</code>.</li>
@@ -4816,7 +4880,14 @@ Podemos realizar otra solicitud.
 <div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">PHP</label><label for="__tabbed_3_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">try</span> <span class="p">{</span>
     <span class="k">throw</span> <span class="k">new</span> <span class="nx">Exception</span><span class="p">(</span><span class="s2">&quot;El soporte no está disponible.&quot;</span><span class="p">,</span> <span class="mi">1001</span><span class="p">);</span>
@@ -4824,12 +4895,13 @@ Podemos realizar otra solicitud.
     <span class="k">echo</span> <span class="s2">&quot;Mensaje: &quot;</span> <span class="o">.</span> <span class="nv">$e</span><span class="o">-&gt;</span><span class="na">getMessage</span><span class="p">()</span> <span class="o">.</span> <span class="s2">&quot;&lt;br&gt;&quot;</span><span class="p">;</span>
     <span class="k">echo</span> <span class="s2">&quot;Código: &quot;</span> <span class="o">.</span> <span class="nv">$e</span><span class="o">-&gt;</span><span class="na">getCode</span><span class="p">()</span> <span class="o">.</span> <span class="s2">&quot;&lt;br&gt;&quot;</span><span class="p">;</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>Mensaje: El soporte no está disponible.
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>Mensaje: El soporte no está disponible.
 Código: 1001
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 </div>
 </div>
@@ -4841,15 +4913,32 @@ Código: 1001
 </blockquote>
 <h2 id="5-crear-nuestras-propias-excepciones">5. Crear nuestras propias excepciones<a class="headerlink" href="#5-crear-nuestras-propias-excepciones" title="Permanent link">&para;</a></h2>
 <p>Podemos crear tipos de excepción propios mediante <strong>herencia</strong>. En muchos casos basta con una clase vacía que herede de <code>Exception</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">class</span> <span class="nc">CupoSuperadoException</span> <span class="k">extends</span> <span class="nx">Exception</span> <span class="p">{}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Aunque no añadamos propiedades ni métodos, la clase ya hereda el constructor y los métodos de <code>Exception</code>. Lo que aporta es <strong>un tipo específico que podemos capturar por separado</strong>.</p>
 <p>Podemos utilizarla así, en un archivo independiente de los ejemplos anteriores:</p>
 <details class="examplephp" open="open">
 <summary>Ejemplo</summary>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">class</span> <span class="nc">CupoSuperadoException</span> <span class="k">extends</span> <span class="nx">Exception</span> <span class="p">{}</span>
 
@@ -4865,7 +4954,7 @@ Código: 1001
 <span class="p">}</span> <span class="k">catch</span> <span class="p">(</span><span class="nx">CupoSuperadoException</span> <span class="nv">$e</span><span class="p">)</span> <span class="p">{</span>
     <span class="k">echo</span> <span class="s2">&quot;Alquiler rechazado: &quot;</span> <span class="o">.</span> <span class="nv">$e</span><span class="o">-&gt;</span><span class="na">getMessage</span><span class="p">()</span> <span class="o">.</span> <span class="s2">&quot;&lt;br&gt;&quot;</span><span class="p">;</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <blockquote>
 <p><strong>Cada clase en su archivo</strong></p>
@@ -4881,7 +4970,36 @@ Código: 1001
 <details class="examplephp" open="open">
 <summary>Ejemplo</summary>
 <p>Podemos crear una excepción general del videoclub y dos excepciones más específicas:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">class</span> <span class="nc">VideoclubException</span> <span class="k">extends</span> <span class="nx">Exception</span> <span class="p">{}</span>
 <span class="k">class</span> <span class="nc">SoporteYaAlquiladoException</span> <span class="k">extends</span> <span class="nx">VideoclubException</span> <span class="p">{}</span>
@@ -4911,7 +5029,7 @@ Código: 1001
 <span class="p">}</span> <span class="k">catch</span> <span class="p">(</span><span class="nx">VideoclubException</span> <span class="nv">$e</span><span class="p">)</span> <span class="p">{</span>
     <span class="k">echo</span> <span class="s2">&quot;Otro problema del videoclub: &quot;</span> <span class="o">.</span> <span class="nv">$e</span><span class="o">-&gt;</span><span class="na">getMessage</span><span class="p">()</span> <span class="o">.</span> <span class="s2">&quot;&lt;br&gt;&quot;</span><span class="p">;</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <blockquote>
 <p>PHP ejecuta únicamente <strong>el primer <code>catch</code> compatible</strong>. Por eso colocamos los tipos más específicos antes que sus clases padre.</p>
@@ -4951,7 +5069,14 @@ Código: 1001
 <details class="examplephp" open="open">
 <summary>Ejemplo</summary>
 <p>En el ejemplo anterior, podemos sustituir su <code>try/catch</code> por este bloque:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">//...</span>
 <span class="k">try</span> <span class="p">{</span>
     <span class="nx">comprobarAlquiler</span><span class="p">(</span><span class="k">false</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">);</span>
@@ -4959,13 +5084,24 @@ Código: 1001
 <span class="p">}</span> <span class="k">catch</span> <span class="p">(</span><span class="nx">SoporteYaAlquiladoException</span> <span class="o">|</span> <span class="nx">CupoSuperadoException</span> <span class="nv">$e</span><span class="p">)</span> <span class="p">{</span>
     <span class="k">echo</span> <span class="s2">&quot;No se ha podido alquilar: &quot;</span> <span class="o">.</span> <span class="nv">$e</span><span class="o">-&gt;</span><span class="na">getMessage</span><span class="p">()</span> <span class="o">.</span> <span class="s2">&quot;&lt;br&gt;&quot;</span><span class="p">;</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Aquí agrupamos <strong>dos clases hermanas</strong>. No hace falta agrupar una clase padre con una hija, porque capturar el padre ya incluye a sus descendientes.</p>
 </details>
 <details class="questionphp">
 <summary>Autoevaluación</summary>
 <p><strong>¿Qué mensaje se mostrará?</strong>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">class</span> <span class="nc">VideoclubException</span> <span class="k">extends</span> <span class="nx">Exception</span> <span class="p">{}</span>
 <span class="k">class</span> <span class="nc">CupoSuperadoException</span> <span class="k">extends</span> <span class="nx">VideoclubException</span> <span class="p">{}</span>
@@ -4977,7 +5113,7 @@ Código: 1001
 <span class="p">}</span> <span class="k">catch</span> <span class="p">(</span><span class="nx">CupoSuperadoException</span> <span class="nv">$e</span><span class="p">)</span> <span class="p">{</span>
     <span class="k">echo</span> <span class="s2">&quot;Capturada la excepción específica.&lt;br&gt;&quot;</span><span class="p">;</span>
 <span class="p">}</span>
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 <p><strong>Respuesta:</strong> se muestra <code>Capturada la excepción general.</code></p>
 <p>La excepción es también una <code>VideoclubException</code> por herencia, y ese es el primer <code>catch</code> compatible. Para tratar el caso específico, hay que intercambiar los dos bloques <code>catch</code>.</p>
 </details>
@@ -5007,32 +5143,44 @@ Código: 1001
 </table>
 <p>Por tanto, <strong><code>catch (Exception $e)</code> no captura un <code>DivisionByZeroError</code></strong>, porque pertenece a la familia <code>Error</code>.</p>
 <p>En el primer ejemplo evitábamos la división por cero y lanzábamos una <code>Exception</code> propia. Si no hacemos esa comprobación, PHP 8 lanza un <code>DivisionByZeroError</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">try</span> <span class="p">{</span>
     <span class="nv">$resultado</span> <span class="o">=</span> <span class="mi">10</span> <span class="o">/</span> <span class="mi">0</span><span class="p">;</span>
 <span class="p">}</span> <span class="k">catch</span> <span class="p">(</span><span class="nx">DivisionByZeroError</span> <span class="nv">$e</span><span class="p">)</span> <span class="p">{</span>
     <span class="k">echo</span> <span class="s2">&quot;No se puede dividir entre cero.&lt;br&gt;&quot;</span><span class="p">;</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Cuando queremos un tratamiento común para ambas familias, podemos capturar <strong><code>Throwable</code></strong>:</p>
 <details class="examplephp" open="open">
 <summary>Ejemplo</summary>
 <div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">PHP</label><label for="__tabbed_4_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">try</span> <span class="p">{</span>
     <span class="nv">$resultado</span> <span class="o">=</span> <span class="mi">10</span> <span class="o">/</span> <span class="mi">0</span><span class="p">;</span>
 <span class="p">}</span> <span class="k">catch</span> <span class="p">(</span><span class="nx">Throwable</span> <span class="nv">$e</span><span class="p">)</span> <span class="p">{</span>
     <span class="k">echo</span> <span class="s2">&quot;Se ha capturado un objeto de tipo &quot;</span> <span class="o">.</span> <span class="nb">get_class</span><span class="p">(</span><span class="nv">$e</span><span class="p">)</span> <span class="o">.</span> <span class="s2">&quot;.&lt;br&gt;&quot;</span><span class="p">;</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>Se ha capturado un objeto de tipo DivisionByZeroError.
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>Se ha capturado un objeto de tipo DivisionByZeroError.
+</code></pre></div></td></tr></table></div>
 </div>
 </div>
 </div>
@@ -5052,22 +5200,32 @@ Código: 1001
 <div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">Nombre totalmente cualificado</label><label for="__tabbed_5_2">Mediante use</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">Dwes\ProyectoVideoclub\Util</span><span class="p">;</span>
 
 <span class="k">class</span> <span class="nc">VideoclubException</span> <span class="k">extends</span> <span class="nx">\Exception</span> <span class="p">{}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">Dwes\ProyectoVideoclub\Util</span><span class="p">;</span>
 
 <span class="k">use</span> <span class="nx">Exception</span><span class="p">;</span>
 
 <span class="k">class</span> <span class="nc">VideoclubException</span> <span class="k">extends</span> <span class="nx">Exception</span> <span class="p">{}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 </div>
 </div>
@@ -5081,7 +5239,39 @@ Código: 1001
 <div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">PHP</label><label for="__tabbed_6_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">class</span> <span class="nc">VideoclubException</span> <span class="k">extends</span> <span class="nx">Exception</span> <span class="p">{}</span>
 
@@ -5114,12 +5304,13 @@ Código: 1001
         <span class="k">echo</span> <span class="s2">&quot;Causa: &quot;</span> <span class="o">.</span> <span class="nv">$causa</span><span class="o">-&gt;</span><span class="na">getMessage</span><span class="p">()</span> <span class="o">.</span> <span class="s2">&quot;&lt;br&gt;&quot;</span><span class="p">;</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>Mensaje: No se ha podido preparar el alquiler.
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>Mensaje: No se ha podido preparar el alquiler.
 Causa: La duración debe ser mayor que cero.
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>El tercer argumento del constructor guarda el objeto anterior. Así conservamos la relación entre el nuevo mensaje y la causa original.</p>
 <p>Si solo queremos que siga propagándose el mismo objeto, podemos utilizar <code>throw $e;</code> dentro del <code>catch</code>, sin crear una excepción nueva.</p>
 </div>
@@ -5295,6 +5486,8 @@ Causa: La duración debe ser mayor que cero.
         <script src="../../javascripts/ra_ce.js"></script>
       
         <script src="../../javascripts/pdf.js"></script>
+      
+        <script src="../../javascripts/sidebar.js"></script>
       
     
   </body>

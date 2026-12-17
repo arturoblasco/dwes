@@ -67,6 +67,10 @@
     
       <link rel="stylesheet" href="../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4569,7 +4573,14 @@
 <details class="examplephp">
 <summary>Ejemplo de por qué usar <code>namespaces</code></summary>
 <p>Imagínate que tenemos el siguiente código:
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="k">class</span> <span class="nc">Producto</span> <span class="p">{</span>
         <span class="k">public</span> <span class="nv">$nombre</span><span class="p">;</span>
     <span class="p">}</span>
@@ -4577,21 +4588,29 @@
     <span class="k">class</span> <span class="nc">Producto</span> <span class="p">{</span>
         <span class="k">public</span> <span class="nv">$nombre</span><span class="p">;</span>
     <span class="p">}</span>
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 <p>Este código daría error porque existen dos clases con el mismo nombre. Esto provoca un conflicto y PHP no sabe cuál de las dos clases utilizar.<br/><br/>
 Con <code>namespaces</code> el ejemplo anterior podría quedar:</p>
-<p><div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<p><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="k">namespace</span> <span class="nx">Tienda\Alimentos</span><span class="p">;</span>
     <span class="k">class</span> <span class="nc">Producto</span> <span class="p">{</span>
         <span class="k">public</span> <span class="nv">$nombre</span><span class="p">;</span>
     <span class="p">}</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>    
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>    
     <span class="k">namespace</span> <span class="nx">Tienda\Electronica</span><span class="p">;</span>
     <span class="k">class</span> <span class="nc">Producto</span> <span class="p">{</span>
         <span class="k">public</span> <span class="nv">$nombre</span><span class="p">;</span>
     <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 Aquí, al estar en diferentes <em>namespaces</em>, ambas clases <code>Producto</code> pueden coexistir sin problemas.</p>
 </details>
 <p>Los <em>namespaces</em> permiten:</p>
@@ -4609,7 +4628,19 @@ Aquí, al estar en diferentes <em>namespaces</em>, ambas clases <code>Producto</
 <details class="examplephp">
 <summary>Ejemplo <code>namespace</code></summary>
 <p>En el siguiente ejemplo, la clase <code>Producto</code> que se encuentra en el fichero <strong><code>Producto.php</code></strong> y la constante <code>IVA</code> pertenecen al <em>namespace</em> <code>Dwes\Ejemplos</code>.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// fichero Producto.php</span>
     <span class="k">namespace</span> <span class="nx">Dwes\Ejemplos</span><span class="p">;</span>
 
@@ -4622,14 +4653,26 @@ Aquí, al estar en diferentes <em>namespaces</em>, ambas clases <code>Producto</
             <span class="k">echo</span> <span class="s2">&quot;&lt;p&gt;Producto: &quot;</span> <span class="o">.</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">nombre</span> <span class="o">.</span> <span class="s2">&quot;&lt;/p&gt;&quot;</span><span class="p">;</span>
         <span class="p">}</span>
     <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <h2 id="3-tipos-de-acceso-a-los-recursos-en-namespaces">3. Tipos de acceso a los recursos en namespaces<a class="headerlink" href="#3-tipos-de-acceso-a-los-recursos-en-namespaces" title="Permanent link">&para;</a></h2>
 <p>Para acceder a recursos dentro de un <em>namespace</em>, es necesario incluirlos primero en el archivo, usando <code>include</code> o <code>require</code>. Dependiendo de la ubicación del recurso, hay tres tipos de acceso:</p>
 <p>A) <strong>Sin cualificar</strong>: Se refiere directamente al recurso si está en el mismo <em>namespace</em>.</p>
 <details class="examplephp">
 <summary>Ejemplo acceso sin cualificar</summary>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="k">namespace</span> <span class="nx">MiNamespace</span><span class="p">;</span>
 
 <span class="k">class</span> <span class="nc">MiClase</span> <span class="p">{</span>
@@ -4642,12 +4685,19 @@ Aquí, al estar en diferentes <em>namespaces</em>, ambas clases <code>Producto</
 <span class="c1">// puedo crear una instancia sin especificar el namespace completo.</span>
 <span class="nv">$miObjeto</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">MiClase</span><span class="p">();</span>  <span class="c1">// Acceso sin cualificar</span>
 <span class="nv">$miObjeto</span><span class="o">-&gt;</span><span class="na">mostrar</span><span class="p">();</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <p>B) <strong>Cualificado</strong>: Usa una ruta relativa dentro del mismo namespace o subnamespace (<code>rutaRelativa\recurso</code>)→ no hace falta poner el <em>namespace</em> completo.</p>
 <details class="examplephp">
 <summary>Ejemplo acceso cualificado</summary>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="k">namespace</span> <span class="nx">MiNamespace\SubNamespace</span><span class="p">;</span>
 
 <span class="k">class</span> <span class="nc">ClaseSecundaria</span> <span class="p">{</span>
@@ -4655,8 +4705,20 @@ Aquí, al estar en diferentes <em>namespaces</em>, ambas clases <code>Producto</
         <span class="k">echo</span> <span class="s2">&quot;Esto es ClaseSecundaria en SubNamespace&quot;</span><span class="p">;</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>    
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>    
 <span class="k">namespace</span> <span class="nx">MiNamespace</span><span class="p">;</span>
 
 <span class="k">class</span> <span class="nc">MiClase</span> <span class="p">{</span>
@@ -4669,12 +4731,19 @@ Aquí, al estar en diferentes <em>namespaces</em>, ambas clases <code>Producto</
 <span class="c1">// puedo usar el nombre cualificado sin poner la barra inicial.</span>
 <span class="nv">$secundaria</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">SubNamespace\ClaseSecundaria</span><span class="p">();</span>  <span class="c1">// Acceso cualificado</span>
 <span class="nv">$secundaria</span><span class="o">-&gt;</span><span class="na">mostrar</span><span class="p">();</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <p>C) <strong>Totalmente cualificado</strong>: Usa la ruta completa desde la raíz del <em>namespace</em> ( <code>\rutaAbsoluta\recurso</code>)</p>
 <details class="examplephp">
 <summary>Ejemplo acceso totalmente cualificado</summary>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="k">namespace</span> <span class="nx">OtroNamespace</span><span class="p">;</span>
 
 <span class="k">class</span> <span class="nc">ClaseExterna</span> <span class="p">{</span>
@@ -4682,8 +4751,20 @@ Aquí, al estar en diferentes <em>namespaces</em>, ambas clases <code>Producto</
         <span class="k">echo</span> <span class="s2">&quot;Esto es ClaseExterna en OtroNamespace&quot;</span><span class="p">;</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="k">namespace</span> <span class="nx">MiNamespace</span><span class="p">;</span>
 
 <span class="k">class</span> <span class="nc">MiClase</span> <span class="p">{</span>
@@ -4696,11 +4777,34 @@ Aquí, al estar en diferentes <em>namespaces</em>, ambas clases <code>Producto</
 <span class="c1">// necesitamos usar el namespace completo y comenzar con una barra invertida.</span>
 <span class="nv">$externa</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">\OtroNamespace\ClaseExterna</span><span class="p">();</span>  <span class="c1">// Acceso totalmente cualificado</span>
 <span class="nv">$externa</span><span class="o">-&gt;</span><span class="na">mostrar</span><span class="p">();</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <details class="examplephp">
 <summary>Ejemplo de acceso</summary>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="k">namespace</span> <span class="nx">Dwes\Ejemplos</span><span class="p">;</span>
 
 <span class="k">include_once</span><span class="p">(</span><span class="s2">&quot;Producto.php&quot;</span><span class="p">);</span>
@@ -4724,7 +4828,7 @@ Aquí, al estar en diferentes <em>namespaces</em>, ambas clases <code>Producto</
 
 <span class="nv">$p3</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">\Dwes\Ejemplos\Producto</span><span class="p">();</span>
 <span class="c1">// \Dwes\Ejemplos\Producto</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <h3 id="31-resumen-de-los-tipos-de-acceso">3.1. Resumen de los Tipos de Acceso<a class="headerlink" href="#31-resumen-de-los-tipos-de-acceso" title="Permanent link">&para;</a></h3>
 <table>
@@ -4769,7 +4873,14 @@ Aquí, al estar en diferentes <em>namespaces</em>, ambas clases <code>Producto</
 <details class="examplephp">
 <summary>Ejemplo de <code>use</code></summary>
 <p>Si queremos utilizar la clase <code>\Dwes\Ejemplos\Producto</code> en un archivo en la raíz, por ejemplo <code>inicio.php</code>, lo haríamos así:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="k">include_once</span><span class="p">(</span><span class="s2">&quot;Dwes\Ejemplo\Producto.php&quot;</span><span class="p">);</span>
 
     <span class="k">use</span> <span class="k">const</span> <span class="no">Dwes\Ejemplos\IVA</span><span class="p">;</span>  <span class="c1">// uso de constante</span>
@@ -4777,17 +4888,22 @@ Aquí, al estar en diferentes <em>namespaces</em>, ambas clases <code>Producto</
 
     <span class="k">echo</span> <span class="nx">IVA</span><span class="p">;</span>  <span class="c1">// imprime 0,21</span>
     <span class="nv">$p1</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Producto</span><span class="p">();</span>  <span class="c1">// no se necesita la ruta completa, gracias a `use`</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <details class="examplephp">
 <summary>Ejemplo de alias</summary>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="k">use</span> <span class="nx">App\Modelos\Producto</span> <span class="k">as</span> <span class="nx">ProductoAlimentos</span><span class="p">;</span>
     <span class="k">use</span> <span class="nx">Tienda\Electronica\Producto</span> <span class="k">as</span> <span class="nx">ProductoElectronico</span><span class="p">;</span>
 
     <span class="nv">$p1</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">ProductoAlimentos</span><span class="p">();</span>
     <span class="nv">$p2</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">ProductoElectronico</span><span class="p">();</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <blockquote>
 <p><strong>Uso de <code>use</code></strong></p>
@@ -4809,34 +4925,56 @@ Aquí, al estar en diferentes <em>namespaces</em>, ambas clases <code>Producto</
 </ol>
 <details class="examplephp">
 <summary>Ejemplo de organización de archivos</summary>
-<div class="highlight"><pre><span></span><code>/index.php
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>/index.php
 /app/Modelos/Usuario.php
 /app/Modelos/Producto.php
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <p>Cada archivo debe incluir su <em>namespace</em> correspondiente:</p>
 <details class="examplephp">
 <summary>Ejemplo de estructura</summary>
-<div class="highlight"><pre><span></span><code><span class="x">    </span><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">    </span><span class="cp">&lt;?php</span>
     <span class="c1">// /app/Modelos/Usuario.php         </span>
     <span class="k">namespace</span> <span class="nx">App\Modelos</span><span class="p">;</span>
 
     <span class="k">class</span> <span class="nc">Usuario</span> <span class="p">{</span>
         <span class="k">public</span> <span class="nv">$nombre</span><span class="p">;</span>
     <span class="p">}</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="x">    </span><span class="cp">&lt;?php</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">    </span><span class="cp">&lt;?php</span>
     <span class="c1">// /app/Modelos/Producto.php</span>
     <span class="k">namespace</span> <span class="nx">App\Modelos</span><span class="p">;</span>
 
     <span class="k">class</span> <span class="nc">Producto</span> <span class="p">{</span>
         <span class="k">public</span> <span class="nv">$nombre</span>
     <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <details class="examplephp">
 <summary>Ejemplo de acceso a clases</summary>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="k">include_once</span> <span class="s2">&quot;app/Modelos/Usuario.php&quot;</span><span class="p">;</span>
     <span class="k">include_once</span> <span class="s2">&quot;app/Modelos/Producto.php&quot;</span><span class="p">;</span>
 
@@ -4845,19 +4983,24 @@ Aquí, al estar en diferentes <em>namespaces</em>, ambas clases <code>Producto</
 
     <span class="nv">$usuario</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Usuario</span><span class="p">();</span>
     <span class="nv">$producto</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Producto</span><span class="p">();</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <h2 id="5-autoload-carga-automatica-de-clases">5. Autoload: carga automática de clases<a class="headerlink" href="#5-autoload-carga-automatica-de-clases" title="Permanent link">&para;</a></h2>
 <p>Para evitar la necesidad de usar <code>include_once</code> o <code>require</code> en cada archivo, PHP ofrece el autoload, que permite cargar clases automáticamente cuando son necesarias. Esto se hace mediante la función <code>spl_autoload_register</code>.</p>
 <details class="examplephp">
 <summary>Ejemplo de autoload</summary>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="nb">spl_autoload_register</span><span class="p">(</span><span class="k">function</span><span class="p">(</span><span class="nv">$nombreClase</span><span class="p">)</span> <span class="p">{</span>
         <span class="k">include_once</span> <span class="nv">$nombreClase</span> <span class="o">.</span> <span class="s1">&#39;.php&#39;</span><span class="p">;</span>
     <span class="p">});</span>
 
     <span class="nv">$producto</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">App\Modelos\Producto</span><span class="p">();</span>  <span class="c1">// Autocarga Producto.php</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <h3 id="51-organizacion-con-autoload">5.1. Organización con autoload<a class="headerlink" href="#51-organizacion-con-autoload" title="Permanent link">&para;</a></h3>
 <p>Y ¿cómo organizamos ahora nuestro código aprovechando el autoload?</p>
@@ -4866,15 +5009,29 @@ Aquí, al estar en diferentes <em>namespaces</em>, ambas clases <code>Producto</
 <p>Una buena práctica es organizar todas las clases dentro de una carpeta como <code>app</code>. Luego, el autoload se configura para buscar clases dentro de esta carpeta:</p>
 <details class="examplephp">
 <summary>Ejemplo de estructura de directorios</summary>
-<div class="highlight"><pre><span></span><code>/index.php
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>/index.php
 /app/Modelos/Usuario.php
 /app/Modelos/Producto.php
 /autoload.php
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <details class="examplephp">
 <summary>Ejemplo de autoload en el archivo  <code>autoload.php</code></summary>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="nb">spl_autoload_register</span><span class="p">(</span><span class="k">function</span><span class="p">(</span><span class="nv">$nombreClase</span><span class="p">)</span> <span class="p">{</span>
         <span class="nv">$ruta</span> <span class="o">=</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s2">&quot;/&quot;</span> <span class="o">.</span> <span class="nv">$nombreClase</span> <span class="o">.</span> <span class="s1">&#39;.php&#39;</span><span class="p">;</span>
         <span class="nv">$ruta</span> <span class="o">=</span> <span class="nb">str_replace</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\\</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;/&quot;</span><span class="p">,</span> <span class="nv">$ruta</span><span class="p">);</span>
@@ -4886,11 +5043,19 @@ Aquí, al estar en diferentes <em>namespaces</em>, ambas clases <code>Producto</
             <span class="k">die</span><span class="p">(</span><span class="s2">&quot;No se pudo cargar la clase: </span><span class="si">$nombreClase</span><span class="s2">&quot;</span><span class="p">);</span>
         <span class="p">}</span>
     <span class="p">});</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <details class="examplephp">
 <summary>Ejemplo de uso de autoload en el archivo principal</summary>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="c1">// /index.php</span>
     <span class="k">include_once</span> <span class="s2">&quot;autoload.php&quot;</span><span class="p">;</span>
 
@@ -4899,7 +5064,7 @@ Aquí, al estar en diferentes <em>namespaces</em>, ambas clases <code>Producto</
 
     <span class="nv">$usuario</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Usuario</span><span class="p">();</span>
     <span class="nv">$producto</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Producto</span><span class="p">();</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <blockquote>
 <p><strong>Puedes echar un vistazo</strong></p>
@@ -5037,6 +5202,8 @@ Aquí, al estar en diferentes <em>namespaces</em>, ambas clases <code>Producto</
         <script src="../../javascripts/ra_ce.js"></script>
       
         <script src="../../javascripts/pdf.js"></script>
+      
+        <script src="../../javascripts/sidebar.js"></script>
       
     
   </body>

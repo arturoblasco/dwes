@@ -71,6 +71,10 @@
     
       <link rel="stylesheet" href="../../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4306,11 +4310,14 @@
 <p class="admonition-title">La capçalera ha de ser <strong>el primer que es retorna</strong></p>
 <p>El motiu és que tan prompte com un programa genera contingut HTML, el servidor genera automàticament la informació d'estat i els camps de capçalera, i a continuació envia el contingut generat. Si després el programa conté una instrucció <strong>header()</strong>, es produïx un <strong>error</strong> perquè les capçaleres ja s'han enviat (ni tan sols has de deixar una línia en blanc).</p>
 </div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>   
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>   
     <span class="nb">header</span><span class="p">(</span><span class="s2">&quot;Content-Type: text/plain&quot;</span><span class="p">);</span>
     <span class="nb">header</span><span class="p">(</span><span class="s2">&quot;Location: http://www.ejemplo.com/inicio.html&quot;</span><span class="p">);</span>
     <span class="k">exit</span><span class="p">();</span> 
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <blockquote>
 <p><strong>Inspeccionar les capçaleres</strong></p>
 <p>Es pot comprovar en les eines del desenvolupador dels navegadors web mitjançant <strong><em>Developer Tools &gt; Network &gt; (doble clic ) &gt; Headers</em></strong>.</p>
@@ -4318,7 +4325,29 @@
 <p>És molt comú configurar les capçaleres per a evitar consultes a la memòria cau o provocar-ne la renovació.</p>
 <details class="examplephp">
 <summary>Exemple d'ús de <code>header</code></summary>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
   <span class="nb">header</span><span class="p">(</span><span class="s2">&quot;Expires: Sun, 31 Jan 2025 23:59:59 GMT&quot;</span><span class="p">);</span>
 
   <span class="c1">// tres horas</span>
@@ -4341,7 +4370,7 @@
   <span class="nb">header</span><span class="p">(</span><span class="s2">&quot;Cache-Control: no-store, no-cache, must-revalidate&quot;</span><span class="p">);</span> <span class="c1">// Control estricto de la caché</span>
   <span class="nb">header</span><span class="p">(</span><span class="s2">&quot;Cache-Control: post-check=0, pre-check=0&quot;</span><span class="p">,</span> <span class="k">false</span><span class="p">);</span> <span class="c1">// Directiva adicional para control de caché</span>
   <span class="nb">header</span><span class="p">(</span><span class="s2">&quot;Pragma: no-cache&quot;</span><span class="p">);</span> <span class="c1">// Compatibilidad con HTTP 1.0</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Estes línies envien diverses capçaleres per a <strong>evitar completament que el navegador o el proxy emmagatzemen el recurs en memòria cau</strong>:</p>
 <ul>
 <li><strong><code>header("Expires: Mon, 26 Jul 1997 05:00:00 GMT");</code></strong>: Marca el recurs com a expirat fa molt de temps, la qual cosa força el navegador a sol·licitar sempre una còpia nova del recurs des del servidor.</li>
@@ -4488,6 +4517,8 @@
         <script src="../../../javascripts/ra_ce.js"></script>
       
         <script src="../../../javascripts/pdf.js"></script>
+      
+        <script src="../../../javascripts/sidebar.js"></script>
       
     
   </body>

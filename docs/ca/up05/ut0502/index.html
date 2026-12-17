@@ -71,6 +71,10 @@
     
       <link rel="stylesheet" href="../../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4304,15 +4308,16 @@
 <p>Podem instal·lar dues opcions:</p>
 <p>&nbsp;&nbsp;&nbsp; a) <strong>XAMPP</strong>: simplement descarregaríem el programa i l'activaríem. Per a descarregar XAMPP <a href="https://www.apachefriends.org/es/download.html" target="_blank"><strong>prem ací</strong></a>.</p>
 <p>&nbsp;&nbsp;&nbsp; b) <strong>Docker</strong>: utilitzant el programari de contenidors, descarregarem la <strong>imatge docker d'esta unitat didàctica del curs</strong> i executarem:</p>
-<div class="highlight"><pre><span></span><code>docker-compose<span class="w"> </span>up<span class="w"> </span>-d
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>docker-compose<span class="w"> </span>up<span class="w"> </span>-d
+</code></pre></div></td></tr></table></div>
 <p>Si tot ha anat bé i el contenidor està en marxa, podrem visitar la pàgina de <em>phpMyAdmin</em> de la manera següent:</p>
-<div class="highlight"><pre><span></span><code>http://localhost:8000
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>http://localhost:8000
+</code></pre></div></td></tr></table></div>
 <p>Per a accedir hem d'utilitzar les credencials següents, que vénen configurades en el fitxer <code>docker-compose.yml</code>:</p>
-<div class="highlight"><pre><span></span><code>usuario:<span class="w"> </span>root
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>usuario:<span class="w"> </span>root
 contraseña:<span class="w"> </span><span class="m">1234</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <div style="text-align: center;"><figure><img src="../../../img/ut05/img01_06-bbdd-phpMyAdmin-login.png" style="zoom:70%;border: 2px solid #83abd4;" /><figcaption class="figure-caption-small">🖼️ Figura 5.1: Inici de phpMyAdmin</figcaption></figure></div>
 
 <div class="admonition note">
@@ -4453,6 +4458,8 @@ contraseña:<span class="w"> </span><span class="m">1234</span>
         <script src="../../../javascripts/ra_ce.js"></script>
       
         <script src="../../../javascripts/pdf.js"></script>
+      
+        <script src="../../../javascripts/sidebar.js"></script>
       
     
   </body>

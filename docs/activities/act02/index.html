@@ -65,6 +65,10 @@
     
       <link rel="stylesheet" href="../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4524,19 +4528,24 @@
 <ol>
 <li>
 <p>Crea un proyecto laravel de nombre, por ejemplo, <strong>practica2</strong>.
-<div class="highlight"><pre><span></span><code>composer create-project laravel/laravel practica2
-</code></pre></div></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>composer create-project laravel/laravel practica2
+</code></pre></div></td></tr></table></div></p>
 </li>
 <li>
 <p><strong>Base de datos</strong>
 En la raíz del proyecto, encontramos el fichero de configuración <code>.env</code>, modificamos parámetros:
-<div class="highlight"><pre><span></span><code>DB_CONNECTION=mysql
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code>DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3307
 DB_DATABASE=practica2
 DB_USERNAME=root
 DB_PASSWORD=
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 </li>
 <li>
 <p>Crear la tabla <strong><code>employees</code></strong> mediante una migración con la siguiente estructura:</p>
@@ -4593,10 +4602,18 @@ DB_PASSWORD=
 </tr>
 </tbody>
 </table>
-<p><div class="highlight"><pre><span></span><code>php artisan make:migration create_employees_table
-</code></pre></div>
+<p><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php artisan make:migration create_employees_table
+</code></pre></div></td></tr></table></div>
 Ahora, en la ruta <code>database/migrations</code> encontraremos un fichero como <strong><code>xxxx_xx_xx_xxxxxx_create_employees_table</code></strong>:
-<div class="highlight"><pre><span></span><code>Schema::create(&#39;employees&#39;, function (Blueprint $table) {
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code>Schema::create(&#39;employees&#39;, function (Blueprint $table) {
     $table-&gt;id();
     $table-&gt;string(&#39;firstname&#39;, 100);
     $table-&gt;string(&#39;lastname&#39;, 100);
@@ -4605,7 +4622,7 @@ Ahora, en la ruta <code>database/migrations</code> encontraremos un fichero como
     $table-&gt;decimal(&#39;salary&#39;,10,2)-&gt;nullable();
     $table-&gt;timestamps();
 });
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <div class="figure-center">
 <figure>
     <img src="../../img/laravel/laravel_p2_001.png"
@@ -4618,8 +4635,8 @@ Ahora, en la ruta <code>database/migrations</code> encontraremos un fichero como
 </figure>
 </div>
 Ejecutamos la migración:
-<div class="highlight"><pre><span></span><code>php artisan migrate
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php artisan migrate
+</code></pre></div></td></tr></table></div>
 <div class="figure-center">
 <figure>
     <img src="../../img/laravel/laravel_p2_002.png"
@@ -4633,8 +4650,8 @@ Ejecutamos la migración:
 </div></p>
 <ol>
 <li>Crear el <strong>modelo <code>Employee</code></strong> configurado y operativo (tabla, clave primaria, tipos y <strong>asignación masiva</strong> coherentes con la estructura anterior).
-<div class="highlight"><pre><span></span><code>php artisan make:model Employee
-</code></pre></div></li>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php artisan make:model Employee
+</code></pre></div></td></tr></table></div></li>
 </ol>
 <div class="admonition tenencuenta">
 <p class="admonition-title">Carga de datos de prueba: importa el anexo SQL</p>
@@ -4645,8 +4662,8 @@ Ejecutamos la migración:
 <summary>Paso 2. Crear el controlador y sus métodos</summary>
 <p>Implementarás <strong>rutas</strong> y un <strong>controlador</strong> que devuelvan listados ordenados y filtrados, y mostrarás los datos en una <strong>vista Blade</strong> mediante una tabla HTML con columnas homogéneas.</p>
 <p>Crea un controlador <strong><code>EmployeeController</code></strong> para centralizar la lógica de consulta de empleados. Dentro de él implementarás, como mínimo, los métodos que devuelvan colecciones de empleados según los criterios indicados más abajo. Cada método debe:</p>
-<div class="highlight"><pre><span></span><code>php artisan make:controller EmployeeController
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php artisan make:controller EmployeeController
+</code></pre></div></td></tr></table></div>
 <ul>
 <li>Obtener los empleados aplicando el <strong>criterio de ordenación o filtrado</strong> correspondiente.</li>
 <li>Enviar el resultado a una <strong>vista Blade</strong> común (ver punto 3) mediante una variable llamada exactamente <code>employees</code>.</li>
@@ -4660,7 +4677,46 @@ Ejecutamos la migración:
 </ul>
 <p>Todos los métodos devolverán la misma vista (ver punto 3) y <strong>no</strong> deben repetir lógica de presentación en el controlador.</p>
 <p>Métodos del controlador <code>EmployeeController</code>:
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Http\Controllers</span><span class="p">;</span>
 
@@ -4700,7 +4756,7 @@ Ejecutamos la migración:
         <span class="k">return</span> <span class="nx">view</span><span class="p">(</span><span class="s1">&#39;employees.index&#39;</span><span class="p">,</span> <span class="nb">compact</span><span class="p">(</span><span class="s1">&#39;employees&#39;</span><span class="p">));</span>
     <span class="p">}</span>    
 <span class="p">}</span>
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 </details>
 <details class="prpr">
 <summary>Paso 3. Definir las rutas</summary>
@@ -4743,7 +4799,15 @@ Ejecutamos la migración:
 </ul>
 <p><strong>Rutas</strong></p>
 <p>Las rutas se encuentran en <code>routes/</code><strong><code>web.php</code></strong>:
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// ...    </span>
 <span class="k">use</span> <span class="nx">App\Http\Controllers\EmployeeController</span><span class="p">;</span>
 
@@ -4752,7 +4816,7 @@ Ejecutamos la migración:
 <span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;employees/by-lastname&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">EmployeeController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span><span class="s1">&#39;byLastName&#39;</span><span class="p">])</span><span class="o">-&gt;</span><span class="na">name</span><span class="p">(</span><span class="s1">&#39;employees.byLastName&#39;</span><span class="p">);</span>
 <span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;employees/filter-letter/{letter?}&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">EmployeeController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span><span class="s1">&#39;lastNameStartsWith&#39;</span><span class="p">])</span><span class="o">-&gt;</span><span class="na">name</span><span class="p">(</span><span class="s1">&#39;employees.starts&#39;</span><span class="p">);</span>
 <span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;employees/filter-year/{year?}&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">EmployeeController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span><span class="s1">&#39;bornIn&#39;</span><span class="p">])</span><span class="o">-&gt;</span><span class="na">name</span><span class="p">(</span><span class="s1">&#39;employees.born&#39;</span><span class="p">);</span>
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 </details>
 <details class="prpr">
 <summary>Paso 4. Crear vista</summary>
@@ -4794,7 +4858,50 @@ Ejecutamos la migración:
 </table>
 <p>Mostrar, sobre la tabla o como “caption”, el <strong>total de registros</strong> del listado.</p>
 <p>Vista <strong><code>resources/views/employees/index.blade.php</code></strong>:
-<div class="highlight"><pre><span></span><code><span class="x">@extends(&#39;layouts.app&#39;)</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">@extends(&#39;layouts.app&#39;)</span>
 
 <span class="x">@section(&#39;title&#39;, &#39;listar empleados&#39;)</span>
 
@@ -4838,7 +4945,7 @@ Ejecutamos la migración:
 <span class="x">    &lt;/table&gt;</span>
 <span class="x">@endif</span>
 <span class="x">@endsection</span>
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 <p><strong>Notas de presentación</strong>:</p>
 <ul>
 <li>La <strong>edad</strong> debe calcularse a partir de la fecha de nacimiento. Puedes calcularla en el controlador o en la vista, pero debe mostrarse como número entero de años.</li>
@@ -4895,7 +5002,26 @@ Ejecutamos la migración:
 <p><strong>Crear plantilla/layout</strong></p>
 <p>Antes de crear nuestras tablas, modelos, controladores y rutas, vamos a diseñar una plantilla de vista blade que nos sirva para todas las siguientes vistas que creemos (que "<em>extiendan</em>" de la plantilla):</p>
 <p>Crear un layout base en la ruta <code>resources/views/</code><strong><code>layouts/app.blade.php</code></strong>:</p>
-<div class="highlight"><pre><span></span><code>&lt;!DOCTYPE html&gt; 
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span></pre></div></td><td class="code"><div><pre><span></span><code>&lt;!DOCTYPE html&gt; 
 &lt;html lang=&quot;es&quot;&gt; 
     &lt;head&gt;     
         &lt;meta charset=&quot;UTF-8&quot;&gt;     
@@ -4915,7 +5041,7 @@ Ejecutamos la migración:
     @stack(&#39;scripts)
 &lt;/body&gt; 
 &lt;/html&gt;
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>De esta plantilla <code>app.blade.php</code> observamos:</p>
 <ul>
 <li>Tiene dos referencias <code>@yield</code> que después, en la vista que extienda, deberemos hacer referencia con su correspondiente <code>@section</code>.</li>
@@ -4925,11 +5051,14 @@ Ejecutamos la migración:
 </ul>
 <p><strong>Crear partial</strong></p>
 <p>Partial en <code>resources/views/</code><strong><code>partials/nav.blade.php</code></strong>:
-<div class="highlight"><pre><span></span><code>&lt;nav&gt;             
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>&lt;nav&gt;             
     &lt;a href=&quot;{{ route(&#39;notes.index&#39;) }}&quot;&gt;Notas&lt;/a&gt; |             
     &lt;a href=&quot;{{ route(&#39;employee.byId&#39;) }}&quot;&gt;Empleados&lt;/a&gt;         
 &lt;/nav&gt;  
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 </details>
 <details class="prpr">
 <summary>Paso 7. Crear un circuito MVC rápido para rutas dinámicas</summary>
@@ -4944,15 +5073,29 @@ Ejecutamos la migración:
 </ul>
 <p>Crear la migración de la nota y el controlador:</p>
 <p>a. Crear Migración y después el Modelo:
-<div class="highlight"><pre><span></span><code>php artisan make:migration create_notes_table
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>php artisan make:migration create_notes_table
 php artisan make:model Note
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 <p>b. 🔝 O podemos crear el modelo, la migración y el controlador con un solo comando:
-<div class="highlight"><pre><span></span><code>php artisan make:model Note -mc
-</code></pre></div></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php artisan make:model Note -mc
+</code></pre></div></td></tr></table></div></p>
 <p>De esta forma se crean estos tres recursos con la sintaxis adecuada (<strong><code>Note</code></strong>, <strong><code>xxxx_xx_xx_xxxxxx_create_notes_table</code></strong> y <strong><code>NoteController</code></strong>).</p>
 <p>Abrimos archivo de migración <code>database/migrations/</code><strong><code>xxxx_xx_xx_create_notes_table.php</code></strong> y añadimos los campos:"</p>
-<div class="highlight"><pre><span></span><code>public function up() {     
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code>public function up() {     
     Schema::create(&#39;notes&#39;, function (Blueprint $table) {         
         $table-&gt;id();         
         $table-&gt;string(&#39;title&#39;)-&gt;unique();      
@@ -4966,19 +5109,30 @@ php artisan make:model Note
 public function down() {     
     Schema::dropIfExists(&#39;notes&#39;); 
 } 
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Por último, ejecutamos la migración:</p>
-<div class="highlight"><pre><span></span><code>php artisan migrate
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php artisan migrate
+</code></pre></div></td></tr></table></div>
 <div class="admonition tenencuenta">
 <p class="admonition-title">Resetear Migraciones</p>
 <p>Si tenemos algún problema porque no hemos creado la base de datos desde cero, podemos eliminar las migraciones anteriores con:</p>
-<div class="highlight"><pre><span></span><code>php artisan migrate:reset
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php artisan migrate:reset
+</code></pre></div></td></tr></table></div>
 </div>
 <p><strong>2) Modelo <code>Note</code></strong></p>
 <p>Ahora vamos a implementar el modelo <code>Note</code>. Vamos a definir los campos que se pueden asignar masivamentes:</p>
-<div class="highlight"><pre><span></span><code>namespace App\Models; 
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code>namespace App\Models; 
 
 use Illuminate\Database\Eloquent\Model;  
 
@@ -4990,7 +5144,7 @@ protected $fillable = [ &#39;title&#39;,
                       ];     
 
 } 
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <ul>
 <li><strong><code>$fillable</code></strong>: define qué campos se pueden asignar en masa.</li>
 <li><code>$guarded</code>: define qué campos <strong>no</strong> se pueden asignar.</li>
@@ -4998,11 +5152,18 @@ protected $fillable = [ &#39;title&#39;,
 <p><strong>3) Controlador <code>NoteController</code></strong>:</p>
 <div class="admonition tenencuenta">
 <p class="admonition-title">Ejecuta solo si no se ha ejecutado la orden <code>php artisan make:model Note -mc</code></p>
-<div class="highlight"><pre><span></span><code>php artisan make:controller NoteController
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php artisan make:controller NoteController
+</code></pre></div></td></tr></table></div>
 </div>
 <p>Codificación del método <code>show()</code> en el controlador <code>app/Http/Controllers/NoteController.php</code>:</p>
-<div class="highlight"><pre><span></span><code>//...
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code>//...
 use App\Models\Note;
 
 //...
@@ -5010,38 +5171,60 @@ public function show(Note $note)
 {
     return view(&#39;notes.show&#39;, compact(&#39;note&#39;));
 }
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>4) Ruta asociada:</strong></p>
 <p>Ahora que ya tenemos el controlador y el método que manejará la ruta, y el modelo que se conectará con la base de datos, vamos a definir la ruta en <code>routes/web.php</code>:</p>
-<div class="highlight"><pre><span></span><code>//...
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>//...
 use App\Http\Controllers\NoteController;  
 
 //...
 Route::get(&#39;notes/{note}&#39;, [NoteController::class, &#39;show&#39;])-&gt;name(&#39;notes.show&#39;); 
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>5) Vista asociada:</strong></p>
 <p>Por último nos queda crear la vista que mostrará la información de la nota con el ID recibido:</p>
-<div class="highlight"><pre><span></span><code>@extends(&#39;layouts.app&#39;)
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code>@extends(&#39;layouts.app&#39;)
 
 @section(&#39;title&#39;, &quot;nota $note-&gt;id&quot;)
 
 @section(&#39;content&#39;)
     &lt;h1&gt;nota {{ $note-&gt;id }}&lt;/h1&gt;
 @endsection
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <details class="prpr">
 <summary>Paso 8. CRUD. Listar todas las notas</summary>
 <p><strong>1) Ruta de listar notas</strong>      <br />
-<div class="highlight"><pre><span></span><code>//...
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>//...
 use App\Http\Controllers\NoteController;  
 
 //...
 Route::get(&#39;/&#39;, [NoteController::class, &#39;index&#39;])-&gt;name(&#39;notes.index&#39;); 
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 <p><strong>2) Controlador</strong></p>
 <p>Método index, para listar todas las notas"</p>
-<div class="highlight"><pre><span></span><code>//...
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code>//...
 use App\Models\Note;
 
 //...
@@ -5050,9 +5233,72 @@ public function index()
     $notes = Note::all();
     return view(&#39;notes.index&#39;, compact(&#39;notes&#39;));
 }
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>3) Vista de Listado <code>resources/views/notes/index.blade.php</code>:</strong>
-<div class="highlight"><pre><span></span><code>@extends(&#39;layouts.app&#39;)
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span>
+<span class="normal">59</span>
+<span class="normal">60</span>
+<span class="normal">61</span>
+<span class="normal">62</span>
+<span class="normal">63</span>
+<span class="normal">64</span></pre></div></td><td class="code"><div><pre><span></span><code>@extends(&#39;layouts.app&#39;)
 
 @section(&#39;title&#39;, &#39;listar notas&#39;)
 
@@ -5116,7 +5362,7 @@ public function index()
         &lt;/table&gt;
     @endif
 @endsection
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <div class="figure-center">
 <figure>
     <img src="../../img/laravel/laravel_vista_index1.png"
@@ -5132,30 +5378,65 @@ public function index()
 <details class="prpr">
 <summary>Paso 9. CRUD. Mostrar nota individual</summary>
 <p><strong>1) Ruta para mostrar:</strong>  <br />
-<div class="highlight"><pre><span></span><code>Route::get(&#39;/notes/show/{note}&#39;, [NoteController::class, &#39;show&#39;])-&gt;name(&#39;notes.show&#39;);
-</code></pre></div></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>Route::get(&#39;/notes/show/{note}&#39;, [NoteController::class, &#39;show&#39;])-&gt;name(&#39;notes.show&#39;);
+</code></pre></div></td></tr></table></div></p>
 <p><strong>2) Controlador:</strong></p>
 <p>En este caso también tenemos dos formas de recibir el parámetro <code>Note $note</code>. En esta primer caso recibimos la <em>nota</em> y <code>laravel</code> por inyección de modelo la busca por nosotros y en el segundo caso recibimos el <em>ID</em> y buscamos la nota nosotros.</p>
 <p><strong>Método <code>show</code></strong></p>
 <ul>
 <li>
 <p>🔝 Por inyección de modelo:
-<div class="highlight"><pre><span></span><code>public function show(Note $note) {     
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>public function show(Note $note) {     
     return view(&#39;notes.show&#39;, compact(&#39;note&#39;)); 
 } 
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 </li>
 <li>
 <p>Buscando por ID: <br />
-<div class="highlight"><pre><span></span><code>public function show($id) {     
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>public function show($id) {     
     $note = Note::findOrFail($id);     
     return view(&#39;notes.show&#39;, compact(&#39;note&#39;)); 
 } 
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 </li>
 </ul>
 <p><strong>3) Vista <code>resources/views/notes/show.blade.php</code> actualizada:</strong></p>
-<div class="highlight"><pre><span></span><code>@extends(&#39;layouts.app&#39;)
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span></pre></div></td><td class="code"><div><pre><span></span><code>@extends(&#39;layouts.app&#39;)
 
 @section(&#39;title&#39;)
     nota: {{ $note-&gt;id }}
@@ -5186,7 +5467,7 @@ public function index()
     &lt;/table&gt;
     &lt;a href=&quot;{{ route(&#39;notes.index&#39;) }}&quot;&gt; &lt;--Volver &lt;/a&gt;
 @endsection
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Podemos observar que esta vista:</p>
 <ul>
 <li>Aplica la plantilla <code>app.blade.php</code>.</li>
@@ -5212,17 +5493,63 @@ public function index()
 <summary>Paso 10. CRUD. Crear una Nueva Nota</summary>
 <p>Para poder crear una nota necesitamos tres cosas:</p>
 <p><strong>1) Ruta</strong>
-<div class="highlight"><pre><span></span><code>Route::get(&#39;/notes/create&#39;, [NoteController::class, &#39;create&#39;])-&gt;name(&#39;notes.create&#39;);
-</code></pre></div></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>Route::get(&#39;/notes/create&#39;, [NoteController::class, &#39;create&#39;])-&gt;name(&#39;notes.create&#39;);
+</code></pre></div></td></tr></table></div></p>
 <p><strong>2) Controlador</strong> 
 Método create, para mostrar el formulario de creación:
-<div class="highlight"><pre><span></span><code>public function create() {     
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>public function create() {     
     return view(&#39;notes.create&#39;); 
 } 
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 <p><strong>3) Vista de Creado <code>resources/views/notes/index.blade.php</code></strong></p>
 <p>Una vista que contenga el formulario de creación: <strong><code>resources/views/notes/create.blade.php</code></strong>.</p>
-<div class="highlight"><pre><span></span><code>@extends(&#39;layouts.app&#39;)
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span></pre></div></td><td class="code"><div><pre><span></span><code>@extends(&#39;layouts.app&#39;)
 
 @section(&#39;title&#39;, &#39;Crear Nota&#39;)
 
@@ -5267,7 +5594,7 @@ Método create, para mostrar el formulario de creación:
         &lt;/div&gt;
     &lt;/form&gt;
 @endsection
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><div class="figure-center">
 <figure>
     <img src="../../img/laravel/laravel_vista_create1.png"
@@ -5284,12 +5611,20 @@ Método create, para mostrar el formulario de creación:
 <summary>Paso 11. CRUD. Guardar la Nueva Nota</summary>
 <p>Al igual que en el caso anterior, para guardar la nota necesitamos dos cosas. Una ruta que maneje el envío del formulario y un método en el controlador que procese los datos y guarde la nota en la base de datos. Al final, redirigiremos a la lista de notas.</p>
 <p><strong>1) Ruta para guardar:</strong>    </p>
-<div class="highlight"><pre><span></span><code>Route::post(&#39;/notes/store&#39;, [NoteController::class, &#39;store&#39;])-&gt;name(&#39;notes.store&#39;); 
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>Route::post(&#39;/notes/store&#39;, [NoteController::class, &#39;store&#39;])-&gt;name(&#39;notes.store&#39;); 
+</code></pre></div></td></tr></table></div>
 <p><strong>2) Controlador:</strong></p>
 <p>Para guardar la nota, podemos usar diferentes métodos. </p>
 <p>Aquí mostramos dos formas:</p>
-<div class="highlight"><pre><span></span><code>public function store(Request $request) {     
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code>public function store(Request $request) {     
     $note = new Note();     
     $note-&gt;title = $request-&gt;input(&#39;title&#39;);     
     $note-&gt;description = $request-&gt;input(&#39;description&#39;);     
@@ -5298,13 +5633,16 @@ Método create, para mostrar el formulario de creación:
     $note-&gt;save();     // Redirigir a la lista de notas     
     return redirect()-&gt;route(&#39;notes.index&#39;); 
 } 
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>🔝 Mejor utilizando el método <code>create</code>:</p>
-<div class="highlight"><pre><span></span><code>public function store(Request $request) {     
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>public function store(Request $request) {     
     Note::create($request-&gt;all());     
     return redirect()-&gt;route(&#39;notes.index&#39;); 
 } 
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>Explicaciones Adicionales:</strong></p>
 <ul>
 <li><code>@csrf</code> protege contra ataques CSRF (Cross-Site Request Forgery).</li>
@@ -5325,30 +5663,88 @@ Método create, para mostrar el formulario de creación:
 <details class="prpr">
 <summary>Paso 12. CRUD. Editar una Nota</summary>
 <p><strong>1) Ruta para edición</strong></p>
-<div class="highlight"><pre><span></span><code>Route::get(&#39;/notes/edit/{note}&#39;, [NoteController::class, &#39;edit&#39;])-&gt;name(&#39;notes.edit&#39;);
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>Route::get(&#39;/notes/edit/{note}&#39;, [NoteController::class, &#39;edit&#39;])-&gt;name(&#39;notes.edit&#39;);
+</code></pre></div></td></tr></table></div>
 <p><strong>2) Controlador</strong></p>
 <p>Tenemos varias formas de recibir el parámetro <code>note</code>. En esta primer recibimos el ID y buscamos la nota, para poder pasarla a la vista:</p>
-<div class="highlight"><pre><span></span><code>public function edit($id) {     
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>public function edit($id) {     
     $note = Note::findOrFail($id);     
     return view(&#39;notes.edit&#39;, compact(&#39;note&#39;)); 
 } 
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>🔝 En esta segunda forma, recibimos el modelo <code>Note</code>. De esta manera es Laravel el que se encarga de buscar la nota. Cuando trabajamos con modelos, esta es la forma recomendada (con inyección de modelo):</p>
-<div class="highlight"><pre><span></span><code>public function edit(Note $note) {     
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>public function edit(Note $note) {     
     return view(&#39;notes.edit&#39;, compact(&#39;note&#39;)); 
 } 
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>3) Vista de Editar <code>resources/views/notes/edit.blade.php</code></strong></p>
 <p>En este caso la ruta la hemos definido con el método <code>PUT</code>. Este método es el que se utiliza para actualizar los datos de un recurso existente. Pero ¿cómo hacerlo si las opciones de <code>form</code> solo permiten <code>GET</code> y <code>POST</code>?. Laravel nos ofrece una solución sencilla: la directiva <code>@method('PUT')</code>. Esta directiva simula el método PUT en formularios HTML. Esta directiva debe estar dentro del formulario y antes de los inputs.</p>
-<div class="highlight"><pre><span></span><code>&lt;form id=&quot;sample-form&quot; action=&quot;somepage.php&quot; method=&quot;POST&quot;&gt;     
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>&lt;form id=&quot;sample-form&quot; action=&quot;somepage.php&quot; method=&quot;POST&quot;&gt;     
 @csrf     
 @method(&#39;PUT&#39;)
     &lt;!-- Otros campos del formulario --&gt; 
 &lt;/form&gt; 
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Con este formato el formulario se enviará como un PUT, aunque el método del formulario sea POST.</p>
-<div class="highlight"><pre><span></span><code>@extends(&#39;layouts.app&#39;)
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span></pre></div></td><td class="code"><div><pre><span></span><code>@extends(&#39;layouts.app&#39;)
 
 @section(&#39;title&#39;, &#39;Editar Nota&#39;)
 
@@ -5398,7 +5794,7 @@ Método create, para mostrar el formulario de creación:
         &lt;/div&gt;
     &lt;/form&gt;
 @endsection
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <ul>
 <li><code>@method('PUT')</code> simula el método HTTP PUT en formularios HTML (que solo permiten GET y POST).</li>
 </ul>
@@ -5406,54 +5802,68 @@ Método create, para mostrar el formulario de creación:
 <details class="prpr">
 <summary>Paso 13. CRUD. Actualizar la Nota</summary>
 <p><strong>1) Ruta para actualizar:</strong>
-<div class="highlight"><pre><span></span><code>Route::put(&#39;/notes/update/{note}&#39;, [NoteController::class, &#39;update&#39;])-&gt;name(&#39;notes.update&#39;); 
-</code></pre></div></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>Route::put(&#39;/notes/update/{note}&#39;, [NoteController::class, &#39;update&#39;])-&gt;name(&#39;notes.update&#39;); 
+</code></pre></div></td></tr></table></div></p>
 <p><strong>2) Controlador:</strong></p>
 <p>En este caso también tenemos dos formas de recibir el parámetro <code>Note $note</code>. En esta primer caso recibimos la <em>nota</em> y <code>laravel</code> por inyección de modelo la busca por nosotros y en el segundo caso recibimos el <em>ID</em> y buscamos la nota nosotros.</p>
 <ul>
 <li>
 <p>🔝 Por inyección de modelo:
-<div class="highlight"><pre><span></span><code>public function update(Request $request, Note $note) {     
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>public function update(Request $request, Note $note) {     
     $note-&gt;update($request-&gt;all());     
     return redirect()-&gt;route(&#39;notes.index&#39;); 
 } 
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 </li>
 <li>
 <p>Buscando por ID:  <br />
-<div class="highlight"><pre><span></span><code>public function update(Request $request, $id) {     
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>public function update(Request $request, $id) {     
     $note = Note::findOrFail($id);     
     $note-&gt;update($request-&gt;all());     
     return redirect()-&gt;route(&#39;notes.index&#39;); 
 } 
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 </li>
 </ul>
 </details>
 <details class="prpr">
 <summary>Paso 14. CRUD. Eliminar una Nota</summary>
 <p><strong>1) Ruta para eliminar:</strong>      <br />
-<div class="highlight"><pre><span></span><code>Route::delete(&#39;/notes/destroy/{note}&#39;, [NoteController::class, &#39;destroy&#39;])-&gt;name(&#39;notes.destroy&#39;);
-</code></pre></div></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>Route::delete(&#39;/notes/destroy/{note}&#39;, [NoteController::class, &#39;destroy&#39;])-&gt;name(&#39;notes.destroy&#39;);
+</code></pre></div></td></tr></table></div></p>
 <p><strong>2) Controlador:</strong>
 Como en los casos anteriores, tenemos dos formas de recibir el parámetro <code>Note $note</code>. En esta primer caso recibimos la <em>nota</em> y <code>laravel</code> por inyección de modelo la busca por nosotros y en el segundo caso recibimos el <em>ID</em> y buscamos la nota nosotros.</p>
 <ul>
 <li>
 <p>🔝 Por inyección de modelo:
-<div class="highlight"><pre><span></span><code>public function destroy(Note $note) {     
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>public function destroy(Note $note) {     
     $note-&gt;delete();     
     return redirect()-&gt;route(&#39;notes.index&#39;); 
 } 
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 </li>
 <li>
 <p>Buscando por ID: <br />
-<div class="highlight"><pre><span></span><code>public function destroy($id) {     
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>public function destroy($id) {     
     $note = Note::findOrFail($id);     
     $note-&gt;delete();     
     return redirect()-&gt;route(&#39;notes.index&#39;); 
 } 
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 </li>
 </ul>
 </details>
@@ -5548,7 +5958,18 @@ Como en los casos anteriores, tenemos dos formas de recibir el parámetro <code>
 </div>
 <p>Un ejemplo sería este:</p>
 <p>6) Cambia en el fichero <code>resources/views/notes/index.blade.php</code> el código para eliminar una fila:
-<div class="highlight"><pre><span></span><code>&lt;form id=&quot;delete-form-{{ $item-&gt;id }}&quot; 
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code>&lt;form id=&quot;delete-form-{{ $item-&gt;id }}&quot; 
       action=&quot;{{ route(&#39;notes.destroy&#39;, $item-&gt;id) }}&quot; 
       method=&quot;POST&quot; 
       style=&quot;display:inline&quot;&gt;
@@ -5560,9 +5981,28 @@ Como en los casos anteriores, tenemos dos formas de recibir el parámetro <code>
         &lt;img src=&quot;{{ asset(&#39;assets/img/delete.svg&#39;) }}&quot; alt=&quot;Eliminar&quot; title=&quot;Eliminar&quot;&gt;
     &lt;/button&gt;
 &lt;/form&gt;
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 <p>7) Añade al final del fichero <code>resources/views/notes/index.blade.php</code> el <code>@push('scripts')</code>:
-<div class="highlight"><pre><span></span><code>@push(&#39;scripts&#39;)
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span></pre></div></td><td class="code"><div><pre><span></span><code>@push(&#39;scripts&#39;)
     &lt;script&gt;
         function confirmDelete(id) {
             Swal.fire({
@@ -5582,10 +6022,10 @@ Como en los casos anteriores, tenemos dos formas de recibir el parámetro <code>
         }
     &lt;/script&gt;
 @endpush
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 <p>8) Y en la plantilla <code>resources/views/layouts/app.blade.php</code> añade la línea:
-<div class="highlight"><pre><span></span><code>&lt;script src=&quot;https://cdn.jsdelivr.net/npm/sweetalert2@11&quot;&gt;&lt;/script&gt;
-</code></pre></div></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>&lt;script src=&quot;https://cdn.jsdelivr.net/npm/sweetalert2@11&quot;&gt;&lt;/script&gt;
+</code></pre></div></td></tr></table></div></p>
 <p><div class="figure-center">
 <figure>
     <img src="../../img/laravel/laravel_vista_destroy1.png"
@@ -5682,8 +6122,8 @@ Como en los casos anteriores, tenemos dos formas de recibir el parámetro <code>
 </table>
 <p>5) <strong>Ejecuta la migración</strong>.</p>
 <p>Una vez hayas definido los campos, ejecuta la migración para crear la tabla en la base de datos.</p>
-<div class="highlight"><pre><span></span><code>php artisan migrate
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php artisan migrate
+</code></pre></div></td></tr></table></div>
 <p>Verifica que la tabla se haya creado correctamente en la base de datos.</p>
 <div class="admonition tenencuenta">
 <p class="admonition-title">Datos de prueba</p>
@@ -5691,13 +6131,13 @@ Como en los casos anteriores, tenemos dos formas de recibir el parámetro <code>
 </div>
 <p>6) <strong>Configura el modelo <code>Product</code>.</strong></p>
 <p>En el archivo del modelo <code>Product</code>, debes definir las propiedades que permiten la asignación masiva de los campos. Esto se hace con la propiedad <code>$fillable</code>:</p>
-<div class="highlight"><pre><span></span><code>protected $fillable = [&#39;name&#39;, &#39;description&#39;, &#39;price&#39;, &#39;stock&#39;];
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>protected $fillable = [&#39;name&#39;, &#39;description&#39;, &#39;price&#39;, &#39;stock&#39;];
+</code></pre></div></td></tr></table></div>
 <h4 id="crear-el-controlador-resource">Crear el controlador <em>resource</em><a class="headerlink" href="#crear-el-controlador-resource" title="Permanent link">&para;</a></h4>
 <p>7) <strong>Genera el controlador de recursos.</strong></p>
 <p>Utiliza Artisan para crear un controlador de recursos. Esto generará automáticamente los métodos necesarios para manejar las operaciones CRUD. Los métodos a implementar serán: <code>index</code>, <code>create</code>, <code>store</code>, <code>show</code>, <code>edit</code>, <code>update</code> y <code>destroy</code>.</p>
-<div class="highlight"><pre><span></span><code>php artisan make:controller ProductController --resource
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php artisan make:controller ProductController --resource
+</code></pre></div></td></tr></table></div>
 <p>8) <strong>Configura el controlador.</strong></p>
 <p>En el archivo generado <code>ProductController.php</code>, implementa la lógica necesaria para gestionar los productos. Recuerda que Laravel ya genera los métodos básicos (<code>index</code>, <code>create</code>, <code>store</code>, etc.), pero tendrás que completar la lógica específica de cada uno.</p>
 <ul>
@@ -5713,12 +6153,16 @@ Como en los casos anteriores, tenemos dos formas de recibir el parámetro <code>
 <p>9) <strong>Declara las rutas necesarias para el CRUD.</strong></p>
 <p>En <code>routes/web.php</code>, añade la ruta de tipo <em>resource</em> para el controlador <code>ProductController</code>. Laravel generará automáticamente todas las rutas necesarias.</p>
 <p>Agrega esta línea:</p>
-<div class="highlight"><pre><span></span><code>//...
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>//...
 use App\Http\Controllers\ProductController;
 
 //...
 Route::resource(&#39;products&#39;, ProductController::class);
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Esto creará las rutas necesarias para manejar las operaciones CRUD para el recurso <code>Product</code>.</p>
 <p>10) <strong>Verifica que las rutas se han registrado correctamente.</strong></p>
 <p>Usa el comando <code>php artisan route:list --path=products</code> para asegurarte de que las rutas están definidas correctamente.</p>
@@ -5743,8 +6187,8 @@ Route::resource(&#39;products&#39;, ProductController::class);
 <p class="admonition-title">Recuerda</p>
 <p>Para mostrar archivos que tengamos en la carpeta <code>public</code>, crea (es conveniente) una carpeta dentro de nombre <code>assets/css</code> y aloja tu css allí mismo.</p>
 <p>Además, en Laravel, podrás acceder a estos con la cláusula <code>asset</code>:
-<div class="highlight"><pre><span></span><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;{{ asset(&#39;assets/css/style1.css&#39;) }}&quot;&gt;
-</code></pre></div></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;{{ asset(&#39;assets/css/style1.css&#39;) }}&quot;&gt;
+</code></pre></div></td></tr></table></div></p>
 </div>
 <p><strong>Asegúrate de enlazar estos archivos CSS en las vistas correspondientes.</strong></p>
 </details>
@@ -5769,12 +6213,12 @@ Route::resource(&#39;products&#39;, ProductController::class);
 <p>4) Realiza los cambios necesarios en el controlador <code>ProductController</code> para usar el <code>StoreProductRequest</code>, para validar los datos en los métodos <code>store()</code> y <code>update()</code>.</p>
 <p>5) Añade también mensajes <code>flash</code> para las operaciones que redirigen al listado de productos, para que el usuario reciba retroalimentación.</p>
 <p>Mensajes:</p>
-<p><div class="highlight"><pre><span></span><code>-<span class="w"> </span>Producto<span class="w"> </span>creado<span class="w"> </span>correctamente.
-</code></pre></div>
-<div class="highlight"><pre><span></span><code>-<span class="w"> </span>Producto<span class="w"> </span>actualizado<span class="w"> </span>correctamente.
-</code></pre></div>
-<div class="highlight"><pre><span></span><code>-<span class="w"> </span>Producto<span class="w"> </span>eliminado<span class="w"> </span>correctamente.
-</code></pre></div></p>
+<p><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>-<span class="w"> </span>Producto<span class="w"> </span>creado<span class="w"> </span>correctamente.
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>-<span class="w"> </span>Producto<span class="w"> </span>actualizado<span class="w"> </span>correctamente.
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>-<span class="w"> </span>Producto<span class="w"> </span>eliminado<span class="w"> </span>correctamente.
+</code></pre></div></td></tr></table></div></p>
 </details>
 <details class="prpr">
 <summary>Paso 18. Mostrar errores en los formularios</summary>
@@ -5793,8 +6237,8 @@ Route::resource(&#39;products&#39;, ProductController::class);
 <details class="prpr">
 <summary>Paso 19. Comprobar las rutas del CRUD</summary>
 <p>1) Mostrar las rutas del proyecto:</p>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>route:list<span class="w"> </span>--path<span class="o">=</span>product
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>route:list<span class="w"> </span>--path<span class="o">=</span>product
+</code></pre></div></td></tr></table></div>
 <p>2) Comprueba que se listan todas las rutas REST del recurso <code>product</code>, incluyendo <code>index</code>, <code>create</code>, <code>store</code>, <code>edit</code>, <code>update</code>, <code>show</code> y <code>destroy</code>.</p>
 <p><strong>Probar las validaciones y los mensajes</strong></p>
 <p>3) Intenta crear un producto con menos de 3 caracteres en el nombre o sin descripción.
@@ -5926,6 +6370,8 @@ Route::resource(&#39;products&#39;, ProductController::class);
         <script src="../../javascripts/ra_ce.js"></script>
       
         <script src="../../javascripts/pdf.js"></script>
+      
+        <script src="../../javascripts/sidebar.js"></script>
       
     
   </body>

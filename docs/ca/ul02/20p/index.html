@@ -71,6 +71,10 @@
     
       <link rel="stylesheet" href="../../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -5842,11 +5846,19 @@
 <p><strong>Arrancar els contenidors de Laravel Sail</strong></p>
 <p>Abans de començar a treballar en el codi, és fonamental que l'entorn de desenvolupament funcione correctament.</p>
 <p>Assegura't que Laravel Sail s'està executant:</p>
-<div class="highlight"><pre><span></span><code>sail<span class="w"> </span>up<span class="w"> </span>-d
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>sail<span class="w"> </span>up<span class="w"> </span>-d
+</code></pre></div></td></tr></table></div>
 <details class="examplelaravel">
 <summary>Exemple de resposta</summary>
-<div class="highlight"><pre><span></span><code>artur@pc_classe:~/development/laravel/tenda$<span class="w"> </span>sail<span class="w"> </span>up<span class="w"> </span>-d
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code>artur@pc_classe:~/development/laravel/tenda$<span class="w"> </span>sail<span class="w"> </span>up<span class="w"> </span>-d
 <span class="o">[</span>+<span class="o">]</span><span class="w"> </span>Running<span class="w"> </span><span class="m">7</span>/7
 ✔<span class="w"> </span>sail-8.4/app<span class="w">                     </span>Built<span class="w">                          </span><span class="m">0</span>.0s
 ✔<span class="w"> </span>Network<span class="w"> </span>tenda_sail<span class="w">              </span>Created<span class="w">                        </span><span class="m">0</span>.0s
@@ -5855,7 +5867,7 @@
 ✔<span class="w"> </span>Container<span class="w"> </span>tenda-mysql-1<span class="w">         </span>Started<span class="w">                        </span><span class="m">0</span>.8s
 ✔<span class="w"> </span>Container<span class="w"> </span>tenda-redis-1<span class="w">         </span>Started<span class="w">                        </span><span class="m">0</span>.8s
 ✔<span class="w"> </span>Container<span class="w"> </span>tenda-laravel.test-1<span class="w">  </span>Started<span class="w">                        </span><span class="m">1</span>.0s
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 </div>
 <div class="tabbed-block">
@@ -5892,7 +5904,16 @@
 <details class="questionlaravel">
 <summary>Crea el directori <code>database/data/</code></summary>
 <p>Tots estos fitxers estaran ubicats al directori <strong><code>database/data/</code></strong> per a mantindre'ls organitzats i accessibles.
-<div class="highlight"><pre><span></span><code>artur@pc_classe:~/development/laravel/tenda$<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>database/data
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code>artur@pc_classe:~/development/laravel/tenda$<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>database/data
 
 artur@pc_classe:~/development/laravel/tenda$<span class="w"> </span>ls<span class="w"> </span>-la<span class="w"> </span>database/
 total<span class="w"> </span><span class="m">20</span>
@@ -5902,7 +5923,7 @@ drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </spa
 drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </span>artur<span class="w"> </span>profe<span class="w"> </span><span class="m">4096</span><span class="w"> </span>feb<span class="w"> </span><span class="m">17</span><span class="w"> </span><span class="m">11</span>:30<span class="w"> </span>factories
 drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </span>artur<span class="w"> </span>profe<span class="w"> </span><span class="m">4096</span><span class="w"> </span>feb<span class="w"> </span><span class="m">17</span><span class="w"> </span><span class="m">11</span>:30<span class="w"> </span>migrations
 drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </span>artur<span class="w"> </span>profe<span class="w"> </span><span class="m">4096</span><span class="w"> </span>feb<span class="w"> </span><span class="m">17</span><span class="w"> </span><span class="m">11</span>:30<span class="w"> </span>seeders
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 </details>
 <h4 id="2-crear-el-fitxer-de-categories">2. Crear el fitxer de categories<a class="headerlink" href="#2-crear-el-fitxer-de-categories" title="Permanent link">&para;</a></h4>
 <p>Els diferents atributs d'una categoria solen ser:</p>
@@ -5921,7 +5942,40 @@ drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </spa
 <details class="questionlaravel">
 <summary>Crea el fitxer <code>database/data/mock-categories.php</code></summary>
 <p>Este en podria ser un exemple:
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">return</span> <span class="p">[</span>
     <span class="mi">1</span> <span class="o">=&gt;</span> <span class="p">[</span>
@@ -5955,7 +6009,7 @@ drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </spa
         <span class="s1">&#39;description&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;Descripción de la categoría 5&#39;</span>
     <span class="p">]</span>
 <span class="p">];</span>
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 </details>
 <h4 id="3-crear-el-fitxer-dofertes">3. Crear el fitxer d'ofertes<a class="headerlink" href="#3-crear-el-fitxer-dofertes" title="Permanent link">&para;</a></h4>
 <p>Els atributs principals d'una oferta solen ser:</p>
@@ -5976,7 +6030,31 @@ drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </spa
 <details class="questionlaravel">
 <summary>Crea el fitxer <code>database/data/mock-offers.php</code></summary>
 <p>Este en podria ser un exemple:
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">return</span> <span class="p">[</span>
     <span class="mi">1</span> <span class="o">=&gt;</span> <span class="p">[</span>
@@ -6001,7 +6079,7 @@ drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </spa
         <span class="s1">&#39;description&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;Gran oferta del 30%&#39;</span>
     <span class="p">]</span>
 <span class="p">];</span>
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 </details>
 <h4 id="4-crear-el-fitxer-del-carret-cart-items">4. Crear el fitxer del carret (Cart Items)<a class="headerlink" href="#4-crear-el-fitxer-del-carret-cart-items" title="Permanent link">&para;</a></h4>
 <p>En esta pràctica simularem un carret de la compra senzill en què tots els ítems pertanyen a un únic usuari/sessió global. Això simplifica la lògica i ens permet centrar-nos en el patró MVC sense afegir la complexitat de la gestió d'usuaris.</p>
@@ -6019,7 +6097,29 @@ drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </spa
 <details class="questionlaravel">
 <summary>Crea el fitxer <code>database/data/mock-cart.php</code></summary>
 <p>Este en podria ser un exemple:
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Simulación de items en el carrito (carrito único/global)</span>
 <span class="c1">// Todos los items pertenecen al mismo carrito</span>
 <span class="k">return</span> <span class="p">[</span>
@@ -6042,7 +6142,7 @@ drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </spa
         <span class="s1">&#39;added_at&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;2025-01-15 12:00:00&#39;</span>
     <span class="p">]</span>
 <span class="p">];</span>
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 </details>
 <ol>
 <li>
@@ -6070,7 +6170,58 @@ A continuació s'expliquen els atributs que ha de tindre cada producte al fitxer
 <details class="questionlaravel">
 <summary>Crea el fitxer <code>database/data/mock-products.php</code></summary>
 <p>Este en podria ser un exemple:
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">return</span> <span class="p">[</span>
     <span class="mi">1</span> <span class="o">=&gt;</span> <span class="p">[</span>
@@ -6122,7 +6273,7 @@ A continuació s'expliquen els atributs que ha de tindre cada producte al fitxer
         <span class="s1">&#39;offer_id&#39;</span> <span class="o">=&gt;</span> <span class="mi">1</span>  <span class="c1">// Tiene la oferta 1 (20% descuento)</span>
     <span class="p">]</span>
 <span class="p">];</span>
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 </details>
 <div class="admonition prpr">
 <p class="admonition-title">Captura de pantalla requerida</p>
@@ -6142,7 +6293,18 @@ A continuació s'expliquen els atributs que ha de tindre cada producte al fitxer
 <p>D'esta manera, el component <code>ProductCard</code> rebrà tota la informació necessària sense haver de fer càlculs ni cerques a la vista.</p>
 <details class="questionlaravel">
 <summary>Crea el directori <code>app/Traits/</code></summary>
-<div class="highlight"><pre><span></span><code>artur@pc_classe:~/development/laravel/tenda$<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>app/Traits
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code>artur@pc_classe:~/development/laravel/tenda$<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>app/Traits
 
 artur@pc_classe:~/development/laravel/tenda$<span class="w"> </span>ls<span class="w"> </span>-la<span class="w"> </span>app/
 total<span class="w"> </span><span class="m">20</span>
@@ -6154,11 +6316,87 @@ drwxrwxr-x<span class="w"> </span><span class="m">3</span><span class="w"> </spa
 drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </span>artur<span class="w"> </span>profe<span class="w"> </span><span class="m">4096</span><span class="w"> </span>feb<span class="w"> </span><span class="m">17</span><span class="w"> </span><span class="m">11</span>:33<span class="w"> </span>Models
 drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </span>gartur<span class="w"> </span>profe<span class="w"> </span><span class="m">4096</span><span class="w"> </span>feb<span class="w"> </span><span class="m">17</span><span class="w"> </span><span class="m">11</span>:33<span class="w"> </span>Providers
 drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </span>artur<span class="w"> </span>profe<span class="w"> </span><span class="m">4096</span><span class="w"> </span>feb<span class="w"> </span><span class="m">17</span><span class="w"> </span><span class="m">11</span>:33<span class="w"> </span>Traits
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <details class="questionlaravel">
 <summary>Crea el fitxer <code>app/Traits/LoadsMockData.php</code></summary>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span>
+<span class="normal">59</span>
+<span class="normal">60</span>
+<span class="normal">61</span>
+<span class="normal">62</span>
+<span class="normal">63</span>
+<span class="normal">64</span>
+<span class="normal">65</span>
+<span class="normal">66</span>
+<span class="normal">67</span>
+<span class="normal">68</span>
+<span class="normal">69</span>
+<span class="normal">70</span>
+<span class="normal">71</span>
+<span class="normal">72</span>
+<span class="normal">73</span>
+<span class="normal">74</span>
+<span class="normal">75</span>
+<span class="normal">76</span>
+<span class="normal">77</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Traits</span><span class="p">;</span>
 
@@ -6235,7 +6473,7 @@ drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </spa
         <span class="p">},</span> <span class="nv">$products</span><span class="p">);</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <hr />
 <h3 id="fase-4-crear-els-controladors">FASE 4: Crear els controladors<a class="headerlink" href="#fase-4-crear-els-controladors" title="Permanent link">&para;</a></h3>
@@ -6251,7 +6489,15 @@ drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </spa
 <p>Cadascun d'estos controladors ens ajudarà a organitzar la lògica de l'aplicació, i facilitarà el manteniment i l'escalabilitat del projecte.</p>
 <details class="questionlaravel">
 <summary>Executa les ordres següents al terminal</summary>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:controller<span class="w"> </span>WelcomeController
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:controller<span class="w"> </span>WelcomeController
 
 php<span class="w"> </span>artisan<span class="w"> </span>make:controller<span class="w"> </span>ProductController<span class="w"> </span>--resource
 
@@ -6260,10 +6506,23 @@ php<span class="w"> </span>artisan<span class="w"> </span>make:controller<span c
 php<span class="w"> </span>artisan<span class="w"> </span>make:controller<span class="w"> </span>OfferController
 
 php<span class="w"> </span>artisan<span class="w"> </span>make:controller<span class="w"> </span>CartController
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <details class="examplelaravel">
 <summary>Exemple de resposta</summary>
-<div class="highlight"><pre><span></span><code>artur@pc_classe:~/development/laravel/tenda$<span class="w"> </span>php<span class="w"> </span>artisan<span class="w"> </span>make:controller<span class="w"> </span>WelcomeController
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code>artur@pc_classe:~/development/laravel/tenda$<span class="w"> </span>php<span class="w"> </span>artisan<span class="w"> </span>make:controller<span class="w"> </span>WelcomeController
 Controller<span class="w"> </span>created<span class="w"> </span>successfully.
 
 artur@pc_classe:~/development/laravel/tenda$<span class="w"> </span>php<span class="w"> </span>artisan<span class="w"> </span>make:controller<span class="w"> </span>ProductController<span class="w"> </span>--resource
@@ -6277,7 +6536,7 @@ Controller<span class="w"> </span>created<span class="w"> </span>successfully.
 
 artur@pc_classe:~/development/laravel/tenda$<span class="w"> </span>php<span class="w"> </span>artisan<span class="w"> </span>make:controller<span class="w"> </span>CartController
 Controller<span class="w"> </span>created<span class="w"> </span>successfully.
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 </details>
 <h4 id="2-implementar-welcomecontroller">2. Implementar WelcomeController<a class="headerlink" href="#2-implementar-welcomecontroller" title="Permanent link">&para;</a></h4>
@@ -6289,7 +6548,38 @@ Controller<span class="w"> </span>created<span class="w"> </span>successfully.
 <details class="questionlaravel">
 <summary>Substituïx el codi de <code>app/Http/Controllers/WelcomeController.php</code></summary>
 <p>Obri el fitxer <code>app/Http/Controllers/WelcomeController.php</code> i substituïx-ne el contingut:
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Http\Controllers</span><span class="p">;</span>
 
@@ -6321,7 +6611,7 @@ Controller<span class="w"> </span>created<span class="w"> </span>successfully.
         <span class="k">return</span> <span class="nx">view</span><span class="p">(</span><span class="s1">&#39;welcome&#39;</span><span class="p">,</span> <span class="nb">compact</span><span class="p">(</span><span class="s1">&#39;featuredProducts&#39;</span><span class="p">,</span> <span class="s1">&#39;featuredCategories&#39;</span><span class="p">));</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 </details>
 <h4 id="3-implementar-productcontroller-resource">3. Implementar ProductController (resource)<a class="headerlink" href="#3-implementar-productcontroller-resource" title="Permanent link">&para;</a></h4>
 <p>El <code>ProductController</code> és un controlador de recurs de Laravel que gestiona totes les operacions relacionades amb els productes de la botiga en línia. Com que és un controlador de recurs, implementa els mètodes estàndard del patró CRUD (crear, llegir, actualitzar, eliminar).</p>
@@ -6344,7 +6634,133 @@ Controller<span class="w"> </span>created<span class="w"> </span>successfully.
 <details class="questionlaravel">
 <summary>Substituïx el codi de <code>app/Http/Controllers/ProductController.php</code></summary>
 <p>Obri el fitxer <code>app/Http/Controllers/ProductController.php</code> i substituïx-ne el contingut:<br />
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">  1</span>
+<span class="normal">  2</span>
+<span class="normal">  3</span>
+<span class="normal">  4</span>
+<span class="normal">  5</span>
+<span class="normal">  6</span>
+<span class="normal">  7</span>
+<span class="normal">  8</span>
+<span class="normal">  9</span>
+<span class="normal"> 10</span>
+<span class="normal"> 11</span>
+<span class="normal"> 12</span>
+<span class="normal"> 13</span>
+<span class="normal"> 14</span>
+<span class="normal"> 15</span>
+<span class="normal"> 16</span>
+<span class="normal"> 17</span>
+<span class="normal"> 18</span>
+<span class="normal"> 19</span>
+<span class="normal"> 20</span>
+<span class="normal"> 21</span>
+<span class="normal"> 22</span>
+<span class="normal"> 23</span>
+<span class="normal"> 24</span>
+<span class="normal"> 25</span>
+<span class="normal"> 26</span>
+<span class="normal"> 27</span>
+<span class="normal"> 28</span>
+<span class="normal"> 29</span>
+<span class="normal"> 30</span>
+<span class="normal"> 31</span>
+<span class="normal"> 32</span>
+<span class="normal"> 33</span>
+<span class="normal"> 34</span>
+<span class="normal"> 35</span>
+<span class="normal"> 36</span>
+<span class="normal"> 37</span>
+<span class="normal"> 38</span>
+<span class="normal"> 39</span>
+<span class="normal"> 40</span>
+<span class="normal"> 41</span>
+<span class="normal"> 42</span>
+<span class="normal"> 43</span>
+<span class="normal"> 44</span>
+<span class="normal"> 45</span>
+<span class="normal"> 46</span>
+<span class="normal"> 47</span>
+<span class="normal"> 48</span>
+<span class="normal"> 49</span>
+<span class="normal"> 50</span>
+<span class="normal"> 51</span>
+<span class="normal"> 52</span>
+<span class="normal"> 53</span>
+<span class="normal"> 54</span>
+<span class="normal"> 55</span>
+<span class="normal"> 56</span>
+<span class="normal"> 57</span>
+<span class="normal"> 58</span>
+<span class="normal"> 59</span>
+<span class="normal"> 60</span>
+<span class="normal"> 61</span>
+<span class="normal"> 62</span>
+<span class="normal"> 63</span>
+<span class="normal"> 64</span>
+<span class="normal"> 65</span>
+<span class="normal"> 66</span>
+<span class="normal"> 67</span>
+<span class="normal"> 68</span>
+<span class="normal"> 69</span>
+<span class="normal"> 70</span>
+<span class="normal"> 71</span>
+<span class="normal"> 72</span>
+<span class="normal"> 73</span>
+<span class="normal"> 74</span>
+<span class="normal"> 75</span>
+<span class="normal"> 76</span>
+<span class="normal"> 77</span>
+<span class="normal"> 78</span>
+<span class="normal"> 79</span>
+<span class="normal"> 80</span>
+<span class="normal"> 81</span>
+<span class="normal"> 82</span>
+<span class="normal"> 83</span>
+<span class="normal"> 84</span>
+<span class="normal"> 85</span>
+<span class="normal"> 86</span>
+<span class="normal"> 87</span>
+<span class="normal"> 88</span>
+<span class="normal"> 89</span>
+<span class="normal"> 90</span>
+<span class="normal"> 91</span>
+<span class="normal"> 92</span>
+<span class="normal"> 93</span>
+<span class="normal"> 94</span>
+<span class="normal"> 95</span>
+<span class="normal"> 96</span>
+<span class="normal"> 97</span>
+<span class="normal"> 98</span>
+<span class="normal"> 99</span>
+<span class="normal">100</span>
+<span class="normal">101</span>
+<span class="normal">102</span>
+<span class="normal">103</span>
+<span class="normal">104</span>
+<span class="normal">105</span>
+<span class="normal">106</span>
+<span class="normal">107</span>
+<span class="normal">108</span>
+<span class="normal">109</span>
+<span class="normal">110</span>
+<span class="normal">111</span>
+<span class="normal">112</span>
+<span class="normal">113</span>
+<span class="normal">114</span>
+<span class="normal">115</span>
+<span class="normal">116</span>
+<span class="normal">117</span>
+<span class="normal">118</span>
+<span class="normal">119</span>
+<span class="normal">120</span>
+<span class="normal">121</span>
+<span class="normal">122</span>
+<span class="normal">123</span>
+<span class="normal">124</span>
+<span class="normal">125</span>
+<span class="normal">126</span>
+<span class="normal">127</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Http\Controllers</span><span class="p">;</span>
 
@@ -6471,7 +6887,7 @@ Controller<span class="w"> </span>created<span class="w"> </span>successfully.
             <span class="o">-&gt;</span><span class="na">with</span><span class="p">(</span><span class="s1">&#39;success&#39;</span><span class="p">,</span> <span class="s1">&#39;Producto eliminado exitosamente&#39;</span><span class="p">);</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 </details>
 <h4 id="4-implementar-categorycontroller">4. Implementar CategoryController<a class="headerlink" href="#4-implementar-categorycontroller" title="Permanent link">&para;</a></h4>
 <p>El <code>CategoryController</code> s'encarrega de gestionar totes les operacions relacionades amb les categories de productes de la botiga en línia. La seua funció principal és mostrar el llistat de categories i els productes associats a cadascuna.</p>
@@ -6484,7 +6900,60 @@ Controller<span class="w"> </span>created<span class="w"> </span>successfully.
 <details class="questionlaravel">
 <summary>Substituïx el codi de <code>app/Http/Controllers/CategoryController.php</code></summary>
 <p>Obri el fitxer <code>app/Http/Controllers/CategoryController.php</code> i substituïx-ne el contingut:
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Http\Controllers</span><span class="p">;</span>
 
@@ -6538,7 +7007,7 @@ Controller<span class="w"> </span>created<span class="w"> </span>successfully.
         <span class="k">return</span> <span class="nx">view</span><span class="p">(</span><span class="s1">&#39;categories.show&#39;</span><span class="p">,</span> <span class="nb">compact</span><span class="p">(</span><span class="s1">&#39;category&#39;</span><span class="p">,</span> <span class="s1">&#39;categoryProducts&#39;</span><span class="p">));</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 </details>
 <h4 id="5-implementar-offercontroller">5. Implementar OfferController<a class="headerlink" href="#5-implementar-offercontroller" title="Permanent link">&para;</a></h4>
 <p>L'<code>OfferController</code> s'encarrega de gestionar les operacions relacionades amb les ofertes disponibles a la botiga en línia. La seua funció principal és mostrar el llistat de totes les ofertes i permetre veure els productes associats a una oferta concreta.</p>
@@ -6551,7 +7020,60 @@ Controller<span class="w"> </span>created<span class="w"> </span>successfully.
 <details class="questionlaravel">
 <summary>Substituïx el codi de <code>app/Http/Controllers/OfferController.php</code></summary>
 <p>Obri el fitxer <code>app/Http/Controllers/OfferController.php</code> i substituïx-ne el contingut:
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Http\Controllers</span><span class="p">;</span>
 
@@ -6605,7 +7127,7 @@ Controller<span class="w"> </span>created<span class="w"> </span>successfully.
         <span class="k">return</span> <span class="nx">view</span><span class="p">(</span><span class="s1">&#39;offers.show&#39;</span><span class="p">,</span> <span class="nb">compact</span><span class="p">(</span><span class="s1">&#39;offer&#39;</span><span class="p">,</span> <span class="s1">&#39;offerProducts&#39;</span><span class="p">));</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 </details>
 <h4 id="6-implementar-cartcontroller">6. Implementar CartController<a class="headerlink" href="#6-implementar-cartcontroller" title="Permanent link">&para;</a></h4>
 <p>El <code>CartController</code> s'encarrega de gestionar totes les operacions relacionades amb el carret de la compra de la botiga en línia. La seua funció principal és mostrar l'estat actual del carret, de manera que l'usuari puga veure els productes afegits, les quantitats i els detalls, així com la informació d'un producte concret dins del carret.</p>
@@ -6619,7 +7141,63 @@ Controller<span class="w"> </span>created<span class="w"> </span>successfully.
 <details class="questionlaravel">
 <summary>Substituïx el codi de <code>app/Http/Controllers/CartController.php</code></summary>
 <p>Obri el fitxer <code>app/Http/Controllers/CartController.php</code> i substituïx-ne el contingut:
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span>
+<span class="normal">57</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Http\Controllers</span><span class="p">;</span>
 
@@ -6676,7 +7254,7 @@ Controller<span class="w"> </span>created<span class="w"> </span>successfully.
             <span class="o">-&gt;</span><span class="na">with</span><span class="p">(</span><span class="s1">&#39;success&#39;</span><span class="p">,</span> <span class="s1">&#39;Cantidad actualizada exitosamente&#39;</span><span class="p">);</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 </details>
 <p>Controladors resource i controladors individuals</p>
 <p>En esta pràctica mostrem els dos enfocaments:</p>
@@ -6713,7 +7291,48 @@ Controller<span class="w"> </span>created<span class="w"> </span>successfully.
 <details class="questionlaravel">
 <summary>Substituïx el codi de <code>routes/web.php</code></summary>
 <p>Obri el fitxer <code>routes/web.php</code> i substituïx-ne el contingut per les rutes següents:
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">use</span> <span class="nx">Illuminate\Support\Facades\Route</span><span class="p">;</span>
 <span class="k">use</span> <span class="nx">App\Http\Controllers\WelcomeController</span><span class="p">;</span>
@@ -6755,15 +7374,31 @@ Controller<span class="w"> </span>created<span class="w"> </span>successfully.
 
 <span class="c1">// OfferController: only index y show</span>
 <span class="nx">Route</span><span class="o">::</span><span class="na">resource</span><span class="p">(</span><span class="s1">&#39;offers&#39;</span><span class="p">,</span> <span class="nx">OfferController</span><span class="o">::</span><span class="na">class</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">only</span><span class="p">([</span><span class="s1">&#39;index&#39;</span><span class="p">,</span> <span class="s1">&#39;show&#39;</span><span class="p">]);</span>
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 </details>
 <h4 id="3-verificar-les-rutes">3. Verificar les rutes<a class="headerlink" href="#3-verificar-les-rutes" title="Permanent link">&para;</a></h4>
 <p>Pots verificar que totes les rutes s'han creat correctament executant:</p>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>route:list
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>route:list
+</code></pre></div></td></tr></table></div>
 <details class="examplelaravel">
 <summary>Exemple de resposta</summary>
-<div class="highlight"><pre><span></span><code>GET<span class="p">|</span>HEAD<span class="w">  </span>/<span class="w"> </span>........................................<span class="w"> </span>welcome<span class="w"> </span>›<span class="w"> </span>WelcomeController@index
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code>GET<span class="p">|</span>HEAD<span class="w">  </span>/<span class="w"> </span>........................................<span class="w"> </span>welcome<span class="w"> </span>›<span class="w"> </span>WelcomeController@index
 GET<span class="p">|</span>HEAD<span class="w">  </span>cart<span class="w"> </span>.....................................<span class="w"> </span>cart.index<span class="w"> </span>›<span class="w"> </span>CartController@index
 POST<span class="w">      </span>cart<span class="w"> </span>.....................................<span class="w"> </span>cart.store<span class="w"> </span>›<span class="w"> </span>CartController@store
 PUT<span class="w">       </span>cart/<span class="o">{</span>id<span class="o">}</span><span class="w"> </span>................................<span class="w"> </span>cart.update<span class="w"> </span>›<span class="w"> </span>CartController@update
@@ -6780,7 +7415,7 @@ GET<span class="p">|</span>HEAD<span class="w">  </span>products/<span class="o"
 PUT<span class="p">|</span>PATCH<span class="w"> </span>products/<span class="o">{</span>product<span class="o">}</span><span class="w"> </span>.......................<span class="w"> </span>products.update<span class="w"> </span>›<span class="w"> </span>ProductController@update
 DELETE<span class="w">    </span>products/<span class="o">{</span>product<span class="o">}</span><span class="w"> </span>.......................<span class="w"> </span>products.destroy<span class="w"> </span>›<span class="w"> </span>ProductController@destroy
 GET<span class="p">|</span>HEAD<span class="w">  </span>products/<span class="o">{</span>product<span class="o">}</span>/edit<span class="w"> </span>..................<span class="w"> </span>products.edit<span class="w"> </span>›<span class="w"> </span>ProductController@edit
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <p>Esta ordre mostrarà una taula amb totes les rutes disponibles, els seus mètodes HTTP, les URI i els controladors/accions associats.</p>
 <div class="admonition prpr">
@@ -6799,13 +7434,26 @@ GET<span class="p">|</span>HEAD<span class="w">  </span>products/<span class="o"
 <li><strong>Components Blade</strong>: permeten encapsular blocs d'interfície reutilitzables i parametritzables (targetes de producte, alertes, botons, etc.). Són com "peces de LEGO" que es poden combinar i personalitzar.</li>
 </ul>
 <p>Crea l'estructura de directoris:</p>
-<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>resources/views/layouts
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>resources/views/layouts
 mkdir<span class="w"> </span>-p<span class="w"> </span>resources/views/partials
 mkdir<span class="w"> </span>-p<span class="w"> </span>resources/views/components
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <details class="examplelaravel">
 <summary>Exemple de resposta</summary>
-<div class="highlight"><pre><span></span><code>artur@pc_classe:~/development/laravel/tenda$<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>resources/views/layouts
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code>artur@pc_classe:~/development/laravel/tenda$<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>resources/views/layouts
 artur@pc_classe:~/development/laravel/tenda$<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>resources/views/partials
 artur@pc_classe:~/development/laravel/tenda$<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>resources/views/components
 
@@ -6817,7 +7465,7 @@ drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </spa
 drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </span>artur<span class="w"> </span>profe<span class="w"> </span><span class="m">4096</span><span class="w"> </span>feb<span class="w"> </span><span class="m">17</span><span class="w"> </span><span class="m">11</span>:40<span class="w"> </span>layouts
 drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </span>artur<span class="w"> </span>profe<span class="w"> </span><span class="m">4096</span><span class="w"> </span>feb<span class="w"> </span><span class="m">17</span><span class="w"> </span><span class="m">11</span>:40<span class="w"> </span>partials
 -rw-rw-r--<span class="w"> </span><span class="m">1</span><span class="w"> </span>artur<span class="w"> </span>profe<span class="w"> </span><span class="m">4096</span><span class="w"> </span>feb<span class="w"> </span><span class="m">17</span><span class="w"> </span><span class="m">11</span>:40<span class="w"> </span>welcome.blade.php
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <h4 id="2-crear-els-partials-elements-fixos">2. Crear els partials (elements fixos)<a class="headerlink" href="#2-crear-els-partials-elements-fixos" title="Permanent link">&para;</a></h4>
 <p>Primer creem els partials per als elements que es mantenen fixos en totes les pàgines. Els partials són fragments HTML senzills que s'inclouen al layout mestre.</p>
@@ -6825,7 +7473,26 @@ drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </spa
 <p>Este partial <code>head.blade.php</code> contindrà les etiquetes meta principals, el títol de la pàgina (amb <code>@yield('title')</code> perquè cada vista el puga canviar), la inclusió de TailwindCSS i la configuració de colors personalitzats, així com un stack per a estils addicionals (<code>@stack('styles')</code>). És a dir, ací es centralitzen els elements del <code>&lt;head&gt;</code> que seran comuns a totes les pàgines.</p>
 <details class="questionlaravel">
 <summary>Crea el fitxer <code>resources/views/partials/head.blade.php</code></summary>
-<div class="highlight"><pre><span></span><code>    <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">&quot;UTF-8&quot;</span><span class="p">&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span></pre></div></td><td class="code"><div><pre><span></span><code>    <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">&quot;UTF-8&quot;</span><span class="p">&gt;</span>
     <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;viewport&quot;</span> <span class="na">content</span><span class="o">=</span><span class="s">&quot;width=device-width, initial-scale=1.0&quot;</span><span class="p">&gt;</span>
     <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>@yield(&#39;title&#39;, &#39;Mi Tienda Online&#39;)<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
     <span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;https://cdn.tailwindcss.com&quot;</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
@@ -6845,13 +7512,36 @@ drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </spa
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
     @stack(&#39;styles&#39;)
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <h5 id="22-partial-header">2.2. Partial header<a class="headerlink" href="#22-partial-header" title="Permanent link">&para;</a></h5>
 <p>Este partial <code>header.blade.php</code> contindrà la capçalera principal del lloc, amb el logotip, la navegació principal (que s'inclourà mitjançant el partial <code>navigation.blade.php</code>) i l'accés al carret de la compra. El seu objectiu és oferir una barra superior coherent en totes les pàgines, que facilite la navegació i l'accés ràpid al carret.</p>
 <details class="questionlaravel">
 <summary>Crea el fitxer <code>resources/views/partials/header.blade.php</code></summary>
-<div class="highlight"><pre><span></span><code><span class="cm">&lt;!-- Header con navegación --&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cm">&lt;!-- Header con navegación --&gt;</span>
 <span class="p">&lt;</span><span class="nt">header</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;bg-white shadow-lg relative&quot;</span><span class="p">&gt;</span>
         <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;container mx-auto px-6 py-4&quot;</span><span class="p">&gt;</span>
             <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;flex items-center justify-between&quot;</span><span class="p">&gt;</span>
@@ -6875,13 +7565,34 @@ drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </spa
             <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
         <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
     <span class="p">&lt;/</span><span class="nt">header</span><span class="p">&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <h5 id="23-partial-navigation">2.3. Partial navigation<a class="headerlink" href="#23-partial-navigation" title="Permanent link">&para;</a></h5>
 <p>Este partial <code>navigation.blade.php</code> contindrà la barra de navegació principal del lloc. Inclourà enllaços a les seccions més importants, com Inici, Productes, Categories, Ofertes i Contacte. A més, ressaltarà l'enllaç actiu segons la ruta actual, cosa que facilita la navegació i millora l'experiència de l'usuari.</p>
 <details class="questionlaravel">
 <summary>Crea el fitxer <code>resources/views/partials/navigation.blade.php</code></summary>
-<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">nav</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;hidden md:flex space-x-8&quot;</span><span class="p">&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">&lt;</span><span class="nt">nav</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;hidden md:flex space-x-8&quot;</span><span class="p">&gt;</span>
     <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;{{ route(&#39;welcome&#39;) }}&quot;</span> 
     <span class="na">class</span><span class="o">=</span><span class="s">&quot;text-gray-700 hover:text-primary-600 transition {{ request()-&gt;routeIs(&#39;welcome&#39;) ? &#39;text-primary-600 font-semibold&#39; : &#39;&#39; }}&quot;</span><span class="p">&gt;</span>
         Inicio
@@ -6903,13 +7614,45 @@ drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </spa
         Contacto
     <span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">nav</span><span class="p">&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <h5 id="24-partial-footer">2.4. Partial footer<a class="headerlink" href="#24-partial-footer" title="Permanent link">&para;</a></h5>
 <p>Este partial contindrà el peu de pàgina (footer) del lloc web. Inclourà informació sobre la botiga, enllaços ràpids a les seccions principals (Inici, Productes, Categories, Contacte) i dades de contacte. A més, mostrarà un missatge de drets reservats a la part inferior.</p>
 <details class="questionlaravel">
 <summary>Crea el fitxer <code>resources/views/partials/footer.blade.php</code></summary>
-<div class="highlight"><pre><span></span><code>    <span class="cm">&lt;!-- Footer --&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span></pre></div></td><td class="code"><div><pre><span></span><code>    <span class="cm">&lt;!-- Footer --&gt;</span>
     <span class="p">&lt;</span><span class="nt">footer</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;bg-gray-800 text-white py-8 mt-12&quot;</span><span class="p">&gt;</span>
         <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;container mx-auto px-6&quot;</span><span class="p">&gt;</span>
             <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;grid grid-cols-1 md:grid-cols-3 gap-8&quot;</span><span class="p">&gt;</span>
@@ -6942,13 +7685,32 @@ drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </spa
             <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
         <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
     <span class="p">&lt;/</span><span class="nt">footer</span><span class="p">&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <h4 id="3-crear-el-layout-mestre">3. Crear el layout mestre<a class="headerlink" href="#3-crear-el-layout-mestre" title="Permanent link">&para;</a></h4>
 <p>El layout mestre és la base de totes les pàgines. Definix l'estructura HTML comuna i utilitza els partials per als elements fixos.</p>
 <details class="questionlaravel">
 <summary>Crea el fitxer <code>resources/views/layouts/app.blade.php</code></summary>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;!DOCTYPE html&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;!DOCTYPE html&gt;</span>
 <span class="p">&lt;</span><span class="nt">html</span> <span class="na">lang</span><span class="o">=</span><span class="s">&quot;es&quot;</span><span class="p">&gt;</span>
 <span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
     @include(&#39;partials.head&#39;)
@@ -6968,7 +7730,7 @@ drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </spa
     @stack(&#39;scripts&#39;)
 <span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <h4 id="4-crear-components-blade-per-als-elements-reutilitzables">4. Crear components Blade per als elements reutilitzables<a class="headerlink" href="#4-crear-components-blade-per-als-elements-reutilitzables" title="Permanent link">&para;</a></h4>
 <p>Els components Blade són l'evolució moderna dels partials. Permeten crear elements reutilitzables que encapsulen la seua presentació i la seua lògica.</p>
@@ -6977,8 +7739,8 @@ drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </spa
 <p>Este component <code>ProductCard</code> és el component més important de la botiga. Contindrà la presentació d'un producte individual en forma de targeta i s'<strong>adaptarà visualment</strong> segons si el producte té oferta o no.</p>
 <details class="questionlaravel">
 <summary>Crea el component <code>ProductCard</code></summary>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:component<span class="w"> </span>ProductCard
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:component<span class="w"> </span>ProductCard
+</code></pre></div></td></tr></table></div>
 </details>
 <p>Això crearà dos fitxers:</p>
 <ul>
@@ -6988,7 +7750,32 @@ drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </spa
 <details class="questionlaravel">
 <summary>Fitxer <code>app/View/Components/ProductCard.php</code></summary>
 <p>En este fitxer es definix la lògica del component <code>ProductCard</code>. Ací s'especifica quines propietats (props) ha de rebre el component per a funcionar correctament. Per exemple, espera rebre un array amb les dades del producte (<code>product</code>). A més, pot rebre una cadena (<code>class</code>) per a personalitzar les classes CSS i així adaptar l'estil del component segons calga.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\View\Components</span><span class="p">;</span>
 
@@ -7014,12 +7801,53 @@ drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </spa
         <span class="k">return</span> <span class="nx">view</span><span class="p">(</span><span class="s1">&#39;components.product-card&#39;</span><span class="p">);</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <details class="questionlaravel">
 <summary>Fitxer <code>resources/views/components/product-card.blade.php</code></summary>
 <p>Este fitxer <code>resources/views/components/product-card.blade.php</code> contindrà la vista del component Blade <code>ProductCard</code>. Ací es definix l'estructura HTML i el disseny visual de la targeta de producte, utilitzant les propietats (<code>$product</code>, <code>$class</code>) que rep el component.</p>
-<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;bg-white rounded-lg shadow-lg overflow-hidden product-card {{ $class }} relative {{ $product[&#39;offer&#39;] !== null ? &#39;ring-2 ring-orange-400&#39; : &#39;&#39; }}&quot;</span><span class="p">&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;bg-white rounded-lg shadow-lg overflow-hidden product-card {{ $class }} relative {{ $product[&#39;offer&#39;] !== null ? &#39;ring-2 ring-orange-400&#39; : &#39;&#39; }}&quot;</span><span class="p">&gt;</span>
     <span class="cm">&lt;!-- Badge de oferta destacado (esquina superior derecha) --&gt;</span>
     @if($product[&#39;offer&#39;] !== null)
         <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;absolute top-0 right-0 bg-gradient-to-r from-orange-500 to-red-500 text-white px-4 py-2 rounded-bl-lg font-bold shadow-lg z-10&quot;</span><span class="p">&gt;</span>
@@ -7061,19 +7889,44 @@ drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </spa
         <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
     <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <h5 id="42-component-category-card">4.2. Component Category Card<a class="headerlink" href="#42-component-category-card" title="Permanent link">&para;</a></h5>
 <p>Este component <code>CategoryCard</code> contindrà la presentació d'una categoria individual en forma de targeta. Mostrarà informació rellevant de la categoria, com el nom, la descripció i una icona representativa, i permetrà personalitzar-ne l'aparença mitjançant la prop <code>class</code>.</p>
 <details class="questionlaravel">
 <summary>Crea el component <code>CategoryCard</code></summary>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:component<span class="w"> </span>CategoryCard
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:component<span class="w"> </span>CategoryCard
+</code></pre></div></td></tr></table></div>
 </details>
 <details class="questionlaravel">
 <summary>Fitxer <code>app/View/Components/CategoryCard.php</code></summary>
 <p>En este fitxer es definix la lògica del component <code>CategoryCard</code>, que tindrà un comportament semblant al del <code>producte</code> vist anteriorment.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\View\Components</span><span class="p">;</span>
 
@@ -7099,12 +7952,20 @@ drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </spa
         <span class="k">return</span> <span class="nx">view</span><span class="p">(</span><span class="s1">&#39;components.category-card&#39;</span><span class="p">);</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <details class="questionlaravel">
 <summary>Fitxer <code>resources/views/components/category-card.blade.php</code></summary>
 <p>Este fitxer <code>resources/views/components/category-card.blade.php</code> contindrà la vista del component Blade <code>CategoryCard</code>.</p>
-<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;bg-white rounded-lg shadow-lg p-6 product-card cursor-pointer {{ $class }}&quot;</span><span class="p">&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;bg-white rounded-lg shadow-lg p-6 product-card cursor-pointer {{ $class }}&quot;</span><span class="p">&gt;</span>
     <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;text-4xl text-primary-500 mb-4&quot;</span><span class="p">&gt;</span>📦<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
     <span class="p">&lt;</span><span class="nt">h4</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;text-xl font-bold mb-2 text-gray-900&quot;</span><span class="p">&gt;</span>{{ $category[&#39;name&#39;] }}<span class="p">&lt;/</span><span class="nt">h4</span><span class="p">&gt;</span>
     <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;text-gray-600 mb-4&quot;</span><span class="p">&gt;</span>{{ $category[&#39;description&#39;] }}<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
@@ -7113,7 +7974,7 @@ drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </spa
         Ver Productos →
     <span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <hr />
 <h3 id="fase-7-refactoritzar-la-vista-welcome">FASE 7: Refactoritzar la vista Welcome<a class="headerlink" href="#fase-7-refactoritzar-la-vista-welcome" title="Permanent link">&para;</a></h3>
@@ -7128,7 +7989,78 @@ drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </spa
 <p>Substituirem tot el contingut del fitxer <code>welcome.blade.php</code> perquè utilitze el layout mestre, els components i les dades dinàmiques del controlador.</p>
 <details class="questionlaravel">
 <summary>Substituïx el contingut del fitxer <code>resources/views/welcome.blade.php</code></summary>
-<div class="highlight"><pre><span></span><code>@extends(&#39;layouts.app&#39;)
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span>
+<span class="normal">59</span>
+<span class="normal">60</span>
+<span class="normal">61</span>
+<span class="normal">62</span>
+<span class="normal">63</span>
+<span class="normal">64</span>
+<span class="normal">65</span>
+<span class="normal">66</span>
+<span class="normal">67</span>
+<span class="normal">68</span>
+<span class="normal">69</span>
+<span class="normal">70</span>
+<span class="normal">71</span>
+<span class="normal">72</span></pre></div></td><td class="code"><div><pre><span></span><code>@extends(&#39;layouts.app&#39;)
 
 @section(&#39;title&#39;, &#39;Bienvenido - Mi Tienda&#39;)
 
@@ -7200,7 +8132,7 @@ drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </spa
         <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
     <span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
 @endsection
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <h4 id="2-verificar-el-funcionament">2. Verificar el funcionament<a class="headerlink" href="#2-verificar-el-funcionament" title="Permanent link">&para;</a></h4>
 <p>Una vegada refactoritzada la vista, verifica que tot funciona correctament:</p>
@@ -7225,14 +8157,33 @@ drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </spa
 <h4 id="1-crear-els-directoris-de-vistes">1. Crear els directoris de vistes<a class="headerlink" href="#1-crear-els-directoris-de-vistes" title="Permanent link">&para;</a></h4>
 <p><strong>Objectiu</strong>: organitzar les vistes per funcionalitat per a mantindre el codi net i fàcil de mantindre. Cada directori correspon a una entitat concreta.</p>
 <p>Crea els directoris necessaris:</p>
-<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>resources/views/products
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>resources/views/products
 mkdir<span class="w"> </span>-p<span class="w"> </span>resources/views/categories
 mkdir<span class="w"> </span>-p<span class="w"> </span>resources/views/offers
 mkdir<span class="w"> </span>-p<span class="w"> </span>resources/views/cart
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <details class="examplelaravel">
 <summary>Exemple de resposta</summary>
-<div class="highlight"><pre><span></span><code>artur@pc_classe:~/development/laravel/tenda$<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>resources/views/products
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code>artur@pc_classe:~/development/laravel/tenda$<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>resources/views/products
 artur@pc_classe:~/development/laravel/tenda$<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>resources/views/categories
 artur@pc_classe:~/development/laravel/tenda$<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>resources/views/offers
 artur@pc_classe:~/development/laravel/tenda$<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>resources/views/cart
@@ -7249,7 +8200,7 @@ drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </spa
 drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </span>artur<span class="w"> </span>profe<span class="w"> </span><span class="m">4096</span><span class="w"> </span>feb<span class="w"> </span><span class="m">17</span><span class="w"> </span><span class="m">11</span>:44<span class="w"> </span>partials
 drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </span>artur<span class="w"> </span>profe<span class="w"> </span><span class="m">4096</span><span class="w"> </span>feb<span class="w"> </span><span class="m">17</span><span class="w"> </span><span class="m">11</span>:44<span class="w"> </span>products
 -rw-rw-r--<span class="w"> </span><span class="m">1</span><span class="w"> </span>artur<span class="w"> </span>profe<span class="w"> </span><span class="m">4096</span><span class="w"> </span>feb<span class="w"> </span><span class="m">17</span><span class="w"> </span><span class="m">11</span>:44<span class="w"> </span>welcome.blade.php
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <h4 id="2-vista-de-la-llista-de-productes">2. Vista de la llista de productes<a class="headerlink" href="#2-vista-de-la-llista-de-productes" title="Permanent link">&para;</a></h4>
 <p>Crearem la vista principal del catàleg, encarregada de mostrar tots els productes disponibles a la botiga. Esta vista aprofita el sistema de layouts i components per a mantindre una estructura coherent i un codi reutilitzable i net.</p>
@@ -7264,7 +8215,38 @@ drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </spa
 </ol>
 <details class="questionlaravel">
 <summary>Crea el fitxer <code>resources/views/products/index.blade.php</code></summary>
-<div class="highlight"><pre><span></span><code>@extends(&#39;layouts.app&#39;)
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span></pre></div></td><td class="code"><div><pre><span></span><code>@extends(&#39;layouts.app&#39;)
 
 @section(&#39;title&#39;, &#39;Todos los Productos - Mi Tienda&#39;)
 
@@ -7296,13 +8278,84 @@ drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </spa
     <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
     <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 @endsection
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <h4 id="3-vista-de-detall-de-producte">3. Vista de detall de producte<a class="headerlink" href="#3-vista-de-detall-de-producte" title="Permanent link">&para;</a></h4>
 <p>Esta vista està dissenyada per a mostrar de manera completa i atractiva tota la informació rellevant d'un producte concret. Permet a l'usuari conéixer amb detall les característiques del producte, veure les ofertes disponibles i fer accions relacionades amb la compra.</p>
 <details class="questionlaravel">
 <summary>Crea el fitxer <code>resources/views/products/show.blade.php</code></summary>
-<div class="highlight"><pre><span></span><code>@extends(&#39;layouts.app&#39;)
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span>
+<span class="normal">59</span>
+<span class="normal">60</span>
+<span class="normal">61</span>
+<span class="normal">62</span>
+<span class="normal">63</span>
+<span class="normal">64</span>
+<span class="normal">65</span>
+<span class="normal">66</span>
+<span class="normal">67</span>
+<span class="normal">68</span>
+<span class="normal">69</span>
+<span class="normal">70</span>
+<span class="normal">71</span>
+<span class="normal">72</span></pre></div></td><td class="code"><div><pre><span></span><code>@extends(&#39;layouts.app&#39;)
 
 @section(&#39;title&#39;, $product[&#39;name&#39;] . &#39; - Mi Tienda&#39;)
 
@@ -7374,14 +8427,35 @@ drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </spa
     <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
     <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 @endsection
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <h4 id="4-vista-de-la-llista-de-categories">4. Vista de la llista de categories<a class="headerlink" href="#4-vista-de-la-llista-de-categories" title="Permanent link">&para;</a></h4>
 <p>Esta vista permet als usuaris descobrir i explorar totes les categories disponibles a la botiga, cosa que facilita la navegació i l'accés als productes organitzats per temàtica o tipus.</p>
 <p>Cada categoria es representa mitjançant el component <code>CategoryCard</code>, cosa que garantix la coherència visual i facilita el manteniment del codi.</p>
 <details class="questionlaravel">
 <summary>Crea el fitxer <code>resources/views/categories/index.blade.php</code></summary>
-<div class="highlight"><pre><span></span><code>@extends(&#39;layouts.app&#39;)
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span></pre></div></td><td class="code"><div><pre><span></span><code>@extends(&#39;layouts.app&#39;)
 
 @section(&#39;title&#39;, &#39;Categorías - Mi Tienda&#39;)
 
@@ -7403,14 +8477,41 @@ drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </spa
         <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
     <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 @endsection
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <h4 id="5-vista-de-productes-per-categoria">5. Vista de productes per categoria<a class="headerlink" href="#5-vista-de-productes-per-categoria" title="Permanent link">&para;</a></h4>
 <p>Esta vista està dissenyada per a mostrar tots els productes que pertanyen a una categoria concreta, de manera que els usuaris puguen explorar el catàleg de la botiga per temàtica o per tipus de producte.</p>
 <p>Cada producte es representa mitjançant el component <code>ProductCard</code>, cosa que garantix la coherència visual, facilita el manteniment i afavorix la reutilització del codi.</p>
 <details class="questionlaravel">
 <summary>Crea el fitxer <code>resources/views/categories/show.blade.php</code></summary>
-<div class="highlight"><pre><span></span><code>@extends(&#39;layouts.app&#39;)
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span></pre></div></td><td class="code"><div><pre><span></span><code>@extends(&#39;layouts.app&#39;)
 
 @section(&#39;title&#39;, $category[&#39;name&#39;] . &#39; - Mi Tienda&#39;)
 
@@ -7438,13 +8539,44 @@ drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </spa
                         @endif
     <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 @endsection
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <h4 id="6-vista-de-la-llista-dofertes">6. Vista de la llista d'ofertes<a class="headerlink" href="#6-vista-de-la-llista-dofertes" title="Permanent link">&para;</a></h4>
 <p>Esta vista està dissenyada per a mostrar totes les ofertes especials actives a la botiga, de manera que els usuaris puguen identificar ràpidament els descomptes i les promocions vigents.</p>
 <details class="questionlaravel">
 <summary>Crea el fitxer <code>resources/views/offers/index.blade.php</code></summary>
-<div class="highlight"><pre><span></span><code>@extends(&#39;layouts.app&#39;)
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span></pre></div></td><td class="code"><div><pre><span></span><code>@extends(&#39;layouts.app&#39;)
 
 @section(&#39;title&#39;, &#39;Ofertas - Mi Tienda&#39;)
 
@@ -7476,13 +8608,60 @@ drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </spa
                 <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
     <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 @endsection
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <h4 id="7-vista-de-detall-doferta">7. Vista de detall d'oferta<a class="headerlink" href="#7-vista-de-detall-doferta" title="Permanent link">&para;</a></h4>
 <p>Esta vista mostra el detall d'una oferta concreta i tots els productes que tenen aplicada eixa oferta. És útil perquè els usuaris puguen veure d'un colp d'ull tots els productes amb descompte d'una promoció concreta.</p>
 <details class="questionlaravel">
 <summary>Crea el fitxer <code>resources/views/offers/show.blade.php</code></summary>
-<div class="highlight"><pre><span></span><code>@extends(&#39;layouts.app&#39;)
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span></pre></div></td><td class="code"><div><pre><span></span><code>@extends(&#39;layouts.app&#39;)
 
 @section(&#39;title&#39;, $offer[&#39;name&#39;] . &#39; - Mi Tienda&#39;)
 
@@ -7530,13 +8709,75 @@ drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </spa
         <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
     <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 @endsection
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <h4 id="8-vista-del-carret">8. Vista del carret<a class="headerlink" href="#8-vista-del-carret" title="Permanent link">&para;</a></h4>
 <p>Esta vista està dissenyada per a oferir a l'usuari una experiència completa de gestió del carret de la compra. Permet veure clarament tots els productes que hi ha afegit i fer-hi accions abans de finalitzar la compra.</p>
 <details class="questionlaravel">
 <summary>Crea el fitxer <code>resources/views/cart/index.blade.php</code></summary>
-<div class="highlight"><pre><span></span><code>@extends(&#39;layouts.app&#39;)
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span>
+<span class="normal">59</span>
+<span class="normal">60</span>
+<span class="normal">61</span>
+<span class="normal">62</span>
+<span class="normal">63</span></pre></div></td><td class="code"><div><pre><span></span><code>@extends(&#39;layouts.app&#39;)
 
 @section(&#39;title&#39;, &#39;Carrito - Mi Tienda&#39;)
 
@@ -7599,7 +8840,7 @@ drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </spa
     @endif
     <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 @endsection
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <h4 id="9-vista-de-contacte">9. Vista de contacte<a class="headerlink" href="#9-vista-de-contacte" title="Permanent link">&para;</a></h4>
 <p>La vista de <strong>contacte</strong> (<code>resources/views/contact.blade.php</code>) contindrà un formulari de contacte perquè els usuaris puguen enviar missatges a la botiga.</p>
@@ -7607,7 +8848,33 @@ drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </spa
 <p>Més endavant, ací es podrà implementar un formulari real amb camps com nom, correu electrònic, missatge i validació de dades.</p>
 <details class="questionlaravel">
 <summary>Crea el fitxer <code>resources/views/contact.blade.php</code></summary>
-<div class="highlight"><pre><span></span><code>@extends(&#39;layouts.app&#39;)
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span></pre></div></td><td class="code"><div><pre><span></span><code>@extends(&#39;layouts.app&#39;)
 
 @section(&#39;title&#39;, &#39;Contacto - Mi Tienda&#39;)
 
@@ -7634,10 +8901,33 @@ drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </spa
         <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
     <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 @endsection
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <h4 id="estructura-final-de-les-vistes">Estructura final de les vistes<a class="headerlink" href="#estructura-final-de-les-vistes" title="Permanent link">&para;</a></h4>
-<div class="highlight"><pre><span></span><code>resources/views/
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span></pre></div></td><td class="code"><div><pre><span></span><code>resources/views/
 ├── layouts/
 │   └── app.blade.php          # Layout maestro
 ├── partials/
@@ -7661,7 +8951,7 @@ drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </spa
 │   └── index.blade.php        # Carrito de compras
 ├── contact.blade.php          # Página de contacto
 └── welcome.blade.php          # Página de bienvenida
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <hr />
 <h3 id="fase-9-provar-laplicacio">FASE 9: Provar l'aplicació<a class="headerlink" href="#fase-9-provar-laplicacio" title="Permanent link">&para;</a></h3>
 <h3 id="1-verificar-les-rutes">1. Verificar les rutes<a class="headerlink" href="#1-verificar-les-rutes" title="Permanent link">&para;</a></h3>
@@ -7950,6 +9240,8 @@ drwxrwxr-x<span class="w"> </span><span class="m">2</span><span class="w"> </spa
         <script src="../../../javascripts/ra_ce.js"></script>
       
         <script src="../../../javascripts/pdf.js"></script>
+      
+        <script src="../../../javascripts/sidebar.js"></script>
       
     
   </body>

@@ -67,6 +67,10 @@
     
       <link rel="stylesheet" href="../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4641,41 +4645,55 @@
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Verboso y propenso a errores.
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$product</span><span class="o">-&gt;</span><span class="na">inventory</span><span class="o">-&gt;</span><span class="na">quantity</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">:</span> <span class="cp">?&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$product</span><span class="o">-&gt;</span><span class="na">inventory</span><span class="o">-&gt;</span><span class="na">quantity</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">:</span> <span class="cp">?&gt;</span>
 <span class="x">    &lt;button class=&quot;btn btn-primary&quot;&gt;Añadir al Carrito&lt;/button&gt;</span>
 <span class="cp">&lt;?php</span> <span class="k">else</span><span class="o">:</span> <span class="cp">?&gt;</span>
 <span class="x">    &lt;button class=&quot;btn btn-secondary&quot; disabled&gt;Sin Stock&lt;/button&gt;</span>
 <span class="cp">&lt;?php</span> <span class="k">endif</span><span class="p">;</span> <span class="cp">?&gt;</span>
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 </div>
 <div class="tabbed-block">
 <p>Limpio y legible.
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="o">@</span><span class="k">if</span><span class="p">(</span><span class="nv">$product</span><span class="o">-&gt;</span><span class="na">inventory</span><span class="o">-&gt;</span><span class="na">quantity</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
     <span class="o">&lt;</span><span class="nx">button</span> <span class="nx">class</span><span class="o">=</span><span class="s2">&quot;btn btn-primary&quot;</span><span class="o">&gt;</span><span class="nx">Añadir</span> <span class="nx">al</span> <span class="nx">Carrito</span><span class="o">&lt;/</span><span class="nx">button</span><span class="o">&gt;</span>
 <span class="o">@</span><span class="k">else</span>
     <span class="o">&lt;</span><span class="nx">button</span> <span class="nx">class</span><span class="o">=</span><span class="s2">&quot;btn btn-secondary&quot;</span> <span class="nx">disabled</span><span class="o">&gt;</span><span class="nx">Sin</span> <span class="nx">Stock</span><span class="o">&lt;/</span><span class="nx">button</span><span class="o">&gt;</span>
 <span class="o">@</span><span class="k">endif</span>
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 </div>
 </div>
 </div>
 <p><strong>Seguridad automática:</strong></p>
 <p>Escapar significa convertir caracteres especiales en una representación segura para prevenir que sean interpretados como código ejecutable. Es una técnica fundamental de seguridad web.</p>
-<div class="highlight"><pre><span></span><code>{{ $product-&gt;description }}
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>{{ $product-&gt;description }}
+</code></pre></div></td></tr></table></div>
 <p><strong>Por qué es necesario escapar?</strong></p>
 <p>Imagina que un usuario malicioso ingresa la siguiente cadena como "nombre" en un formulario:</p>
-<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">script</span><span class="p">&gt;</span><span class="nx">alert</span><span class="p">(</span><span class="s1">&#39;Sitio hackeado!&#39;</span><span class="p">);&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">&lt;</span><span class="nt">script</span><span class="p">&gt;</span><span class="nx">alert</span><span class="p">(</span><span class="s1">&#39;Sitio hackeado!&#39;</span><span class="p">);&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+</code></pre></div></td></tr></table></div>
 <p>Si no escapas esta entrada y la muestras directamente:</p>
-<div class="highlight"><pre><span></span><code><span class="x">// ❌ SIN escapar - PELIGROSO</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">// ❌ SIN escapar - PELIGROSO</span>
 <span class="cp">&lt;?php</span> <span class="k">echo</span> <span class="nv">$user_name</span><span class="p">;</span> <span class="cp">?&gt;</span>
 
 <span class="x">// Resultado: </span>
 <span class="x">// &lt;script&gt;alert(&#39;Sitio hackeado!&#39;);&lt;/script&gt;</span>
 <span class="x">// El navegador ejecutará el JavaScript malicioso</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <div class="admonition tenencuenta">
 <p class="admonition-title">Qué hace <em>escapar</em></p>
 <p>Escapar consiste en convertir caracteres especiales en entidades que el navegador no ejecuta. Por ejemplo:</p>
@@ -4691,17 +4709,22 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">❌ PHP puro (repetitivo)</label><label for="__tabbed_2_2">✅ Blade (herencia elegante)</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="x">header.php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">header.php</span>
 <span class="x">footer.php</span>
 <span class="x">// product.php (incluye header y footer)</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="x">@extends(&#39;layouts.app&#39;)</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">@extends(&#39;layouts.app&#39;)</span>
 <span class="x">@section(&#39;content&#39;)</span>
 <span class="x">    &lt;!-- contenido específico del producto --&gt;</span>
 <span class="x">@endsection</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 </div>
 </div>
@@ -4709,11 +4732,18 @@
 <p>Blade utiliza una sintaxis especial que comienza con <strong><code>@</code></strong> para sus directivas. Esta sintaxis se compila a PHP puro, pero es mucho más legible y segura.</p>
 <h3 id="21-renderizado-de-variables">2.1. Renderizado de variables<a class="headerlink" href="#21-renderizado-de-variables" title="Permanent link">&para;</a></h3>
 <p>La forma más básica de mostrar datos en Blade es usando las llaves dobles:</p>
-<div class="highlight"><pre><span></span><code>{{ }}
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>{{ }}
+</code></pre></div></td></tr></table></div>
 <div class="admonition examplelaravel">
 <p class="admonition-title">Ejemplo</p>
-<div class="highlight"><pre><span></span><code><span class="cm">&lt;!-- Mostrar una variable simple --&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cm">&lt;!-- Mostrar una variable simple --&gt;</span>
 <span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>{{ $product-&gt;name }}<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
 
 <span class="cm">&lt;!-- Mostrar propiedades de objetos --&gt;</span>
@@ -4721,18 +4751,24 @@
 
 <span class="cm">&lt;!-- Mostrar elementos de arrays --&gt;</span>
 <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Categoría: {{ $product[&#39;category&#39;] }}<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <h3 id="22-renderizado-sin-escapar">2.2. Renderizado sin escapar<a class="headerlink" href="#22-renderizado-sin-escapar" title="Permanent link">&para;</a></h3>
 <p>Para mostrar HTML sin escapar (usar con precaución), utiliza <code>{!! !!}</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="cm">&lt;!-- Escapado automático (seguro) --&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cm">&lt;!-- Escapado automático (seguro) --&gt;</span>
 <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>{{ $product-&gt;description }}<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
 <span class="cm">&lt;!-- Si $product-&gt;description contiene &lt;script&gt;alert(&#39;hack&#39;)&lt;/script&gt; --&gt;</span>
 <span class="cm">&lt;!-- Se mostrará como texto: &amp;lt;script&amp;gt;alert(&#39;hack&#39;)&amp;lt;/script&amp;gt; --&gt;</span>
 
 <span class="cm">&lt;!-- Sin escapar (peligroso si no confías en el contenido) --&gt;</span>
 <span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>{!! $product-&gt;html_description !!}<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="3-directivas-de-control-de-flujo">3. Directivas de control de flujo<a class="headerlink" href="#3-directivas-de-control-de-flujo" title="Permanent link">&para;</a></h2>
 <p>Blade proporciona directivas elegantes para controlar el flujo de la aplicación en las vistas.</p>
 <h3 id="31-condicionales">3.1. Condicionales<a class="headerlink" href="#31-condicionales" title="Permanent link">&para;</a></h3>
@@ -4742,7 +4778,26 @@
 <li><strong><code>@empty</code></strong>: Verifica si una variable está vacía. Es práctico para mostrar mensajes alternativos cuando, por ejemplo, una colección no tiene elementos.</li>
 </ul>
 <p>Estas directivas hacen que el código Blade sea más expresivo y fácil de leer, permitiendo manejar casos especiales de forma sencilla y elegante.</p>
-<div class="highlight"><pre><span></span><code><span class="cm">&lt;!-- @if, @elseif, @else --&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cm">&lt;!-- @if, @elseif, @else --&gt;</span>
 @if($user-&gt;isAdmin())
     <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;admin-panel&quot;</span><span class="p">&gt;</span>Panel de administración<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 @elseif($user-&gt;isModerator())
@@ -4762,7 +4817,7 @@
 @empty($products)
     <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>No hay productos disponibles<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
 @endempty
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="32-bucles">3.2. Bucles<a class="headerlink" href="#32-bucles" title="Permanent link">&para;</a></h3>
 <p>A continuación se muestran ejemplos de las directivas de bucle en Blade.</p>
 <p>Las más habituales son <strong><code>@foreach</code></strong> y <strong><code>@for</code></strong>, pero Blade también ofrece otras directivas muy útiles:</p>
@@ -4775,42 +4830,66 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="3:4"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><input id="__tabbed_3_3" name="__tabbed_3" type="radio" /><input id="__tabbed_3_4" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">@foreach</label><label for="__tabbed_3_2">@forelse</label><label for="__tabbed_3_3">@for</label><label for="__tabbed_3_4">@while</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>@foreach($products as $product)
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code>@foreach($products as $product)
     &lt;div class=&quot;product&quot;&gt;
         &lt;h3&gt;{{ $product-&gt;name }}&lt;/h3&gt;
         &lt;p&gt;{{ $product-&gt;description }}&lt;/p&gt;
     &lt;/div&gt;
 @endforeach
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>@forelse($products as $product)
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code>@forelse($products as $product)
     &lt;div class=&quot;product&quot;&gt;
         &lt;h3&gt;{{ $product-&gt;name }}&lt;/h3&gt;
     &lt;/div&gt;
 @empty
     &lt;p&gt;No hay productos para mostrar&lt;/p&gt;
 @endforelse
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>@for($i = 0; $i &lt; 10; $i++)
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>@for($i = 0; $i &lt; 10; $i++)
     &lt;p&gt;Iteración {{ $i }}&lt;/p&gt;
 @endfor
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>@while($condition)
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>@while($condition)
     &lt;p&gt;Ejecutando mientras la condición sea verdadera&lt;/p&gt;
 @endwhile
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 </div>
 </div>
 </div>
 <h4 id="321-la-variable-loop-en-bucles">3.2.1. La variable <code>$loop</code> en bucles<a class="headerlink" href="#321-la-variable-loop-en-bucles" title="Permanent link">&para;</a></h4>
 <p>Dentro de cualquier bucle <code>@foreach</code>, Blade proporciona automáticamente una variable <strong><code>$loop</code></strong> con información útil sobre la iteración actual:</p>
-<div class="highlight"><pre><span></span><code>@foreach($products as $product)
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code>@foreach($products as $product)
     <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;product {{ $loop-&gt;first ? &#39;featured&#39; : &#39;&#39; }}&quot;</span><span class="p">&gt;</span>
         <span class="p">&lt;</span><span class="nt">h3</span><span class="p">&gt;</span>{{ $product-&gt;name }}<span class="p">&lt;/</span><span class="nt">h3</span><span class="p">&gt;</span>
         <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Producto {{ $loop-&gt;iteration }} de {{ $loop-&gt;count }}<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
@@ -4820,7 +4899,7 @@
         @endif
     <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 @endforeach
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>Propiedades de <code>$loop</code>:</strong></p>
 <ul>
 <li><code>$loop-&gt;first</code>: <code>true</code> si es la primera iteración.</li>
@@ -4833,7 +4912,41 @@
 </ul>
 <details class="examplelaravel">
 <summary>Ejemplo para <code>$loop</code></summary>
-<div class="highlight"><pre><span></span><code>&lt;h2&gt;Ejemplo de propiedades de $loop&lt;/h2&gt;
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span></pre></div></td><td class="code"><div><pre><span></span><code>&lt;h2&gt;Ejemplo de propiedades de $loop&lt;/h2&gt;
 
 @php
     $frutas = [&#39;Manzana&#39;, &#39;Naranja&#39;, &#39;Plátano&#39;, &#39;Pera&#39;];
@@ -4868,11 +4981,28 @@
 
 @endforeach
 &lt;/ul&gt;
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <h2 id="4-directivas-de-autenticacion">4. Directivas de autenticación<a class="headerlink" href="#4-directivas-de-autenticacion" title="Permanent link">&para;</a></h2>
 <p>Blade incluye directivas especiales para manejar la autenticación de usuarios:</p>
-<div class="highlight"><pre><span></span><code><span class="cm">&lt;!-- @auth / @endauth --&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cm">&lt;!-- @auth / @endauth --&gt;</span>
 <span class="cm">&lt;!--Se mostrará si el usuario está autenticado (inicio de sesión) --&gt;</span>
 @auth
     <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Bienvenido, {{ auth()-&gt;user()-&gt;name }}<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
@@ -4890,40 +5020,55 @@
 @auth(&#39;admin&#39;)
     <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;admin-panel&quot;</span><span class="p">&gt;</span>Panel de administración<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 @endauth
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="5-directivas-de-formularios">5. Directivas de formularios<a class="headerlink" href="#5-directivas-de-formularios" title="Permanent link">&para;</a></h2>
 <p>Blade proporciona directivas útiles para trabajar con formularios:</p>
 <ul>
 <li>
 <p><strong><code>@csrf</code></strong> inserta automáticamente un token secreto dentro del formulario.
   Evita ataques del tipo CSRF (Cross-Site Request Forgery), que consisten en engañar a un usuario autenticado para que envíe peticiones maliciosas a tu sitio.
-<div class="highlight"><pre><span></span><code><span class="cm">&lt;!-- @csrf (protección CSRF) --&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cm">&lt;!-- @csrf (protección CSRF) --&gt;</span>
 <span class="p">&lt;</span><span class="nt">form</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;POST&quot;</span> <span class="na">action</span><span class="o">=</span><span class="s">&quot;/products&quot;</span><span class="p">&gt;</span>
     @csrf
     <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;text&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;name&quot;</span><span class="p">&gt;</span>
     <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;submit&quot;</span><span class="p">&gt;</span>Crear producto<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 </li>
 <li>
 <p><strong><code>@method('PUT | PATCH | DELETE')</code></strong> Los navegadores solo permiten enviar formularios con GET o POST. Pero Laravel (y el estándar HTTP) admite más métodos: PUT, PATCH, DELETE.
-<div class="highlight"><pre><span></span><code><span class="cm">&lt;!-- @method (para PUT, PATCH, DELETE) --&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cm">&lt;!-- @method (para PUT, PATCH, DELETE) --&gt;</span>
 <span class="p">&lt;</span><span class="nt">form</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;POST&quot;</span> <span class="na">action</span><span class="o">=</span><span class="s">&quot;/products/1&quot;</span><span class="p">&gt;</span>
     @csrf
     @method(&#39;PUT&#39;)
     <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;text&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;name&quot;</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;{{ $product-&gt;name }}&quot;</span><span class="p">&gt;</span>
     <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;submit&quot;</span><span class="p">&gt;</span>Actualizar producto<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 </li>
 <li>
 <p><strong><code>@error</code> / <code>@enderror</code></strong> Cuando validas datos en un controlador y hay errores, Laravel redirige de nuevo al formulario con mensajes de error. La directiva @error('campo') comprueba si hay un error para ese campo y, si lo hay, muestra su mensaje.
-<div class="highlight"><pre><span></span><code><span class="cm">&lt;!-- @error / @enderror --&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cm">&lt;!-- @error / @enderror --&gt;</span>
 <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;text&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;title&quot;</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;{{ old(&#39;title&#39;) }}&quot;</span><span class="p">&gt;</span>
 @error(&#39;title&#39;)
     <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;error&quot;</span><span class="p">&gt;</span>{{ $message }}<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 @enderror
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 </li>
 </ul>
 <div class="admonition tip">
@@ -5062,6 +5207,8 @@
         <script src="../../javascripts/ra_ce.js"></script>
       
         <script src="../../javascripts/pdf.js"></script>
+      
+        <script src="../../javascripts/sidebar.js"></script>
       
     
   </body>

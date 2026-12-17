@@ -71,6 +71,10 @@
     
       <link rel="stylesheet" href="../../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4549,10 +4553,12 @@
 <blockquote>
 <p><strong>Versió de php</strong></p>
 <p>Per a comprovar la teua versió de php pots utilitzar la funció <code>phpversion()</code>:
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="k">echo</span> <span class="nb">phpversion</span><span class="p">();</span> 
 <span class="cp">?&gt;</span>
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 </blockquote>
 <h2 id="1-codi-incrustat">1. Codi incrustat<a class="headerlink" href="#1-codi-incrustat" title="Permanent link">&para;</a></h2>
 <p>Els blocs de codi s'escriuen entre <strong><code>&lt;?php</code></strong> i <strong><code>?&gt;</code></strong>.</p>
@@ -4562,7 +4568,19 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Codi</label><label for="__tabbed_1_2">Resultat</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="x">&lt;!DOCTYPE html&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">&lt;!DOCTYPE html&gt;</span>
 <span class="x">&lt;html lang=&quot;es&quot;&gt;</span>
 <span class="x">&lt;head&gt;</span>
 <span class="x">  &lt;meta charset=&quot;UTF-8&quot;&gt;</span>
@@ -4575,7 +4593,7 @@
 <span class="x">  </span><span class="cp">&lt;?php</span> <span class="k">echo</span> <span class="s2">&quot;Es muy fácil programar en PHP.&quot;</span><span class="p">;</span> <span class="cp">?&gt;</span>
 <span class="x">&lt;/body&gt;</span>
 <span class="x">&lt;/html&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p><div style="text-align: center;"><figure><img src="../../../img/ut02/ut02_prova1.png" alt="prova 01" style="zoom:100%;border: 2px solid #83abd4;" /><figcaption class="figure-caption-small">🖼️ Figura 2.1: Exemple de codi .php incrustat amb sentència ";"</figcaption></figure></div></p>
@@ -4604,7 +4622,19 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Codi</label><label for="__tabbed_2_2">Resultat</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="x">&lt;!DOCTYPE html&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">&lt;!DOCTYPE html&gt;</span>
 <span class="x">&lt;html lang=&quot;es&quot;&gt;</span>
 <span class="x">&lt;head&gt;</span>
 <span class="x">  &lt;meta charset=&quot;UTF-8&quot;&gt;</span>
@@ -4617,7 +4647,7 @@
 <span class="x">  &lt;p&gt;</span><span class="cp">&lt;?php</span> <span class="k">print</span><span class="p">(</span><span class="s2">&quot;Este texto se mostrará en la página web.&quot;</span><span class="p">);</span> <span class="cp">?&gt;</span><span class="x">&lt;/p&gt;</span>
 <span class="x">&lt;/body&gt;</span>
 <span class="x">&lt;/html&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p><div style="text-align: center;"><figure><img src="../../../img/ut02/ut02_prova2.png" alt="prova 01" style="zoom:100%;border: 2px solid #83abd4;" /><figcaption class="figure-caption-small">🖼️ Figura 2.2: Exemple de contingut amb "echo" o "&lt;?="</figcaption></figure></div></p>
@@ -4632,7 +4662,18 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Codi</label><label for="__tabbed_3_2">Resultat</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="x">  </span><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">  </span><span class="cp">&lt;?php</span>
   <span class="c1">// Este es un comentario de una sola línea</span>
 
   <span class="c1"># Este es otro comentario de una sola línea</span>
@@ -4644,7 +4685,7 @@
 <span class="cm">  varias líneas</span>
 <span class="cm">  */</span> 
   <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p><div style="text-align: center;"><figure><img src="../../../img/ut02/ut02_prova3_com.png" alt="prova 01" style="zoom:100%;border: 2px solid #83abd4;" /><figcaption class="figure-caption-small">🖼️ Figura 2.3: Exemple d'inserció de comentaris en .php</figcaption></figure></div></p>
@@ -4677,7 +4718,19 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Codi</label><label for="__tabbed_4_2">Resultat</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="nv">$nombre</span> <span class="o">=</span> <span class="s2">&quot;Marta&quot;</span><span class="p">;</span>
     <span class="nv">$nombreCompleto</span> <span class="o">=</span> <span class="s2">&quot;Marta López&quot;</span><span class="p">;</span>
     <span class="nv">$numero</span> <span class="o">=</span> <span class="mi">123</span><span class="p">;</span>
@@ -4690,7 +4743,7 @@
 
     <span class="k">echo</span> <span class="nv">$sinValor</span><span class="p">;</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p><div style="text-align: center;"><figure><img src="../../../img/ut02/ut02_prova4.png" alt="prova 01" style="zoom:100%;border: 2px solid #83abd4;" /><figcaption class="figure-caption-small">🖼️ Figura 2.5: Error per no inicialitzar una variable</figcaption></figure></div></p>
@@ -4708,7 +4761,17 @@
 <blockquote>
 <p><strong>Com obtindre el tipus de dades</strong></p>
 <p>Per a obtindre el tipus de dades d'una variable utilitza la funció <code>var_dump()</code>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
   <span class="nv">$x</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span>
   <span class="nb">var_dump</span><span class="p">(</span><span class="nv">$x</span><span class="p">);</span>
 
@@ -4719,7 +4782,7 @@
   <span class="nb">var_dump</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;hola&quot;</span><span class="p">,</span> <span class="k">null</span><span class="p">]);</span>
   <span class="nb">var_dump</span><span class="p">(</span><span class="k">NULL</span><span class="p">);</span>
 <span class="cp">?&gt;</span>
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 </blockquote>
 <h3 id="52-abast">5.2. Abast<a class="headerlink" href="#52-abast" title="Permanent link">&para;</a></h3>
 <p>En PHP, les variables es poden declarar en qualsevol part de l'script.</p>
@@ -4736,7 +4799,17 @@
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Una variable declarada <strong>fora de</strong> una funció té un <strong>àmbit global</strong> i només s'hi pot accedir fora d'una funció:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="nv">$x</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="c1">// global</span>
 
 <span class="k">function</span> <span class="nf">miTest</span><span class="p">()</span> <span class="p">{</span>
@@ -4747,11 +4820,20 @@
 
 <span class="k">echo</span> <span class="s2">&quot;&lt;p&gt;Variable x fuera de función es: </span><span class="si">$x</span><span class="s2">&lt;/p&gt;&quot;</span><span class="p">;</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p>Una variable declarada <strong>dins de</strong> una funció té un <strong>àmbit local</strong> i només s'hi pot accedir dins d'eixa funció:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="k">function</span> <span class="nf">miTest</span><span class="p">()</span> <span class="p">{</span>
   <span class="nv">$x</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="c1">// local</span>
   <span class="k">echo</span> <span class="s2">&quot;&lt;p&gt;Variable x dentro de función es: </span><span class="si">$x</span><span class="s2">&lt;/p&gt;&quot;</span><span class="p">;</span>
@@ -4761,10 +4843,29 @@
 <span class="c1">// usar x fuera de la función generará un error</span>
 <span class="k">echo</span> <span class="s2">&quot;&lt;p&gt;Variable x fuera de función es: </span><span class="si">$x</span><span class="s2">&lt;/p&gt;&quot;</span><span class="p">;</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">function</span> <span class="nf">contador</span><span class="p">()</span> <span class="p">{</span>
     <span class="k">static</span> <span class="nv">$numero</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
@@ -4784,7 +4885,7 @@
 <span class="x">1</span>
 <span class="x">2</span>
 <span class="x">3</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 </div>
 </div>
@@ -4801,13 +4902,18 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">Codi</label><label for="__tabbed_6_2">Resultat</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
       <span class="nb">define</span><span class="p">(</span><span class="s2">&quot;PI&quot;</span><span class="p">,</span> <span class="mf">3.1416</span><span class="p">);</span>
       <span class="k">const</span> <span class="no">IVA</span> <span class="o">=</span> <span class="mf">0.21</span><span class="p">;</span>
 
       <span class="k">echo</span> <span class="nx">PI</span><span class="p">,</span> <span class="s2">&quot; &quot;</span><span class="p">,</span> <span class="nx">IVA</span><span class="p">;</span> <span class="c1">// No se pone el símbolo dolar</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p><div style="text-align: center;"><figure><img src="../../../img/ut02/ut02_prova5.png" alt="prova 01" style="zoom:100%;border: 2px solid #83abd4;" /><figcaption class="figure-caption-small">🖼️ Figura 2.6: Exemple de mostrar constants</figcaption></figure></div></p>
@@ -4960,6 +5066,8 @@
         <script src="../../../javascripts/ra_ce.js"></script>
       
         <script src="../../../javascripts/pdf.js"></script>
+      
+        <script src="../../../javascripts/sidebar.js"></script>
       
     
   </body>

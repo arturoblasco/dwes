@@ -67,6 +67,10 @@
     
       <link rel="stylesheet" href="../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4587,7 +4591,20 @@
 <ul>
 <li>Array de elementos simples:</li>
 </ul>
-<p><div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<p><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">return</span> <span class="p">[</span>
     <span class="p">[</span>
@@ -4601,9 +4618,22 @@
         <span class="s1">&#39;description&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;Descripción de la categoría 2&#39;</span>
     <span class="p">],</span>
 <span class="p">];</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 * Array asociativo con IDs como claves:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">return</span> <span class="p">[</span>
     <span class="mi">1</span> <span class="o">=&gt;</span> <span class="p">[</span>
@@ -4617,7 +4647,7 @@
         <span class="s1">&#39;category_id&#39;</span> <span class="o">=&gt;</span> <span class="mi">1</span>
     <span class="p">],</span>
 <span class="p">];</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Dependiendo de las necesidades, puedes elegir el formato que mejor se adapte a tu caso.</p>
 <p><strong>Helper <code>database\_path()</code></strong></p>
 <p>Laravel proporciona el helper <strong><code>database_path()</code></strong> que devuelve la ruta completa al directorio <code>database/</code> de la aplicación. Esto permite cargar archivos de forma segura independientemente del sistema operativo.</p>
@@ -4634,7 +4664,43 @@
 <h3 id="22-crear-el-trait-para-datos-mock">2.2. Crear el trait para datos mock<a class="headerlink" href="#22-crear-el-trait-para-datos-mock" title="Permanent link">&para;</a></h3>
 <p>Los traits son ideales para centralizar los métodos de carga de datos mock que varios controladores necesitan.</p>
 <p>Si varios controladores necesitan cargar datos desde archivos mock, en lugar de repetir los mismos métodos en cada controlador, se puede crear un trait <strong><code>LoadsMockData</code></strong> que contenga todos estos métodos.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Fichero: app/Traits/LoadsMockData.php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Traits</span><span class="p">;</span>
@@ -4671,10 +4737,31 @@
         <span class="p">];</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="23-uso-de-traits">2.3. Uso de traits<a class="headerlink" href="#23-uso-de-traits" title="Permanent link">&para;</a></h3>
 <p>Los traits se incluyen en una clase usando la palabra clave <strong><code>use</code></strong>. Esto hace que todos los métodos del trait estén disponibles en la clase.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Http\Controllers</span><span class="p">;</span>
 
@@ -4696,18 +4783,50 @@
 
     <span class="c1">// Otros métodos del controlador...</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="3-funciones-avanzadas-con-datos-mock">3. Funciones avanzadas con datos mock<a class="headerlink" href="#3-funciones-avanzadas-con-datos-mock" title="Permanent link">&para;</a></h2>
 <h3 id="31-filtrado-de-datos-con-array_filter">3.1. Filtrado de datos con array_filter()<a class="headerlink" href="#31-filtrado-de-datos-con-array_filter" title="Permanent link">&para;</a></h3>
 <p>La función <strong><code>array_filter()</code></strong> de PHP permite filtrar elementos de un array según una condición.</p>
-<div class="highlight"><pre><span></span><code><span class="x">$products = $this-&gt;getProducts();</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">$products = $this-&gt;getProducts();</span>
 <span class="x">$filtered = array_filter($products, function($product) {</span>
 <span class="x">    return $product[&#39;price&#39;] &gt; 50;  // Filtra productos con precio mayor a 50</span>
 <span class="x">});</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="32-transformacion-de-datos-con-array_map">3.2 Transformación de datos con array_map()<a class="headerlink" href="#32-transformacion-de-datos-con-array_map" title="Permanent link">&para;</a></h3>
 <p>La función <strong><code>array_map()</code></strong> de PHP permite transformar cada elemento de un array aplicando una función a cada uno.</p>
-<div class="highlight"><pre><span></span><code><span class="x">$products = $this-&gt;getProducts();</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">$products = $this-&gt;getProducts();</span>
 <span class="x">$categories = $this-&gt;getCategories();</span>
 <span class="x">$enrichedProducts = array_map(function($product) use ($categories) {</span>
 <span class="x">    $product[&#39;category&#39;] = $categories[$product[&#39;category_id&#39;]] ?? null;    </span>
@@ -4737,10 +4856,19 @@
 <span class="x">        ]</span>
 <span class="x">    ],</span>
 <span class="x">]</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="33-busqueda-por-id-con-operador">3.3. Búsqueda por ID con operador ??<a class="headerlink" href="#33-busqueda-por-id-con-operador" title="Permanent link">&para;</a></h3>
 <p>El operador <strong><code>??</code></strong> (null coalescing) es perfecto para buscar elementos por ID:</p>
-<div class="highlight"><pre><span></span><code><span class="x">// Buscar producto con ID 5</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">// Buscar producto con ID 5</span>
 <span class="x">$product = $products[3] ?? null;</span>
 
 <span class="x">// Si existe: $product tiene los datos</span>
@@ -4750,7 +4878,7 @@
 <span class="x">if (!$product) {</span>
 <span class="x">    abort(404, &#39;Producto no encontrado&#39;);</span>
 <span class="x">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 
 
 
@@ -4883,6 +5011,8 @@
         <script src="../../javascripts/ra_ce.js"></script>
       
         <script src="../../javascripts/pdf.js"></script>
+      
+        <script src="../../javascripts/sidebar.js"></script>
       
     
   </body>

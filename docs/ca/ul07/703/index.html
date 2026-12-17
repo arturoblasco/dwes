@@ -71,6 +71,10 @@
     
       <link rel="stylesheet" href="../../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4529,9 +4533,22 @@
 </blockquote>
 <h2 id="1-propietari-de-cada-nota">1. Propietari de cada nota<a class="headerlink" href="#1-propietari-de-cada-nota" title="Permanent link">&para;</a></h2>
 <p>Cada nota pertany a un usuari. Afegim la clau forana:</p>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:migration<span class="w"> </span>add_user_id_to_notes_table
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="x">public function up(): void</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:migration<span class="w"> </span>add_user_id_to_notes_table
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">public function up(): void</span>
 <span class="x">{</span>
 <span class="x">    Schema::table(&#39;notes&#39;, function (Blueprint $table) {</span>
 <span class="x">        $table-&gt;foreignId(&#39;user_id&#39;)-&gt;nullable()-&gt;after(&#39;id&#39;)</span>
@@ -4545,10 +4562,20 @@
 <span class="x">        $table-&gt;dropConstrainedForeignId(&#39;user_id&#39;);</span>
 <span class="x">    });</span>
 <span class="x">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>És <code>nullable</code> per a no trencar les notes que ja existixen. Els pots assignar un propietari amb Tinker: <code>App\Models\Note::whereNull('user_id')-&gt;update(['user_id' =&gt; 1])</code>.</p>
 <p>Relacions als models (unitat 8):</p>
-<div class="highlight"><pre><span></span><code><span class="x">// app/Models/User.php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">// app/Models/User.php</span>
 <span class="x">public function notes(): HasMany</span>
 <span class="x">{</span>
 <span class="x">    return $this-&gt;hasMany(Note::class);</span>
@@ -4559,12 +4586,24 @@
 <span class="x">{</span>
 <span class="x">    return $this-&gt;belongsTo(User::class);</span>
 <span class="x">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="2-rols">2. Rols<a class="headerlink" href="#2-rols" title="Permanent link">&para;</a></h2>
 <p>Per a distingir els administradors, afegim un camp <code>role</code> a <code>users</code>:</p>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:migration<span class="w"> </span>add_role_to_users_table
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="x">public function up(): void</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:migration<span class="w"> </span>add_role_to_users_table
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">public function up(): void</span>
 <span class="x">{</span>
 <span class="x">    Schema::table(&#39;users&#39;, function (Blueprint $table) {</span>
 <span class="x">        $table-&gt;string(&#39;role&#39;)-&gt;default(&#39;user&#39;)-&gt;after(&#39;email&#39;);</span>
@@ -4577,25 +4616,67 @@
 <span class="x">        $table-&gt;dropColumn(&#39;role&#39;);</span>
 <span class="x">    });</span>
 <span class="x">}</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>migrate
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>migrate
+</code></pre></div></td></tr></table></div>
 <p>Al model <code>User</code>, un mètode que fa el codi més llegible:</p>
-<div class="highlight"><pre><span></span><code><span class="x">public function isAdmin(): bool</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">public function isAdmin(): bool</span>
 <span class="x">{</span>
 <span class="x">    return $this-&gt;role === &#39;admin&#39;;</span>
 <span class="x">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <div class="admonition tenencuenta">
 <p class="admonition-title">No afiges <code>role</code> a <code>$fillable</code></p>
 <p>Si <code>role</code> estiguera a <code>$fillable</code>, algú podria registrar-se enviant <code>"role": "admin"</code>. El rol s'assigna a mà (Tinker, <em>seeder</em> o un tauler d'administració).</p>
 </div>
 <h2 id="3-policies-les-regles-en-un-sol-lloc">3. Policies: les regles en un sol lloc<a class="headerlink" href="#3-policies-les-regles-en-un-sol-lloc" title="Permanent link">&para;</a></h2>
 <p>Una <strong>Policy</strong> reunix les regles d'autorització d'un model. Respon a la pregunta: «este usuari pot fer esta acció amb este objecte?».</p>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:policy<span class="w"> </span>NotePolicy<span class="w"> </span>--model<span class="o">=</span>Note
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:policy<span class="w"> </span>NotePolicy<span class="w"> </span>--model<span class="o">=</span>Note
+</code></pre></div></td></tr></table></div>
 <p>A <code>app/Policies/NotePolicy.php</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Policies</span><span class="p">;</span>
 
@@ -4635,14 +4716,72 @@
         <span class="k">return</span> <span class="nv">$user</span><span class="o">-&gt;</span><span class="na">id</span> <span class="o">===</span> <span class="nv">$note</span><span class="o">-&gt;</span><span class="na">user_id</span><span class="p">;</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <ul>
 <li><code>before</code> torna <code>true</code> per als administradors (se salta la resta) i <code>null</code> per als altres (s'aplica la regla del mètode).</li>
 <li>Laravel troba la policy automàticament perquè es diu <code>NotePolicy</code> i està a <code>app/Policies</code>.</li>
 </ul>
 <h2 id="4-aplicar-lautoritzacio-al-controlador">4. Aplicar l'autorització al controlador<a class="headerlink" href="#4-aplicar-lautoritzacio-al-controlador" title="Permanent link">&para;</a></h2>
 <p>Amb <strong><code>Gate::authorize</code></strong> es comprova la policy. Si la regla torna <code>false</code>, Laravel llança una excepció que es convertix en un <strong><code>403</code></strong> en JSON, i la resta del mètode no s'executa.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span>
+<span class="normal">59</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Http\Controllers\Api</span><span class="p">;</span>
 
@@ -4701,7 +4840,7 @@
         <span class="k">return</span> <span class="nx">response</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">noContent</span><span class="p">();</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <div class="admonition tenencuenta">
 <p class="admonition-title"><code>user_id</code> mai no arriba del client</p>
 <p>A <code>store</code>, el propietari ix de <code>$request-&gt;user()</code>, no de les dades enviades. <code>NoteRequest</code> no té regla per a <code>user_id</code>, així que <code>validated()</code> el descartaria encara que el client l'enviara.</p>
@@ -4712,7 +4851,20 @@
 </div>
 <h2 id="5-dir-li-a-vue-que-pot-fer">5. Dir-li a Vue què pot fer<a class="headerlink" href="#5-dir-li-a-vue-que-pot-fer" title="Permanent link">&para;</a></h2>
 <p>Vue necessita saber si ha de mostrar els botons <strong>Editar</strong> i <strong>Borrar</strong>. En lloc de copiar les regles de la policy en JavaScript (i mantindre-les en dos llocs), l'API ho indica en cada nota. A <code>NoteResource</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="x">public function toArray(Request $request): array</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">public function toArray(Request $request): array</span>
 <span class="x">{</span>
 <span class="x">    return [</span>
 <span class="x">        &#39;id&#39; =&gt; $this-&gt;id,</span>
@@ -4726,27 +4878,45 @@
 </span><span class="hll"><span class="x">        ],</span>
 </span><span class="x">    ];</span>
 <span class="x">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>A <code>NotesPanel.vue</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">button</span> <span class="na">v-if</span><span class="o">=</span><span class="s">&quot;</span><span class="nx">note</span><span class="p">.</span><span class="nx">permisos</span><span class="p">.</span><span class="nx">borrar</span><span class="s">&quot;</span> <span class="p">@</span><span class="na">click</span><span class="o">=</span><span class="s">&quot;</span><span class="nx">remove</span><span class="p">(</span><span class="nx">note</span><span class="p">.</span><span class="nx">id</span><span class="p">)</span><span class="s">&quot;</span><span class="p">&gt;</span>Borrar<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">&lt;</span><span class="nt">button</span> <span class="na">v-if</span><span class="o">=</span><span class="s">&quot;</span><span class="nx">note</span><span class="p">.</span><span class="nx">permisos</span><span class="p">.</span><span class="nx">borrar</span><span class="s">&quot;</span> <span class="p">@</span><span class="na">click</span><span class="o">=</span><span class="s">&quot;</span><span class="nx">remove</span><span class="p">(</span><span class="nx">note</span><span class="p">.</span><span class="nx">id</span><span class="p">)</span><span class="s">&quot;</span><span class="p">&gt;</span>Borrar<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+</code></pre></div></td></tr></table></div>
 <p>Les regles continuen en un sol lloc (la policy). Si canvien, Vue s'adapta tot sol.</p>
 <p>I si, tot i això, arriba un <code>403</code> (per exemple, perquè un altre usuari ha canviat alguna cosa), el <code>handle()</code> de l'apartat 11.2 el tracta:</p>
-<div class="highlight"><pre><span></span><code><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">status</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">403</span><span class="p">)</span><span class="w"> </span><span class="nx">alert</span><span class="p">(</span><span class="s2">&quot;No tienes permiso para esta acción.&quot;</span><span class="p">);</span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">status</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">403</span><span class="p">)</span><span class="w"> </span><span class="nx">alert</span><span class="p">(</span><span class="s2">&quot;No tienes permiso para esta acción.&quot;</span><span class="p">);</span>
+</code></pre></div></td></tr></table></div>
 <h2 id="6-comprovar-ho">6. Comprovar-ho<a class="headerlink" href="#6-comprovar-ho" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Crea dos usuaris normals (A i B) i un administrador:
-    <div class="highlight"><pre><span></span><code><span class="x">$admin = App\Models\User::create([&#39;name&#39; =&gt; &#39;Admin&#39;, &#39;email&#39; =&gt; &#39;admin@testear.com&#39;, &#39;password&#39; =&gt; &#39;password&#39;]);</span>
+    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">$admin = App\Models\User::create([&#39;name&#39; =&gt; &#39;Admin&#39;, &#39;email&#39; =&gt; &#39;admin@testear.com&#39;, &#39;password&#39; =&gt; &#39;password&#39;]);</span>
 <span class="x">$admin-&gt;role = &#39;admin&#39;;</span>
 <span class="x">$admin-&gt;save();</span>
-</code></pre></div></li>
+</code></pre></div></td></tr></table></div></li>
 <li>Amb A, crea dues notes. Amb B, crea'n una.</li>
 <li>Amb A només veus les teues dues notes; amb B, només la seua; amb l'administrador, les tres.</li>
 <li>Des de REST Client, amb el token de B, intenta esborrar una nota d'A: <code>DELETE /api/notes/{id}</code> ha de respondre <strong><code>403</code></strong>.</li>
 </ol>
 <p>I amb tests automàtics:</p>
-<div class="highlight"><pre><span></span><code><span class="x">public function test_no_puede_borrar_notas_ajenas(): void</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">public function test_no_puede_borrar_notas_ajenas(): void</span>
 <span class="x">{</span>
 <span class="x">    $note = Note::factory()-&gt;for(User::factory())-&gt;create();</span>
 
@@ -4763,7 +4933,7 @@
 
 <span class="x">    $this-&gt;deleteJson(&quot;/api/notes/{$note-&gt;id}&quot;)-&gt;assertNoContent();</span>
 <span class="x">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <div class="admonition tenencuenta">
 <p class="admonition-title"><code>role</code> a les factories</p>
 <p><code>User::factory()-&gt;create(['role' =&gt; 'admin'])</code> funciona encara que <code>role</code> no estiga a <code>$fillable</code>: les factories no passen per la protecció d'assignació massiva.</p>
@@ -4937,6 +5107,8 @@
         <script src="../../../javascripts/ra_ce.js"></script>
       
         <script src="../../../javascripts/pdf.js"></script>
+      
+        <script src="../../../javascripts/sidebar.js"></script>
       
     
   </body>

@@ -71,6 +71,10 @@
     
       <link rel="stylesheet" href="../../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4952,17 +4956,22 @@
 <p>Abans de començar, assegura't que l'entorn de desenvolupament funciona correctament.</p>
 <div class="admonition questionlaravel">
 <p class="admonition-title">Arrancar el contenidor de laravel sail:</p>
-<div class="highlight"><pre><span></span><code>sail<span class="w"> </span>up<span class="w"> </span>-d
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>sail<span class="w"> </span>up<span class="w"> </span>-d
+</code></pre></div></td></tr></table></div>
 <details class="examplelaravel">
 <summary>Exemple de resposta</summary>
-<div class="highlight"><pre><span></span><code>artur@pc_classe:~/development/laravel/MyShop$<span class="w"> </span>sail<span class="w"> </span>up<span class="w"> </span>-d
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code>artur@pc_classe:~/development/laravel/MyShop$<span class="w"> </span>sail<span class="w"> </span>up<span class="w"> </span>-d
 
 <span class="o">[</span>+<span class="o">]</span><span class="w"> </span>Running<span class="w"> </span><span class="m">3</span>/3
 ✔<span class="w"> </span>Container<span class="w"> </span>myshop-mysql-1<span class="w">        </span>Running<span class="w">                          </span><span class="m">0</span>.0s
 ✔<span class="w"> </span>Container<span class="w"> </span>myshop-redis-1<span class="w">        </span>Running<span class="w">                          </span><span class="m">0</span>.0s
 ✔<span class="w"> </span>Container<span class="w"> </span>myshop-laravel.test-1<span class="w"> </span>Running<span class="w">                          </span><span class="m">0</span>.0s
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 </div>
 <h4 id="2-verificar-que-laplicacio-funciona">2. Verificar que l'aplicació funciona<a class="headerlink" href="#2-verificar-que-laplicacio-funciona" title="Permanent link">&para;</a></h4>
@@ -4980,11 +4989,32 @@
 <p>Abans d'afegir autenticació, veurem quines rutes té actualment la nostra aplicació.</p>
 <div class="admonition questionlaravel">
 <p class="admonition-title">Executa</p>
-<div class="highlight"><pre><span></span><code>sail<span class="w"> </span>artisan<span class="w"> </span>route:list
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>sail<span class="w"> </span>artisan<span class="w"> </span>route:list
+</code></pre></div></td></tr></table></div>
 <details class="examplelaravel">
 <summary>Exemple de resposta</summary>
-<div class="highlight"><pre><span></span><code>artur@pc_classe:~/development/laravel/MyShop$<span class="w"> </span>sail<span class="w"> </span>artisan<span class="w"> </span>route:list
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span></pre></div></td><td class="code"><div><pre><span></span><code>artur@pc_classe:~/development/laravel/MyShop$<span class="w"> </span>sail<span class="w"> </span>artisan<span class="w"> </span>route:list
 
 GET<span class="p">|</span>HEAD<span class="w">        </span>/<span class="w"> </span>..................................<span class="w"> </span>welcome<span class="w"> </span>›<span class="w"> </span>WelcomeController@index
 GET<span class="p">|</span>HEAD<span class="w">        </span>cart<span class="w"> </span>...............................<span class="w"> </span>cart.index<span class="w"> </span>›<span class="w"> </span>CartController@index
@@ -5006,7 +5036,7 @@ GET<span class="p">|</span>HEAD<span class="w">        </span>products/<span cla
 GET<span class="p">|</span>HEAD<span class="w">        </span>storage/<span class="o">{</span>path<span class="o">}</span><span class="w"> </span>.........................................<span class="w"> </span>storage.local
 
 <span class="c1"># Otras rutas telescope ....</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 </div>
 <p><strong>Estat actual de les rutes CRUD</strong></p>
@@ -5050,8 +5080,8 @@ GET<span class="p">|</span>HEAD<span class="w">        </span>storage/<span clas
 <div class="admonition questionlaravel">
 <p class="admonition-title">Canviar el nom del fitxer <code>app.blade.php</code></p>
 <p>Canviarem el nom del fitxer <code>app.blade.php</code> a <code>public.blade.php</code> perquè continga el disseny de la botiga pública.
-<div class="highlight"><pre><span></span><code>mv<span class="w"> </span>resources/views/layouts/app.blade.php<span class="w"> </span>resources/views/layouts/public.blade.php
-</code></pre></div></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>mv<span class="w"> </span>resources/views/layouts/app.blade.php<span class="w"> </span>resources/views/layouts/public.blade.php
+</code></pre></div></td></tr></table></div></p>
 </div>
 <h4 id="3-actualitzar-les-vistes-publiques">3. Actualitzar les vistes públiques<a class="headerlink" href="#3-actualitzar-les-vistes-publiques" title="Permanent link">&para;</a></h4>
 <p>Ara actualitzarem totes les vistes públiques perquè usen el nou nom del layout.</p>
@@ -5070,15 +5100,34 @@ GET<span class="p">|</span>HEAD<span class="w">        </span>storage/<span clas
 <div class="admonition questionlaravel">
 <p class="admonition-title">Modifica</p>
 <p>Per a cadascuna d'estes vistes, busca la línia:
-<div class="highlight"><pre><span></span><code><span class="x">@extends(&#39;layouts.app&#39;)</span>
-</code></pre></div></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">@extends(&#39;layouts.app&#39;)</span>
+</code></pre></div></td></tr></table></div></p>
 <p>I canvia-la per:
-<div class="highlight"><pre><span></span><code><span class="x">@extends(&#39;layouts.public&#39;)</span>
-</code></pre></div></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">@extends(&#39;layouts.public&#39;)</span>
+</code></pre></div></td></tr></table></div></p>
 <details class="examplelaravel">
 <summary>Forma ràpida (amb comandaments) per a Linux:</summary>
 <p>El comandament <code>sed</code> és una eina de Linux per a buscar i reemplaçar text en fitxers. És més ràpid que editar cada fitxer manualment.
-<div class="highlight"><pre><span></span><code><span class="c1"># Actualizar welcome.blade.php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Actualizar welcome.blade.php</span>
 sed<span class="w"> </span>-i<span class="w"> </span><span class="s2">&quot;s/@extends(&#39;layouts.app&#39;)/@extends(&#39;layouts.public&#39;)/g&quot;</span><span class="w"> </span>resources/views/welcome.blade.php
 
 <span class="c1"># Actualizar contact.blade.php</span>
@@ -5098,17 +5147,25 @@ sed<span class="w"> </span>-i<span class="w"> </span><span class="s2">&quot;s/@e
 <span class="c1"># Actualizar vistas de productos</span>
 sed<span class="w"> </span>-i<span class="w"> </span><span class="s2">&quot;s/@extends(&#39;layouts.app&#39;)/@extends(&#39;layouts.public&#39;)/g&quot;</span><span class="w"> </span>resources/views/products/index.blade.php
 sed<span class="w"> </span>-i<span class="w"> </span><span class="s2">&quot;s/@extends(&#39;layouts.app&#39;)/@extends(&#39;layouts.public&#39;)/g&quot;</span><span class="w"> </span>resources/views/products/show.blade.php
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 </details>
 <details class="examplelaravel">
 <summary>Verificar canvis en fitxers</summary>
 <p>Després d'executar els comandaments, pots verificar que els fitxers s'han actualitzat correctament amb:
-<div class="highlight"><pre><span></span><code>grep<span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;@extends(&#39;layouts.public&#39;)&quot;</span><span class="w"> </span>resources/views/welcome.blade.php<span class="w"> </span>resources/views/contact.blade.php<span class="w"> </span>resources/views/cart/index.blade.php<span class="w"> </span>resources/views/categories/index.blade.php<span class="w"> </span>resources/views/categories/show.blade.php<span class="w"> </span>resources/views/offers/index.blade.php<span class="w"> </span>resources/views/offers/show.blade.php<span class="w"> </span>resources/views/products/index.blade.php<span class="w"> </span>resources/views/products/show.blade.php
-</code></pre></div></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>grep<span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;@extends(&#39;layouts.public&#39;)&quot;</span><span class="w"> </span>resources/views/welcome.blade.php<span class="w"> </span>resources/views/contact.blade.php<span class="w"> </span>resources/views/cart/index.blade.php<span class="w"> </span>resources/views/categories/index.blade.php<span class="w"> </span>resources/views/categories/show.blade.php<span class="w"> </span>resources/views/offers/index.blade.php<span class="w"> </span>resources/views/offers/show.blade.php<span class="w"> </span>resources/views/products/index.blade.php<span class="w"> </span>resources/views/products/show.blade.php
+</code></pre></div></td></tr></table></div></p>
 </details>
 <details class="examplelaravel">
 <summary>Exemple de resposta</summary>
-<div class="highlight"><pre><span></span><code>resources/views/welcome.blade.php:@extends<span class="o">(</span><span class="s1">&#39;layouts.public&#39;</span><span class="o">)</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code>resources/views/welcome.blade.php:@extends<span class="o">(</span><span class="s1">&#39;layouts.public&#39;</span><span class="o">)</span>
 resources/views/contact.blade.php:@extends<span class="o">(</span><span class="s1">&#39;layouts.public&#39;</span><span class="o">)</span>
 resources/views/cart/index.blade.php:@extends<span class="o">(</span><span class="s1">&#39;layouts.public&#39;</span><span class="o">)</span>
 resources/views/categories/index.blade.php:@extends<span class="o">(</span><span class="s1">&#39;layouts.public&#39;</span><span class="o">)</span>
@@ -5117,7 +5174,7 @@ resources/views/offers/index.blade.php:@extends<span class="o">(</span><span cla
 resources/views/offers/show.blade.php:@extends<span class="o">(</span><span class="s1">&#39;layouts.public&#39;</span><span class="o">)</span>
 resources/views/products/index.blade.php:@extends<span class="o">(</span><span class="s1">&#39;layouts.public&#39;</span><span class="o">)</span>
 resources/views/products/show.blade.php:@extends<span class="o">(</span><span class="s1">&#39;layouts.public&#39;</span><span class="o">)</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 </div>
 <h4 id="4-verificar-que-laplicacio-continua-funcionant">4. Verificar que l'aplicació continua funcionant<a class="headerlink" href="#4-verificar-que-laplicacio-continua-funcionant" title="Permanent link">&para;</a></h4>
@@ -5167,18 +5224,24 @@ resources/views/products/show.blade.php:@extends<span class="o">(</span><span cl
 <p>Laravel Breeze s'instal·la com una dependència de desenvolupament perquè només es necessita durant la configuració inicial.</p>
 <div class="admonition questionlaravel">
 <p class="admonition-title">Executa el comandament següent per a instal·lar Breeze</p>
-<div class="highlight"><pre><span></span><code>sail<span class="w"> </span>composer<span class="w"> </span>require<span class="w"> </span>laravel/breeze<span class="w"> </span>--dev
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>sail<span class="w"> </span>composer<span class="w"> </span>require<span class="w"> </span>laravel/breeze<span class="w"> </span>--dev
+</code></pre></div></td></tr></table></div>
 <details class="examplelaravel">
 <summary>Exemple de resposta</summary>
-<div class="highlight"><pre><span></span><code>artur@pc_classe:~/development/laravel/MyShop$<span class="w"> </span>sail<span class="w"> </span>composer<span class="w"> </span>require<span class="w"> </span>laravel/breeze<span class="w"> </span>--dev
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code>artur@pc_classe:~/development/laravel/MyShop$<span class="w"> </span>sail<span class="w"> </span>composer<span class="w"> </span>require<span class="w"> </span>laravel/breeze<span class="w"> </span>--dev
 .........
 
 INFO<span class="w">  </span>No<span class="w"> </span>publishable<span class="w"> </span>resources<span class="w"> </span><span class="k">for</span><span class="w"> </span>tag<span class="w"> </span><span class="o">[</span>laravel-assets<span class="o">]</span>.
 
 No<span class="w"> </span>security<span class="w"> </span>vulnerability<span class="w"> </span>advisories<span class="w"> </span>found.
 Using<span class="w"> </span>version<span class="w"> </span>^2.3<span class="w"> </span><span class="k">for</span><span class="w"> </span>laravel/breeze
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 </div>
 <h4 id="3-installar-lstack-dautenticacio-blade">3. Instal·lar l'stack d'autenticació Blade<a class="headerlink" href="#3-installar-lstack-dautenticacio-blade" title="Permanent link">&para;</a></h4>
@@ -5199,8 +5262,8 @@ Using<span class="w"> </span>version<span class="w"> </span>^2.3<span class="w">
 </div>
 <div class="admonition questionlaravel">
 <p class="admonition-title">Executa:</p>
-<div class="highlight"><pre><span></span><code>sail<span class="w"> </span>artisan<span class="w"> </span>breeze:install<span class="w"> </span>blade
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>sail<span class="w"> </span>artisan<span class="w"> </span>breeze:install<span class="w"> </span>blade
+</code></pre></div></td></tr></table></div>
 <details class="examplelaravel">
 <summary>Exemple de resposta</summary>
 <p>```bash
@@ -5343,6 +5406,8 @@ artur@pc_classe:~/development/laravel/MyShop$ sail artisan breeze:install blade<
         <script src="../../../javascripts/ra_ce.js"></script>
       
         <script src="../../../javascripts/pdf.js"></script>
+      
+        <script src="../../../javascripts/sidebar.js"></script>
       
     
   </body>

@@ -71,6 +71,10 @@
     
       <link rel="stylesheet" href="../../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4727,17 +4731,32 @@
 <p>Instal·la mitjançant Docker la parella <strong>Apache+Php2</strong> (trobaràs la descàrrega en la secció <em>Descàrregues</em> d'esta unitat).</p>
 <p>Utilitza el port 8082 per a Apache (en el fitxer <em>docker-compose.yml</em>).</p>
 <p>Estructura del contenidor:</p>
-<div class="highlight"><pre><span></span><code>ApachePhp2/
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code>ApachePhp2/
 │
 ├──<span class="w"> </span>docker-compose.yml
 └──<span class="w"> </span>.docker/<span class="w">    </span><span class="c1"># Carpeta de configuración</span>
 │<span class="w">  </span>└──<span class="w"> </span>php.ini<span class="w">  </span><span class="c1"># Fichero configuración php</span>
 └──<span class="w"> </span>src/<span class="w">        </span><span class="c1"># Carpeta del proyecto</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="exercici-104">Exercici 104<a class="headerlink" href="#exercici-104" title="Permanent link">&para;</a></h2>
 <p>Instal·la (mitjançant Docker) la parella <strong>Nginx+Php2</strong>  (trobaràs la descàrrega en la secció <em>Descàrregues</em> d'esta unitat).</p>
 <p>Utilitza el port 8083 per a Nginx (en el fitxer <em>docker-compose.yml</em>).</p>
-<div class="highlight"><pre><span></span><code>NginxPhp/
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code>NginxPhp/
 │
 ├──<span class="w"> </span>docker-compose.yml
 └──<span class="w"> </span>.docker/<span class="w">      </span><span class="c1"># Carpeta de configuración</span>
@@ -4748,17 +4767,19 @@
 <span class="w">    </span>└──<span class="w"> </span>img/
 <span class="w">    </span>└──<span class="w"> </span>index.php
 <span class="w">    </span>└──<span class="w"> </span>phpinfo.php
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="exercici-105">Exercici 105<a class="headerlink" href="#exercici-105" title="Permanent link">&para;</a></h2>
 <p>Si finalment has instal·lat mitjançant <em>dockers</em> els dos servidors web, instal·la també el <em>docker Portainer</em> i fes-hi una ullada (fent diverses captures).</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>docker<span class="w"> </span>volume<span class="w"> </span>create<span class="w"> </span>portainer_data
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>docker<span class="w"> </span>volume<span class="w"> </span>create<span class="w"> </span>portainer_data
 
 sudo<span class="w"> </span>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>-p<span class="w"> </span><span class="m">8000</span>:8000<span class="w"> </span>-p<span class="w"> </span><span class="m">9443</span>:9443<span class="w"> </span>--name<span class="o">=</span>portainer<span class="w"> </span>--restart<span class="o">=</span>always<span class="w"> </span>-v<span class="w"> </span>/var/run/docker.sock:/var/run/docker.sock<span class="w"> </span>-v<span class="w"> </span>portainer_data:/data<span class="w"> </span>portainer/portainer-ce:latest
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="exercici-106">Exercici 106<a class="headerlink" href="#exercici-106" title="Permanent link">&para;</a></h2>
 <p>Una vegada arrancat el servei PHP (mitjançant XAMPP o Docker), crea el fitxer <code>info.php</code> i afig el fragment de codi següent:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span> <span class="nb">phpinfo</span><span class="p">()</span> <span class="cp">?&gt;</span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span> <span class="nb">phpinfo</span><span class="p">()</span> <span class="cp">?&gt;</span>
+</code></pre></div></td></tr></table></div>
 <p>Anota els valors de:</p>
 <ul>
 <li>Versió de PHP</li>
@@ -4796,21 +4817,29 @@ sudo<span class="w"> </span>docker<span class="w"> </span>run<span class="w"> </
 </blockquote>
 <p>Una vegada configurades les plantilles, queda molt poc codi HTML en <em>index.html</em>. Ara posarem la resta del codi HTML en <strong>index.php</strong> i buidarem per complet <em>index.html</em> (després d'això eliminem este fitxer).</p>
 <p>El fitxer <em>index.php</em> quedaria de la manera següent:</p>
-<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;container&quot;</span><span class="p">&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;container&quot;</span><span class="p">&gt;</span>
 
 <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>¿<em>Com podem ara tornar a estructurar la pàgina d'inici amb les plantilles</em>? Ho veiem a continuació.</p>
 <h3 id="b-conformacio-de-les-pagines-de-laplicacio">b) Conformació de les pàgines de l'aplicació<a class="headerlink" href="#b-conformacio-de-les-pagines-de-laplicacio" title="Permanent link">&para;</a></h3>
 <p>Per a poder estructurar les pàgines de l'aplicació basant-nos en les plantilles, podem utilitzar la instrucció <a href="https://www.php.net/manual/es/function.include.php" rel="noopener noreferrer" target="_blank">include</a>. Modificant el fitxer <em>index.php</em>, quedaria de la manera següent:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>  <span class="k">include</span><span class="p">(</span><span class="s2">&quot;templates/header.php&quot;</span><span class="p">);</span> <span class="cp">?&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>  <span class="k">include</span><span class="p">(</span><span class="s2">&quot;templates/header.php&quot;</span><span class="p">);</span> <span class="cp">?&gt;</span>
 
 <span class="x">&lt;div class=&quot;container&quot;&gt;</span>
 
 <span class="x">&lt;/div&gt;</span>
 
 <span class="cp">&lt;?php</span>  <span class="k">include</span><span class="p">(</span><span class="s2">&quot;templates/header.php&quot;</span><span class="p">);</span> <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Ara, amb el contenidor <em>Docker</em> iniciat, si refresquem la pàgina, tornarem a obtindre el mateix resultat que amb la pàgina web estàtica:</p>
 <div style="text-align: center;"><img src="../../../img/ut01/ejercicio107c.png" alt="Fitxer index.php" style="zoom:45%; border: 2px solid #83abd4;" /><figcaption class="figure-caption-small">🖼️ Figura 1.39: Pàgina principal dinàmica Exercici 107</figcaption></div>
 
@@ -4839,7 +4868,15 @@ sudo<span class="w"> </span>docker<span class="w"> </span>run<span class="w"> </
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Per exemple, col·loquem les funcions següents en el fitxer biblioteca.php:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="k">function</span> <span class="nf">suma</span><span class="p">(</span><span class="nx">int</span> <span class="nv">$a</span><span class="p">,</span> <span class="nx">int</span> <span class="nv">$b</span><span class="p">)</span> <span class="o">:</span> <span class="nx">int</span> <span class="p">{</span>
     <span class="k">return</span> <span class="nv">$a</span> <span class="o">+</span> <span class="nv">$b</span><span class="p">;</span>
 <span class="p">}</span>
@@ -4848,11 +4885,19 @@ sudo<span class="w"> </span>docker<span class="w"> </span>run<span class="w"> </
     <span class="k">return</span> <span class="nv">$a</span> <span class="o">-</span> <span class="nv">$b</span><span class="p">;</span>
 <span class="p">}</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p>I posteriorment en un altre fitxer incloem l'anterior:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">include_once</span><span class="p">(</span><span class="s2">&quot;biblioteca.php&quot;</span><span class="p">);</span>
 
@@ -4861,7 +4906,7 @@ sudo<span class="w"> </span>docker<span class="w"> </span>run<span class="w"> </
 <span class="k">echo</span> <span class="nx">resta</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span><span class="mi">20</span><span class="p">);</span>
 
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 </div>
 </div>
@@ -4879,7 +4924,21 @@ sudo<span class="w"> </span>docker<span class="w"> </span>run<span class="w"> </
 <p>NOTA: si has de descarregar imatges d'Internet, assegura't que la llicència d'eixes imatges t'ho permet. Utilitza, si cal, un lloc com <a href="http://pixabay.com/" rel="noopener noreferrer" target="_blank">pixabay.com</a> per a descarregar imatges amb llicència lliure.</p>
 </blockquote>
 <p>Descarrega't una imatge en la carpeta <em>images</em>, canvia-li el nom a <strong>projecte1.png</strong> (ací tens la imatge de l'exemple <strong><a download="projecte1.png" href="../../../sources/projecte1.png">projecte1.png</a></strong> si vols utilitzar la mateixa) i completa el fitxer <em>index.php</em> amb el codi següent:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span> <span class="k">include</span><span class="p">(</span><span class="s2">&quot;templates/header.php&quot;</span><span class="p">);</span> <span class="cp">?&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span> <span class="k">include</span><span class="p">(</span><span class="s2">&quot;templates/header.php&quot;</span><span class="p">);</span> <span class="cp">?&gt;</span>
 
 <span class="x">&lt;div class=&quot;container&quot;&gt;</span>
 <span class="x">    &lt;a href=&quot;#&quot;&gt;</span>
@@ -4894,11 +4953,27 @@ sudo<span class="w"> </span>docker<span class="w"> </span>run<span class="w"> </
 <span class="x">&lt;/div&gt;</span>
 
 <span class="cp">&lt;?php</span> <span class="k">include</span><span class="p">(</span><span class="s2">&quot;templates/footer.php&quot;</span><span class="p">);</span> <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Ara hauria d'aparéixer un projecte en la pàgina principal.</p>
 <h4 id="d2-proyectophp">d.2) <strong>proyecto.php</strong><a class="headerlink" href="#d2-proyectophp" title="Permanent link">&para;</a></h4>
 <p>Creem este nou fitxer a l'altura d'<em>index.php</em> i afegim el contingut següent:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span> <span class="k">include</span><span class="p">(</span><span class="s2">&quot;templates/header.php&quot;</span><span class="p">);</span> <span class="cp">?&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span> <span class="k">include</span><span class="p">(</span><span class="s2">&quot;templates/header.php&quot;</span><span class="p">);</span> <span class="cp">?&gt;</span>
 
 <span class="x">&lt;div class=&quot;container&quot;&gt;</span>
 <span class="x">    &lt;h2&gt;Títol de mostra&lt;/h2&gt;</span>
@@ -4915,13 +4990,31 @@ sudo<span class="w"> </span>docker<span class="w"> </span>run<span class="w"> </
 <span class="x">&lt;/div&gt;</span>
 
 <span class="cp">&lt;?php</span> <span class="k">include</span><span class="p">(</span><span class="s2">&quot;templates/footer.php&quot;</span><span class="p">);</span> <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Per a consultar el resultat, introduïm en la barra de navegació la URL <strong>localhost:8081/proyecto.php</strong>:</p>
 <div style="text-align: center;"><img src="../../../img/ut01/ejercicio107f.png" alt="Estructura del projecte" style="zoom:45%; border: 2px solid #83abd4;" /><figcaption class="figure-caption-small">🖼️ Figura 1.42: Pàgina proyecto.php de l'Exercici 107</figcaption></div>
 
 <h4 id="d3-contactophp">d.3) <strong>contacto.php</strong><a class="headerlink" href="#d3-contactophp" title="Permanent link">&para;</a></h4>
 <p>Descarreguem esta <strong><a download="contacte.png" href="../../../sources/contacte.png">contacte.png</a></strong> en el directori corresponent (amb el nom businessman.png), creem contacto.php a l'altura d'index.php, i inserim el codi següent:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span> <span class="k">include</span><span class="p">(</span><span class="s2">&quot;templates/header.php&quot;</span><span class="p">);</span> <span class="cp">?&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span> <span class="k">include</span><span class="p">(</span><span class="s2">&quot;templates/header.php&quot;</span><span class="p">);</span> <span class="cp">?&gt;</span>
 
 <span class="x">&lt;div class=&quot;container&quot;&gt;</span>
 <span class="x">    &lt;h2 class=&quot;mb-5&quot;&gt;Contacte&lt;/h2&gt;</span>
@@ -4940,7 +5033,7 @@ sudo<span class="w"> </span>docker<span class="w"> </span>run<span class="w"> </
 <span class="x">&lt;/div&gt;</span>
 
 <span class="cp">&lt;?php</span> <span class="k">include</span><span class="p">(</span><span class="s2">&quot;templates/footer.php&quot;</span><span class="p">);</span> <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>El resultat, en consultar la URL localhost/contacto.php, hauria de ser el següent:</p>
 <div style="text-align: center;"><img src="../../../img/ut01/ejercicio107g.png" alt="Pàgina contacto.php" style="zoom:45%; border: 2px solid #83abd4;" /><figcaption class="figure-caption-small">🖼️ Figura 1.43: Pàgina contacto.php de l'Exercici 107</figcaption></div>
 
@@ -5079,6 +5172,8 @@ sudo<span class="w"> </span>docker<span class="w"> </span>run<span class="w"> </
         <script src="../../../javascripts/ra_ce.js"></script>
       
         <script src="../../../javascripts/pdf.js"></script>
+      
+        <script src="../../../javascripts/sidebar.js"></script>
       
     
   </body>

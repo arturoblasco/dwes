@@ -71,6 +71,10 @@
     
       <link rel="stylesheet" href="../../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -5595,14 +5599,14 @@
 <ol>
 <li>
 <p>Instal·la WSL2 i Ubuntu 24.04 LTS:
-    <div class="highlight"><pre><span></span><code><span class="nv">@@CODE</span><span class="p">@@</span>
-</code></pre></div>
+    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nv">@@CODE</span><span class="p">@@</span>
+</code></pre></div></td></tr></table></div>
     Reinicia l'equip si se sol·licita. En tornar, s'obrirà una terminal d'Ubuntu que et demanarà que crees un <strong>usuari</strong> i una <strong>contrasenya</strong>. Anota'ls!</p>
 </li>
 <li>
 <p>Instal·la Windows Terminal utilitzant <code>winget</code>:
-    <div class="highlight"><pre><span></span><code><span class="nv">@@CODE</span><span class="p">@@</span>
-</code></pre></div></p>
+    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nv">@@CODE</span><span class="p">@@</span>
+</code></pre></div></td></tr></table></div></p>
 </li>
 </ol>
 <div class="admonition tenencuenta">
@@ -5613,8 +5617,8 @@
 <p>Estes són les nostres eines principals de desenvolupament.</p>
 <h5 id="installar-amb-winget">Instal·lar amb Winget<a class="headerlink" href="#installar-amb-winget" title="Permanent link">&para;</a></h5>
 <p>Executa estos comandaments en <strong>PowerShell com a Administrador</strong>:</p>
-<div class="highlight"><pre><span></span><code><span class="nv">@@CODE</span><span class="p">@@</span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nv">@@CODE</span><span class="p">@@</span>
+</code></pre></div></td></tr></table></div>
 <p>Per a Docker-Desktop, descarrega'l i instal·la'l des de la seua <a href="https://www.docker.com/products/docker-desktop/" target="_blank"><strong>pàgina oficial</strong></a>. <strong>Assegura't que l'opció "Use WSL 2 based engine" està marcada durant la instal·lació.</strong></p>
 <h4 id="13-configurar-la-integracio-de-docker-nomes-windows">1.3. Configurar la integració de Docker (només Windows)<a class="headerlink" href="#13-configurar-la-integracio-de-docker-nomes-windows" title="Permanent link">&para;</a></h4>
 <p>Si estàs en Windows, hem d'assegurar-nos que Docker i WSL2 es comuniquen correctament.</p>
@@ -5633,55 +5637,55 @@
 </div>
 <h4 id="21-installar-eines-basiques-de-desenvolupament">2.1. Instal·lar eines bàsiques de desenvolupament<a class="headerlink" href="#21-installar-eines-basiques-de-desenvolupament" title="Permanent link">&para;</a></h4>
 <p>Instal·lem utilitats essencials com <code>curl</code> i eines de compilació.</p>
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div>
 <h4 id="22-installar-nodejs-a-traves-de-nvm-node-version-manager">2.2. Instal·lar Node.js a través de NVM (Node Version Manager)<a class="headerlink" href="#22-installar-nodejs-a-traves-de-nvm-node-version-manager" title="Permanent link">&para;</a></h4>
 <p>NVM ens permet gestionar múltiples versions de Node.js.</p>
 <ol>
 <li>
 <p>Executa l'script d'instal·lació dins d'Ubuntu/WSL:
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div></p>
 </li>
 <li>
 <p><strong>Tanca i torna a obrir la terminal</strong> perquè el comandament <code>nvm</code> estiga disponible.</p>
 </li>
 <li>
 <p>Ara, instal·la l'última versió estable (LTS) de Node.js.
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div></p>
 </li>
 <li>
 <p>Comprova que tot és correcte (comandament universal):
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div></p>
 </li>
 </ol>
 <h4 id="23-installar-php-i-composer">2.3. Instal·lar PHP i Composer<a class="headerlink" href="#23-installar-php-i-composer" title="Permanent link">&para;</a></h4>
 <p>Instal·larem <em>PHP</em> i el seu gestor de dependències <em>Composer</em>.</p>
 <h5 id="installar-amb-apt-i-ppa">Instal·lar amb APT i PPA<a class="headerlink" href="#installar-amb-apt-i-ppa" title="Permanent link">&para;</a></h5>
 <p>Usarem el PPA d'Ondřej Surý per a instal·lar <strong>PHP 8.4</strong>. PHP i Composer en WSL permeten crear el projecte i preparar Sail; després executarem els comandaments del projecte dins dels contenidors.</p>
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div>
 <p>Ara, instal·lem Composer de manera global:</p>
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div>
 <p>Comprova que les instal·lacions són correctes (comandaments universals):</p>
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div>
 <h4 id="24-installar-extensions-en-vs-code">2.4. Instal·lar extensions en VS Code<a class="headerlink" href="#24-installar-extensions-en-vs-code" title="Permanent link">&para;</a></h4>
 <h5 id="obrir-vs-code-des-de-wsl">Obrir VS Code des de WSL<a class="headerlink" href="#obrir-vs-code-des-de-wsl" title="Permanent link">&para;</a></h5>
 <p>Instal·la primer l'extensió <strong>WSL de Microsoft</strong> en VS Code per a Windows. Després tria una d'estes dues opcions:</p>
 <ul>
 <li><strong>Obri VS Code des de la terminal de WSL</strong>:
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div></li>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div></li>
 </ul>
 <div class="admonition tenencuenta">
 <p class="admonition-title">No reconeix l'ordre <code>code .</code></p>
 <p>Si no reconeix l'ordre <code>code .</code>, afig en la variable <strong>PATH</strong>, dins de les <strong>variables d'entorn</strong>, la ruta següent:
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div></p>
 </div>
 <ul>
 <li><strong>Obri VS Code des de VS Code directament</strong>: És fonamental per a connectar VS Code amb el teu entorn Ubuntu i executar-lo sota WSL.
@@ -5707,52 +5711,52 @@ Instal·la les següents:</p>
 <p>Crearem un projecte, de nom <strong><code>tenda</code></strong>, que seguirem al llarg de les unitats pràctiques següents.</p>
 </div>
 <h4 id="31-crear-el-directori-de-treball">3.1. Crear el directori de treball<a class="headerlink" href="#31-crear-el-directori-de-treball" title="Permanent link">&para;</a></h4>
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div>
 <h4 id="32-crear-el-projecte-nou-amb-composer">3.2. Crear el projecte nou amb Composer<a class="headerlink" href="#32-crear-el-projecte-nou-amb-composer" title="Permanent link">&para;</a></h4>
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div>
 <h4 id="33-obrir-el-projecte-en-vs-code">3.3. Obrir el projecte en VS Code<a class="headerlink" href="#33-obrir-el-projecte-en-vs-code" title="Permanent link">&para;</a></h4>
 <p>Des de la carpeta <code>tenda</code>, obri VS Code:</p>
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div>
 <p>Comprova que la cantonada inferior esquerra indica <strong>WSL: Ubuntu-24.04</strong>. Instal·la les extensions de desenvolupament en WSL quan VS Code ho sol·licite.</p>
 <h3 id="fase-4-comencem-amb-laravel-sail">FASE 4: Comencem amb Laravel Sail<a class="headerlink" href="#fase-4-comencem-amb-laravel-sail" title="Permanent link">&para;</a></h3>
 <p>Ara que el projecte està creat, li donarem vida amb els contenidors de Sail. Tots els comandaments s'executen des de la terminal, dins del directori del teu projecte (<code>tenda</code>).</p>
 <h4 id="41-preparar-el-fitxer-dentorn-env">4.1. Preparar el fitxer d'entorn <code>.env</code><a class="headerlink" href="#41-preparar-el-fitxer-dentorn-env" title="Permanent link">&para;</a></h4>
 <p><code>composer create-project</code> normalment crea <code>.env</code> i genera <code>APP_KEY</code>. Copia l'exemple només si el fitxer no existix:</p>
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div>
 <p>Comprova que <code>APP_KEY</code> té valor. Només si està buida, executa:</p>
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div>
 <p>Configura estos valors <strong>abans de la primera arrancada de MySQL</strong>:</p>
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div>
 <p>Estes credencials són per a l'entorn local de la pràctica. No pugues <code>.env</code> al repositori.</p>
 <h4 id="42-installar-i-configurar-sail">4.2. Instal·lar i configurar Sail<a class="headerlink" href="#42-installar-i-configurar-sail" title="Permanent link">&para;</a></h4>
 <p>Sail sol vindre com a dependència de desenvolupament en Laravel. Comprova que hi és i instal·la'l si falta:</p>
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div>
 <p>Genera la configuració de Docker amb MySQL i Redis:</p>
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div>
 <p><code>--with</code> selecciona els servicis sense preguntes interactives. Revisa que <code>.env</code> conserva els valors anteriors.</p>
 <h4 id="43-crear-un-alies-per-a-sail">4.3. Crear un àlies per a Sail<a class="headerlink" href="#43-crear-un-alies-per-a-sail" title="Permanent link">&para;</a></h4>
 <p>Crear l'àlies en bash:
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div>
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div></p>
 <h4 id="44-alcar-els-contenidors">4.4. Alçar els contenidors<a class="headerlink" href="#44-alcar-els-contenidors" title="Permanent link">&para;</a></h4>
 <p>Perquè Docker aplique els canvis, executa:
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div></p>
 <p><strong>El flag <code>-d</code> (detached mode)</strong> executa els contenidors en segon pla i allibera la teua terminal per a altres comandaments. Sense este flag, la terminal quedaria ocupada mostrant els registres (logs) dels contenidors.</p>
 <details class="examplelaravel">
 <summary>Exemple de resposta</summary>
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div>
 </details>
 <div class="admonition prpr">
 <p class="admonition-title">Pràctica: (1) Captura de pantalla requerida</p>
@@ -5761,14 +5765,14 @@ Instal·la les següents:</p>
 </div>
 <p><strong>Problemes d'arrancada</strong></p>
 <p>Consulta primer l'estat i els registres per a identificar el servici que falla:</p>
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div>
 <p>Si el problema correspon a MySQL, prova de reiniciar-lo:</p>
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div>
 <p>Si necessites recrear els contenidors conservant les dades:</p>
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div>
 <div class="admonition tenencuenta">
 <p class="admonition-title">Reinicialitzar només si és necessari</p>
 <p><code>sail down -v</code> elimina els volums del projecte, incloses les dades de MySQL. Usa'l únicament si vols començar des de zero i pots perdre eixes dades. Després, <code>sail up -d</code> inicialitzarà els servicis amb la configuració de <code>.env</code>.</p>
@@ -5779,30 +5783,30 @@ Instal·la les següents:</p>
 <p>Per a solucionar-ho, executa estos comandaments en la terminal del teu sistema (no dins de Sail):</p>
 <ul>
 <li><strong>Parar els contenidors</strong>:
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div></li>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div></li>
 <li><strong>Canviar el propietari dels fitxers</strong> (situa't en la carpeta del teu projecte):
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div></li>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div></li>
 <li><strong>Tornar a alçar els contenidors</strong>:
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div>
 Açò assegura que el teu usuari siga el propietari de tots els fitxers i evita conflictes amb Docker.</li>
 </ul>
 <h3 id="fase-5-configuracio-de-bases-de-dades">FASE 5: Configuració de bases de dades<a class="headerlink" href="#fase-5-configuracio-de-bases-de-dades" title="Permanent link">&para;</a></h3>
 <h4 id="51-revisar-la-configuracio-de-mysql">5.1. Revisar la configuració de MySQL<a class="headerlink" href="#51-revisar-la-configuracio-de-mysql" title="Permanent link">&para;</a></h4>
 <p>Verifica que <code>.env</code> conserva els valors de la fase 4. <code>DB_HOST=mysql</code> identifica el servici dins de la xarxa Docker; <code>DB_PORT=3306</code> és el seu port intern.</p>
 <p>Si has canviat la configuració i Laravel tenia valors en memòria cau:</p>
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div>
 <h4 id="52-comprovar-la-inicialitzacio-automatica">5.2. Comprovar la inicialització automàtica<a class="headerlink" href="#52-comprovar-la-inicialitzacio-automatica" title="Permanent link">&para;</a></h4>
 <p>En la <strong>primera arrancada amb un volum buit</strong>, MySQL crea la base indicada en <code>DB_DATABASE</code> (<code>tenda</code>) i l'usuari de <code>DB_USERNAME</code> (<code>sail</code>), amb la seua contrasenya i permisos. No cal crear la base manualment ni connectar-se com a root.</p>
 <p>Espera que MySQL aparega com a <code>healthy</code> en <code>sail ps</code> i comprova la connexió:</p>
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div>
 <p>Dins del client:</p>
-<div class="highlight"><pre><span></span><code><span class="o">@@</span><span class="n">CODE</span><span class="o">@@</span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="o">@@</span><span class="n">CODE</span><span class="o">@@</span>
+</code></pre></div></td></tr></table></div>
 <p>La base seleccionada ha de ser <code>tenda</code>. No té per què existir-ne una altra anomenada <code>laravel</code>: el nom depén de la configuració usada en inicialitzar el volum.</p>
 <div class="admonition tenencuenta">
 <p class="admonition-title">Si ja tenies un volum de MySQL</p>
@@ -5810,23 +5814,23 @@ Açò assegura que el teu usuari siga el propietari de tots els fitxers i evita 
 </div>
 <h4 id="53-executar-les-migracions">5.3. Executar les migracions<a class="headerlink" href="#53-executar-les-migracions" title="Permanent link">&para;</a></h4>
 <p>Ara que la base de dades <code>tenda</code> existix, podem executar les migracions:
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div></p>
 <details class="examplelaravel">
 <summary>Exemple de resposta</summary>
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div>
 </details>
 <p>El comandament executa les migracions pendents i les dades d'exemple del seeder. No uses <code>migrate:refresh</code> per a comprovar la connexió: reverteix i torna a executar les migracions i pot eliminar dades existents.</p>
 <h4 id="54-configurem-la-connexio-amb-dbcode">5.4. Configurem la connexió amb DBCode<a class="headerlink" href="#54-configurem-la-connexio-amb-dbcode" title="Permanent link">&para;</a></h4>
 <p>Abans de configurar DBCode, necessitem verificar el port exacte en què MySQL està escoltant dins del nostre contenidor.</p>
 <p>Executa el comandament següent per a veure l'estat dels teus contenidors i els seus ports:
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div></p>
 <details class="examplelaravel">
 <summary>Exemple de resposta</summary>
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div>
 </details>
 <p>En la columna <strong>PORTS</strong>, busca la línia de <code>mysql</code>. Veuràs alguna cosa com <code>0.0.0.0:3306-&gt;3306/tcp</code>, on el primer número (abans de <code>-&gt;</code>), en este cas <code>3306</code>, és el port exposat en la teua màquina local.</p>
 <div class="admonition tenencuenta">
@@ -5860,43 +5864,43 @@ Açò assegura que el teu usuari siga el propietari de tots els fitxers i evita 
 <p>Una vegada completada la configuració, és important verificar que tots els servicis funcionen correctament. Executa els comandaments següents per a confirmar-ho:</p>
 <ul>
 <li><strong>Verificar l'estat dels contenidors</strong>
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div></li>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div></li>
 </ul>
 <p>El comandament <code>sail ps</code> mostra l'estat actual dels contenidors Docker que utilitza el teu entorn de desenvolupament de Laravel Sail. En executar-lo, veuràs una taula amb informació com el nom del contenidor, la imatge utilitzada, el servici que representa (per exemple, <code>laravel.test</code>, <code>mysql</code>, <code>redis</code>), el temps que porten en execució i els ports exposats. Si tot funciona correctament, els contenidors apareixeran amb l'estat "<em>Up</em>" o "<em>running</em>", cosa que indica que els servicis (aplicació Laravel, base de dades MySQL, Redis, etc.) estan actius i preparats per a usar-se.</p>
 <details class="examplelaravel">
 <summary>Exemple de resposta</summary>
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div>
 </details>
 <ul>
 <li><strong>Verificar les connexions de base de dades</strong>
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div></li>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div></li>
 </ul>
 <p>En executar l'status ens mostrarà quines "taules" estan creades en MySQL.</p>
 <details class="examplelaravel">
 <summary>Exemple de resposta</summary>
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div>
 </details>
 <h3 id="fase-6-frontend-qualitat-de-codi-i-depuracio">FASE 6: Frontend, qualitat de codi i depuració<a class="headerlink" href="#fase-6-frontend-qualitat-de-codi-i-depuracio" title="Permanent link">&para;</a></h3>
 <h4 id="61-frontend-amb-vite-i-tailwind-css">6.1. Frontend amb Vite i Tailwind CSS<a class="headerlink" href="#61-frontend-amb-vite-i-tailwind-css" title="Permanent link">&para;</a></h4>
 <p>Utilitzarem <strong>Tailwind CSS 4</strong> mitjançant Vite, sense carregar Tailwind des de CDN. Conserva l'<code>@import 'tailwindcss';</code> i les directives <code>@source</code> de l'<code>app.css</code> generat per Laravel 12. Els colors i el mode fosc es configuren en CSS. Consulta la documentació de <a href="https://tailwindcss.com/docs/theme">temes</a> i <a href="https://tailwindcss.com/docs/dark-mode">mode fosc</a>.</p>
 <ul>
 <li><strong>Instal·lar les dependències de Node.js</strong>:
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div></li>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div></li>
 </ul>
 <details class="examplelaravel">
 <summary>Exemple de resposta</summary>
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div>
 </details>
 <ul>
 <li><strong>Afegir estils personalitzats</strong>: Obri el fitxer <code>resources/css/app.css</code> i afig al final del fitxer (després del contingut existent) els estils personalitzats següents:
-<div class="highlight"><pre><span></span><code><span class="o">@</span><span class="p">@</span><span class="k">CODE</span><span class="o">@@</span>
-</code></pre></div></li>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="o">@</span><span class="p">@</span><span class="k">CODE</span><span class="o">@@</span>
+</code></pre></div></td></tr></table></div></li>
 </ul>
 <div class="admonition tenencuenta">
 <p class="admonition-title">No modifiques el contingut existent</p>
@@ -5905,14 +5909,14 @@ Açò assegura que el teu usuari siga el propietari de tots els fitxers i evita 
 <ul>
 <li>
 <p><strong>Obrir el fitxer Blade principal</strong>: Obri <code>resources/views/welcome.blade.php</code> i substituïx tot el seu contingut pel codi següent:
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div></p>
 </li>
 <li>
 <p><strong>Compilar els assets</strong>:
 Perquè es carregue el CSS personalitzat, executa el comandament següent per a compilar els assets:
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div></p>
 </li>
 </ul>
 <div class="admonition tenencuenta">
@@ -5937,27 +5941,27 @@ Perquè es carregue el CSS personalitzat, executa el comandament següent per a 
 <p><strong>Laravel Telescope</strong> és una eina de depuració per a Laravel que et permet monitorar sol·licituds, excepcions, consultes de base de dades, esdeveniments i més. Ací t'explique com integrar-la en el teu projecte:</p>
 <ul>
 <li>Executa este comandament en la terminal dins del directori del teu projecte:
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div></li>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div></li>
 </ul>
 <details class="examplelaravel">
 <summary>Exemple de resposta</summary>
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div>
 </details>
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div>
 <details class="examplelaravel">
 <summary>Exemple de resposta</summary>
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div>
 </details>
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div>
 <details class="examplelaravel">
 <summary>Exemple de resposta</summary>
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div>
 </details>
 <ul>
 <li>
@@ -5981,35 +5985,35 @@ Perquè es carregue el CSS personalitzat, executa el comandament següent per a 
 <ul>
 <li>Obri una terminal en l'arrel del teu projecte.</li>
 <li>Executa el comandament següent per a instal·lar PHPStan:
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div></li>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div></li>
 </ul>
 <details class="examplelaravel">
 <summary>Exemple de resposta</summary>
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div>
 </details>
 <ul>
 <li>
 <p>Crear el fitxer <code>phpstan.neon</code> en l'arrel del projecte:
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div></p>
 </li>
 <li>
 <p>Afig la configuració següent:
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div></p>
 </li>
 <li>
 <p>Executa l'anàlisi:
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div></p>
 </li>
 </ul>
 <details class="examplelaravel">
 <summary>Exemple de resposta</summary>
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div>
 </details>
 <div class="admonition prpr">
 <p class="admonition-title">Pràctica: (5) Captura de pantalla requerida</p>
@@ -6018,35 +6022,35 @@ Perquè es carregue el CSS personalitzat, executa el comandament següent per a 
 <h4 id="64-ampliacio-opcional-php_codesniffer-per-a-la-validacio-destil">6.4. Ampliació opcional: PHP_CodeSniffer per a la validació d'estil<a class="headerlink" href="#64-ampliacio-opcional-php_codesniffer-per-a-la-validacio-destil" title="Permanent link">&para;</a></h4>
 <ul>
 <li>Obri una terminal en l'arrel del teu projecte.
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div></li>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div></li>
 </ul>
 <details class="examplelaravel">
 <summary>Exemple de resposta</summary>
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div>
 </details>
 <ul>
 <li>
 <p>Crea un fitxer de configuració <code>.phpcs.xml</code> en l'arrel:
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div></p>
 </li>
 <li>
 <p>Afig la configuració següent:
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div></p>
 </li>
 <li>
 <p>Executa la validació:
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div></p>
 </li>
 </ul>
 <details class="examplelaravel">
 <summary>Exemple de resposta</summary>
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div>
 </details>
 <div class="admonition prpr">
 <p class="admonition-title">Pràctica: (6) Captura de pantalla requerida</p>
@@ -6054,43 +6058,43 @@ Perquè es carregue el CSS personalitzat, executa el comandament següent per a 
 </div>
 <ul>
 <li>Per a corregir automàticament els errors d'estil, pots usar el comandament següent:
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div></li>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div></li>
 </ul>
 <details class="examplelaravel">
 <summary>Exemple de resposta</summary>
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div>
 </details>
 <h4 id="65-installacio-de-laravel-pint-per-a-formatar">6.5. Instal·lació de Laravel Pint per a formatar<a class="headerlink" href="#65-installacio-de-laravel-pint-per-a-formatar" title="Permanent link">&para;</a></h4>
 <ul>
 <li>Obri una terminal en l'arrel del teu projecte.
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div></li>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div></li>
 </ul>
 <details class="examplelaravel">
 <summary>Exemple de resposta</summary>
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div>
 </details>
 <ul>
 <li>
 <p>Crea un fitxer de configuració <code>pint.json</code> en l'arrel del projecte:
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="err">@@CODE@@</span>
-</code></pre></div></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="err">@@CODE@@</span>
+</code></pre></div></td></tr></table></div></p>
 </li>
 <li>
 <p>Si només vols verificar si el codi necessita format sense aplicar els canvis, usa l'opció --test:
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div></p>
 </li>
 </ul>
 <details class="examplelaravel">
 <summary>Exemple de resposta</summary>
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div>
 </details>
 <div class="admonition tenencuenta">
 <p class="admonition-title">Explicació de l'error</p>
@@ -6098,24 +6102,24 @@ Perquè es carregue el CSS personalitzat, executa el comandament següent per a 
 </div>
 <details class="examplelaravel">
 <summary>Exemple de codi incorrecte</summary>
-<div class="highlight"><pre><span></span><code><span class="x">@@CODE@@</span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">@@CODE@@</span>
+</code></pre></div></td></tr></table></div>
 </details>
 <details class="examplelaravel">
 <summary>Exemple de codi correcte</summary>
-<div class="highlight"><pre><span></span><code><span class="x">@@CODE@@</span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">@@CODE@@</span>
+</code></pre></div></td></tr></table></div>
 </details>
 <p>La línia en blanc entre els <code>use</code> de traits és la que soluciona l'error informat per Pint.</p>
 <ul>
 <li>Pots executar Pint per a formatar el teu codi en qualsevol moment amb el comandament següent:
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div></li>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div></li>
 </ul>
 <details class="examplelaravel">
 <summary>Exemple de resposta</summary>
-<div class="highlight"><pre><span></span><code>@@CODE@@
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@@CODE@@
+</code></pre></div></td></tr></table></div>
 </details>
 </details>
 
@@ -6252,6 +6256,8 @@ Perquè es carregue el CSS personalitzat, executa el comandament següent per a 
         <script src="../../../javascripts/ra_ce.js"></script>
       
         <script src="../../../javascripts/pdf.js"></script>
+      
+        <script src="../../../javascripts/sidebar.js"></script>
       
     
   </body>

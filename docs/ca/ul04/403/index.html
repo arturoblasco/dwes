@@ -71,6 +71,10 @@
     
       <link rel="stylesheet" href="../../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -5403,7 +5407,25 @@
 <p>Laravel permet configurar com i on s'emmagatzemen les sessions. La configuració es troba en el fitxer <strong><code>config/session.php</code></strong>.</p>
 <h3 id="21-configuracio-basica">2.1. Configuració bàsica<a class="headerlink" href="#21-configuracio-basica" title="Permanent link">&para;</a></h3>
 <p>El fitxer de configuració de sessions conté múltiples opcions que controlen el comportament de les sessions en la teua aplicació.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// config/session.php</span>
 <span class="k">return</span> <span class="p">[</span>
     <span class="s1">&#39;driver&#39;</span> <span class="o">=&gt;</span> <span class="nx">env</span><span class="p">(</span><span class="s1">&#39;SESSION_DRIVER&#39;</span><span class="p">,</span> <span class="s1">&#39;file&#39;</span><span class="p">),</span>
@@ -5422,7 +5444,7 @@
     <span class="s1">&#39;http_only&#39;</span> <span class="o">=&gt;</span> <span class="k">true</span><span class="p">,</span>
     <span class="s1">&#39;same_site&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;lax&#39;</span><span class="p">,</span>
 <span class="p">];</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="22-drivers-de-sessio">2.2. Drivers de sessió<a class="headerlink" href="#22-drivers-de-sessio" title="Permanent link">&para;</a></h3>
 <p>Laravel admet múltiples drivers per a emmagatzemar sessions. Cada un té avantatges específics segons la mida i les necessitats de la teua aplicació.</p>
 <table>
@@ -5463,88 +5485,177 @@
 </table>
 <h3 id="23-configurar-sessions-en-base-de-dades">2.3. Configurar sessions en base de dades<a class="headerlink" href="#23-configurar-sessions-en-base-de-dades" title="Permanent link">&para;</a></h3>
 <p>Per a aplicacions en producció amb múltiples servidors, emmagatzemar les sessions en base de dades és més fiable que en fitxers. Laravel proporciona un comandament per a crear la taula necessària.</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># Crear tabla de sesiones</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Crear tabla de sesiones</span>
 php<span class="w"> </span>artisan<span class="w"> </span>session:table
 php<span class="w"> </span>artisan<span class="w"> </span>migrate
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// .env</span>
 <span class="nx">SESSION_DRIVER</span><span class="o">=</span><span class="nx">database</span>
 <span class="nx">SESSION_CONNECTION</span><span class="o">=</span><span class="nx">mysql</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="3-us-de-sessions-en-laravel">3. Ús de sessions en Laravel<a class="headerlink" href="#3-us-de-sessions-en-laravel" title="Permanent link">&para;</a></h2>
 <p>Laravel proporciona una API senzilla i intuïtiva per a treballar amb sessions. Pots emmagatzemar, recuperar, verificar i eliminar dades fàcilment.</p>
 <h3 id="31-emmagatzemar-dades-en-la-sessio">3.1. Emmagatzemar dades en la sessió<a class="headerlink" href="#31-emmagatzemar-dades-en-la-sessio" title="Permanent link">&para;</a></h3>
 <p>Hi ha múltiples maneres de guardar dades en la sessió. Totes són equivalents; tria la que preferisques segons el teu estil de codi.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Almacenar datos en la sesión</span>
 <span class="nx">session</span><span class="p">([</span><span class="s1">&#39;key&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;value&#39;</span><span class="p">]);</span>
 <span class="nx">session</span><span class="p">([</span><span class="s1">&#39;user_id&#39;</span> <span class="o">=&gt;</span> <span class="mi">123</span><span class="p">,</span> <span class="s1">&#39;username&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;juan&#39;</span><span class="p">]);</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Usando el helper session()</span>
 <span class="nx">session</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">put</span><span class="p">(</span><span class="s1">&#39;cart&#39;</span><span class="p">,</span> <span class="nv">$cartItems</span><span class="p">);</span>
 <span class="nx">session</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">put</span><span class="p">(</span><span class="s1">&#39;user.preferences.theme&#39;</span><span class="p">,</span> <span class="s1">&#39;dark&#39;</span><span class="p">);</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Usando la facade Session</span>
 <span class="nx">Session</span><span class="o">::</span><span class="na">put</span><span class="p">(</span><span class="s1">&#39;last_visited&#39;</span><span class="p">,</span> <span class="nx">now</span><span class="p">());</span>
 <span class="nx">Session</span><span class="o">::</span><span class="na">put</span><span class="p">(</span><span class="s1">&#39;user.settings&#39;</span><span class="p">,</span> <span class="nv">$settings</span><span class="p">);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="32-recuperar-dades-de-la-sessio">3.2. Recuperar dades de la sessió<a class="headerlink" href="#32-recuperar-dades-de-la-sessio" title="Permanent link">&para;</a></h3>
 <p>Per a llegir les dades emmagatzemades en la sessió, pots usar el helper <strong><code>session()</code></strong> o la facade <strong><code>Session</code></strong>. Tots dos mètodes permeten especificar un valor per defecte si la clau no existix.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Recuperar datos de la sesión</span>
 <span class="nv">$value</span> <span class="o">=</span> <span class="nx">session</span><span class="p">(</span><span class="s1">&#39;key&#39;</span><span class="p">);</span>
 <span class="nv">$userId</span> <span class="o">=</span> <span class="nx">session</span><span class="p">(</span><span class="s1">&#39;user_id&#39;</span><span class="p">);</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Con valor por defecto</span>
 <span class="nv">$theme</span> <span class="o">=</span> <span class="nx">session</span><span class="p">(</span><span class="s1">&#39;theme&#39;</span><span class="p">,</span> <span class="s1">&#39;light&#39;</span><span class="p">);</span>
 <span class="nv">$cart</span> <span class="o">=</span> <span class="nx">session</span><span class="p">(</span><span class="s1">&#39;cart&#39;</span><span class="p">,</span> <span class="p">[]);</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Usando el helper session()</span>
 <span class="nv">$user</span> <span class="o">=</span> <span class="nx">session</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;user&#39;</span><span class="p">);</span>
 <span class="nv">$preferences</span> <span class="o">=</span> <span class="nx">session</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;user.preferences&#39;</span><span class="p">,</span> <span class="p">[]);</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Usando la facade Session</span>
 <span class="nv">$lastVisit</span> <span class="o">=</span> <span class="nx">Session</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;last_visited&#39;</span><span class="p">);</span>
 <span class="nv">$settings</span> <span class="o">=</span> <span class="nx">Session</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;user.settings&#39;</span><span class="p">,</span> <span class="p">[]);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="33-verificar-i-eliminar-dades">3.3. Verificar i eliminar dades<a class="headerlink" href="#33-verificar-i-eliminar-dades" title="Permanent link">&para;</a></h3>
 <p>És important poder verificar si una dada existix en la sessió abans d'usar-la, i poder eliminar dades quan ja no siguen necessàries per a mantindre la sessió neta.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Verificar si existe</span>
 <span class="k">if</span> <span class="p">(</span><span class="nx">session</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">has</span><span class="p">(</span><span class="s1">&#39;user_id&#39;</span><span class="p">))</span> <span class="p">{</span>
     <span class="c1">// Usuario autenticado</span>
 <span class="p">}</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Verificar si existe y no está vacío</span>
 <span class="k">if</span> <span class="p">(</span><span class="nx">session</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">exists</span><span class="p">(</span><span class="s1">&#39;cart&#39;</span><span class="p">))</span> <span class="p">{</span>
     <span class="c1">// Carrito existe</span>
 <span class="p">}</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Eliminar datos específicos</span>
 <span class="nx">session</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">forget</span><span class="p">(</span><span class="s1">&#39;cart&#39;</span><span class="p">);</span>
 <span class="nx">session</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">forget</span><span class="p">([</span><span class="s1">&#39;user_id&#39;</span><span class="p">,</span> <span class="s1">&#39;username&#39;</span><span class="p">]);</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Eliminar todos los datos</span>
 <span class="nx">session</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">flush</span><span class="p">();</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Eliminar datos específicos usando la facade</span>
 <span class="nx">Session</span><span class="o">::</span><span class="na">forget</span><span class="p">(</span><span class="s1">&#39;last_visited&#39;</span><span class="p">);</span>
 <span class="nx">Session</span><span class="o">::</span><span class="na">flush</span><span class="p">();</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="4-casos-dus-habituals">4. Casos d'ús habituals<a class="headerlink" href="#4-casos-dus-habituals" title="Permanent link">&para;</a></h2>
 <h3 id="41-carret-de-compra">4.1. Carret de compra<a class="headerlink" href="#41-carret-de-compra" title="Permanent link">&para;</a></h3>
 <p>Un carret de compra és un dels usos més habituals de les sessions en aplicacions web. Permet als usuaris navegar pel lloc afegint productes sense necessitat de crear un compte immediatament, i manté la seua selecció entre pàgines fins que decidixen finalitzar la compra.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Agregar producto al carrito</span>
 <span class="k">public</span> <span class="k">function</span> <span class="nf">addToCart</span><span class="p">(</span><span class="nx">Request</span> <span class="nv">$request</span><span class="p">,</span> <span class="nv">$productId</span><span class="p">)</span>
 <span class="p">{</span>
@@ -5592,10 +5703,40 @@ php<span class="w"> </span>artisan<span class="w"> </span>migrate
 
     <span class="k">return</span> <span class="nx">redirect</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">back</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">with</span><span class="p">(</span><span class="s1">&#39;success&#39;</span><span class="p">,</span> <span class="s1">&#39;Producto eliminado del carrito&#39;</span><span class="p">);</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="42-preferencies-de-lusuari">4.2. Preferències de l'usuari<a class="headerlink" href="#42-preferencies-de-lusuari" title="Permanent link">&para;</a></h3>
 <p>Les sessions són ideals per a emmagatzemar preferències temporals de l'usuari com l'idioma seleccionat, el tema visual (mode fosc/clar) o configuracions de visualització. Estes preferències persistixen durant la navegació sense necessitat de consultar-les constantment en la base de dades.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Guardar preferencias</span>
 <span class="k">public</span> <span class="k">function</span> <span class="nf">savePreferences</span><span class="p">(</span><span class="nx">Request</span> <span class="nv">$request</span><span class="p">)</span>
 <span class="p">{</span>
@@ -5626,10 +5767,33 @@ php<span class="w"> </span>artisan<span class="w"> </span>migrate
         <span class="nx">app</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">setLocale</span><span class="p">(</span><span class="nv">$preferences</span><span class="p">[</span><span class="s1">&#39;language&#39;</span><span class="p">]);</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="43-historial-de-navegacio">4.3. Historial de navegació<a class="headerlink" href="#43-historial-de-navegacio" title="Permanent link">&para;</a></h3>
 <p>Guardar un historial de les pàgines que l'usuari ha visitat pot millorar significativament l'experiència d'usuari, i permet funcionalitats com "tornar arrere", "productes vistos recentment" o mostrar suggeriments basats en la seua navegació recent.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Agregar página al historial</span>
 <span class="k">public</span> <span class="k">function</span> <span class="nf">addToHistory</span><span class="p">(</span><span class="nv">$page</span><span class="p">)</span>
 <span class="p">{</span>
@@ -5653,11 +5817,21 @@ php<span class="w"> </span>artisan<span class="w"> </span>migrate
 <span class="p">{</span>
     <span class="k">return</span> <span class="nx">session</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;navigation.history&#39;</span><span class="p">,</span> <span class="p">[]);</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="5-notificacions-i-missatges-flash">5. Notificacions i missatges flash<a class="headerlink" href="#5-notificacions-i-missatges-flash" title="Permanent link">&para;</a></h2>
 <h3 id="51-missatges-flash">5.1. Missatges flash<a class="headerlink" href="#51-missatges-flash" title="Permanent link">&para;</a></h3>
 <p>Els <em>flash messages</em> són dades de sessió que només persistixen fins a la petició HTTP següent. Són perfectes per a mostrar missatges de confirmació després d'accions com "Producte creat correctament" o "Usuari eliminat", que han d'aparéixer una sola vegada i després desaparéixer.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// En el controlador</span>
 <span class="k">return</span> <span class="nx">redirect</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">route</span><span class="p">(</span><span class="s1">&#39;products.index&#39;</span><span class="p">)</span>
     <span class="o">-&gt;</span><span class="na">with</span><span class="p">(</span><span class="s1">&#39;success&#39;</span><span class="p">,</span> <span class="s1">&#39;Producto creado exitosamente&#39;</span><span class="p">);</span>
@@ -5668,27 +5842,62 @@ php<span class="w"> </span>artisan<span class="w"> </span>migrate
 <span class="k">return</span> <span class="nx">redirect</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">route</span><span class="p">(</span><span class="s1">&#39;home&#39;</span><span class="p">)</span>
     <span class="o">-&gt;</span><span class="na">with</span><span class="p">(</span><span class="s1">&#39;warning&#39;</span><span class="p">,</span> <span class="s1">&#39;Producto con stock bajo&#39;</span><span class="p">)</span>
     <span class="o">-&gt;</span><span class="na">with</span><span class="p">(</span><span class="s1">&#39;info&#39;</span><span class="p">,</span> <span class="s1">&#39;Nuevos productos disponibles&#39;</span><span class="p">);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <details class="examplelaravel" open="open">
 <summary>En el mètode <code>store()</code> del controlador:</summary>
-<div class="highlight"><pre><span></span><code>//...
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>//...
 return redirect()-&gt;route(&#39;notes.index&#39;)-&gt;with(&#39;success&#39;, &#39;Nota creada correctamente.&#39;);
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <details class="examplelaravel" open="open">
 <summary>En el mètode <code>update()</code>:</summary>
-<div class="highlight"><pre><span></span><code>//...
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>//...
 return redirect()-&gt;route(&#39;notes.index&#39;)-&gt;with(&#39;success&#39;, &#39;Nota actualizada correctamente.&#39;);
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <details class="examplelaravel" open="open">
 <summary>En el mètode <code>destroy()</code>:</summary>
-<div class="highlight"><pre><span></span><code>//...
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>//...
 return redirect()-&gt;route(&#39;notes.index&#39;)-&gt;with(&#39;danger&#39;, &#39;Nota eliminada correctamente.&#39;);
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <h3 id="52-mostrar-missatges-en-la-vista">5.2. Mostrar missatges en la vista<a class="headerlink" href="#52-mostrar-missatges-en-la-vista" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="cm">&lt;!-- Mostrar mensajes flash --&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cm">&lt;!-- Mostrar mensajes flash --&gt;</span>
 @if(session(&#39;success&#39;))
     <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;alert alert-success&quot;</span><span class="p">&gt;</span>
         {{ session(&#39;success&#39;) }}
@@ -5721,11 +5930,31 @@ return redirect()-&gt;route(&#39;notes.index&#39;)-&gt;with(&#39;danger&#39;, &#
         <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
     @endif
 @endforeach
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <details class="examplelaravel" open="open">
 <summary>🔝 o incloure-ho com a partial</summary>
 <p>En <code>/partials/messages.blade.php</code>:
-<div class="highlight"><pre><span></span><code>@if (session(&#39;success&#39;))     
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span></pre></div></td><td class="code"><div><pre><span></span><code>@if (session(&#39;success&#39;))     
     &lt;div class=&quot;alert alert-success&quot;              
                 style=&quot;padding: 10px; margin-bottom: 20px;                      
                 background-color: #d4edda;                      
@@ -5746,10 +5975,10 @@ return redirect()-&gt;route(&#39;notes.index&#39;)-&gt;with(&#39;danger&#39;, &#
         {{ session(&#39;danger&#39;) }}     
     &lt;/div&gt; 
 @endif 
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 <p>I en el layout:</p>
-<div class="highlight"><pre><span></span><code>@include(&#39;partials.messages&#39;)
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>@include(&#39;partials.messages&#39;)
+</code></pre></div></td></tr></table></div>
 </details>
 <details class="praclaravel">
 <summary>PRÀCTICA 3</summary>
@@ -5801,12 +6030,16 @@ return redirect()-&gt;route(&#39;notes.index&#39;)-&gt;with(&#39;danger&#39;, &#
 <p>4) Fes els canvis necessaris en el controlador <code>ProductController</code> per a usar el <code>StoreProductRequest</code> i validar les dades en els mètodes <code>store()</code> i <code>update()</code>.</p>
 <p>5) Afig també missatges <code>flash</code> per a les operacions que redirigixen al llistat de productes, perquè l'usuari reba retroalimentació.</p>
 <p>Missatges:</p>
-<div class="highlight"><pre><span></span><code>- Producto creado correctamente.
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>- Producto creado correctamente.
 
 - Producto actualizado correctamente.
 
 - Producto eliminado correctamente.
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <hr />
 <h3 id="3-mostrar-errors-en-els-formularis">3. Mostrar errors en els formularis<a class="headerlink" href="#3-mostrar-errors-en-els-formularis" title="Permanent link">&para;</a></h3>
 <p>6) En els formularis de creació i edició de productes, mostra una llista amb els errors de validació al principi del formulari. Si no hi ha errors, no mostres res.</p>
@@ -5824,8 +6057,8 @@ return redirect()-&gt;route(&#39;notes.index&#39;)-&gt;with(&#39;danger&#39;, &#
 <hr />
 <h3 id="5-comprovar-les-rutes-del-crud">5. Comprovar les rutes del CRUD<a class="headerlink" href="#5-comprovar-les-rutes-del-crud" title="Permanent link">&para;</a></h3>
 <p>12)   Executa en la consola:</p>
-<div class="highlight"><pre><span></span><code>php artisan route:list --path=product
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php artisan route:list --path=product
+</code></pre></div></td></tr></table></div>
 <p>13)   Comprova que es llisten totes les rutes REST del recurs <code>product</code>, incloent-hi <code>index</code>, <code>create</code>, <code>store</code>, <code>edit</code>, <code>update</code>, <code>show</code> i <code>destroy</code>.</p>
 <hr />
 <h3 id="6-provar-les-validacions-i-els-missatges">6 Provar les validacions i els missatges<a class="headerlink" href="#6-provar-les-validacions-i-els-missatges" title="Permanent link">&para;</a></h3>
@@ -5840,7 +6073,16 @@ return redirect()-&gt;route(&#39;notes.index&#39;)-&gt;with(&#39;danger&#39;, &#
 </details>
 <h3 id="53-notificacions-personalitzades">5.3. Notificacions personalitzades<a class="headerlink" href="#53-notificacions-personalitzades" title="Permanent link">&para;</a></h3>
 <p>Per a sistemes de notificacions més complexos, pots crear els teus propis mètodes que encapsulen la lògica de mostrar missatges flash amb diferents tipus i estils.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Crear notificación personalizada</span>
 <span class="k">public</span> <span class="k">function</span> <span class="nf">showNotification</span><span class="p">(</span><span class="nv">$message</span><span class="p">,</span> <span class="nv">$type</span> <span class="o">=</span> <span class="s1">&#39;info&#39;</span><span class="p">)</span>
 <span class="p">{</span>
@@ -5850,8 +6092,16 @@ return redirect()-&gt;route(&#39;notes.index&#39;)-&gt;with(&#39;danger&#39;, &#
         <span class="s1">&#39;timestamp&#39;</span> <span class="o">=&gt;</span> <span class="nx">now</span><span class="p">(),</span>
     <span class="p">]);</span>
 <span class="p">}</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// En la vista</span>
 <span class="o">@</span><span class="k">if</span><span class="p">(</span><span class="nx">session</span><span class="p">(</span><span class="s1">&#39;notification&#39;</span><span class="p">))</span>
     <span class="o">@</span><span class="nx">php</span> <span class="nv">$notification</span> <span class="o">=</span> <span class="nx">session</span><span class="p">(</span><span class="s1">&#39;notification&#39;</span><span class="p">);</span> <span class="o">@</span><span class="nx">endphp</span>
@@ -5860,12 +6110,19 @@ return redirect()-&gt;route(&#39;notes.index&#39;)-&gt;with(&#39;danger&#39;, &#
         <span class="p">{{</span> <span class="nv">$notification</span><span class="p">[</span><span class="s1">&#39;message&#39;</span><span class="p">]</span> <span class="p">}}</span>
     <span class="o">&lt;/</span><span class="nx">div</span><span class="o">&gt;</span>
 <span class="o">@</span><span class="k">endif</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="6-cookies-i-sessions">6. Cookies i sessions<a class="headerlink" href="#6-cookies-i-sessions" title="Permanent link">&para;</a></h2>
 <p>Les cookies i les sessions treballen juntes: les cookies emmagatzemen l'ID de sessió en el navegador de l'usuari, mentre que les dades reals són en el servidor. És important entendre com configurar-les correctament per a la seguretat.</p>
 <h3 id="61-configuracio-de-cookies">6.1. Configuració de cookies<a class="headerlink" href="#61-configuracio-de-cookies" title="Permanent link">&para;</a></h3>
 <p>Laravel permet configurar com es comporten les cookies de sessió a través del fitxer de configuració. Estes opcions afecten la seguretat i l'abast de les sessions.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// config/session.php</span>
 <span class="s1">&#39;cookie&#39;</span> <span class="o">=&gt;</span> <span class="nx">env</span><span class="p">(</span><span class="s1">&#39;SESSION_COOKIE&#39;</span><span class="p">,</span> <span class="s1">&#39;laravel_session&#39;</span><span class="p">),</span>
 <span class="s1">&#39;path&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;/&#39;</span><span class="p">,</span>
@@ -5873,10 +6130,18 @@ return redirect()-&gt;route(&#39;notes.index&#39;)-&gt;with(&#39;danger&#39;, &#
 <span class="s1">&#39;secure&#39;</span> <span class="o">=&gt;</span> <span class="nx">env</span><span class="p">(</span><span class="s1">&#39;SESSION_SECURE_COOKIE&#39;</span><span class="p">,</span> <span class="k">false</span><span class="p">),</span>
 <span class="s1">&#39;http_only&#39;</span> <span class="o">=&gt;</span> <span class="k">true</span><span class="p">,</span>
 <span class="s1">&#39;same_site&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;lax&#39;</span><span class="p">,</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="62-treballar-amb-cookies">6.2. Treballar amb cookies<a class="headerlink" href="#62-treballar-amb-cookies" title="Permanent link">&para;</a></h3>
 <p>A més de les cookies de sessió automàtiques, pots crear les teues pròpies cookies per a emmagatzemar xicotetes quantitats de dades en el navegador de l'usuari (preferències, temes, etc.).</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Crear cookie</span>
 <span class="nx">Cookie</span><span class="o">::</span><span class="na">queue</span><span class="p">(</span><span class="s1">&#39;user_preference&#39;</span><span class="p">,</span> <span class="s1">&#39;dark_theme&#39;</span><span class="p">,</span> <span class="mi">60</span><span class="p">);</span> <span class="c1">// 60 minutos</span>
 
@@ -5885,7 +6150,7 @@ return redirect()-&gt;route(&#39;notes.index&#39;)-&gt;with(&#39;danger&#39;, &#
 
 <span class="c1">// Eliminar cookie</span>
 <span class="nx">Cookie</span><span class="o">::</span><span class="na">queue</span><span class="p">(</span><span class="nx">Cookie</span><span class="o">::</span><span class="na">forget</span><span class="p">(</span><span class="s1">&#39;user_preference&#39;</span><span class="p">));</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="63-cookies-vs-sessions">6.3. Cookies vs. sessions<a class="headerlink" href="#63-cookies-vs-sessions" title="Permanent link">&para;</a></h3>
 <p>Encara que les cookies i les sessions treballen juntes, tenen diferències importants quant a emmagatzematge, seguretat i ús. Conéixer estes diferències t'ajuda a triar l'eina correcta per a cada situació.</p>
 <table>
@@ -5928,24 +6193,46 @@ return redirect()-&gt;route(&#39;notes.index&#39;)-&gt;with(&#39;danger&#39;, &#
 <p>La seguretat de les sessions és crítica perquè un atacant que robe un ID de sessió pot suplantar la identitat de l'usuari. Laravel proporciona eines per a protegir les sessions contra els atacs més habituals.</p>
 <h3 id="71-regeneracio-de-lid-de-sessio">7.1. Regeneració de l'ID de sessió<a class="headerlink" href="#71-regeneracio-de-lid-de-sessio" title="Permanent link">&para;</a></h3>
 <p>Regenerar l'ID de sessió després d'operacions crítiques (com el login) prevé atacs de fixació de sessió en què un atacant intenta forçar un ID de sessió específic.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Regenerar ID de sesión</span>
 <span class="nx">session</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">regenerate</span><span class="p">();</span>
 
 <span class="c1">// Regenerar y eliminar datos antiguos</span>
 <span class="nx">session</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">regenerate</span><span class="p">(</span><span class="k">true</span><span class="p">);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="72-configuracio-de-seguretat">7.2. Configuració de seguretat<a class="headerlink" href="#72-configuracio-de-seguretat" title="Permanent link">&para;</a></h3>
 <p>Laravel proporciona múltiples opcions de configuració per a reforçar la seguretat de les sessions. Estes configuracions s'han d'ajustar especialment en entorns de producció.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// config/session.php</span>
 <span class="s1">&#39;secure&#39;</span> <span class="o">=&gt;</span> <span class="nx">env</span><span class="p">(</span><span class="s1">&#39;SESSION_SECURE_COOKIE&#39;</span><span class="p">,</span> <span class="k">true</span><span class="p">),</span> <span class="c1">// Solo HTTPS</span>
 <span class="s1">&#39;http_only&#39;</span> <span class="o">=&gt;</span> <span class="k">true</span><span class="p">,</span> <span class="c1">// No accesible desde JavaScript</span>
 <span class="s1">&#39;same_site&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;strict&#39;</span><span class="p">,</span> <span class="c1">// Protección CSRF</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="73-timeout-de-sessio">7.3. Timeout de sessió<a class="headerlink" href="#73-timeout-de-sessio" title="Permanent link">&para;</a></h3>
 <p>Les sessions no han de durar indefinidament. Configurar un timeout automàtic tanca les sessions inactives i reduïx el risc que algú use una sessió abandonada.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Configurar timeout</span>
 <span class="s1">&#39;lifetime&#39;</span> <span class="o">=&gt;</span> <span class="mi">120</span><span class="p">,</span> <span class="c1">// 2 horas en minutos</span>
 
@@ -5959,32 +6246,43 @@ return redirect()-&gt;route(&#39;notes.index&#39;)-&gt;with(&#39;danger&#39;, &#
 <span class="p">}</span>
 
 <span class="nx">session</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">put</span><span class="p">(</span><span class="s1">&#39;last_activity&#39;</span><span class="p">,</span> <span class="nx">now</span><span class="p">());</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="8-optimitzacio-de-sessions">8. Optimització de sessions<a class="headerlink" href="#8-optimitzacio-de-sessions" title="Permanent link">&para;</a></h2>
 <p>En aplicacions amb molts usuaris, les sessions es poden acumular i afectar el rendiment. Laravel inclou mecanismes per a optimitzar i netejar sessions automàticament.</p>
 <h3 id="81-neteja-automatica">8.1. Neteja automàtica<a class="headerlink" href="#81-neteja-automatica" title="Permanent link">&para;</a></h3>
 <p>Laravel pot netejar automàticament les sessions caducades usant un sistema de "loteria" que s'executa ocasionalment durant peticions normals.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// config/session.php</span>
 <span class="s1">&#39;lottery&#39;</span> <span class="o">=&gt;</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">100</span><span class="p">],</span> <span class="c1">// 2% de probabilidad de limpieza</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="82-emmagatzematge-eficient">8.2. Emmagatzematge eficient<a class="headerlink" href="#82-emmagatzematge-eficient" title="Permanent link">&para;</a></h3>
 <p>Emmagatzema només les dades estrictament necessàries en la sessió. Evita guardar objectes complets o dades grans que pugues recuperar fàcilment de la base de dades.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Almacenar solo datos necesarios</span>
 <span class="nx">session</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">put</span><span class="p">(</span><span class="s1">&#39;user.id&#39;</span><span class="p">,</span> <span class="nv">$user</span><span class="o">-&gt;</span><span class="na">id</span><span class="p">);</span>
 <span class="nx">session</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">put</span><span class="p">(</span><span class="s1">&#39;user.name&#39;</span><span class="p">,</span> <span class="nv">$user</span><span class="o">-&gt;</span><span class="na">name</span><span class="p">);</span>
 <span class="c1">// No almacenar objetos completos</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="83-memoria-cau-de-sessions">8.3. Memòria cau de sessions<a class="headerlink" href="#83-memoria-cau-de-sessions" title="Permanent link">&para;</a></h3>
 <p>Per a aplicacions d'alt trànsit, usar Redis o Memcached com a driver de sessions proporciona un rendiment millor que els fitxers o una base de dades relacional.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Usar Redis para sesiones</span>
 <span class="nx">SESSION_DRIVER</span><span class="o">=</span><span class="nx">redis</span>
 <span class="nx">REDIS_HOST</span><span class="o">=</span><span class="mf">127.0</span><span class="o">.</span><span class="mf">0.1</span>
 <span class="nx">REDIS_PASSWORD</span><span class="o">=</span><span class="k">null</span>
 <span class="nx">REDIS_PORT</span><span class="o">=</span><span class="mi">6379</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 
 
 
@@ -6119,6 +6417,8 @@ return redirect()-&gt;route(&#39;notes.index&#39;)-&gt;with(&#39;danger&#39;, &#
         <script src="../../../javascripts/ra_ce.js"></script>
       
         <script src="../../../javascripts/pdf.js"></script>
+      
+        <script src="../../../javascripts/sidebar.js"></script>
       
     
   </body>

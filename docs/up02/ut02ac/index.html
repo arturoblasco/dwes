@@ -67,6 +67,10 @@
     
       <link rel="stylesheet" href="../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -5758,13 +5762,18 @@
 </div>
 <h3 id="ejercicio-208">Ejercicio 208<a class="headerlink" href="#ejercicio-208" title="Permanent link">&para;</a></h3>
 <p><code>208dinero.php</code>: A partir de una cantidad de dinero, mostrar su descomposición en billetes (500, 200, 100, 50, 20, 10, 5) y monedas (2, 1), para que el número de elementos sea mínimo. No se utilizar ninguna instrucción condicional. Por ejemplo, al introducir <code>139</code> debe mostrar:</p>
-<div class="highlight"><pre><span></span><code><span class="x">1 billete de 100</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">1 billete de 100</span>
 <span class="x">0 billete de 50</span>
 <span class="x">1 billete de 20</span>
 <span class="x">1 billete de 10</span>
 <span class="x">1 billete de 5</span>
 <span class="x">2 moneda de 2</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <div class="admonition note">
 <p class="admonition-title"><strong>A tener en cuenta</strong></p>
 <p>Puedes forzar a realizar la división entera mediante la función <code>intdiv($dividendo, $divisor)</code>o pasar un número flotante a entero puedes usar la función <code>intval()</code>.</p>
@@ -5878,8 +5887,8 @@
 <blockquote>
 <p>Para crear un número aleatorio, utiliza la función <code>rand(inicio, fin)</code>. </p>
 <p>Por ejemplo:</p>
-<div class="highlight"><pre><span></span><code><span class="x">$num = rand(0, 99);</span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">$num = rand(0, 99);</span>
+</code></pre></div></td></tr></table></div>
 </blockquote>
 <h3 id="ejercicio-232">Ejercicio 232<a class="headerlink" href="#ejercicio-232" title="Permanent link">&para;</a></h3>
 <p><code>232bola8.html</code>: Prepara un formulario con un caja de texto que realice una pregunta al usuario.</p>
@@ -5999,9 +6008,10 @@ Muestra a continuación por pantalla el contenido del array de tal forma que:</p
 <h3 id="ejercicio-257">Ejercicio 257<a class="headerlink" href="#ejercicio-257" title="Permanent link">&para;</a></h3>
 <p><code>257filtrado.html</code>: Crea un programa que permita al usuario leer un conjunto de números separados por espacios.</p>
 <p><code>257filtrado.php</code>: El programa filtrará los números leídos para volver a mostrar únicamente los números pares e indicará la cantidad existente.</p>
-<div class="highlight"><pre><span></span><code>Dame números: 1 4 7 9 23 10 8
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>Dame números: 1 4 7 9 23 10 8
 Los 3 números pares son: 4 10 8
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="ejercicio-258">Ejercicio 258<a class="headerlink" href="#ejercicio-258" title="Permanent link">&para;</a></h3>
 <p><code>258investiga.php</code>: Investiga las siguientes funciones de cadena (explica para qué sirven mediante comentarios, y programa un pequeño ejemplo de cada una de ellas): <code>ucwords</code>, <code>strrev</code>, <code>str_repeat</code> y <code>md5</code>.</p>
 <p>Los siguientes ejercicios se basan en la generación de números aleatorios.</p>
@@ -6167,6 +6177,8 @@ Los 3 números pares son: 4 10 8
         <script src="../../javascripts/ra_ce.js"></script>
       
         <script src="../../javascripts/pdf.js"></script>
+      
+        <script src="../../javascripts/sidebar.js"></script>
       
     
   </body>

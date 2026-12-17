@@ -71,6 +71,10 @@
     
       <link rel="stylesheet" href="../../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4995,7 +4999,15 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Exemple</label><label for="__tabbed_1_2">Resultat</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="nv">$a</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span>
 <span class="nv">$b</span> <span class="o">=</span> <span class="s2">&quot;5&quot;</span><span class="p">;</span>
@@ -5004,13 +5016,14 @@
 <span class="nb">var_dump</span><span class="p">(</span><span class="nv">$a</span> <span class="o">===</span> <span class="nv">$b</span><span class="p">);</span>
 
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p>Retorna:
-<div class="highlight"><pre><span></span><code>bool<span class="o">(</span><span class="nb">true</span><span class="o">)</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>bool<span class="o">(</span><span class="nb">true</span><span class="o">)</span>
 bool<span class="o">(</span><span class="nb">false</span><span class="o">)</span>
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 </div>
 </div>
 </div>
@@ -5053,7 +5066,14 @@ bool<span class="o">(</span><span class="nb">false</span><span class="o">)</span
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Exemple <code>++$x</code></label><label for="__tabbed_2_2">Exemple <code>$x++</code></label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
     <span class="nv">$x</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span>
 
@@ -5061,10 +5081,17 @@ bool<span class="o">(</span><span class="nb">false</span><span class="o">)</span
 
     <span class="k">echo</span> <span class="nv">$x</span><span class="p">;</span>   <span class="c1">// retorna 6</span>
     <span class="k">echo</span> <span class="nv">$y</span><span class="p">;</span>   <span class="c1">// retorna 6</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
     <span class="nv">$x</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span>
 
@@ -5072,7 +5099,7 @@ bool<span class="o">(</span><span class="nb">false</span><span class="o">)</span
 
     <span class="k">echo</span> <span class="nv">$x</span><span class="p">;</span>   <span class="c1">// retorna 6</span>
     <span class="k">echo</span> <span class="nv">$y</span><span class="p">;</span>   <span class="c1">// retorna 5</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 </div>
 </div>
@@ -5220,12 +5247,16 @@ bool<span class="o">(</span><span class="nb">false</span><span class="o">)</span
 <div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Codi</label><label for="__tabbed_3_2">Resultat</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="nv">$hora</span> <span class="o">=</span> <span class="mi">14</span><span class="p">;</span>
     <span class="nv">$formato</span> <span class="o">=</span> <span class="p">(</span><span class="nv">$hora</span> <span class="o">&gt;</span> <span class="mi">12</span><span class="p">)</span> <span class="o">?</span> <span class="mi">24</span> <span class="o">:</span> <span class="mi">12</span><span class="p">;</span>
     <span class="k">echo</span> <span class="s2">&quot;El formato es de </span><span class="si">$formato</span><span class="s2"> horas&quot;</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p><div style="text-align: center;"><figure><img src="../../../img/ut02/ut02_prova235.png" alt="prova 235" style="zoom:100%;border: 2px solid #83abd4;" /><figcaption class="figure-caption-small">🖼️ Figura 2.7: Exemple d'operador ternari i cadena formatada</figcaption></figure></div></p>
@@ -5239,7 +5270,14 @@ bool<span class="o">(</span><span class="nb">false</span><span class="o">)</span
 <div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Exemple op. elvis</label><label for="__tabbed_4_2">Resultat</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="nv">$nombre</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">;</span>
 <span class="k">echo</span> <span class="s2">&quot;Nombre: &quot;</span> <span class="o">.</span> <span class="p">(</span><span class="nv">$nombre</span> <span class="o">?:</span> <span class="s2">&quot;desconocido&quot;</span><span class="p">)</span> <span class="o">.</span> <span class="nx">PHP_EOL</span><span class="p">;</span>
 
@@ -5247,7 +5285,7 @@ bool<span class="o">(</span><span class="nb">false</span><span class="o">)</span
 <span class="c1">// $nombre = &quot;&quot;;</span>
 <span class="c1">// $nombre = $_GET[&#39;nombre&#39;] ?: &quot;desconocido&quot;;</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p><div style="text-align: center;"><figure><img src="../../../img/ut02/ut02_prova236.png" alt="prova 235" style="zoom:100%;border: 2px solid #83abd4;" /><figcaption class="figure-caption-small">🖼️ Figura 2.8: Exemple d'operador elvis</figcaption></figure></div></p>
@@ -5269,29 +5307,56 @@ bool<span class="o">(</span><span class="nb">false</span><span class="o">)</span
 <div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">saluda.html</label><label for="__tabbed_5_2">saluda.php</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">form</span> <span class="na">action</span><span class="o">=</span><span class="s">&quot;saluda.php&quot;</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;get&quot;</span><span class="p">&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">&lt;</span><span class="nt">form</span> <span class="na">action</span><span class="o">=</span><span class="s">&quot;saluda.php&quot;</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;get&quot;</span><span class="p">&gt;</span>
     <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">&quot;nombre&quot;</span><span class="p">&gt;</span>Nombre: <span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
     <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;text&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;nombre&quot;</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;nombre&quot;</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
     <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">&quot;apellido1&quot;</span><span class="p">&gt;</span>Primer apellido:<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
     <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;text&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;apellido1&quot;</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;apellido1&quot;</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
     <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;submit&quot;</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;enviar&quot;</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="nv">$nombre</span> <span class="o">=</span> <span class="nv">$_GET</span><span class="p">[</span><span class="s2">&quot;nombre&quot;</span><span class="p">];</span>
     <span class="nv">$apellido1</span> <span class="o">=</span> <span class="nv">$_GET</span><span class="p">[</span><span class="s2">&quot;apellido1&quot;</span><span class="p">];</span>
 
     <span class="k">echo</span> <span class="s2">&quot;Hola </span><span class="si">$nombre</span><span class="s2"> </span><span class="si">$apellido1</span><span class="s2">&quot;</span><span class="p">;</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 </div>
 </div>
 </div>
 <p>Si es volguera fer tot en un únic fitxer (<strong>cosa que no és recomanable</strong>), es pot fer de la manera següent:</p>
-<div class="highlight"><pre><span></span><code><span class="x">&lt;form action=&quot;&quot; method=&quot;get&quot;&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">&lt;form action=&quot;&quot; method=&quot;get&quot;&gt;</span>
 <span class="x">      &lt;p&gt;&lt;label for=&quot;nombre&quot;&gt;Nombre: &lt;/label&gt;</span>
 <span class="x">      &lt;input type=&quot;text&quot; name=&quot;nombre&quot; id=&quot;nombre&quot;&gt;&lt;/p&gt;</span>
 <span class="x">      &lt;p&gt;&lt;label for=&quot;apellido1&quot;&gt;Primer apellido:&lt;/label&gt;</span>
@@ -5308,7 +5373,7 @@ bool<span class="o">(</span><span class="nb">false</span><span class="o">)</span
             <span class="p">}</span>
       <span class="cp">?&gt;</span>
 <span class="x">&lt;/p&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>El treball amb formularis s'estudiarà en profunditat en la unitat 4, i es veurà que, a més de <code>GET</code>, es poden enviar les dades amb <code>POST</code>.</p>
 <h2 id="3-condicions">3. Condicions<a class="headerlink" href="#3-condicions" title="Permanent link">&para;</a></h2>
 <h3 id="31-if">3.1. if<a class="headerlink" href="#31-if" title="Permanent link">&para;</a></h3>
@@ -5320,7 +5385,15 @@ bool<span class="o">(</span><span class="nb">false</span><span class="o">)</span
 <div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">Exemple if</label><label for="__tabbed_6_2">Resultat</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
       <span class="nv">$hora</span> <span class="o">=</span> <span class="mi">8</span><span class="p">;</span> <span class="c1">// La hora en formato de 24 horas</span>
       <span class="k">if</span> <span class="p">(</span><span class="nv">$hora</span> <span class="o">===</span> <span class="mi">8</span><span class="p">)</span> <span class="p">{</span>
             <span class="k">echo</span> <span class="s2">&quot;Suena el despertador.&quot;</span><span class="p">;</span>
@@ -5329,7 +5402,7 @@ bool<span class="o">(</span><span class="nb">false</span><span class="o">)</span
       <span class="k">if</span> <span class="p">(</span><span class="nv">$hora</span> <span class="o">===</span> <span class="mi">8</span><span class="p">)</span>
             <span class="k">echo</span> <span class="s2">&quot;Suena el despertador.&quot;</span><span class="p">;</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p><div style="text-align: center;"><figure><img src="../../../img/ut02/ut02_prova231.png" alt="prova 231" style="zoom:100%;border: 2px solid #83abd4;" /><figcaption class="figure-caption-small">🖼️ Figura 2.9: Exemple de sentència condicional if</figcaption></figure></div></p>
@@ -5340,7 +5413,14 @@ bool<span class="o">(</span><span class="nb">false</span><span class="o">)</span
 <div class="tabbed-set tabbed-alternate" data-tabs="7:2"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio" /><input id="__tabbed_7_2" name="__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="__tabbed_7_1">Exemple if-else</label><label for="__tabbed_7_2">Resultat</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
       <span class="nv">$hora</span> <span class="o">=</span> <span class="mi">17</span><span class="p">;</span> <span class="c1">// La hora en formato de 24 horas</span>
       <span class="k">if</span> <span class="p">(</span><span class="nv">$hora</span> <span class="o">&lt;=</span> <span class="mi">12</span><span class="p">)</span> <span class="p">{</span>
             <span class="k">echo</span> <span class="s2">&quot;Son las &quot;</span> <span class="o">.</span> <span class="nv">$hora</span> <span class="o">.</span> <span class="s2">&quot; de la mañana&quot;</span><span class="p">;</span>
@@ -5348,7 +5428,7 @@ bool<span class="o">(</span><span class="nb">false</span><span class="o">)</span
             <span class="k">echo</span> <span class="s2">&quot;Son las &quot;</span> <span class="o">.</span> <span class="p">(</span><span class="nv">$hora</span> <span class="o">-</span> <span class="mi">12</span><span class="p">)</span> <span class="o">.</span> <span class="s2">&quot; de la tarde&quot;</span><span class="p">;</span>
       <span class="p">}</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p><div style="text-align: center;"><figure><img src="../../../img/ut02/ut02_prova232.png" alt="prova 232" style="zoom:100%;border: 2px solid #83abd4;" /><figcaption class="figure-caption-small">🖼️ Figura 2.10: Exemple de sentència condicional if-else</figcaption></figure></div></p>
@@ -5359,7 +5439,18 @@ bool<span class="o">(</span><span class="nb">false</span><span class="o">)</span
 <div class="tabbed-set tabbed-alternate" data-tabs="8:2"><input checked="checked" id="__tabbed_8_1" name="__tabbed_8" type="radio" /><input id="__tabbed_8_2" name="__tabbed_8" type="radio" /><div class="tabbed-labels"><label for="__tabbed_8_1">Exemple if-else if-else</label><label for="__tabbed_8_2">Resultat</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
       <span class="nv">$hora</span> <span class="o">=</span> <span class="mi">14</span><span class="p">;</span> <span class="c1">// La hora en formato de 24 horas</span>
       <span class="k">if</span> <span class="p">(</span><span class="nv">$hora</span> <span class="o">===</span> <span class="mi">8</span><span class="p">)</span> <span class="p">{</span>
             <span class="k">echo</span> <span class="s2">&quot;Es la hora de desayunar.&quot;</span><span class="p">;</span>
@@ -5371,7 +5462,7 @@ bool<span class="o">(</span><span class="nb">false</span><span class="o">)</span
             <span class="k">echo</span> <span class="s2">&quot;Ahora no toca comer.&quot;</span><span class="p">;</span>
       <span class="p">}</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p><div style="text-align: center;"><figure><img src="../../../img/ut02/ut02_prova233.png" alt="prova 233" style="zoom:100%;border: 2px solid #83abd4;" /><figcaption class="figure-caption-small">🖼️ Figura 2.11: Exemple de sentència condicional if-else-if-else</figcaption></figure></div></p>
@@ -5383,7 +5474,22 @@ bool<span class="o">(</span><span class="nb">false</span><span class="o">)</span
 <div class="tabbed-set tabbed-alternate" data-tabs="9:2"><input checked="checked" id="__tabbed_9_1" name="__tabbed_9" type="radio" /><input id="__tabbed_9_2" name="__tabbed_9" type="radio" /><div class="tabbed-labels"><label for="__tabbed_9_1">Exemple switch</label><label for="__tabbed_9_2">Resultat</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="nv">$hora</span> <span class="o">=</span> <span class="mi">12</span><span class="p">;</span> <span class="c1">// La hora en formato de 24 horas</span>
     <span class="k">switch</span> <span class="p">(</span><span class="nv">$hora</span><span class="p">)</span> <span class="p">{</span>
         <span class="k">case</span> <span class="mi">9</span><span class="o">:</span>
@@ -5399,7 +5505,7 @@ bool<span class="o">(</span><span class="nb">false</span><span class="o">)</span
             <span class="k">echo</span> <span class="s2">&quot;Ahora no toca comer&quot;</span><span class="p">;</span>
     <span class="p">}</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p><div style="text-align: center;"><figure><img src="../../../img/ut02/ut02_prova234.png" alt="prova 234" style="zoom:100%;border: 2px solid #83abd4;" /><figcaption class="figure-caption-small">🖼️ Figura 2.12: Exemple de sentència condicional switch</figcaption></figure></div></p>
@@ -5420,7 +5526,19 @@ bool<span class="o">(</span><span class="nb">false</span><span class="o">)</span
 <div class="tabbed-set tabbed-alternate" data-tabs="10:2"><input checked="checked" id="__tabbed_10_1" name="__tabbed_10" type="radio" /><input id="__tabbed_10_2" name="__tabbed_10" type="radio" /><div class="tabbed-labels"><label for="__tabbed_10_1">Exemple match</label><label for="__tabbed_10_2">Exemple amb números</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="nv">$estado</span> <span class="o">=</span> <span class="s1">&#39;ok&#39;</span><span class="p">;</span>
 
@@ -5433,10 +5551,21 @@ bool<span class="o">(</span><span class="nb">false</span><span class="o">)</span
 
 <span class="k">echo</span> <span class="nv">$resultado</span><span class="p">;</span> <span class="c1">// Imprime: Todo está bien.</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="nv">$numero</span> <span class="o">=</span> <span class="mi">10</span><span class="p">;</span>
 
@@ -5448,7 +5577,7 @@ bool<span class="o">(</span><span class="nb">false</span><span class="o">)</span
 
 <span class="k">echo</span> <span class="nv">$resultado</span><span class="p">;</span> <span class="c1">// Imprime: Número positivo.</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 </div>
 </div>
@@ -5479,14 +5608,20 @@ bool<span class="o">(</span><span class="nb">false</span><span class="o">)</span
 <div class="tabbed-set tabbed-alternate" data-tabs="11:2"><input checked="checked" id="__tabbed_11_1" name="__tabbed_11" type="radio" /><input id="__tabbed_11_2" name="__tabbed_11" type="radio" /><div class="tabbed-labels"><label for="__tabbed_11_1">Exemple while</label><label for="__tabbed_11_2">Resultat</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="nv">$i</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
     <span class="k">while</span> <span class="p">(</span><span class="nv">$i</span> <span class="o">&lt;=</span> <span class="mi">10</span><span class="p">)</span> <span class="p">{</span>
         <span class="k">echo</span> <span class="s2">&quot;Línea &quot;</span> <span class="o">.</span> <span class="nv">$i</span> <span class="o">.</span> <span class="s2">&quot;&lt;br/&gt;&quot;</span><span class="p">;</span>
         <span class="nv">$i</span><span class="o">++</span><span class="p">;</span>
     <span class="p">}</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p><div style="text-align: center;"><figure><img src="../../../img/ut02/ut02_prova237.png" alt="prova 237" style="zoom:100%;border: 2px solid #83abd4;" /><figcaption class="figure-caption-small">🖼️ Figura 2.13: Exemple de sentència repetitiva while </figcaption></figure></div></p>
@@ -5501,7 +5636,16 @@ bool<span class="o">(</span><span class="nb">false</span><span class="o">)</span
 <div class="tabbed-set tabbed-alternate" data-tabs="12:2"><input checked="checked" id="__tabbed_12_1" name="__tabbed_12" type="radio" /><input id="__tabbed_12_2" name="__tabbed_12" type="radio" /><div class="tabbed-labels"><label for="__tabbed_12_1">Exemple do-while</label><label for="__tabbed_12_2">Resultat</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="k">do</span> <span class="p">{</span>
         <span class="nv">$dado</span> <span class="o">=</span> <span class="nb">rand</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">);</span>
         <span class="c1">// rand() devuelve un valor aleatorio</span>
@@ -5511,7 +5655,7 @@ bool<span class="o">(</span><span class="nb">false</span><span class="o">)</span
     <span class="p">}</span> <span class="k">while</span> <span class="p">(</span><span class="nv">$dado</span> <span class="o">!=</span> <span class="mi">5</span><span class="p">);</span>
     <span class="k">echo</span> <span class="s2">&quot;¡Bien! Saco una ficha de casa.&quot;</span><span class="p">;</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p><div style="text-align: center;"><figure><img src="../../../img/ut02/ut02_prova238.png" alt="prova 238" style="zoom:100%;border: 2px solid #83abd4;" /><figcaption class="figure-caption-small">🖼️ Figura 2.14: Exemple de sentència repetitiva do-while</figcaption></figure></div></p>
@@ -5523,7 +5667,19 @@ bool<span class="o">(</span><span class="nb">false</span><span class="o">)</span
 <div class="tabbed-set tabbed-alternate" data-tabs="13:2"><input checked="checked" id="__tabbed_13_1" name="__tabbed_13" type="radio" /><input id="__tabbed_13_2" name="__tabbed_13" type="radio" /><div class="tabbed-labels"><label for="__tabbed_13_1">Exemple for</label><label for="__tabbed_13_2">Resultat</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="c1">// Bucle ascendente</span>
     <span class="k">for</span> <span class="p">(</span><span class="nv">$i</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="nv">$i</span> <span class="o">&lt;=</span> <span class="mi">10</span><span class="p">;</span> <span class="nv">$i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
         <span class="k">echo</span> <span class="s2">&quot;Línea &quot;</span> <span class="o">.</span> <span class="nv">$i</span><span class="p">;</span>
@@ -5536,7 +5692,7 @@ bool<span class="o">(</span><span class="nb">false</span><span class="o">)</span
         <span class="k">echo</span> <span class="s2">&quot;&lt;br&gt;&quot;</span><span class="p">;</span>
     <span class="p">}</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p><div style="text-align: center;"><figure><img src="../../../img/ut02/ut02_prova239.png" alt="prova 239" style="zoom:100%;border: 2px solid #83abd4;" /><figcaption class="figure-caption-small">🖼️ Figura 2.15: Exemple de sentència repetitiva for</figcaption></figure></div></p>
@@ -5549,14 +5705,20 @@ bool<span class="o">(</span><span class="nb">false</span><span class="o">)</span
 <div class="tabbed-set tabbed-alternate" data-tabs="14:2"><input checked="checked" id="__tabbed_14_1" name="__tabbed_14" type="radio" /><input id="__tabbed_14_2" name="__tabbed_14" type="radio" /><div class="tabbed-labels"><label for="__tabbed_14_1">Exemple foreach</label><label for="__tabbed_14_2">Resultat</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="nv">$diasSemana</span> <span class="o">=</span> <span class="k">array</span> <span class="p">(</span><span class="s2">&quot;dilluns&quot;</span><span class="p">,</span> <span class="s2">&quot;dimarts&quot;</span><span class="p">,</span> <span class="s2">&quot;dimecres&quot;</span><span class="p">,</span> <span class="s2">&quot;dijous&quot;</span><span class="p">,</span> <span class="s2">&quot;divendres&quot;</span><span class="p">);</span>
 
     <span class="k">foreach</span> <span class="p">(</span><span class="nv">$diasSemana</span> <span class="k">as</span> <span class="nv">$item</span><span class="p">)</span> <span class="p">{</span>
         <span class="k">echo</span> <span class="s2">&quot;</span><span class="si">$item</span><span class="s2"> &lt;br&gt;&quot;</span><span class="p">;</span>
     <span class="p">}</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p><div style="text-align: center;"><figure><img src="../../../img/ut02/ut02_prova240.png" alt="prova 240" style="zoom:100%;border: 2px solid #83abd4;"" /><figcaption class="figure-caption-small">🖼️ Figura 2.16: Exemple de sentència repetitiva foreach</figcaption></figure></div></p>
@@ -5575,7 +5737,15 @@ bool<span class="o">(</span><span class="nb">false</span><span class="o">)</span
 <div class="tabbed-set tabbed-alternate" data-tabs="15:2"><input checked="checked" id="__tabbed_15_1" name="__tabbed_15" type="radio" /><input id="__tabbed_15_2" name="__tabbed_15" type="radio" /><div class="tabbed-labels"><label for="__tabbed_15_1">Exemple de variable <em>flag</em></label><label for="__tabbed_15_2">Resultat</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="nv">$salir</span> <span class="o">=</span> <span class="k">false</span><span class="p">;</span>
     <span class="k">for</span> <span class="p">(</span><span class="nv">$i</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="nv">$i</span> <span class="o">&lt;=</span> <span class="mi">10</span> <span class="o">&amp;&amp;</span> <span class="o">!</span><span class="nv">$salir</span><span class="p">;</span> <span class="nv">$i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
         <span class="k">if</span> <span class="p">(</span><span class="nv">$i</span> <span class="o">===</span> <span class="mi">5</span><span class="p">)</span> <span class="p">{</span>
@@ -5584,7 +5754,7 @@ bool<span class="o">(</span><span class="nb">false</span><span class="o">)</span
         <span class="p">}</span>
     <span class="p">}</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p><div style="text-align: center;"><figure><img src="../../../img/ut02/ut02_prova239b.png" alt="prova 239b" style="zoom:100%;border: 2px solid #83abd4;" /><figcaption class="figure-caption-small">🖼️ Figura 2.17: Exemple d'ús de variable flag per a substituir break o continue</figcaption></figure></div></p>
@@ -5740,6 +5910,8 @@ bool<span class="o">(</span><span class="nb">false</span><span class="o">)</span
         <script src="../../../javascripts/ra_ce.js"></script>
       
         <script src="../../../javascripts/pdf.js"></script>
+      
+        <script src="../../../javascripts/sidebar.js"></script>
       
     
   </body>

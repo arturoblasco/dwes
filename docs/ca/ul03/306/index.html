@@ -71,6 +71,10 @@
     
       <link rel="stylesheet" href="../../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4482,7 +4486,24 @@
 <p>En este apartat s'estudien les eines que oferix Eloquent per a escriure consultes <strong>eficients i fàcils de mantindre</strong>.</p>
 <h2 id="61-comptar-i-sumar-relacions-sense-carregar-les">6.1. Comptar i sumar relacions sense carregar-les<a class="headerlink" href="#61-comptar-i-sumar-relacions-sense-carregar-les" title="Permanent link">&para;</a></h2>
 <p>Sovint només cal saber <strong>quants</strong> registres relacionats hi ha (per exemple, quants productes té cada categoria), no els registres en si. Per a això, Eloquent oferix el mètode <strong><code>withCount()</code></strong>, que afig una columna <code>{relació}_count</code> a cada model amb una sola consulta.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="nv">$categories</span> <span class="o">=</span> <span class="nx">Category</span><span class="o">::</span><span class="na">withCount</span><span class="p">(</span><span class="s1">&#39;products&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">();</span>
 
@@ -4500,7 +4521,7 @@
 <span class="nv">$offers</span> <span class="o">=</span> <span class="nx">Offer</span><span class="o">::</span><span class="na">withCount</span><span class="p">(</span><span class="s1">&#39;products&#39;</span><span class="p">)</span>
     <span class="o">-&gt;</span><span class="na">withAvg</span><span class="p">(</span><span class="s1">&#39;products&#39;</span><span class="p">,</span> <span class="s1">&#39;price&#39;</span><span class="p">)</span>   <span class="c1">// crea el atributo products_avg_price</span>
     <span class="o">-&gt;</span><span class="na">get</span><span class="p">();</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Compara les tres maneres de comptar els productes de cada categoria:</p>
 <table>
 <thead>
@@ -4530,7 +4551,21 @@
 </table>
 <h2 id="62-filtrar-per-relacions-has-i-wherehas">6.2. Filtrar per relacions: <code>has()</code> i <code>whereHas()</code><a class="headerlink" href="#62-filtrar-per-relacions-has-i-wherehas" title="Permanent link">&para;</a></h2>
 <p>De vegades no es vol carregar una relació, sinó <strong>filtrar</strong> els models segons les seues relacions:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="c1">// Categorías que tienen al menos un producto</span>
 <span class="nv">$categories</span> <span class="o">=</span> <span class="nx">Category</span><span class="o">::</span><span class="na">has</span><span class="p">(</span><span class="s1">&#39;products&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">();</span>
@@ -4545,14 +4580,34 @@
 
 <span class="c1">// Categorías que no tienen ningún producto</span>
 <span class="nv">$categories</span> <span class="o">=</span> <span class="nx">Category</span><span class="o">::</span><span class="na">doesntHave</span><span class="p">(</span><span class="s1">&#39;products&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">();</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <div class="admonition tenencuenta">
 <p class="admonition-title"><code>whereHas()</code> no carrega la relació</p>
 <p><code>whereHas()</code> només filtra. Si després vols mostrar l'oferta de cada producte, has de combinar-lo amb <code>with('offer')</code>.</p>
 </div>
 <h2 id="63-scopes-locals-consultes-reutilitzables">6.3. Scopes locals: consultes reutilitzables<a class="headerlink" href="#63-scopes-locals-consultes-reutilitzables" title="Permanent link">&para;</a></h2>
 <p>Quan la mateixa condició es repetix en diversos llocs (per exemple, «productes amb oferta»), és millor definir-la una sola vegada en el model com a <strong>scope local</strong>. Un scope és un mètode del model que afig condicions a la consulta i que es pot encadenar com qualsevol altre mètode d'Eloquent.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Models</span><span class="p">;</span>
 
@@ -4573,9 +4628,16 @@
         <span class="nv">$query</span><span class="o">-&gt;</span><span class="na">where</span><span class="p">(</span><span class="s1">&#39;price&#39;</span><span class="p">,</span> <span class="s1">&#39;&lt;&#39;</span><span class="p">,</span> <span class="nv">$max</span><span class="p">);</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Per a utilitzar-los, es criden <strong>sense el prefix <code>scope</code></strong>:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="nv">$products</span> <span class="o">=</span> <span class="nx">Product</span><span class="o">::</span><span class="na">onSale</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">();</span>
 
@@ -4583,24 +4645,44 @@
     <span class="o">-&gt;</span><span class="na">cheaperThan</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
     <span class="o">-&gt;</span><span class="na">orderBy</span><span class="p">(</span><span class="s1">&#39;price&#39;</span><span class="p">)</span>
     <span class="o">-&gt;</span><span class="na">get</span><span class="p">();</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <div class="admonition tenencuenta">
 <p class="admonition-title">Sintaxi alternativa (Laravel 12)</p>
 <p>A partir de Laravel 12, també es pot marcar un mètode com a scope amb l'atribut <code>#[Scope]</code>, sense necessitat del prefix:</p>
-<div class="highlight"><pre><span></span><code><span class="x">use Illuminate\Database\Eloquent\Attributes\Scope;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">use Illuminate\Database\Eloquent\Attributes\Scope;</span>
 
 <span class="x">#[Scope]</span>
 <span class="x">protected function onSale(Builder $query): void</span>
 <span class="x">{</span>
 <span class="x">    $query-&gt;whereNotNull(&#39;offer_id&#39;);</span>
 <span class="x">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Les dues formes s'utilitzen igual: <code>Product::onSale()-&gt;get()</code>.</p>
 </div>
 <h2 id="64-detectar-el-problema-n1-automaticament">6.4. Detectar el problema N+1 automàticament<a class="headerlink" href="#64-detectar-el-problema-n1-automaticament" title="Permanent link">&para;</a></h2>
 <p>El problema N+1 és fàcil de passar per alt: l'aplicació funciona, però fa desenes de consultes innecessàries. Laravel pot <strong>avisar-te</strong> cada vegada que es carrega una relació de manera «mandrosa» (<em>lazy loading</em>), és a dir, sense haver-la carregada abans amb <code>with()</code> o <code>load()</code>.</p>
 <p>Només cal activar-ho en el mètode <code>boot()</code> de <code>app/Providers/AppServiceProvider.php</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Providers</span><span class="p">;</span>
 
@@ -4615,14 +4697,18 @@
         <span class="nx">Model</span><span class="o">::</span><span class="na">preventLazyLoading</span><span class="p">(</span><span class="o">!</span> <span class="nx">app</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">isProduction</span><span class="p">());</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>A partir d'ara, un codi com este:</p>
-<div class="highlight"><pre><span></span><code><span class="x">$products = Product::all();</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">$products = Product::all();</span>
 
 <span class="x">foreach ($products as $product) {</span>
 <span class="x">    echo $product-&gt;category-&gt;name; // ❌ LazyLoadingViolationException</span>
 <span class="x">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>llançarà l'error <code>Attempted to lazy load [category] on model [App\Models\Product]</code>, que indica exactament quina relació falta carregar. La solució és la de sempre: <code>Product::with('category')-&gt;get()</code>.</p>
 <div class="admonition tenencuenta">
 <p class="admonition-title">Mode estricte</p>
@@ -4630,7 +4716,26 @@
 </div>
 <h2 id="65-processar-molts-registres-chunk-i-lazy">6.5. Processar molts registres: <code>chunk()</code> i <code>lazy()</code><a class="headerlink" href="#65-processar-molts-registres-chunk-i-lazy" title="Permanent link">&para;</a></h2>
 <p><code>Product::all()</code> carrega <strong>tots</strong> els registres en memòria alhora. Amb 100 registres no és cap problema, però amb 100.000 pot esgotar la memòria del servidor. Per a recórrer taules grans, Eloquent els pot processar <strong>per blocs</strong>:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="c1">// chunk(): procesa los productos en bloques de 500</span>
 <span class="nx">Product</span><span class="o">::</span><span class="na">chunk</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="k">function</span> <span class="p">(</span><span class="nv">$products</span><span class="p">)</span> <span class="p">{</span>
@@ -4650,7 +4755,7 @@
         <span class="nv">$product</span><span class="o">-&gt;</span><span class="na">update</span><span class="p">([</span><span class="s1">&#39;offer_id&#39;</span> <span class="o">=&gt;</span> <span class="mi">1</span><span class="p">]);</span>
     <span class="p">}</span>
 <span class="p">});</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <table>
 <thead>
 <tr>
@@ -4727,8 +4832,8 @@
 <ol>
 <li>
 <p><strong>Scope local</strong>: afig el scope <code>scopeOnSale()</code> al model <code>Product</code> i utilitza'l en <code>ProductController::onSale()</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="x">$products = Product::with([&#39;category&#39;, &#39;offer&#39;])-&gt;onSale()-&gt;get();</span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">$products = Product::with([&#39;category&#39;, &#39;offer&#39;])-&gt;onSale()-&gt;get();</span>
+</code></pre></div></td></tr></table></div>
 </li>
 <li>
 <p><strong>Comptar productes</strong>: en <code>CategoryController::index()</code>, substituïx <code>Category::all()</code> per <code>Category::withCount('products')-&gt;get()</code> i mostra <code>{{ $category-&gt;products_count }}</code> en la vista de categories.</p>
@@ -4872,6 +4977,8 @@
         <script src="../../../javascripts/ra_ce.js"></script>
       
         <script src="../../../javascripts/pdf.js"></script>
+      
+        <script src="../../../javascripts/sidebar.js"></script>
       
     
   </body>

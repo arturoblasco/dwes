@@ -71,6 +71,10 @@
     
       <link rel="stylesheet" href="../../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4436,11 +4440,14 @@
 <h1 id="110-introduccio"><img src="../../../img/laravel_azul.svg" width="40"> 11.0. Introducció<a class="headerlink" href="#110-introduccio" title="Permanent link">&para;</a></h1>
 <p>En la unitat 10 vam construir una API REST de notes. En esta unitat la consumirem des d'un <strong>frontend en Vue</strong>: una aplicació d'una sola pàgina (<strong>SPA</strong>) que s'executa al navegador, demana les dades a l'API i pinta la interfície. El resultat és una <strong>aplicació web híbrida</strong>: Laravel al servidor i Vue al client.</p>
 <h2 id="1-arquitectura">1. Arquitectura<a class="headerlink" href="#1-arquitectura" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code>[ Navegador: SPA en Vue ]  ── HTTP (axios) ──&gt;  [ API Laravel ]  ──&gt;  [ Base de dades ]
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>[ Navegador: SPA en Vue ]  ── HTTP (axios) ──&gt;  [ API Laravel ]  ──&gt;  [ Base de dades ]
    pinta pantalles,                               valida, aplica regles
    formularis, botons                             i permisos, consulta la BD
                           &lt;──── JSON ────────
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <blockquote>
 <p><strong>Idea clau</strong>: Vue no parla amb la base de dades. Vue parla amb l'API, i l'API parla amb la base de dades.</p>
 </blockquote>
@@ -4473,15 +4480,46 @@
 <p>Si el contracte no canvia, cada part pot evolucionar sense trencar l'altra. És la base d'un <strong>projecte intermodular</strong>: en DWES es desenvolupa l'API i en DWEC es consumix.</p>
 <h2 id="2-un-exemple-minim">2. Un exemple mínim<a class="headerlink" href="#2-un-exemple-minim" title="Permanent link">&para;</a></h2>
 <p><strong>Backend</strong>: la ruta <code>GET /api/notes</code> de la unitat 10 (sense autenticació, com al final de l'apartat 10.2) torna:</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">{</span>
 <span class="w">    </span><span class="nt">&quot;data&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;titulo&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Comprar pan&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;estado&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Pendiente&quot;</span><span class="w"> </span><span class="p">},</span>
 <span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;titulo&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Estudiar Vue&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;estado&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Completada&quot;</span><span class="w"> </span><span class="p">}</span>
 <span class="w">    </span><span class="p">]</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>Frontend</strong>: un component Vue la consumix i pinta la llista.</p>
-<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">script</span> <span class="na">setup</span><span class="p">&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">&lt;</span><span class="nt">script</span> <span class="na">setup</span><span class="p">&gt;</span>
 <span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">ref</span><span class="p">,</span><span class="w"> </span><span class="nx">onMounted</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;vue&quot;</span><span class="p">;</span>
 <span class="k">import</span><span class="w"> </span><span class="nx">axios</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;axios&quot;</span><span class="p">;</span>
 
@@ -4508,7 +4546,7 @@
         <span class="p">&lt;</span><span class="nt">li</span> <span class="na">v-for</span><span class="o">=</span><span class="s">&quot;</span><span class="nx">note</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="nx">notes</span><span class="s">&quot;</span> <span class="p">:</span><span class="na">key</span><span class="o">=</span><span class="s">&quot;</span><span class="nx">note</span><span class="p">.</span><span class="nx">id</span><span class="s">&quot;</span><span class="p">&gt;</span><span class="cp">{{</span><span class="w"> </span><span class="nx">note</span><span class="p">.</span><span class="nx">titulo</span><span class="w"> </span><span class="cp">}}</span> (<span class="cp">{{</span><span class="w"> </span><span class="nx">note</span><span class="p">.</span><span class="nx">estado</span><span class="w"> </span><span class="cp">}}</span>)<span class="p">&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
     <span class="p">&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">template</span><span class="p">&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Si la base de dades canvia, o si s'afigen regles o permisos, Vue no se n'assabenta mentre el JSON continue sent el mateix. I una aplicació mòbil podria utilitzar exactament la mateixa API.</p>
 <h2 id="3-com-sautentica-una-spa">3. Com s'autentica una SPA?<a class="headerlink" href="#3-com-sautentica-una-spa" title="Permanent link">&para;</a></h2>
 <p>En l'apartat 10.4 vam utilitzar <strong>tokens Bearer</strong>. Funcionen des d'una SPA, però obliguen a guardar el token en JavaScript (<code>localStorage</code> o memòria):</p>
@@ -4711,6 +4749,8 @@
         <script src="../../../javascripts/ra_ce.js"></script>
       
         <script src="../../../javascripts/pdf.js"></script>
+      
+        <script src="../../../javascripts/sidebar.js"></script>
       
     
   </body>

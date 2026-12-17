@@ -67,6 +67,10 @@
     
       <link rel="stylesheet" href="../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -5009,11 +5013,11 @@ Nivel: 2º de Ciclo Formativo de Grado Superior (DAW)  </p>
 </details>
 <details class="questionlaravel">
 <summary>2.b: ¿Cómo crearías un proyecto laravel?</summary>
-<div class="highlight"><pre><span></span><code>composer<span class="w"> </span>create-project<span class="w"> </span>laravel/laravel<span class="w"> </span>incidents
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>composer<span class="w"> </span>create-project<span class="w"> </span>laravel/laravel<span class="w"> </span>incidents
+</code></pre></div></td></tr></table></div>
 <p>(o bien, si tienes el instalador global):</p>
-<div class="highlight"><pre><span></span><code>laravel<span class="w"> </span>new<span class="w"> </span>incidents
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>laravel<span class="w"> </span>new<span class="w"> </span>incidents
+</code></pre></div></td></tr></table></div>
 </details>
 <hr />
 <h3 id="3-estructura-basica-de-un-proyecto-laravel-05-pt">3. Estructura básica de un proyecto Laravel (0,5 pt)<a class="headerlink" href="#3-estructura-basica-de-un-proyecto-laravel-05-pt" title="Permanent link">&para;</a></h3>
@@ -5061,7 +5065,15 @@ Nivel: 2º de Ciclo Formativo de Grado Superior (DAW)  </p>
 </details>
 <details class="questionlaravel">
 <summary>4.c: Indica cómo se pasaría desde un controlador una colección de objetos <code>$products</code> a una vista <code>products/index.blade.php</code> (menciona el retorno del controlador, no hace falta escribir la vista)</summary>
-<div class="highlight"><pre><span></span><code><span class="x">public function index()</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">public function index()</span>
 <span class="x">{</span>
 <span class="x">    $products = Product::all();</span>
 
@@ -5070,7 +5082,7 @@ Nivel: 2º de Ciclo Formativo de Grado Superior (DAW)  </p>
 <span class="x">    ]);</span>
 <span class="x">    // o: return view(&#39;products.index&#39;, compact(&#39;products&#39;));</span>
 <span class="x">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <hr />
 <h3 id="5-rutas-y-controladores-05-pt">5. Rutas y controladores (0,5 pt)<a class="headerlink" href="#5-rutas-y-controladores-05-pt" title="Permanent link">&para;</a></h3>
@@ -5079,22 +5091,24 @@ Nivel: 2º de Ciclo Formativo de Grado Superior (DAW)  </p>
 <ul>
 <li>Ruta con <strong>función anónima</strong>:</li>
 </ul>
-<div class="highlight"><pre><span></span><code><span class="x">Route::get(&#39;/hola&#39;, function () {</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">Route::get(&#39;/hola&#39;, function () {</span>
 <span class="x">    return &#39;Hola&#39;;</span>
 <span class="x">});</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Se usa para cosas simples, la lógica queda dentro del fichero de rutas.</p>
 <ul>
 <li>Ruta apuntando a un <strong>método de controlador</strong>:</li>
 </ul>
-<div class="highlight"><pre><span></span><code><span class="x">Route::get(&#39;/courses&#39;, [CourseController::class, &#39;index&#39;]);</span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">Route::get(&#39;/courses&#39;, [CourseController::class, &#39;index&#39;]);</span>
+</code></pre></div></td></tr></table></div>
 <p>La lógica va en la clase controlador, más organizado, reutilizable y testeable.</p>
 </details>
 <details class="questionlaravel">
 <summary>5.b: Escribe la línea de ruta que registrarías en <code>routes/web.php</code> para gestionar un recurso <code>Course</code> mediante un controlador <code>CourseController</code> para mostrar un solo curso usando el sistema de recursos de Laravel</summary>
-<div class="highlight"><pre><span></span><code><span class="x">Route::resource(&#39;courses&#39;, CourseController::class);</span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">Route::resource(&#39;courses&#39;, CourseController::class);</span>
+</code></pre></div></td></tr></table></div>
 <p>Esta línea registra, entre otros, la ruta para mostrar un curso concreto (<code>courses.show</code> → GET <code>/courses/{course}</code>).</p>
 </details>
 <details class="questionlaravel">
@@ -5120,14 +5134,14 @@ Permite tener la BD <strong>versionada y sincronizada</strong> entre todos los m
 <details class="questionlaravel">
 <summary>6.b: ¿Crea una migración de creación de la tabla <code>courses</code>?</summary>
 <p>Para ejecutar la migración que crea la tabla <code>courses</code>:</p>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:migration<span class="w"> </span>create_courses_table
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:migration<span class="w"> </span>create_courses_table
+</code></pre></div></td></tr></table></div>
 <p>(tras haber generado la migración y configurado la BD en <code>.env</code>).</p>
 </details>
 <details class="questionlaravel">
 <summary>6.c: ¿Cómo se ejecuta la migración anterior?</summary>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>migrate
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>migrate
+</code></pre></div></td></tr></table></div>
 </details>
 <details class="questionlaravel">
 <summary>6.d: Explica qué representa un <strong>modelo Eloquent</strong> y cómo se relaciona con las tablas de la base de datos</summary>
@@ -5165,10 +5179,12 @@ Vas a diseñar una aplicación Laravel para gestionar <strong>incidencias de sop
 <p>Crea un proyecto laravel de nombre <code>incidents</code> desde Composer.</p>
 <details class="questionlaravel">
 <summary>B1</summary>
-<p><div class="highlight"><pre><span></span><code>composer<span class="w"> </span>create-project<span class="w"> </span>laravel/laravel<span class="w"> </span>incidents
+<p><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>composer<span class="w"> </span>create-project<span class="w"> </span>laravel/laravel<span class="w"> </span>incidents
 <span class="nb">cd</span><span class="w"> </span>incidents
 php<span class="w"> </span>artisan<span class="w"> </span>serve
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 (O bien: <code>laravel new incidents</code> si tienes el instalador de Laravel.)</p>
 </details>
 <hr />
@@ -5177,8 +5193,8 @@ php<span class="w"> </span>artisan<span class="w"> </span>serve
 <p>a. Crea la migración para <code>categories</code>.</p>
 <details class="questionlaravel">
 <summary>B2.1.a</summary>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:migration<span class="w"> </span>create_categories_table
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:migration<span class="w"> </span>create_categories_table
+</code></pre></div></td></tr></table></div>
 </details>
 <p>b. Escribe el código del método <code>up()</code> de la migración que crea la tabla <code>categories</code> con los campos:
     - <code>id</code>    (autoincremental)<br />
@@ -5190,7 +5206,15 @@ php<span class="w"> </span>artisan<span class="w"> </span>serve
 
 <details class="questionlaravel">
 <summary>B2.1.b</summary>
-<div class="highlight"><pre><span></span><code><span class="x">public function up()</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">public function up()</span>
 <span class="x">{</span>
 <span class="x">    Schema::create(&#39;categories&#39;, function (Blueprint $table) {</span>
 <span class="x">        $table-&gt;id();                               // id autoincremental</span>
@@ -5199,7 +5223,7 @@ php<span class="w"> </span>artisan<span class="w"> </span>serve
 <span class="x">        $table-&gt;timestamps();                       // created_at y updated_at</span>
 <span class="x">    });</span>
 <span class="x">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <hr />
 <h4 id="b22-migracion-de-incidents-125-pt">B.2.2. Migración de <code>incidents</code> (1,25 pt)<a class="headerlink" href="#b22-migracion-de-incidents-125-pt" title="Permanent link">&para;</a></h4>
@@ -5217,7 +5241,32 @@ php<span class="w"> </span>artisan<span class="w"> </span>serve
 <p>Incluye las <strong>claves foráneas</strong> adecuadas (foreignId o similar) y sus referencias.</p>
 <details class="questionlaravel">
 <summary>B2.2</summary>
-<div class="highlight"><pre><span></span><code><span class="x">public function up()</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">public function up()</span>
 <span class="x">{</span>
 <span class="x">    Schema::create(&#39;incidents&#39;, function (Blueprint $table) {</span>
 <span class="x">        $table-&gt;id();</span>
@@ -5243,7 +5292,7 @@ php<span class="w"> </span>artisan<span class="w"> </span>serve
 <span class="x">        $table-&gt;timestamps();                       // created_at, updated_at</span>
 <span class="x">    });</span>
 <span class="x">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <hr />
 <h3 id="b3-modelos-y-relaciones-eloquent-15-puntos">B.3. Modelos y relaciones Eloquent (1,5 puntos)<a class="headerlink" href="#b3-modelos-y-relaciones-eloquent-15-puntos" title="Permanent link">&para;</a></h3>
@@ -5257,7 +5306,29 @@ php<span class="w"> </span>artisan<span class="w"> </span>serve
 </ul>
 <details class="questionlaravel">
 <summary>B.3.1</summary>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Models</span><span class="p">;</span>
 
@@ -5280,7 +5351,7 @@ php<span class="w"> </span>artisan<span class="w"> </span>serve
         <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">hasMany</span><span class="p">(</span><span class="nx">Incident</span><span class="o">::</span><span class="na">class</span><span class="p">);</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <hr />
 <h4 id="b32-modelo-incident-1-pt">B.3.2. Modelo <code>Incident</code> (1 pt)<a class="headerlink" href="#b32-modelo-incident-1-pt" title="Permanent link">&para;</a></h4>
@@ -5296,7 +5367,38 @@ php<span class="w"> </span>artisan<span class="w"> </span>serve
 </ul>
 <details class="questionlaravel">
 <summary>B.3.2</summary>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Models</span><span class="p">;</span>
 
@@ -5328,7 +5430,7 @@ php<span class="w"> </span>artisan<span class="w"> </span>serve
         <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">belongsTo</span><span class="p">(</span><span class="nx">Category</span><span class="o">::</span><span class="na">class</span><span class="p">);</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <hr />
 <h3 id="b4-seeders-para-datos-iniciales-1-punto">B.4. Seeders para datos iniciales (1 punto)<a class="headerlink" href="#b4-seeders-para-datos-iniciales-1-punto" title="Permanent link">&para;</a></h3>
@@ -5342,9 +5444,29 @@ php<span class="w"> </span>artisan<span class="w"> </span>serve
 </ul>
 <details class="questionlaravel">
 <summary>B.4.1</summary>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:seeder<span class="w"> </span>CategorySeeder
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:seeder<span class="w"> </span>CategorySeeder
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">Database\Seeders</span><span class="p">;</span>
 
@@ -5365,7 +5487,7 @@ php<span class="w"> </span>artisan<span class="w"> </span>serve
         <span class="p">}</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <hr />
 <h4 id="b42-incidentseeder-05-pt">B.4.2. <code>IncidentSeeder</code> (0,5 pt)<a class="headerlink" href="#b42-incidentseeder-05-pt" title="Permanent link">&para;</a></h4>
@@ -5375,9 +5497,59 @@ php<span class="w"> </span>artisan<span class="w"> </span>serve
 3.  Recorre el array con un <code>foreach</code> y crea los registros en la tabla <code>incidents</code>.  </p>
 <details class="questionlaravel">
 <summary>B.4.2</summary>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:seeder<span class="w"> </span>IncidentSeeder
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:seeder<span class="w"> </span>IncidentSeeder
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">Database\Seeders</span><span class="p">;</span>
 
@@ -5428,7 +5600,7 @@ php<span class="w"> </span>artisan<span class="w"> </span>serve
         <span class="p">}</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <hr />
 <h3 id="b5-rutas-controlador-y-acciones-basicas-15-puntos">B.5. Rutas, controlador y acciones básicas (1,5 puntos)<a class="headerlink" href="#b5-rutas-controlador-y-acciones-basicas-15-puntos" title="Permanent link">&para;</a></h3>
@@ -5436,10 +5608,12 @@ php<span class="w"> </span>artisan<span class="w"> </span>serve
 <p>a. Escribe la línea de ruta resource que añadirías en <code>routes/web.php</code> para registrar todas las rutas CRUD del controlador <code>IncidentController</code>.</p>
 <details class="questionlaravel">
 <summary>B.5.1.a</summary>
-<div class="highlight"><pre><span></span><code><span class="x">use App\Http\Controllers\IncidentController;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">use App\Http\Controllers\IncidentController;</span>
 
 <span class="x">Route::resource(&#39;incidents&#39;, IncidentController::class);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <p>b. Indica <strong>dos ejemplos</strong> de URL y método HTTP que generará esa ruta de recurso (por ejemplo, ver el listado de incidencias, mostrar una incidencia concreta).</p>
 <details class="questionlaravel">
@@ -5486,7 +5660,25 @@ php<span class="w"> </span>artisan<span class="w"> </span>serve
 </blockquote>
 <details class="questionlaravel">
 <summary>B.5.2</summary>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Http\Controllers</span><span class="p">;</span>
 
@@ -5505,7 +5697,7 @@ php<span class="w"> </span>artisan<span class="w"> </span>serve
 
     <span class="c1">// ...</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <hr />
 <h4 id="b53-metodo-store-con-validacion-05-pt">B.5.3. Método <code>store()</code> con validación (0,5 pt)<a class="headerlink" href="#b53-metodo-store-con-validacion-05-pt" title="Permanent link">&para;</a></h4>
@@ -5525,7 +5717,38 @@ php<span class="w"> </span>artisan<span class="w"> </span>serve
 </ul>
 <details class="questionlaravel">
 <summary>B.5.3</summary>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Http\Controllers</span><span class="p">;</span>
 
@@ -5557,7 +5780,7 @@ php<span class="w"> </span>artisan<span class="w"> </span>serve
             <span class="o">-&gt;</span><span class="na">with</span><span class="p">(</span><span class="s1">&#39;success&#39;</span><span class="p">,</span> <span class="s1">&#39;Incidencia creada correctamente.&#39;</span><span class="p">);</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <hr />
 <h3 id="b6-vistas-y-plantillas-blade-1-punto">B.6. Vistas y plantillas Blade (1 punto)<a class="headerlink" href="#b6-vistas-y-plantillas-blade-1-punto" title="Permanent link">&para;</a></h3>
@@ -5570,14 +5793,31 @@ php<span class="w"> </span>artisan<span class="w"> </span>serve
 El resto de vistas <strong>extienden</strong> este layout y rellenan la sección <code>@yield('content')</code>, evitando repetir la misma estructura.</p>
 </details>
 <p>b. Escribe un fragmento simplificado de Blade que contenga:</p>
-<div class="highlight"><pre><span></span><code>- La declaración de un `&lt;!DOCTYPE html&gt;` y etiquetas `&lt;html&gt;`, `&lt;head&gt;`, `&lt;body&gt;`.  
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>- La declaración de un `&lt;!DOCTYPE html&gt;` y etiquetas `&lt;html&gt;`, `&lt;head&gt;`, `&lt;body&gt;`.  
 - Una sección donde se muestre un título general del sitio (por ejemplo, “Gestor de incidencias”).  
 - Una llamada a `@yield(&#39;content&#39;)` para que las vistas hijas inserten su contenido.
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <details class="questionlaravel">
 <summary>B.6.1.b</summary>
 <p>Fragmento simplificado:</p>
-<div class="highlight"><pre><span></span><code>&lt;!DOCTYPE html&gt;
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code>&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;es&quot;&gt;
 &lt;head&gt;
     &lt;meta charset=&quot;UTF-8&quot;&gt;
@@ -5593,7 +5833,7 @@ El resto de vistas <strong>extienden</strong> este layout y rellenan la sección
     &lt;/main&gt;
 &lt;/body&gt;
 &lt;/html&gt;
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <hr />
 <h4 id="b62-vista-incidentsindexbladephp-05-pt">B.6.2. Vista <code>incidents/index.blade.php</code> (0,5 pt)<a class="headerlink" href="#b62-vista-incidentsindexbladephp-05-pt" title="Permanent link">&para;</a></h4>
@@ -5613,7 +5853,24 @@ El resto de vistas <strong>extienden</strong> este layout y rellenan la sección
 </blockquote>
 <details class="questionlaravel">
 <summary>B.6.2</summary>
-<div class="highlight"><pre><span></span><code>{<del class="critic"> resources/views/incidents/index.blade.php </del>}
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span></pre></div></td><td class="code"><div><pre><span></span><code>{<del class="critic"> resources/views/incidents/index.blade.php </del>}
 @extends(&#39;layouts.app&#39;)
 
 @section(&#39;content&#39;)
@@ -5631,7 +5888,7 @@ El resto de vistas <strong>extienden</strong> este layout y rellenan la sección
     {<del class="critic"> Si estamos usando paginación </del>}
     {{ $incidents-&gt;links() }}
 @endsection
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 
 
@@ -5765,6 +6022,8 @@ El resto de vistas <strong>extienden</strong> este layout y rellenan la sección
         <script src="../../javascripts/ra_ce.js"></script>
       
         <script src="../../javascripts/pdf.js"></script>
+      
+        <script src="../../javascripts/sidebar.js"></script>
       
     
   </body>

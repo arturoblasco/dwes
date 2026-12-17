@@ -71,6 +71,10 @@
     
       <link rel="stylesheet" href="../../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -5179,7 +5183,18 @@
 <li><code>ProductController</code> → busca en <code>resources/views/products/</code></li>
 <li>Model <code>Product</code> → busca la taula <code>products</code></li>
 </ul>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Controladores (singular, PascalCase)</span>
 <span class="nx">ProductController</span><span class="p">,</span> <span class="nx">CategoryController</span><span class="p">,</span> <span class="nx">UserController</span><span class="p">,</span> <span class="nx">OfferController</span>
 
@@ -5191,7 +5206,7 @@
 
 <span class="c1">// Variables (descriptivas en inglés, camelCase)</span>
 <span class="nv">$product</span><span class="p">,</span> <span class="nv">$category</span><span class="p">,</span> <span class="nv">$totalPrice</span><span class="p">,</span> <span class="nv">$isActive</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <div class="admonition tenencuenta">
 <p class="admonition-title">Seguir les convencions</p>
 <p>A partir d'ara, tot el codi d'este curs seguirà estes convencions.</p>
@@ -5225,7 +5240,28 @@
 <p>Les rutes definixen les pàgines que els usuaris poden visitar relacionades amb productes. </p>
 <details class="examplelaravel">
 <summary>Exemple de com es podrien definir estes rutes en <code>routes/web.php</code></summary>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Fichero: routes/web.php</span>
 
 <span class="k">use</span> <span class="nx">Illuminate\Support\Facades\Route</span><span class="p">;</span>
@@ -5247,20 +5283,41 @@
 
 <span class="c1">// Eliminar un producto</span>
 <span class="nx">Route</span><span class="o">::</span><span class="na">delete</span><span class="p">(</span><span class="s1">&#39;/products/{id}&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">ProductController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;destroy&#39;</span><span class="p">])</span><span class="o">-&gt;</span><span class="na">name</span><span class="p">(</span><span class="s1">&#39;products.destroy&#39;</span><span class="p">);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <h3 id="23-rutes-amb-multiples-verbs-http">2.3. Rutes amb múltiples verbs HTTP<a class="headerlink" href="#23-rutes-amb-multiples-verbs-http" title="Permanent link">&para;</a></h3>
 <p>Laravel també permet definir rutes que responguen a múltiples verbs HTTP:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Responde a GET, POST y ambos se dirigen al mismo método</span>
 <span class="nx">Route</span><span class="o">::</span><span class="na">match</span><span class="p">([</span><span class="s1">&#39;get&#39;</span><span class="p">,</span> <span class="s1">&#39;post&#39;</span><span class="p">],</span> <span class="s1">&#39;/products/search&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">ProductController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;search&#39;</span><span class="p">]);</span>
 
 <span class="c1">// Responde a cualquier verbo HTTP y todas las rutas se dirigen al mismo método</span>
 <span class="nx">Route</span><span class="o">::</span><span class="na">any</span><span class="p">(</span><span class="s1">&#39;/tags&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">ProductController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;handle&#39;</span><span class="p">]);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="24-rutes-que-nomes-mostren-vistes">2.4. Rutes que només mostren vistes<a class="headerlink" href="#24-rutes-que-nomes-mostren-vistes" title="Permanent link">&para;</a></h3>
 <p>Per a casos molt simples en què una ruta només ha de mostrar una vista sense cap lògica addicional, es pot usar una drecera. Permeten definir una funció anònima (o <em>closure</em>) que torna una vista directament:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Fichero: routes/web.php</span>
 
 
@@ -5277,19 +5334,31 @@
 <span class="c1">// Puedes usar esto:</span>
 <span class="nx">Route</span><span class="o">::</span><span class="na">view</span><span class="p">(</span><span class="s1">&#39;/about&#39;</span><span class="p">,</span> <span class="s1">&#39;about&#39;</span><span class="p">);</span>
 <span class="nx">Route</span><span class="o">::</span><span class="na">view</span><span class="p">(</span><span class="s1">&#39;/contact&#39;</span><span class="p">,</span> <span class="s1">&#39;contact&#39;</span><span class="p">);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="25-rutes-amb-parametres">2.5. Rutes amb paràmetres<a class="headerlink" href="#25-rutes-amb-parametres" title="Permanent link">&para;</a></h3>
 <p>Sovint caldrà enviar i capturar paràmetres per la URL. Per exemple, per a mostrar un producte específic es pot enviar l'identificador del producte: <code>/products/123</code> on <code>123</code> és l'ID del producte. Laravel facilita la definició i la captura d'estos paràmetres.</p>
 <h4 id="parametres-obligatoris">Paràmetres obligatoris<a class="headerlink" href="#parametres-obligatoris" title="Permanent link">&para;</a></h4>
 <p>Es definixen tancant el nom del paràmetre entre claus <strong><code>{}</code></strong>. Este valor es passarà automàticament com a argument a la funció del controlador.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// En routes/web.php</span>
 <span class="k">use</span> <span class="nx">App\Http\Controllers\ProductController</span><span class="p">;</span>
 
 <span class="c1">// Definir una ruta con un parámetro obligatorio {id}</span>
 <span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;/products/{id}&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">ProductController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;show&#39;</span><span class="p">]);</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// En app/Http/Controllers/ProductController.php</span>
 
 <span class="c1">// El método show recibe el ID del producto como argumento</span>
@@ -5297,16 +5366,28 @@
 <span class="p">{</span>
     <span class="c1">// Implementación del método</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h4 id="parametres-opcionals">Paràmetres opcionals<a class="headerlink" href="#parametres-opcionals" title="Permanent link">&para;</a></h4>
 <p>Perquè un paràmetre siga opcional, s'afig un signe d'interrogació <strong><code>?</code></strong> després del seu nom i es proporciona un valor per defecte en el mètode del controlador.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// En routes/web.php</span>
 
 <span class="c1">// Definir una ruta con un parámetro opcional {category?}</span>
 <span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;/products/{category?}&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">ProductController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;index&#39;</span><span class="p">]);</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// En app/Http/Controllers/ProductController.php</span>
 
 <span class="c1">// El parámetro $category es opcional y puede ser null</span>
@@ -5315,8 +5396,16 @@
     <span class="c1">// Si no se especifica categoría, mostrar todos los productos</span>
     <span class="k">return</span> <span class="nx">view</span><span class="p">(</span><span class="s1">&#39;products.index&#39;</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;category&#39;</span> <span class="o">=&gt;</span> <span class="nv">$category</span><span class="p">]);</span>
 <span class="p">}</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cm">&lt;!-- En el fichero blade (vista): --&gt;</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cm">&lt;!-- En el fichero blade (vista): --&gt;</span>
 
 <span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>
   @if ($category)
@@ -5325,7 +5414,7 @@
       Mostrando todos los productos
   @endif
 <span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Segons si arriba o no la categoria:</p>
 <ul>
 <li><code>/products/electronics</code> mostrarà productes d'electrònica</li>
@@ -5333,7 +5422,16 @@
 </ul>
 <h4 id="restriccions-amb-expressions-regulars">Restriccions amb expressions regulars<a class="headerlink" href="#restriccions-amb-expressions-regulars" title="Permanent link">&para;</a></h4>
 <p>Es pot assegurar que un paràmetre de ruta tinga un format específic usant el mètode <strong><code>where()</code></strong>. Això és especialment útil per a validar que els paràmetres complixen el format esperat.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Solo acepta IDs numéricos para los productos</span>
 <span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;/products/{id}&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">ProductController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;show&#39;</span><span class="p">])</span><span class="o">-&gt;</span><span class="na">where</span><span class="p">(</span><span class="s1">&#39;id&#39;</span><span class="p">,</span> <span class="s1">&#39;[0-9]+&#39;</span><span class="p">);</span>
 
@@ -5343,21 +5441,29 @@
 <span class="c1">// Múltiples restricciones</span>
 <span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;/products/{id}/offer/{offerId}&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">ProductController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;showOffer&#39;</span><span class="p">])</span>
     <span class="o">-&gt;</span><span class="na">where</span><span class="p">([</span><span class="s1">&#39;id&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;[0-9]+&#39;</span><span class="p">,</span> <span class="s1">&#39;offerId&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;[0-9]+&#39;</span><span class="p">]);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h4 id="parametres-amb-model-binding">Paràmetres amb Model Binding<a class="headerlink" href="#parametres-amb-model-binding" title="Permanent link">&para;</a></h4>
 <p>Laravel també permet el <strong>model binding</strong>, en què resol automàticament un model Eloquent basat en el paràmetre de la ruta:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Laravel automáticamente busca el modelo Product con el ID proporcionado</span>
 <span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;/products/{product}&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">ProductController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;show&#39;</span><span class="p">]);</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// En el controlador, recibirás directamente el modelo</span>
 <span class="k">public</span> <span class="k">function</span> <span class="nf">show</span><span class="p">(</span><span class="nx">Product</span> <span class="nv">$product</span><span class="p">)</span><span class="o">:</span> <span class="nx">View</span>
 <span class="p">{</span>
     <span class="c1">// $product ya está resuelto automáticamente</span>
     <span class="k">return</span> <span class="nx">view</span><span class="p">(</span><span class="s1">&#39;products.show&#39;</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;product&#39;</span> <span class="o">=&gt;</span> <span class="nv">$product</span><span class="p">]);</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <div class="admonition tenencuenta">
 <p class="admonition-title">Avanç: Models</p>
 <p>Per a entendre completament el <em>model binding</em>, cal conéixer els <strong>models Eloquent</strong>, que es veuran en detall més avant en el curs.</p>
@@ -5365,22 +5471,48 @@
 <h3 id="26-rutes-amb-nom">2.6. Rutes amb nom<a class="headerlink" href="#26-rutes-amb-nom" title="Permanent link">&para;</a></h3>
 <p>Assignar un nom a una ruta és una de les millors pràctiques en Laravel. En lloc de "hardcodejar" (escriure directament) les URL en les vistes i redireccions, es crida les rutes per un nom. Si en el futur es canvia la URL, no s'haurà de modificar res més en el codi.</p>
 <p>Es definixen encadenant el mètode <strong><code>name()</code></strong> i és habitual posar un prefix que indique el recurs (com <code>products</code>) i l'acció (com <code>index</code>):</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// En routes/web.php</span>
 <span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;/products&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">ProductController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;index&#39;</span><span class="p">])</span><span class="o">-&gt;</span><span class="na">name</span><span class="p">(</span><span class="s1">&#39;products.index&#39;</span><span class="p">);</span>
 
 <span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;/products/{id}&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">ProductController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;show&#39;</span><span class="p">])</span><span class="o">-&gt;</span><span class="na">name</span><span class="p">(</span><span class="s1">&#39;products.show&#39;</span><span class="p">);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Després, en les vistes de Blade, es pot generar la URL fàcilment afegint la funció <code>route()</code> en la referència dels enllaços i, en lloc d'escriure la URL directament, s'usa el nom de la ruta:</p>
-<div class="highlight"><pre><span></span><code><span class="cm">&lt;!-- Enlace a todos los productos: --&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cm">&lt;!-- Enlace a todos los productos: --&gt;</span>
 <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;{{ route(&#39;products.index&#39;) }}&quot;</span><span class="p">&gt;</span>Todos los productos<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
 
 <span class="cm">&lt;!-- Enlace a un producto específico: --&gt;</span>
 <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;{{ route(&#39;products.show&#39;, [&#39;id&#39; =&gt; $product-&gt;id]) }}&quot;</span><span class="p">&gt;</span>Ver detalles<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="27-agrupacio-de-rutes">2.7. Agrupació de rutes<a class="headerlink" href="#27-agrupacio-de-rutes" title="Permanent link">&para;</a></h3>
 <p>Quan diverses rutes compartixen característiques comunes, es poden agrupar per a mantindre el fitxer de rutes net i organitzat:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Agrupar rutas con un prefijo común</span>
 <span class="nx">Route</span><span class="o">::</span><span class="na">prefix</span><span class="p">(</span><span class="s1">&#39;admin&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">group</span><span class="p">(</span><span class="k">function</span> <span class="p">()</span> <span class="p">{</span>
        <span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;/dashboard&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">AdminController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;dashboard&#39;</span><span class="p">]);</span>
@@ -5399,17 +5531,23 @@
        <span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;/admin/users&#39;</span><span class="p">,</span> <span class="s1">&#39;UserController@index&#39;</span><span class="p">);</span>
        <span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;/admin/posts&#39;</span><span class="p">,</span> <span class="s1">&#39;PostController@index&#39;</span><span class="p">);</span>
 <span class="p">});</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="28-funcionalitats-en-les-rutes">2.8. Funcionalitats en les rutes<a class="headerlink" href="#28-funcionalitats-en-les-rutes" title="Permanent link">&para;</a></h3>
 <p>Fins ara s'ha vist com definir rutes en Laravel i afegir-hi lògica directament en el fitxer de rutes usant funcions anònimes (<em>closures</em>), però això es convertix ràpidament en un problema:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;/products/{id}&#39;</span><span class="p">,</span> <span class="k">function</span> <span class="p">(</span><span class="nx">string</span> <span class="nv">$id</span><span class="p">)</span> <span class="p">{</span>
     <span class="c1">// Implementación de la lógica aquí</span>
     <span class="k">return</span> <span class="nx">view</span><span class="p">(</span><span class="s1">&#39;products.show&#39;</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;product&#39;</span> <span class="o">=&gt;</span> <span class="nv">$products</span><span class="p">[</span><span class="nv">$id</span><span class="p">]]);</span>
 <span class="p">});</span>
 
 <span class="c1">// ... y así con cada ruta</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h4 id="problemes-deste-enfocament">⚠️ <strong>Problemes d'este enfocament:</strong><a class="headerlink" href="#problemes-deste-enfocament" title="Permanent link">&para;</a></h4>
 <ul>
 <li><strong>Fitxer enorme</strong>: <code>routes/web.php</code> es torna inmanejable amb centenars de línies.</li>
@@ -5427,20 +5565,24 @@
 <h4 id="controladors-daccio-unica-invokable">Controladors d'acció única (invokable)<a class="headerlink" href="#controladors-daccio-unica-invokable" title="Permanent link">&para;</a></h4>
 <p>Són controladors dissenyats per a fer una sola cosa. Són molt útils per a tasques simples i específiques. </p>
 <p>Es creen amb el flag <strong><code>--invokable</code></strong>.</p>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:controller<span class="w"> </span>HomeController<span class="w"> </span>--invokable
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:controller<span class="w"> </span>HomeController<span class="w"> </span>--invokable
+</code></pre></div></td></tr></table></div>
 <p>Este controlador només tindrà un mètode: <code>__invoke()</code>. Per a registrar-lo en les rutes, no cal especificar el mètode.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// En routes/web.php</span>
 <span class="k">use</span> <span class="nx">App\Http\Controllers\HomeController</span><span class="p">;</span>
 
 <span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;/&#39;</span><span class="p">,</span> <span class="nx">HomeController</span><span class="o">::</span><span class="na">class</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">name</span><span class="p">(</span><span class="s1">&#39;home&#39;</span><span class="p">);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h4 id="controladors-de-recursos-resource">Controladors de recursos (resource)<a class="headerlink" href="#controladors-de-recursos-resource" title="Permanent link">&para;</a></h4>
 <p>Este és el tipus de controlador més potent i comú per a gestionar entitats de l'aplicació (com usuaris, productes, posts, etc.). Un controlador de recursos agrupa tota la lògica <strong>CRUD</strong> (Crear, Llegir, Actualitzar, Esborrar) per a un model.</p>
 <p>Es creen amb el flag <strong><code>--resource</code></strong>:</p>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:controller<span class="w"> </span>ProductController<span class="w"> </span>--resource
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:controller<span class="w"> </span>ProductController<span class="w"> </span>--resource
+</code></pre></div></td></tr></table></div>
 <p>Este comandament genera un controlador amb 7 mètodes predefinits, cada un associat a una acció CRUD específica:</p>
 <ul>
 <li><code>index()</code>: mostrar una llista de tots els recursos (p. ex. tots els productes).</li>
@@ -5452,12 +5594,16 @@
 <li><code>destroy($id)</code>: eliminar el recurs de la base de dades.</li>
 </ul>
 <p>El millor és que no cal registrar una ruta per a cada un d'estos mètodes. Laravel dona una drecera màgica amb <code>Route::resource()</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// En routes/web.php</span>
 <span class="k">use</span> <span class="nx">App\Http\Controllers\ProductController</span><span class="p">;</span>
 
 <span class="nx">Route</span><span class="o">::</span><span class="na">resource</span><span class="p">(</span><span class="s1">&#39;products&#39;</span><span class="p">,</span> <span class="nx">ProductController</span><span class="o">::</span><span class="na">class</span><span class="p">);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Eixa sola línia de codi crea automàticament les 7 rutes necessàries per a tot el flux CRUD, amb els seus verbs HTTP i noms de ruta correctes:</p>
 <ul>
 <li><code>GET /products</code> → <code>ProductController@index</code> (llistar productes)</li>
@@ -5476,12 +5622,16 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">❌ incorrecte</label><label for="__tabbed_1_2">✅ correcte</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// La ruta resource captura &quot;on-sale&quot; como un {id} de la ruta show</span>
 
 <span class="nx">Route</span><span class="o">::</span><span class="na">resource</span><span class="p">(</span><span class="s1">&#39;products&#39;</span><span class="p">,</span> <span class="nx">ProductController</span><span class="o">::</span><span class="na">class</span><span class="p">);</span>
 <span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;/products/on-sale&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">ProductController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;onSale&#39;</span><span class="p">]);</span> <span class="c1">// ¡Nunca se ejecuta!</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <ol>
 <li>L'usuari visita <code>/products/on-sale</code></li>
 <li>Laravel comprova primer les rutes creades amb resource: <code>Route::resource('products', ...)</code></li>
@@ -5492,12 +5642,16 @@
 </ol>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// La ruta custom se define primero</span>
 
 <span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;/products/on-sale&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">ProductController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;onSale&#39;</span><span class="p">])</span><span class="o">-&gt;</span><span class="na">name</span><span class="p">(</span><span class="s1">&#39;products.on-sale&#39;</span><span class="p">);</span>
 <span class="nx">Route</span><span class="o">::</span><span class="na">resource</span><span class="p">(</span><span class="s1">&#39;products&#39;</span><span class="p">,</span> <span class="nx">ProductController</span><span class="o">::</span><span class="na">class</span><span class="p">);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 </div>
 </div>
@@ -5506,12 +5660,28 @@
 <p>Es definirà la primera ruta i s'associarà a un mètode d'un controlador. Se substituirà la ruta de benvinguda per defecte perquè siga gestionada pel mateix controlador.</p>
 <h3 id="pas-1-crear-el-controlador">Pas 1: Crear el controlador<a class="headerlink" href="#pas-1-crear-el-controlador" title="Permanent link">&para;</a></h3>
 <p>S'usarà <strong>Artisan</strong>, l'eina de línia de comandaments de Laravel, per a crear el controlador. S'obri el terminal en l'arrel del projecte i s'executa:</p>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:controller<span class="w"> </span>HomeController
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:controller<span class="w"> </span>HomeController
+</code></pre></div></td></tr></table></div>
 <p>Este comandament crearà un fitxer nou en <code>app/Http/Controllers/HomeController.php</code>.</p>
 <h3 id="pas-2-afegir-un-metode-al-controlador">Pas 2: Afegir un mètode al controlador<a class="headerlink" href="#pas-2-afegir-un-metode-al-controlador" title="Permanent link">&para;</a></h3>
 <p>Ara s'obri el fitxer <code>app/Http/Controllers/HomeController.php</code> i s'afig un mètode públic, que es dirà <code>index</code>. Este mètode s'encarregarà de la lògica per a la pàgina d'inici. De moment, simplement tornarà la vista de benvinguda.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Http\Controllers</span><span class="p">;</span>
 
@@ -5528,14 +5698,27 @@
         <span class="k">return</span> <span class="nx">view</span><span class="p">(</span><span class="s1">&#39;welcome&#39;</span><span class="p">);</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <div class="admonition tenencuenta">
 <p class="admonition-title">Nota de PHP 8.4</p>
 <p>Observa que hem afegit <strong><code>: View</code></strong> al mètode. Això s'anomena <strong>tipatge de retorn</strong> i indica a PHP que esta funció sempre ha de tornar un objecte de tipus <code>View</code>. És una pràctica moderna que fa el codi més robust i fàcil d'entendre.</p>
 </div>
 <h3 id="pas-3-connectar-la-ruta-amb-el-controlador">Pas 3: Connectar la ruta amb el controlador<a class="headerlink" href="#pas-3-connectar-la-ruta-amb-el-controlador" title="Permanent link">&para;</a></h3>
 <p>Finalment, es torna al fitxer <code>routes/web.php</code> i es modifica la ruta arrel perquè, en lloc d'usar una funció, "cride" el mètode <code>index</code> del nou <code>HomeController</code> (a més, s'ha assignat un nom a la ruta per a utilitzar-lo posteriorment en les vistes).</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Fichero: routes/web.php</span>
 
 <span class="k">use</span> <span class="nx">Illuminate\Support\Facades\Route</span><span class="p">;</span>
@@ -5549,12 +5732,29 @@
 
 <span class="c1">// La sintaxis es: Route::verbo(&#39;url&#39;, [Controlador::class, &#39;metodo&#39;]);</span>
 <span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;/&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">HomeController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;index&#39;</span><span class="p">])</span><span class="o">-&gt;</span><span class="na">name</span><span class="p">(</span><span class="s1">&#39;home&#39;</span><span class="p">);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="5-helpers-comuns">5. Helpers comuns<a class="headerlink" href="#5-helpers-comuns" title="Permanent link">&para;</a></h2>
 <p>Laravel inclou una gran quantitat de funcions auxiliars (helpers) que fan el desenvolupament més eficient i segur. Estes funcions estan <strong>disponibles globalment</strong> en tota l'aplicació i són especialment útils en controladors i vistes.</p>
 <h3 id="gestio-derrors-http-amb-abort">Gestió d'errors HTTP amb <code>abort()</code><a class="headerlink" href="#gestio-derrors-http-amb-abort" title="Permanent link">&para;</a></h3>
 <p>La funció <strong><code>abort()</code></strong> permet aturar l'execució de l'aplicació i tornar una resposta HTTP d'error de manera immediata. És molt útil per a validacions de seguretat i per a gestionar casos límit (edge cases).</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// En un controlador</span>
 <span class="k">public</span> <span class="k">function</span> <span class="nf">show</span><span class="p">(</span><span class="nx">string</span> <span class="nv">$id</span><span class="p">)</span><span class="o">:</span> <span class="nx">View</span>
 <span class="p">{</span>
@@ -5572,12 +5772,21 @@
 
     <span class="k">return</span> <span class="nx">view</span><span class="p">(</span><span class="s1">&#39;products.show&#39;</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;product&#39;</span> <span class="o">=&gt;</span> <span class="nv">$product</span><span class="p">]);</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h4 id="per-que-usar-abort">Per què usar <code>abort()</code>?<a class="headerlink" href="#per-que-usar-abort" title="Permanent link">&para;</a></h4>
 <p>En aplicacions reals, cal gestionar situacions en què alguna cosa ix malament: un usuari intenta accedir a un producte que no existix, o algú sense permisos intenta veure contingut privat. <code>abort()</code> permet gestionar estos casos de manera elegant i coherent.</p>
 <h3 id="depuracio-i-desenvolupament-amb-dd">Depuració i desenvolupament amb <code>dd()</code><a class="headerlink" href="#depuracio-i-desenvolupament-amb-dd" title="Permanent link">&para;</a></h3>
 <p>La funció <strong><code>dd()</code></strong> (<em>dump and die</em>) és una eina de depuració que imprimix informació sobre variables i atura l'execució de l'script. És extremadament útil durant el desenvolupament per a inspeccionar dades.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="k">public</span> <span class="k">function</span> <span class="nf">index</span><span class="p">()</span><span class="o">:</span> <span class="nx">View</span>
 <span class="p">{</span>
     <span class="nv">$products</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">all</span><span class="p">();</span>
@@ -5587,7 +5796,7 @@
 
     <span class="k">return</span> <span class="nx">view</span><span class="p">(</span><span class="s1">&#39;products.index&#39;</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;products&#39;</span> <span class="o">=&gt;</span> <span class="nv">$products</span><span class="p">]);</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h4 id="per-que-es-important-dd">Per què és important <code>dd()</code>?<a class="headerlink" href="#per-que-es-important-dd" title="Permanent link">&para;</a></h4>
 <p>Durant el desenvolupament, cal verificar que les dades tenen l'estructura correcta abans de passar-les a les vistes. <code>dd()</code> permet inspeccionar arrays, objectes i qualsevol variable de manera clara i estructurada, evitant errors en temps d'execució.</p>
 <h3 id="helpers-de-rutes-de-fitxers">Helpers de rutes de fitxers<a class="headerlink" href="#helpers-de-rutes-de-fitxers" title="Permanent link">&para;</a></h3>
@@ -5596,25 +5805,36 @@
 <li>
 <p><strong><code>database_path()</code></strong>
 Esta funció torna la ruta completa al directori <code>database</code> de l'aplicació Laravel.
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Cargar datos mock desde la carpeta database</span>
 <span class="nv">$products</span> <span class="o">=</span> <span class="k">require</span> <span class="nx">database_path</span><span class="p">(</span><span class="s1">&#39;data/mock-products.php&#39;</span><span class="p">);</span>
 
 <span class="c1">// Acceder a un archivo de migración</span>
 <span class="nv">$migrationFile</span> <span class="o">=</span> <span class="nx">database_path</span><span class="p">(</span><span class="s1">&#39;migrations/2025_01_15_create_products_table.php&#39;</span><span class="p">);</span>
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 </li>
 <li>
 <p><strong><code>base_path()</code></strong>
 Esta funció torna la ruta completa al directori arrel de l'aplicació Laravel.
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Acceder a archivos en la raíz del proyecto</span>
 <span class="nv">$configFile</span> <span class="o">=</span> <span class="nx">base_path</span><span class="p">(</span><span class="s1">&#39;config/app.php&#39;</span><span class="p">);</span>
 
 <span class="c1">// Acceder a archivos en subdirectorios</span>
 <span class="nv">$envFile</span> <span class="o">=</span> <span class="nx">base_path</span><span class="p">(</span><span class="s1">&#39;.env&#39;</span><span class="p">);</span>
 <span class="nv">$composerFile</span> <span class="o">=</span> <span class="nx">base_path</span><span class="p">(</span><span class="s1">&#39;composer.json&#39;</span><span class="p">);</span>
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 </li>
 </ul>
 <h4 id="per-que-usar-estos-helpers">Per què usar estos helpers?<a class="headerlink" href="#per-que-usar-estos-helpers" title="Permanent link">&para;</a></h4>
@@ -5753,6 +5973,8 @@ Esta funció torna la ruta completa al directori arrel de l'aplicació Laravel.
         <script src="../../../javascripts/ra_ce.js"></script>
       
         <script src="../../../javascripts/pdf.js"></script>
+      
+        <script src="../../../javascripts/sidebar.js"></script>
       
     
   </body>

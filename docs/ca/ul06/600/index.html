@@ -71,6 +71,10 @@
     
       <link rel="stylesheet" href="../../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -5307,8 +5311,8 @@ Eines comunes: GitHub Actions, GitLab CI, Jenkins.</p>
 <h2 id="gestio-de-dependencies-i-configuracio-env">Gestió de dependències i configuració (<code>.env</code>)<a class="headerlink" href="#gestio-de-dependencies-i-configuracio-env" title="Permanent link">&para;</a></h2>
 <p>Laravel usa <strong>Composer</strong> per a gestionar les dependències PHP.</p>
 <p>En producció:</p>
-<div class="highlight"><pre><span></span><code>composer install --optimize-autoloader --no-dev
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>composer install --optimize-autoloader --no-dev
+</code></pre></div></td></tr></table></div>
 <p>Això instal·la les dependències necessàries sense incloure les de desenvolupament, i optimitza l'autoloader per a millorar el rendiment. Estes dependències es definixen en el fitxer <code>composer.json</code> del projecte i s'instal·len en la carpeta <code>vendor/</code>.</p>
 <p>El fitxer <code>.env</code> conté la configuració sensible: claus, base de dades, entorn, etc. <strong>No s'ha de pujar mai al repositori</strong>, ja que conté informació sensible com usuaris i contrasenyes. Però hem d'assegurar-nos que cada entorn tinga el seu propi fitxer <code>.env</code> configurat correctament.</p>
 <h2 id="proves-abans-i-despres-del-desplegament">Proves abans i després del desplegament<a class="headerlink" href="#proves-abans-i-despres-del-desplegament" title="Permanent link">&para;</a></h2>
@@ -5341,15 +5345,16 @@ Eines comunes: GitHub Actions, GitLab CI, Jenkins.</p>
 <li>Configurar <code>.env</code>.</li>
 <li>Executar migracions:</li>
 </ol>
-<p><div class="highlight"><pre><span></span><code>php artisan migrate
-</code></pre></div>
+<p><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php artisan migrate
+</code></pre></div></td></tr></table></div>
 5. Crear la memòria cau de configuració:</p>
-<p><div class="highlight"><pre><span></span><code>php artisan config:cache
+<p><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>php artisan config:cache
 php artisan route:cache
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 6. Establir permisos:</p>
-<div class="highlight"><pre><span></span><code>chmod -R 775 storage bootstrap/cache
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>chmod -R 775 storage bootstrap/cache
+</code></pre></div></td></tr></table></div>
 <p>En els entorns <em>hostils</em> (quan no tenim accés a línia de comandaments i no podem modificar la carpeta d'entrada a <code>/public</code>), hem d'adaptar els passos.</p>
 <p>És possible que no puguem executar <code>composer install</code> directament en el servidor. Tampoc podem executar comandaments Artisan directament si no tenim accés SSH. És recomanable preparar el projecte en local i pujar-lo ja preparat; no és l'ideal, haurem d'aplicar pedaços i mesures de seguretat addicionals, però és una opció viable. Com he dit anteriorment, en el tema següent veurem un exemple pràctic de desplegament en un servidor compartit, on adaptarem l'estructura de Laravel perquè funcione correctament.</p>
 <p>Normalment les llicències gratuïtes solen posar molts problemes per a instal·lar aplicacions complexes com <code>Laravel</code>, i fins i tot en alguns casos directament no és possible. L'ideal és usar un pla de pagament, encara que siga el més bàsic, ja que solen permetre instal·lar <code>Laravel</code> sense problemes.</p>
@@ -5497,6 +5502,8 @@ php artisan route:cache
         <script src="../../../javascripts/ra_ce.js"></script>
       
         <script src="../../../javascripts/pdf.js"></script>
+      
+        <script src="../../../javascripts/sidebar.js"></script>
       
     
   </body>

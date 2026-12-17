@@ -67,6 +67,10 @@
     
       <link rel="stylesheet" href="../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4366,13 +4370,47 @@
 <h1 id="33-encapsulacion"><img src="../../img/php_azul.svg" width="40"> 3.3. Encapsulación<a class="headerlink" href="#33-encapsulacion" title="Permanent link">&para;</a></h1>
 <p>Los atributos se definen <strong><em>privados</em></strong> o <strong><em>protegidos</em></strong> (estos últimos si queremos que las clases heredadas puedan acceder).</p>
 <p>Para <strong>cada atributo</strong>, se añaden <strong>métodos públicos</strong> (<em>getter</em>/<em>setter</em>):</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="k">public</span> <span class="k">function</span> <span class="nf">getAtributo</span> <span class="p">()</span> <span class="o">:</span> <span class="nx">tipo</span><span class="p">;</span>
 
 <span class="k">public</span> <span class="k">function</span> <span class="nf">setAtributo</span> <span class="p">(</span><span class="nx">tipo</span> <span class="nv">$param</span><span class="p">);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Las <strong>constantes</strong> se definen <em>públicas</em> para que sean accesibles por todos los recursos.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
   <span class="k">class</span> <span class="nc">MayorMenor</span> <span class="p">{</span>
     <span class="c1">// constantes</span>
     <span class="k">const</span> <span class="no">LIMITE_MAXIMO</span> <span class="o">=</span> <span class="mi">100</span><span class="p">;</span>
@@ -4404,14 +4442,29 @@
       <span class="k">echo</span> <span class="s2">&quot;El límite máximo permitido es &quot;</span> <span class="o">.</span> <span class="nx">self</span><span class="o">::</span><span class="na">LIMITE_MAXIMO</span> <span class="o">.</span> <span class="nx">PHP_EOL</span><span class="p">;</span>
     <span class="p">}</span>
   <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="recibiendo-y-enviando-objetos">Recibiendo y enviando objetos<a class="headerlink" href="#recibiendo-y-enviando-objetos" title="Permanent link">&para;</a></h2>
 <p>Es recomendable indicarlo en el tipo de parámetros. Si el objeto puede devolver nulos se pone <strong><code>?</code></strong> delante del nombre de la clase.</p>
 <blockquote>
 <p><strong>Objetos por referencia</strong></p>
 <p>Los objetos que se envían y reciben como parámetros siempre se pasan por referencia.</p>
 </blockquote>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
   <span class="k">function</span> <span class="nf">maymen</span><span class="p">(</span><span class="k">array</span> <span class="nv">$numeros</span><span class="p">)</span> <span class="o">:</span> <span class="o">?</span><span class="nx">MayorMenor</span> <span class="p">{</span>
     <span class="nv">$a</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nv">$numeros</span><span class="p">);</span>
     <span class="nv">$b</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="nv">$numeros</span><span class="p">);</span>
@@ -4427,7 +4480,7 @@
 
   <span class="k">echo</span> <span class="s2">&quot;&lt;br&gt;Mayor: &quot;</span><span class="o">.</span><span class="nv">$resultado</span><span class="o">-&gt;</span><span class="na">getMayor</span><span class="p">();</span>
   <span class="k">echo</span> <span class="s2">&quot;&lt;br&gt;Menor: &quot;</span><span class="o">.</span><span class="nv">$resultado</span><span class="o">-&gt;</span><span class="na">getMenor</span><span class="p">();</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <details class="ies">
 <summary>Ejercicios a realizar</summary>
 <ul>
@@ -4567,6 +4620,8 @@
         <script src="../../javascripts/ra_ce.js"></script>
       
         <script src="../../javascripts/pdf.js"></script>
+      
+        <script src="../../javascripts/sidebar.js"></script>
       
     
   </body>

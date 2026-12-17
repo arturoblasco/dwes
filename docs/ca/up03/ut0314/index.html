@@ -71,6 +71,10 @@
     
       <link rel="stylesheet" href="../../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4539,17 +4543,21 @@
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Una configuració útil és:</p>
-<div class="highlight"><pre><span></span><code><span class="na">error_reporting</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">E_ALL</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="na">error_reporting</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">E_ALL</span>
 <span class="na">display_errors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">On</span>
 <span class="na">log_errors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">On</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p>Una configuració habitual és:</p>
-<div class="highlight"><pre><span></span><code><span class="na">error_reporting</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">E_ALL</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="na">error_reporting</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">E_ALL</span>
 <span class="na">display_errors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">Off</span>
 <span class="na">log_errors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">On</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 </div>
 </div>
@@ -4561,16 +4569,31 @@
 <p>Més informació: <a href="https://www.php.net/manual/es/errorfunc.configuration.php" target="_blank">configuració d'errors en el manual de PHP</a>.</p>
 <h2 id="3-configuracio-mitjancant-codi">3. Configuració mitjançant codi<a class="headerlink" href="#3-configuracio-mitjancant-codi" title="Permanent link">&para;</a></h2>
 <p>També podem canviar determinades opcions durant l'execució:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="nb">error_reporting</span><span class="p">(</span><span class="k">E_ALL</span><span class="p">);</span>
 
 <span class="nb">ini_set</span><span class="p">(</span><span class="s2">&quot;display_errors&quot;</span><span class="p">,</span> <span class="s2">&quot;1&quot;</span><span class="p">);</span>
 <span class="nb">ini_set</span><span class="p">(</span><span class="s2">&quot;log_errors&quot;</span><span class="p">,</span> <span class="s2">&quot;1&quot;</span><span class="p">);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Estos canvis afecten l'execució actual; no modifiquen permanentment <code>php.ini</code>. A més, una instrucció del mateix fitxer no es pot executar si un error de sintaxi impedix analitzar-lo.</p>
 <p>Per a seleccionar nivells utilitzem <strong>operadors a nivell de bits</strong>:</p>
-<div class="highlight"><pre><span></span><code><span class="x">// Notificar todos los niveles.</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">// Notificar todos los niveles.</span>
 <span class="x">error_reporting(E_ALL);</span>
 
 <span class="x">// Notificar todos excepto los avisos E_NOTICE.</span>
@@ -4581,7 +4604,7 @@
 
 <span class="x">// Desactivar el reporte del manejador estándar.</span>
 <span class="x">error_reporting(0);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>En estes expressions:</p>
 <ul>
 <li><strong><code>|</code></strong> inclou diversos nivells.</li>
@@ -4590,8 +4613,8 @@
 </ul>
 <details class="examplephp">
 <summary>Exemple</summary>
-<div class="highlight"><pre><span></span><code><span class="x">E_ALL &amp; ~E_NOTICE</span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">E_ALL &amp; ~E_NOTICE</span>
+</code></pre></div></td></tr></table></div>
 <p>Significa: <strong>tots els nivells excepte <code>E_NOTICE</code></strong>. No s'ha de confondre <code>&amp;</code> amb l'operador lògic <code>&amp;&amp;</code>.</p>
 </details>
 <p>Durant el desenvolupament convé utilitzar <code>E_ALL</code> per a detectar també els problemes que no interrompen el programa.</p>
@@ -4600,7 +4623,38 @@
 <p>PHP disposa d'un gestor estàndard per als seus errors. Amb <strong><code>set_error_handler()</code></strong> podem registrar una funció pròpia per a determinats nivells, per exemple, per a canviar el format del missatge o registrar-lo d'una altra manera.</p>
 <details class="examplephp">
 <summary>Exemple didàctic per a desenvolupament</summary>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="nb">error_reporting</span><span class="p">(</span><span class="k">E_ALL</span><span class="p">);</span>
 
@@ -4632,7 +4686,7 @@
 
 <span class="c1">// Recuperar el manejador anterior.</span>
 <span class="nb">restore_error_handler</span><span class="p">();</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>En este exemple:</p>
 <ol>
 <li><code>set_error_handler()</code> registra la funció; <strong>no l'executa immediatament</strong>.</li>
@@ -4651,7 +4705,19 @@
 <h2 id="5-diferencia-amb-les-excepcions-i-els-objectes-error">5. Diferència amb les excepcions i els objectes <code>Error</code><a class="headerlink" href="#5-diferencia-amb-les-excepcions-i-els-objectes-error" title="Permanent link">&para;</a></h2>
 <p><strong><code>set_error_handler()</code> no substituïx <code>try/catch</code>.</strong> En PHP modern, alguns problemes es comuniquen mitjançant objectes llançats que hem de capturar.</p>
 <p>Per exemple, en PHP 8, dividir mitjançant <code>/</code> entre zero llança un <strong><code>DivisionByZeroError</code></strong>, que no passa pel nostre gestor d'advertències:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="nv">$dividendo</span> <span class="o">=</span> <span class="mi">10</span><span class="p">;</span>
 <span class="nv">$divisor</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
@@ -4664,7 +4730,7 @@
 <span class="p">}</span>
 
 <span class="k">echo</span> <span class="s2">&quot;&lt;br&gt;El programa continúa.&quot;</span><span class="p">;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>Capturar el problema permet decidir com continuar.</strong> En canvi, canviar <code>error_reporting()</code> només en configura el report: no convertix una operació incorrecta en una operació vàlida.</p>
 <p>Més informació: <a href="https://www.php.net/manual/es/class.divisionbyzeroerror.php"><code>DivisionByZeroError</code> en el manual de PHP</a>.</p>
 
@@ -4801,6 +4867,8 @@
         <script src="../../../javascripts/ra_ce.js"></script>
       
         <script src="../../../javascripts/pdf.js"></script>
+      
+        <script src="../../../javascripts/sidebar.js"></script>
       
     
   </body>

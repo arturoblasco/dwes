@@ -67,6 +67,10 @@
     
       <link rel="stylesheet" href="../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4432,13 +4436,15 @@
 <h1 id="59-acceso-a-ficheros"><img src="../../img/php_azul.svg" width="40"> 5.9. Acceso a ficheros<a class="headerlink" href="#59-acceso-a-ficheros" title="Permanent link">&para;</a></h1>
 <p>Gracias a la funcion <code>fopen()</code> desde PHP podemos abrir archivos que se encuentren en nuestros servidor o una URL.</p>
 <p>A esta función hay que pasarle 2 parámetros; el <strong>nombre del archivo</strong> que queremos abrir <strong>y</strong> el <strong>modo</strong> en el que se abrirá:</p>
-<div class="highlight"><pre><span></span><code><span class="x">$fp = fopen(&quot;miarchivo.txt&quot;, &quot;r&quot;);</span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">$fp = fopen(&quot;miarchivo.txt&quot;, &quot;r&quot;);</span>
+</code></pre></div></td></tr></table></div>
 <p>Muchas veces no podemos abrir el archivo porque éste no se encuentra o no tenemos acceso a él; por eso es recomendable comprobar que podemos hacerlo:</p>
-<div class="highlight"><pre><span></span><code><span class="x">if (!$fp = fopen(&quot;miarchivo.txt&quot;, &quot;r&quot;)){</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">if (!$fp = fopen(&quot;miarchivo.txt&quot;, &quot;r&quot;)){</span>
 <span class="x">    echo &quot;No se ha podido abrir el archivo&quot;;</span>
 <span class="x">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="1-modos-de-apertura-de-ficheros">1. Modos de apertura de ficheros<a class="headerlink" href="#1-modos-de-apertura-de-ficheros" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>r</code> : Modo lectura. Puntero al principio del archivo.</li>
@@ -4455,7 +4461,19 @@
 </ul>
 <h2 id="2-operaciones-con-archivos">2. Operaciones con archivos<a class="headerlink" href="#2-operaciones-con-archivos" title="Permanent link">&para;</a></h2>
 <p>Para poder <strong>leer</strong> un archivo necesitamos usar la función <code>fread()</code> de PHP:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="c1">// ▒▒ Abriendo un archivo y leyendo su contenido ▒▒</span>
     <span class="nv">$file</span> <span class="o">=</span> <span class="s2">&quot;miarchivo.txt&quot;</span><span class="p">;</span>
     <span class="nv">$fp</span> <span class="o">=</span> <span class="nb">fopen</span><span class="p">(</span><span class="nv">$file</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">);</span>
@@ -4468,9 +4486,18 @@
     <span class="c1">// Cerramos la conexión con el archivo</span>
     <span class="nb">fclose</span><span class="p">(</span><span class="nv">$fp</span><span class="p">)</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Si lo que queremos es <strong>escribir</strong> en un archivo, deberemos hacer uso de la función<code>fwrite()</code> :</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="c1">// ▒▒ Escribiendo en un archivo ▒▒</span>
     <span class="nv">$file</span> <span class="o">=</span> <span class="s2">&quot;miarchivo.txt&quot;</span><span class="p">;</span>
     <span class="nv">$texto</span> <span class="o">=</span> <span class="s2">&quot;Hola qué tal&quot;</span><span class="p">;</span>
@@ -4480,10 +4507,22 @@
     <span class="nb">fwrite</span><span class="p">(</span><span class="nv">$fp</span><span class="p">,</span> <span class="nv">$texto</span><span class="p">);</span>
     <span class="nb">fclose</span><span class="p">(</span><span class="nv">$fp</span><span class="p">);</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="3-informacion-de-un-fichero">3. Información de un fichero<a class="headerlink" href="#3-informacion-de-un-fichero" title="Permanent link">&para;</a></h2>
 <p>Con PHP y su método <code>stat()</code> podemos obtener información sobre los archivos que le indiquemos. Este método devuelve hasta un total de 12 elementos con información acerca de nuestro archivo.</p>
-<div class="highlight"><pre><span></span><code>0   dev         número de dispositivo
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code>0   dev         número de dispositivo
 1   ino         número de i-nodo
 2   mode        modo de protección del i-nodo
 3   nlink       número de enlaces
@@ -4496,9 +4535,24 @@
 10  ctime       momento de la última modificación del i-nodo (tiempo Unix)
 11  blksize     tamaño del bloque E/S del sistema de ficheros
 12  blocks      número de bloques de 512 bytes asignados
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Unos ejemplos...</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
   <span class="c1">// ▒▒ Información del archivo ▒▒</span>
 
   <span class="nv">$file</span> <span class="o">=</span> <span class="s2">&quot;miarchivo.txt&quot;</span><span class="p">;</span>
@@ -4514,7 +4568,7 @@
   <span class="k">echo</span> <span class="nv">$datos</span><span class="p">[</span><span class="mi">8</span><span class="p">]</span> <span class="o">.</span> <span class="s2">&quot;&lt;br&gt;&quot;</span><span class="p">;</span> <span class="c1">// Momento de último acceso, 1444138104</span>
   <span class="k">echo</span> <span class="nv">$datos</span><span class="p">[</span><span class="mi">9</span><span class="p">]</span> <span class="o">.</span> <span class="s2">&quot;&lt;br&gt;&quot;</span><span class="p">;</span> <span class="c1">// Momento de última modificación, 1444138251</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Echa un vistazo a <a href="https://www.php.net/manual/es/book.dir.php" target="_blank"><strong>las funciones de directorios</strong></a> que tiene PHP, es muy interesante.</p>
 <h2 id="4-archivos-pdf">4. Archivos PDF<a class="headerlink" href="#4-archivos-pdf" title="Permanent link">&para;</a></h2>
 <p><img src="../../img/ut05/img09_05-pdf.png" alt="logo PDF" style="zoom:20%; float:left;" />Con PHP podemos manejar todo tipo de archivos como ya hemos visto pero, ¿<em>qué pasa si queremos generar ficheros PDF con datos sacados de una base de datos</em>?</p>
@@ -4527,11 +4581,11 @@
 <div class="tabbed-block">
 <p>1º <strong>inicia Composer</strong><br/>
 Ejecuta el comando para inicializar un archivo <code>composer.json</code> en tu proyecto.
-<div class="highlight"><pre><span></span><code>/opt/lampp/bin/php<span class="w"> </span>/usr/local/bin/composer<span class="w"> </span>init
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>/opt/lampp/bin/php<span class="w"> </span>/usr/local/bin/composer<span class="w"> </span>init
+</code></pre></div></td></tr></table></div>
 2º <strong>instala una biblioteca para PDF</strong> como puede ser <strong>FPDF</strong> (existen otras como Dompdf):
-<div class="highlight"><pre><span></span><code>/opt/lampp/bin/php<span class="w"> </span>/usr/local/bin/composer<span class="w"> </span>require<span class="w"> </span>setasign/fpdf
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>/opt/lampp/bin/php<span class="w"> </span>/usr/local/bin/composer<span class="w"> </span>require<span class="w"> </span>setasign/fpdf
+</code></pre></div></td></tr></table></div>
 3º <strong>Verifica la Instalación</strong><br/>
 Composer descargará la biblioteca en la carpeta <code>vendor/</code> y actualizará el archivo <code>composer.json</code> con las dependencias.
 Confirma que la carpeta <code>vendor/</code> y el archivo <code>composer.lock</code> se hayan creado.</p>
@@ -4539,17 +4593,17 @@ Confirma que la carpeta <code>vendor/</code> y el archivo <code>composer.lock</c
 <div class="tabbed-block">
 <p>1º <strong>inicia Composer</strong><br/>
 Ejecuta el comando para inicializar un archivo <code>composer.json</code> en tu proyecto.    <br />
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>C:<span class="se">\x</span>ampp<span class="se">\p</span>hp<span class="se">\c</span>omposer.phar<span class="w"> </span>init
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>C:<span class="se">\x</span>ampp<span class="se">\p</span>hp<span class="se">\c</span>omposer.phar<span class="w"> </span>init
+</code></pre></div></td></tr></table></div>
 O si Composer está configurado globalmente en tu sistema, puedes ejecutar simplemente:
-<div class="highlight"><pre><span></span><code>composer<span class="w"> </span>init
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>composer<span class="w"> </span>init
+</code></pre></div></td></tr></table></div>
 2º <strong>Instala <code>setasign/fpdf</code></strong> Si Composer está configurado globalmente, ejecuta:
-<div class="highlight"><pre><span></span><code>composer<span class="w"> </span>require<span class="w"> </span>setasign/fpdf
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>composer<span class="w"> </span>require<span class="w"> </span>setasign/fpdf
+</code></pre></div></td></tr></table></div>
 Si estás usando <code>composer.phar</code> en el directorio de PHP de XAMPP, utiliza:
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>C:<span class="se">\x</span>ampp<span class="se">\p</span>hp<span class="se">\c</span>omposer.phar<span class="w"> </span>require<span class="w"> </span>setasign/fpdf
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>C:<span class="se">\x</span>ampp<span class="se">\p</span>hp<span class="se">\c</span>omposer.phar<span class="w"> </span>require<span class="w"> </span>setasign/fpdf
+</code></pre></div></td></tr></table></div>
 3º <strong>Verifica la Instalación</strong><br/>
 Composer descargará la biblioteca en la carpeta <code>vendor/</code> y actualizará el archivo <code>composer.json</code> con las dependencias.
 Confirma que la carpeta <code>vendor/</code> y el archivo <code>composer.lock</code> se hayan creado.</p>
@@ -4559,7 +4613,25 @@ Confirma que la carpeta <code>vendor/</code> y el archivo <code>composer.lock</c
 </div>
 <div class="admonition examplephp">
 <p class="admonition-title">Ejemplo de <code>Hola Mundo</code> convertido a PDF</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="k">require_once</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s1">&#39;/vendor/autoload.php&#39;</span><span class="p">;</span>
 
 <span class="c1">// Instanciamos la clase</span>
@@ -4578,13 +4650,57 @@ Confirma que la carpeta <code>vendor/</code> y el archivo <code>composer.lock</c
 <span class="c1">// Terminamos el PDF</span>
 <span class="nv">$pdf</span><span class="o">-&gt;</span><span class="na">Output</span><span class="p">();</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <p>Hay muchos ejemplos y tutoriales, así como documentación de la clase FPDF en la página oficial. </p>
 <p>Visita <a href="http://www.fpdf.org/" target="_blank"><strong>la sección de tutoriales y el manual</strong></a> para sacar mayor partido a esta clase.</p>
 <div class="admonition examplephp">
 <p class="admonition-title">Otro ejemplo FPDF</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="k">require_once</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s1">&#39;/vendor/autoload.php&#39;</span><span class="p">;</span>
 
 <span class="k">class</span> <span class="nc">MiPdf</span> <span class="k">extends</span> <span class="nx">FPDF</span> <span class="p">{</span>
@@ -4629,7 +4745,7 @@ Confirma que la carpeta <code>vendor/</code> y el archivo <code>composer.lock</c
 <span class="nv">$pdf</span><span class="o">-&gt;</span><span class="na">Output</span><span class="p">(</span><span class="s1">&#39;documento.pdf&#39;</span><span class="p">,</span> <span class="s1">&#39;I&#39;</span><span class="p">);</span>
 
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><div style="text-align: center;"><figure><img src="../../img/ut05/fpdf.gif"  style="zoom: 100%;" /><figcaption class="figure-caption-small">🖼️ Figura 5.7: Ejemplo de creación de un fichero pdf</figcaption></figure></div></p>
 </div>
 <details class="ies">
@@ -4771,6 +4887,8 @@ Confirma que la carpeta <code>vendor/</code> y el archivo <code>composer.lock</c
         <script src="../../javascripts/ra_ce.js"></script>
       
         <script src="../../javascripts/pdf.js"></script>
+      
+        <script src="../../javascripts/sidebar.js"></script>
       
     
   </body>

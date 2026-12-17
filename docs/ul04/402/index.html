@@ -67,6 +67,10 @@
     
       <link rel="stylesheet" href="../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -5344,7 +5348,19 @@
 <p>Puedes combinar múltiples reglas de validación en un solo campo usando el separador <strong><code>|</code></strong> (pipe) o mediante un array.</p>
 <div class="admonition examplelaravel">
 <p class="admonition-title">Ejemplo 1</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Validación básica en el controlador</span>
 <span class="k">public</span> <span class="k">function</span> <span class="nf">store</span><span class="p">(</span><span class="nx">Request</span> <span class="nv">$request</span><span class="p">)</span>
 <span class="p">{</span>
@@ -5357,11 +5373,19 @@
     <span class="c1">// Los datos validados están disponibles en $validated</span>
     <span class="nx">User</span><span class="o">::</span><span class="na">create</span><span class="p">(</span><span class="nv">$validated</span><span class="p">);</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="admonition examplelaravel">
 <p class="admonition-title">Ejemplo 2</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">validate</span><span class="p">([</span>
     <span class="s1">&#39;name&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;required|string|max:255|min:3&#39;</span><span class="p">,</span>
     <span class="s1">&#39;email&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;required|email|unique:users,email&#39;</span><span class="p">,</span>
@@ -5370,7 +5394,7 @@
     <span class="s1">&#39;website&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;nullable|url&#39;</span><span class="p">,</span>
     <span class="s1">&#39;phone&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;nullable|regex:/^[0-9]{9}$/&#39;</span><span class="p">,</span>
 <span class="p">]);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="admonition examplelaravel">
 <p class="admonition-title">Ejemplo 3</p>
@@ -5378,12 +5402,22 @@
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>En los fichero <strong><code>create.blade.php</code></strong> y <strong><code>edit.blade.php</code></strong>:
-<div class="highlight"><pre><span></span><code>&lt;input type=&quot;checkbox&quot; name=&quot;done&quot; value=&quot;1&quot;&gt; 
-</code></pre></div></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>&lt;input type=&quot;checkbox&quot; name=&quot;done&quot; value=&quot;1&quot;&gt; 
+</code></pre></div></td></tr></table></div></p>
 </div>
 <div class="tabbed-block">
 <p>Este método permite validar directamente dentro del método del controlador:
-<div class="highlight"><pre><span></span><code>public function store(Request $request) {
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code>public function store(Request $request) {
     $validated = $request-&gt;validate([         
                                     &#39;title&#39; =&gt; &#39;required|string|max:255&#39;,         
                                     &#39;description&#39; =&gt; &#39;required|string|min:10&#39;,         
@@ -5394,7 +5428,7 @@
 
     return redirect()-&gt;route(&#39;notes.index&#39;)-&gt;with(&#39;success&#39;, &#39;Nota creada correctamente.&#39;); 
 } 
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 </div>
 </div>
 </div>
@@ -5402,15 +5436,15 @@
 <p>Cuando la validación falla, Laravel redirige automáticamente al formulario anterior. Una buena técnica es utilizar el método <strong><code>old()</code></strong> para recuperar el valor anterior del campos de manera que el usuario no tenga que volver a escribirlo.</p>
 <details class="examplelaravel" open="open">
 <summary>Recuperar de los datos en el anterior formulario</summary>
-<div class="highlight"><pre><span></span><code>&lt;input name=&quot;title&quot; value=&quot;{{ old(&#39;title&#39;) }}&quot;&gt; 
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>&lt;input name=&quot;title&quot; value=&quot;{{ old(&#39;title&#39;) }}&quot;&gt; 
+</code></pre></div></td></tr></table></div>
 </details>
 <div class="admonition tenencuenta">
 <p class="admonition-title">Según tipos de campos de formulario</p>
 <p>Haremos esto en todos los campos. Cuidado con los <code>textarea</code> que no tienen <code>value</code> y con los <code>checkbox</code>. </p>
 <p>Por ejemlo, para el <code>checkbox</code>:</p>
-<p><div class="highlight"><pre><span></span><code>&lt;input type=&quot;checkbox&quot; name=&quot;done&quot; value=&quot;1&quot; {{ old(&#39;done&#39;) ? &#39;checked&#39; : &#39;&#39; }}&gt; 
-</code></pre></div>
+<p><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>&lt;input type=&quot;checkbox&quot; name=&quot;done&quot; value=&quot;1&quot; {{ old(&#39;done&#39;) ? &#39;checked&#39; : &#39;&#39; }}&gt; 
+</code></pre></div></td></tr></table></div>
 Esto mostrará el checkbox marcado si el valor anterior era <code>1</code>.</p>
 </div>
 <h3 id="22-reglas-de-validacion-comunes">2.2. Reglas de validación comunes<a class="headerlink" href="#22-reglas-de-validacion-comunes" title="Permanent link">&para;</a></h3>
@@ -5549,7 +5583,15 @@ Esto mostrará el checkbox marcado si el valor anterior era <code>1</code>.</p>
 <p>Las aplicaciones reales a menudo requieren validación de estructuras complejas: arrays de datos, campos condicionales y archivos con requisitos específicos.</p>
 <h3 id="31-validacion-de-arrays">3.1. Validación de arrays<a class="headerlink" href="#31-validacion-de-arrays" title="Permanent link">&para;</a></h3>
 <p>Cuando tu formulario envía múltiples elementos (como una lista de productos o etiquetas) Laravel puede validar cada elemento del array individualmente usando la notación con asterisco <strong><code>*</code></strong>.</p>
-<p><div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<p><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Validación de arrays</span>
 <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">validate</span><span class="p">([</span>
     <span class="s1">&#39;tags&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;array&#39;</span><span class="p">,</span>
@@ -5558,7 +5600,7 @@ Esto mostrará el checkbox marcado si el valor anterior era <code>1</code>.</p>
     <span class="s1">&#39;products.*.name&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;required|string&#39;</span><span class="p">,</span>
     <span class="s1">&#39;products.*.price&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;required|numeric|min:0&#39;</span><span class="p">,</span>
 <span class="p">]);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 Explicación:</p>
 <ul>
 <li><code>'tags' =&gt; 'array'</code> Indica que el campo tags debe ser un array.</li>
@@ -5569,14 +5611,20 @@ Explicación:</p>
 </ul>
 <h3 id="32-validacion-condicional">3.2. Validación condicional<a class="headerlink" href="#32-validacion-condicional" title="Permanent link">&para;</a></h3>
 <p>A veces necesitas validar un campo solo si se cumple cierta condición. Por ejemplo, solicitar el nombre de empresa solo si el tipo de usuario es "empresa".</p>
-<p><div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<p><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Validación condicional</span>
 <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">validate</span><span class="p">([</span>
     <span class="s1">&#39;type&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;required|in:individual,company&#39;</span><span class="p">,</span>
     <span class="s1">&#39;company_name&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;required_if:type,company|string|max:255&#39;</span><span class="p">,</span>
     <span class="s1">&#39;tax_id&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;required_if:type,company|string|max:20&#39;</span><span class="p">,</span>
 <span class="p">]);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 Explicación:</p>
 <ul>
 <li><code>'type' =&gt; 'required|in:individual,company'</code>  El campo type es obligatorio(required). Su valor solo puede ser "individual" o "company" (in:individual,company).</li>
@@ -5585,23 +5633,48 @@ Explicación:</p>
 </ul>
 <h3 id="33-validacion-de-archivos">3.3. Validación de archivos<a class="headerlink" href="#33-validacion-de-archivos" title="Permanent link">&para;</a></h3>
 <p>La validación de archivos es crítica para la seguridad. Laravel proporciona reglas específicas para verificar el tipo, tamaño y dimensiones de archivos subidos.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Validación de archivos</span>
 <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">validate</span><span class="p">([</span>
     <span class="s1">&#39;image&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;required|image|mimes:jpeg,png,jpg|max:2048&#39;</span><span class="p">,</span>
     <span class="s1">&#39;document&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;nullable|file|mimes:pdf,doc,docx|max:10240&#39;</span><span class="p">,</span>
     <span class="s1">&#39;avatar&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;nullable|image|dimensions:min_width=100,min_height=100&#39;</span><span class="p">,</span>
 <span class="p">]);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="4-reglas-personalizadas">4. Reglas personalizadas<a class="headerlink" href="#4-reglas-personalizadas" title="Permanent link">&para;</a></h2>
 <p>Laravel proporciona decenas de reglas de validación predefinidas, pero a veces necesitas crear reglas específicas para tu aplicación.</p>
 <h3 id="41-crear-reglas-personalizadas">4.1. Crear reglas personalizadas<a class="headerlink" href="#41-crear-reglas-personalizadas" title="Permanent link">&para;</a></h3>
 <p>Cuando las reglas predefinidas de Laravel no cubren tus necesidades específicas, puedes <strong>crear tus propias reglas de validación personalizadas</strong>. Esto es útil para validaciones complejas de negocio que requieren lógica específica de tu aplicación.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Crear regla personalizada</span>
 <span class="nx">php</span> <span class="nx">artisan</span> <span class="nx">make</span><span class="o">:</span><span class="nx">rule</span> <span class="nx">StrongPassword</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Rules</span><span class="p">;</span>
 
@@ -5619,19 +5692,48 @@ Explicación:</p>
         <span class="k">return</span> <span class="s1">&#39;La contraseña debe contener al menos 8 caracteres, una mayúscula, una minúscula, un número y un carácter especial.&#39;</span><span class="p">;</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="42-usar-reglas-personalizadas">4.2. Usar reglas personalizadas<a class="headerlink" href="#42-usar-reglas-personalizadas" title="Permanent link">&para;</a></h3>
 <p>Una vez creada la regla personalizada, puedes usarla como cualquier otra regla de validación de Laravel.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="k">use</span> <span class="nx">App\Rules\StrongPassword</span><span class="p">;</span>
 
 <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">validate</span><span class="p">([</span>
     <span class="s1">&#39;password&#39;</span> <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">&#39;required&#39;</span><span class="p">,</span> <span class="k">new</span> <span class="nx">StrongPassword</span><span class="p">],</span>
 <span class="p">]);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="43-reglas-con-parametros">4.3. Reglas con parámetros<a class="headerlink" href="#43-reglas-con-parametros" title="Permanent link">&para;</a></h3>
 <p>Las reglas personalizadas pueden aceptar parámetros en su constructor, permitiendo crear validaciones más flexibles y reutilizables.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Rules</span><span class="p">;</span>
 
@@ -5656,11 +5758,11 @@ Explicación:</p>
         <span class="k">return</span> <span class="s1">&#39;El valor no está permitido.&#39;</span><span class="p">;</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="44-crear-una-clase-formrequest-personalizada">4.4. Crear una clase FormRequest personalizada<a class="headerlink" href="#44-crear-una-clase-formrequest-personalizada" title="Permanent link">&para;</a></h3>
 <p><strong>Comando</strong>
-<div class="highlight"><pre><span></span><code>php artisan make:request NoteRequest
-</code></pre></div></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php artisan make:request NoteRequest
+</code></pre></div></td></tr></table></div></p>
 <p>Esto creará una clase en <code>app/Http/Requests/NoteRequest.php</code>.</p>
 <p><strong>Método <code>authorize()</code></strong></p>
 <p>Este método define si el usuario tiene permiso para hacer esta petición. Para este curso lo dejaremos en <code>true</code>:</p>
@@ -5670,16 +5772,25 @@ Explicación:</p>
 </div>
 <details class="examplelaravel" open="open">
 <summary>Autorizar la petición</summary>
-<div class="highlight"><pre><span></span><code>public function authorize() {    
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>public function authorize() {    
 <span class="hll">    return true; 
 </span>} 
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <p><strong>Método <code>rules()</code></strong></p>
 <p>Ahora vamos a definir unas reglas de validación de ejemplo para notas:</p>
 <details class="examplelaravel" open="open">
 <summary>Ejemplo de reglas</summary>
-<div class="highlight"><pre><span></span><code>public function rules() {     
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code>public function rules() {     
     return [         
         &#39;title&#39; =&gt; &#39;required|string|max:255&#39;,         
         &#39;description&#39; =&gt; &#39;required|string|min:10&#39;,         
@@ -5687,13 +5798,22 @@ Explicación:</p>
         &#39;done&#39; =&gt; &#39;nullable|boolean&#39;     
         ]; 
 } 
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <p><strong>Uso en el controlador:</strong></p>
 <p>En el controlador, en lugar de usar <code>Request $request</code>, usaremos <code>NoteRequest $request</code>. Laravel se encargará de validar automáticamente los datos antes de ejecutar el método.</p>
 <details class="examplelaravel" open="open">
 <summary>Almacenar una nota</summary>
-<div class="highlight"><pre><span></span><code>//...
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code>//...
 <span class="hll">use App\Http\Requests\NoteRequest;
 </span>
 //...
@@ -5703,24 +5823,47 @@ Explicación:</p>
     Note::create($data);     
     return redirect()-&gt;route(&#39;notes.index&#39;); 
 } 
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <p>Antes de modificar el <code>update()</code> recordar que en la vista de edición el checkbox se envía como <code>done=on</code> o no se envía nada. Hacemos en esta vista lo mismo que en la de creación:</p>
-<div class="highlight"><pre><span></span><code>&lt;input type=&quot;checkbox&quot; name=&quot;done&quot; value=&quot;1&quot; {{  ($note-&gt;done) ? &#39;checked&#39; : &#39;&#39; }}&gt; 
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>&lt;input type=&quot;checkbox&quot; name=&quot;done&quot; value=&quot;1&quot; {{  ($note-&gt;done) ? &#39;checked&#39; : &#39;&#39; }}&gt; 
+</code></pre></div></td></tr></table></div>
 <p>Hacemos lo mismo para el método <code>update()</code>:</p>
 <details class="examplelaravel" open="open">
 <summary>Actualizar una nota</summary>
-<div class="highlight"><pre><span></span><code>public function update(NoteRequest $request, Note $note) {     
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>public function update(NoteRequest $request, Note $note) {     
     $note-&gt;update($request-&gt;all());     
     return redirect()-&gt;route(&#39;notes.index&#39;); 
 } 
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <h2 id="5-manejo-de-errores">5. Manejo de errores<a class="headerlink" href="#5-manejo-de-errores" title="Permanent link">&para;</a></h2>
 <p>Cuando la validación falla, Laravel redirige automáticamente al usuario de vuelta al formulario con los errores. Es crucial mostrar estos errores de forma clara para que el usuario sepa qué corregir.</p>
 <h3 id="51-mostrar-errores-en-blade">5.1. Mostrar errores en Blade<a class="headerlink" href="#51-mostrar-errores-en-blade" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="cm">&lt;!-- Mostrar errores específicos --&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cm">&lt;!-- Mostrar errores específicos --&gt;</span>
 <span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
     <span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">&quot;name&quot;</span><span class="p">&gt;</span>Nombre<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
     <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;text&quot;</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;name&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;name&quot;</span> 
@@ -5741,10 +5884,18 @@ Explicación:</p>
         <span class="p">&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>
     <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 @endif
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="52-mostrar-todos-los-errores-juntos">5.2. Mostrar todos los errores juntos<a class="headerlink" href="#52-mostrar-todos-los-errores-juntos" title="Permanent link">&para;</a></h3>
 <p>Para mostrar todos los errores en la parte superior del formulario:</p>
-<div class="highlight"><pre><span></span><code>@if ($errors-&gt;any())    
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code>@if ($errors-&gt;any())    
     <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;alert alert-danger&quot;</span><span class="p">&gt;</span>         
         <span class="p">&lt;</span><span class="nt">ul</span><span class="p">&gt;</span>             
             @foreach ($errors-&gt;all() as $item)                 
@@ -5753,10 +5904,20 @@ Explicación:</p>
         <span class="p">&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>     
     <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span> 
 @endif 
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="53-mensajes-personalizados">5.3. Mensajes personalizados<a class="headerlink" href="#53-mensajes-personalizados" title="Permanent link">&para;</a></h3>
 <p>Los mensajes de error predeterminados de Laravel están en inglés. Puedes personalizarlos para que sean más específicos y acordes a tu aplicación.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Mensajes personalizados</span>
 <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">validate</span><span class="p">([</span>
     <span class="s1">&#39;email&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;required|email&#39;</span><span class="p">,</span>
@@ -5767,10 +5928,18 @@ Explicación:</p>
     <span class="s1">&#39;password.required&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;La contraseña es obligatoria.&#39;</span><span class="p">,</span>
     <span class="s1">&#39;password.min&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;La contraseña debe tener al menos 8 caracteres.&#39;</span><span class="p">,</span>
 <span class="p">]);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="54-atributos-personalizados">5.4. Atributos personalizados<a class="headerlink" href="#54-atributos-personalizados" title="Permanent link">&para;</a></h3>
 <p>En lugar de personalizar cada mensaje, puedes cambiar cómo Laravel nombra los campos en los mensajes de error.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Atributos personalizados</span>
 <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">validate</span><span class="p">([</span>
     <span class="s1">&#39;first_name&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;required|string&#39;</span><span class="p">,</span>
@@ -5779,19 +5948,55 @@ Explicación:</p>
     <span class="s1">&#39;first_name&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;nombre&#39;</span><span class="p">,</span>
     <span class="s1">&#39;last_name&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;apellido&#39;</span><span class="p">,</span>
 <span class="p">]);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="55-resaltar-campos-con-error-css">5.5. Resaltar campos con error (CSS)<a class="headerlink" href="#55-resaltar-campos-con-error-css" title="Permanent link">&para;</a></h3>
 <p>También puedes añadir una clase CSS al campo si tiene error, para destacarlo visualmente según diseño de la aplicación:</p>
 <details class="examplelaravel" open="open">
 <summary>Resaltar campos con CSS</summary>
-<div class="highlight"><pre><span></span><code>&lt;input name=&quot;title&quot; class=&quot;@error(&#39;title&#39;) is-invalid @enderror&quot;&gt;
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>&lt;input name=&quot;title&quot; class=&quot;@error(&#39;title&#39;) is-invalid @enderror&quot;&gt;
+</code></pre></div></td></tr></table></div>
 </details>
 <p>Y luego en CSS puedes estilizar la clase <code>.is-invalid</code>.</p>
 <h3 id="56-modificar-la-vista-de-creacion-y-vista-de-edicion">5.6. Modificar la vista de creación y vista de edición<a class="headerlink" href="#56-modificar-la-vista-de-creacion-y-vista-de-edicion" title="Permanent link">&para;</a></h3>
 <details class="examplelaravel">
 <summary>Vista de creación <code>create.blade.php</code></summary>
-<div class="highlight"><pre><span></span><code>@extends(&#39;layouts.app&#39;) 
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span></pre></div></td><td class="code"><div><pre><span></span><code>@extends(&#39;layouts.app&#39;) 
 
 @section(&#39;title&#39;, &#39;Crear nueva Nota&#39;)  
 
@@ -5828,11 +6033,49 @@ Explicación:</p>
         &lt;a href=&quot;{{ route(&#39;notes.index&#39;) }}&quot;&gt;Cancelar&lt;/a&gt;         
     &lt;/form&gt; 
 @endsection 
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <details class="examplelaravel">
 <summary>Vista de edición <code>edit.blade.php</code></summary>
-<div class="highlight"><pre><span></span><code>@extends(&#39;layouts.app&#39;)  
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span></pre></div></td><td class="code"><div><pre><span></span><code>@extends(&#39;layouts.app&#39;)  
 
 @section(&#39;title&#39;, &#39;Editar Nota&#39;)  
 
@@ -5871,7 +6114,7 @@ Explicación:</p>
         &lt;a href=&quot;{{ route(&#39;notes.index&#39;) }}&quot;&gt;Cancelar&lt;/a&gt;         
     &lt;/form&gt; 
 @endsection 
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <p>Algunos métodos interesantes de laravel que no hemos utilizado pero que se usan a menudo son:</p>
 <table>
@@ -5940,12 +6183,16 @@ Explicación:</p>
 <div class="admonition examplelaravel">
 <p class="admonition-title">Modificar datos antes de validar</p>
 <p>Añadimos este método en la clase <code>NoteRequest</code>.</p>
-<div class="highlight"><pre><span></span><code>protected function prepareForValidation() {     
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>protected function prepareForValidation() {     
     $this-&gt;merge([         
                 &#39;done&#39; =&gt; $this-&gt;done ? true : false,     
                 ]); 
 } 
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <p>De esta manera nos aseguramos que el campo <code>done</code> siempre llega como <code>1</code> o <code>0</code>, y por tanto la validación funciona correctamente. Con esto ahora el campo <code>done</code> funciona correctamente.</p>
 </div>
@@ -5953,11 +6200,36 @@ Explicación:</p>
 <h3 id="57-traducir-los-mensajes-de-error">5.7. Traducir los mensajes de error<a class="headerlink" href="#57-traducir-los-mensajes-de-error" title="Permanent link">&para;</a></h3>
 <p>Laravel trae sus mensajes de error por defecto en inglés.</p>
 <p>1) Activa el idioma por defecto en <code>config/app.php</code>:</p>
-<div class="highlight"><pre><span></span><code>&#39;locale&#39; =&gt; &#39;es&#39;,
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>&#39;locale&#39; =&gt; &#39;es&#39;,
+</code></pre></div></td></tr></table></div>
 <p>2) Archivo por defecto: <code>resources/lang/en/validation.php</code> (las últimas versiones no llevan este archivo).</p>
 <p>3) Puedes crear una versión en español copiando el contenido en: <code>resources/lang/es/validation.php</code>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="k">return</span> <span class="p">[</span>
     <span class="s1">&#39;required&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;El campo :attribute es obligatorio.&#39;</span><span class="p">,</span>
     <span class="s1">&#39;string&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;El campo :attribute debe ser una cadena de texto.&#39;</span><span class="p">,</span>
@@ -5983,12 +6255,20 @@ Explicación:</p>
         <span class="s1">&#39;price&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;precio&#39;</span>
     <span class="p">],</span>
 <span class="p">];</span>
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 <h2 id="6-validacion-en-formularios">6. Validación en formularios<a class="headerlink" href="#6-validacion-en-formularios" title="Permanent link">&para;</a></h2>
 <p>La validación se puede aplicar tanto en el frontend (navegador) como en el backend (Laravel). <strong>Ambas son complementarias y necesarias</strong>.</p>
 <h3 id="61-validacion-frontend-con-html5">6.1. Validación frontend con HTML5<a class="headerlink" href="#61-validacion-frontend-con-html5" title="Permanent link">&para;</a></h3>
 <p>HTML5 proporciona validación básica en el navegador antes de enviar el formulario, mejorando la experiencia del usuario con feedback inmediato.</p>
-<div class="highlight"><pre><span></span><code><span class="cm">&lt;!-- Validación HTML5 --&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cm">&lt;!-- Validación HTML5 --&gt;</span>
 <span class="p">&lt;</span><span class="nt">form</span><span class="p">&gt;</span>
     <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;text&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;name&quot;</span> <span class="na">required</span> <span class="na">minlength</span><span class="o">=</span><span class="s">&quot;3&quot;</span> <span class="na">maxlength</span><span class="o">=</span><span class="s">&quot;255&quot;</span><span class="p">&gt;</span>
     <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;email&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;email&quot;</span> <span class="na">required</span><span class="p">&gt;</span>
@@ -5997,10 +6277,37 @@ Explicación:</p>
     <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;url&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;website&quot;</span><span class="p">&gt;</span>
     <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;tel&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;phone&quot;</span> <span class="na">pattern</span><span class="o">=</span><span class="s">&quot;[0-9]{9}&quot;</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="62-validacion-con-javascript">6.2. Validación con JavaScript<a class="headerlink" href="#62-validacion-con-javascript" title="Permanent link">&para;</a></h3>
 <p>Para validaciones más complejas o personalizadas en el frontend, puedes usar JavaScript puro. Esto te permite crear reglas específicas y proporcionar feedback inmediato mientras el usuario rellena el formulario.</p>
-<div class="highlight"><pre><span></span><code><span class="c1">// Validación con JavaScript</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// Validación con JavaScript</span>
 <span class="kd">function</span><span class="w"> </span><span class="nx">validateForm</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">&#39;name&#39;</span><span class="p">).</span><span class="nx">value</span><span class="p">;</span>
 <span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">email</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">&#39;email&#39;</span><span class="p">).</span><span class="nx">value</span><span class="p">;</span>
@@ -6028,10 +6335,18 @@ Explicación:</p>
 <span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">emailRegex</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sr">/^[^\s@]+@[^\s@]+\.[^\s@]+$/</span><span class="p">;</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">emailRegex</span><span class="p">.</span><span class="nx">test</span><span class="p">(</span><span class="nx">email</span><span class="p">);</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="63-validacion-en-tiempo-real">6.3. Validación en tiempo real<a class="headerlink" href="#63-validacion-en-tiempo-real" title="Permanent link">&para;</a></h3>
 <p>La validación en tiempo real proporciona feedback instantáneo mientras el usuario interactúa con el formulario. Se activa al salir de un campo (evento <code>blur</code>) o mientras escribe (evento <code>input</code>), mejorando significativamente la experiencia del usuario.</p>
-<div class="highlight"><pre><span></span><code><span class="c1">// Validación en tiempo real</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// Validación en tiempo real</span>
 <span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">&#39;email&#39;</span><span class="p">).</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s1">&#39;blur&#39;</span><span class="p">,</span><span class="w"> </span><span class="kd">function</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">email</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">value</span><span class="p">;</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">email</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="nx">isValidEmail</span><span class="p">(</span><span class="nx">email</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
@@ -6040,43 +6355,80 @@ Explicación:</p>
 <span class="w">        </span><span class="nx">clearError</span><span class="p">(</span><span class="s1">&#39;email&#39;</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">});</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="7-validacion-de-relaciones">7. Validación de relaciones<a class="headerlink" href="#7-validacion-de-relaciones" title="Permanent link">&para;</a></h2>
 <p>Cuando trabajas con bases de datos relacionales, es crucial validar que las referencias entre tablas sean válidas antes de crear o actualizar registros.</p>
 <h3 id="71-validacion-de-claves-foraneas">7.1. Validación de claves foráneas<a class="headerlink" href="#71-validacion-de-claves-foraneas" title="Permanent link">&para;</a></h3>
 <p>La regla <code>exists</code> verifica que un valor exista en una tabla específica antes de permitir su uso como clave foránea. Esto previene errores de integridad referencial.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Validar que la categoría existe</span>
 <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">validate</span><span class="p">([</span>
     <span class="s1">&#39;category_id&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;required|exists:categories,id&#39;</span><span class="p">,</span>
     <span class="s1">&#39;tags&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;array&#39;</span><span class="p">,</span>
     <span class="s1">&#39;tags.*&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;exists:tags,id&#39;</span><span class="p">,</span>
 <span class="p">]);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="72-validacion-de-relaciones-muchos-a-muchos">7.2. Validación de relaciones Muchos a Muchos<a class="headerlink" href="#72-validacion-de-relaciones-muchos-a-muchos" title="Permanent link">&para;</a></h3>
 <p>En relaciones muchos a muchos (como productos y etiquetas), necesitas validar arrays de IDs para asegurar que todos los elementos relacionados existan en sus respectivas tablas.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Validar etiquetas de producto</span>
 <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">validate</span><span class="p">([</span>
     <span class="s1">&#39;product_id&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;required|exists:products,id&#39;</span><span class="p">,</span>
     <span class="s1">&#39;tags&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;array|min:1&#39;</span><span class="p">,</span>
     <span class="s1">&#39;tags.*&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;exists:tags,id&#39;</span><span class="p">,</span>
 <span class="p">]);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="73-validacion-de-unicidad-con-condiciones">7.3. Validación de unicidad con condiciones<a class="headerlink" href="#73-validacion-de-unicidad-con-condiciones" title="Permanent link">&para;</a></h3>
 <p>Al editar registros, necesitas validar unicidad pero excluyendo el registro actual. Laravel permite añadir excepciones y condiciones adicionales a la regla <code>unique</code>.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Validar unicidad con condiciones</span>
 <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">validate</span><span class="p">([</span>
     <span class="s1">&#39;email&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;required|email|unique:users,email,&#39;</span> <span class="o">.</span> <span class="nv">$user</span><span class="o">-&gt;</span><span class="na">id</span><span class="p">,</span>
     <span class="s1">&#39;slug&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;required|unique:products,slug,&#39;</span> <span class="o">.</span> <span class="nv">$product</span><span class="o">-&gt;</span><span class="na">id</span> <span class="o">.</span> <span class="s1">&#39;,id,category_id,&#39;</span> <span class="o">.</span> <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">category_id</span><span class="p">,</span>
 <span class="p">]);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="8-validacion-de-formularios-complejos">8. Validación de formularios complejos<a class="headerlink" href="#8-validacion-de-formularios-complejos" title="Permanent link">&para;</a></h2>
 <p>Los formularios del mundo real a menudo combinan múltiples tipos de datos: información básica, relaciones, archivos e inventario. Aquí verás ejemplos completos de validación para estos casos.</p>
 <h3 id="81-formulario-de-producto-con-inventario">8.1. Formulario de producto con inventario<a class="headerlink" href="#81-formulario-de-producto-con-inventario" title="Permanent link">&para;</a></h3>
 <p>Un formulario completo de producto incluye datos básicos, relaciones con categorías y etiquetas, control de inventario y archivos. Todas estas validaciones deben trabajar en conjunto.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Validación completa de producto</span>
 <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">validate</span><span class="p">([</span>
     <span class="c1">// Datos del producto</span>
@@ -6097,10 +6449,19 @@ Explicación:</p>
     <span class="c1">// Archivo</span>
     <span class="s1">&#39;image&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;nullable|image|mimes:jpeg,png,jpg|max:2048&#39;</span><span class="p">,</span>
 <span class="p">]);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="82-validacion-de-formularios-anidados">8.2. Validación de formularios anidados<a class="headerlink" href="#82-validacion-de-formularios-anidados" title="Permanent link">&para;</a></h3>
 <p>Los formularios pueden enviar datos en estructuras anidadas (arrays dentro de arrays). Laravel permite validar cada nivel de anidación usando la notación de punto.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Validación de formularios anidados</span>
 <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">validate</span><span class="p">([</span>
     <span class="s1">&#39;user&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;required|array&#39;</span><span class="p">,</span>
@@ -6110,12 +6471,26 @@ Explicación:</p>
     <span class="s1">&#39;user.profile.bio&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;nullable|string|max:500&#39;</span><span class="p">,</span>
     <span class="s1">&#39;user.profile.avatar&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;nullable|image|max:1024&#39;</span><span class="p">,</span>
 <span class="p">]);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="9-mejores-practicas">9. Mejores prácticas<a class="headerlink" href="#9-mejores-practicas" title="Permanent link">&para;</a></h2>
 <p>Para mantener tu código limpio, mantenible y escalable, es importante seguir las mejores prácticas de validación que Laravel propone.</p>
 <h3 id="91-validacion-en-el-controlador">9.1. Validación en el controlador<a class="headerlink" href="#91-validacion-en-el-controlador" title="Permanent link">&para;</a></h3>
 <p>La forma más directa de validar es hacerlo en el método del controlador. Es apropiada para validaciones simples que no se reutilizan en múltiples lugares.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Validación en el controlador</span>
 <span class="k">public</span> <span class="k">function</span> <span class="nf">store</span><span class="p">(</span><span class="nx">Request</span> <span class="nv">$request</span><span class="p">)</span>
 <span class="p">{</span>
@@ -6130,7 +6505,7 @@ Explicación:</p>
     <span class="k">return</span> <span class="nx">redirect</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">route</span><span class="p">(</span><span class="s1">&#39;users.show&#39;</span><span class="p">,</span> <span class="nv">$user</span><span class="p">)</span>
         <span class="o">-&gt;</span><span class="na">with</span><span class="p">(</span><span class="s1">&#39;success&#39;</span><span class="p">,</span> <span class="s1">&#39;Usuario creado exitosamente&#39;</span><span class="p">);</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="92-validacion-en-form-requests">9.2. Validación en Form Requests<a class="headerlink" href="#92-validacion-en-form-requests" title="Permanent link">&para;</a></h3>
 <p><strong>Form Requests: Organizando la Validación Compleja</strong></p>
 <p>Cuando un formulario tiene muchas reglas de validación, es mejor práctica crear una clase <strong>Form Request</strong> dedicada en lugar de tener todo en el controlador.</p>
@@ -6140,10 +6515,41 @@ Explicación:</p>
 <p>✅ <strong>Autorización integrada</strong>: Puedes verificar permisos en el mismo lugar.</p>
 <p>✅ <strong>Mensajes centralizados</strong>: Todos los mensajes de error en un solo archivo.</p>
 <p>✅ <strong>Testing más fácil</strong>: Puedes testear la validación de forma aislada.</p>
-<div class="highlight"><pre><span></span><code>//<span class="w"> </span>Crear<span class="w"> </span>Form<span class="w"> </span>Request
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>//<span class="w"> </span>Crear<span class="w"> </span>Form<span class="w"> </span>Request
 php<span class="w"> </span>artisan<span class="w"> </span>make:request<span class="w"> </span>StoreProductRequest
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Http\Requests</span><span class="p">;</span>
 
@@ -6174,9 +6580,17 @@ php<span class="w"> </span>artisan<span class="w"> </span>make:request<span clas
         <span class="p">];</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="93-usar-form-requests-en-controladores">9.3. Usar Form Requests en controladores<a class="headerlink" href="#93-usar-form-requests-en-controladores" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Usar Form Request en el controlador</span>
 <span class="k">public</span> <span class="k">function</span> <span class="nf">store</span><span class="p">(</span><span class="nx">StoreProductRequest</span> <span class="nv">$request</span><span class="p">)</span>
 <span class="p">{</span>
@@ -6185,7 +6599,7 @@ php<span class="w"> </span>artisan<span class="w"> </span>make:request<span clas
 
     <span class="k">return</span> <span class="nx">redirect</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">route</span><span class="p">(</span><span class="s1">&#39;products.show&#39;</span><span class="p">,</span> <span class="nv">$product</span><span class="p">);</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 
 
 
@@ -6318,6 +6732,8 @@ php<span class="w"> </span>artisan<span class="w"> </span>make:request<span clas
         <script src="../../javascripts/ra_ce.js"></script>
       
         <script src="../../javascripts/pdf.js"></script>
+      
+        <script src="../../javascripts/sidebar.js"></script>
       
     
   </body>

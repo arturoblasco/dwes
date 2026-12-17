@@ -71,6 +71,10 @@
     
       <link rel="stylesheet" href="../../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4379,7 +4383,26 @@
 </ul>
 <details class="examplephp">
 <summary>Exemple de funcions introspectives</summary>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
     <span class="nv">$p</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Producto</span><span class="p">(</span><span class="s2">&quot;PS5&quot;</span><span class="p">);</span>
     <span class="k">if</span> <span class="p">(</span><span class="nv">$p</span> <span class="nx">instanceof</span> <span class="nx">Producto</span><span class="p">)</span> <span class="p">{</span>
         <span class="k">echo</span> <span class="s2">&quot;Es un producto.&lt;br/&gt;&quot;</span><span class="p">;</span>
@@ -4399,7 +4422,7 @@
             <span class="k">echo</span> <span class="nv">$p</span><span class="o">-&gt;</span><span class="na">mostrarResumen</span><span class="p">();</span>
         <span class="p">}</span>
     <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </details>
 <h2 id="clonatge">Clonatge<a class="headerlink" href="#clonatge" title="Permanent link">&para;</a></h2>
 <p>En assignar dos objectes no es copien, <strong>es crea una nova referència</strong>. </p>
@@ -4410,7 +4433,39 @@
 <summary>Exemple de clonatge</summary>
 <p>Crearem una classe <code>Persona</code> que tinga com a atributs el seu <code>nombre</code> i <code>edad</code>, definirem els mètodes per a carregar i retornar els valors dels seus atributs. </p>
 <p>Farem que quan clonem un objecte d'esta classe l'edat de la persona es fixe a zero.
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="k">class</span> <span class="nc">Persona</span> <span class="p">{</span>
     <span class="k">private</span> <span class="nv">$nombre</span><span class="p">;</span>
     <span class="k">private</span> <span class="nv">$edad</span><span class="p">;</span>
@@ -4443,22 +4498,26 @@
 <span class="k">echo</span> <span class="s1">&#39;Datos de $persona2:&#39;</span><span class="p">;</span>
 <span class="k">echo</span> <span class="nv">$persona2</span><span class="o">-&gt;</span><span class="na">getNombre</span><span class="p">()</span><span class="o">.</span><span class="s1">&#39; - &#39;</span><span class="o">.</span><span class="nv">$persona2</span><span class="o">-&gt;</span><span class="na">getEdad</span><span class="p">()</span><span class="o">.</span><span class="s1">&#39;&lt;br&gt;&#39;</span><span class="p">;</span>
 <span class="cp">?&gt;</span>
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 <p>El mètode <code>__clone</code> s'executarà quan cridem l'operador <code>clone</code> per a esta classe:</p>
-<p><div class="highlight"><pre><span></span><code><span class="x">public function __clone() {</span>
+<p><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">public function __clone() {</span>
 <span class="x">    $this-&gt;edad=0;</span>
 <span class="x">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 És a dir, quan realitzem l'assignació:</p>
-<p><div class="highlight"><pre><span></span><code><span class="x">$persona2 = clone($persona1);</span>
-</code></pre></div>
+<p><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">$persona2 = clone($persona1);</span>
+</code></pre></div></td></tr></table></div>
 Inicialment es fa una còpia idèntica de <strong>$persona1</strong> però després s'executa el mètode <code>__clone</code>, amb la qual cosa l'atribut <strong>$edad</strong> es modifica.</p>
 <ul>
 <li>Si volem que una classe no es puga clonar, simplement podem implementar el codi següent en el mètode <code>__clone()</code>:
-<div class="highlight"><pre><span></span><code><span class="x">public function __clone() {</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">public function __clone() {</span>
 <span class="x">    die(&#39;No esta permitido clonar objetos de esta clase&#39;);</span>
 <span class="x">}</span>
-</code></pre></div></li>
+</code></pre></div></td></tr></table></div></li>
 </ul>
 </details>
 <p>Més informació en <a href="https://www.php.net/manual/es/language.oop5.cloning.php" target="_blank"><strong>https://www.php.net/manual/es/language.oop5.cloning.php</strong></a>.</p>
@@ -4596,6 +4655,8 @@ Inicialment es fa una còpia idèntica de <strong>$persona1</strong> però despr
         <script src="../../../javascripts/ra_ce.js"></script>
       
         <script src="../../../javascripts/pdf.js"></script>
+      
+        <script src="../../../javascripts/sidebar.js"></script>
       
     
   </body>

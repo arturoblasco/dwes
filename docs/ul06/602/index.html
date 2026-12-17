@@ -67,6 +67,10 @@
     
       <link rel="stylesheet" href="../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4980,47 +4984,70 @@
 <p>Como vimos en los primeros temas, vamos a arrancar el entorno de desarrollo, Instalaremos Laravel y comprobar que todo funciona correctamente en local antes de realizar el despliegue en el servidor remoto.</p>
 <p>Podéis acudir al tema 2, puntos 2.2, 2.3 y 2.4 para ver como crear el entorno de desarrollo con Docker, instalar Laravel y comprobar que todo funciona correctamente en local.</p>
 <p>También podéis descargar el proyecto inicial:</p>
-<div class="highlight"><pre><span></span><code>git clone https://github.com/jbeteta-ies/phpDeployTest.git
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>git clone https://github.com/jbeteta-ies/phpDeployTest.git
 cd phpDeployTest
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Ficheros a eliminar</p>
 <p>Si habéis clonado el proyecto lo primero que debéis eliminar son los ficheros <code>*.txt</code>que encontraréis en las carpetas <code>mysql/data/</code> y 'mysql/tmp/'. Estos ficheros están únicamente para que al clonar el proyecto se suban las carpetas ya que si están vacías git no las sube.</p>
 <h3 id="crear-el-entorno-de-desarrollo">Crear el entorno de desarrollo<a class="headerlink" href="#crear-el-entorno-de-desarrollo" title="Permanent link">&para;</a></h3>
 <p>Creamos el entorno de desarrollo:</p>
-<div class="highlight"><pre><span></span><code>docker-compose up -d --build
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>docker-compose up -d --build
+</code></pre></div></td></tr></table></div>
 <p>Y accedemos al contenedor, para instalar las dependencias de Laravel con Composer:</p>
-<div class="highlight"><pre><span></span><code>docker compose exec php bash
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>docker compose exec php bash
 composer install
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Error de timeout</p>
 <p>Si al ejecutar el comando anterior, nos da un error de timeout, es posible que sea debido a que Docker no tiene suficiente memoria asignada. Para solucionarlo, podemos aumentar la memoria asignada a Docker desde la configuración de Docker Desktop. Lo ideal es asignar al menos 4 GB de memoria.</p>
-<div class="highlight"><pre><span></span><code># Establecer un tiempo de espera mayor para Composer (2000 segundos)
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code># Establecer un tiempo de espera mayor para Composer (2000 segundos)
 composer config --global process-timeout 2000
 composer install
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="crear-y-configurar-la-base-de-datos">Crear y configurar la base de datos<a class="headerlink" href="#crear-y-configurar-la-base-de-datos" title="Permanent link">&para;</a></h3>
 <p>Creamos la base de datos <code>laravel</code> y le damos permisos al usuario <code>alumno</code> si este no los tiene ya creados:</p>
 <p>Para conectar:</p>
-<div class="highlight"><pre><span></span><code># la constraseña de `root` con la configuración del curso es &#39;administrador&#39;
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code># la constraseña de `root` con la configuración del curso es &#39;administrador&#39;
 docker compose exec mysql mysql -u root -p
-</code></pre></div>
-<div class="highlight"><pre><span></span><code>CREATE DATABASE IF NOT EXISTS laravel;
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>CREATE DATABASE IF NOT EXISTS laravel;
 GRANT ALL PRIVILEGES ON *.* TO &#39;alumno&#39;@&#39;%&#39; WITH GRANT OPTION;
 FLUSH PRIVILEGES;
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="crear-y-modificar-el-fichero-env">Crear y modificar el fichero .env<a class="headerlink" href="#crear-y-modificar-el-fichero-env" title="Permanent link">&para;</a></h3>
 <p>Lo primero será entrar en el fichero <code>.env</code> y configurar los datos de conexión a la base de datos. En este caso, como estamos en local, utilizaremos los datos que tenemos configurados en el archivo.</p>
 <p>Entramos en el contenedor <code>php</code>:</p>
-<div class="highlight"><pre><span></span><code>docker compose exec php bash
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code>docker compose exec php bash
 # copiamos el fichero .env.example a .env
 cp .env.example .env
 # recuerda que nunca se debe subir el fichero .env a un repositorio público
 # Generamos la clave de la aplicación
 php artisan key:generate
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Modificamos el fichero <code>.env</code>, con la siguiente configuración (la Key es la que nos ha generado el comando anterior, no hay que copiar la que aparece aquí):</p>
-<div class="highlight"><pre><span></span><code>APP_NAME=Laravel
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code>APP_NAME=Laravel
 APP_ENV=local
 APP_KEY=base64:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx=
 APP_DEBUG=true
@@ -5032,21 +5059,37 @@ DB_PORT=3306
 DB_DATABASE=laravel
 DB_USERNAME=alumno
 DB_PASSWORD=alumno
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="migraciones">Migraciones<a class="headerlink" href="#migraciones" title="Permanent link">&para;</a></h3>
 <p>Hacemos la migración de la base de datos:</p>
-<div class="highlight"><pre><span></span><code>php artisan migrate
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php artisan migrate
+</code></pre></div></td></tr></table></div>
 <h3 id="verificar-que-todo-funciona-correctamente">Verificar que todo funciona correctamente<a class="headerlink" href="#verificar-que-todo-funciona-correctamente" title="Permanent link">&para;</a></h3>
 <p>Comprobamos que todo funciona correctamente accediendo a la siguiente URL:</p>
-<div class="highlight"><pre><span></span><code>http://localhost:8080
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>http://localhost:8080
+</code></pre></div></td></tr></table></div>
 <p>Ahora debemos crear un repositorio en GitHub y subir el proyecto a GitHub. Ya que necesitaremos <code>github actions</code> para realizar el despliegue en el servidor remoto.</p>
 <p>Vista local</p>
 <p><img alt="**Laravel local**" src="../img/imagen08.png" /></p>
 <h2 id="estructura-de-carpetas-en-local">Estructura de carpetas en local<a class="headerlink" href="#estructura-de-carpetas-en-local" title="Permanent link">&para;</a></h2>
 <p>Si hemos conseguido arrancar nuestro proyecto de laravel, la estructura de carpetas debería ser similar a la siguiente (Sólo las de laravel, el resto no importan para subir a producción):</p>
-<div class="highlight"><pre><span></span><code>phpDeployTest/
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code>phpDeployTest/
 ├── src/
 │   ├── app/
 │   ├── config/
@@ -5063,11 +5106,27 @@ DB_PASSWORD=alumno
 │   ├── composer.json
 │   ├── composer.lock
 │   ├── phpunit.xml
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="estructura-de-carpetas-en-el-servidor-remoto">Estructura de carpetas en el servidor remoto<a class="headerlink" href="#estructura-de-carpetas-en-el-servidor-remoto" title="Permanent link">&para;</a></h2>
 <p>Recordemos que la situación es igual a la del punto anterior 10.2, tenemos un servidor remoto que solo nos permite subir los archivos a una carpeta llamada <code>htdocs</code> y no podemos cambiarla. Por lo que tenemos que adaptar la estructura de carpetas de laravel a esta situación.</p>
 <p>La estructura de carpetas en el servidor remoto será similar a la de local, pero con algunas diferencias. La carpeta <code>public</code> se moverá a <code>htdocs</code> para que sea accesible desde la web. La estructura del servidor remoto será la siguiente:</p>
-<div class="highlight"><pre><span></span><code>phpDeployTest/
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code>phpDeployTest/
 ├── htdocs/
 │   ├── src/
 │       ├── app/
@@ -5084,7 +5143,7 @@ DB_PASSWORD=alumno
 │       ├── composer.lock
 │       ├── phpunit.xml
     ├── index.php
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>La carpeta <code>public</code> desaparece y su contenido se mueve a <code>htdocs</code> para que sea accesible desde la web.</p>
 <h2 id="despliegue-en-produccion">Despliegue en producción<a class="headerlink" href="#despliegue-en-produccion" title="Permanent link">&para;</a></h2>
 <h3 id="prepacacion-de-github">Prepacación de GitHub<a class="headerlink" href="#prepacacion-de-github" title="Permanent link">&para;</a></h3>
@@ -5190,9 +5249,10 @@ El objetivo es <strong>desplegar el proyecto PHP/Laravel</strong> en el hosting 
   GitHub usa una <strong>máquina virtual Ubuntu</strong> para realizar todas las acciones.</li>
 </ul>
 <h4 id="paso-1-checkout-del-codigo">Paso 1 – Checkout del código<a class="headerlink" href="#paso-1-checkout-del-codigo" title="Permanent link">&para;</a></h4>
-<div class="highlight"><pre><span></span><code>- name: Checkout code
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>- name: Checkout code
   uses: actions/checkout@v3
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>Qué hace:</strong>
 Descarga el código fuente del repositorio en la máquina virtual de GitHub.
 Es el paso inicial para que las siguientes acciones puedan acceder a los archivos del proyecto.</p>
@@ -5200,9 +5260,10 @@ Es el paso inicial para que las siguientes acciones puedan acceder a los archivo
 <a href="https://github.com/actions/checkout"><strong>actions/checkout</strong></a></p>
 <hr />
 <h4 id="paso-2-instalar-php-y-composer">Paso 2 – Instalar PHP y Composer<a class="headerlink" href="#paso-2-instalar-php-y-composer" title="Permanent link">&para;</a></h4>
-<div class="highlight"><pre><span></span><code>- name: Set up PHP with composer
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>- name: Set up PHP with composer
   uses: shivammathur/setup-php@v2
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>Qué hace:</strong>
 Instala una versión específica de <strong>PHP (8.4)</strong> y <strong>Composer</strong>, la herramienta que maneja las dependencias de PHP.
 También activa extensiones necesarias (<code>mbstring</code>, <code>intl</code>) para Laravel.</p>
@@ -5211,18 +5272,21 @@ También activa extensiones necesarias (<code>mbstring</code>, <code>intl</code>
 <a href="https://github.com/shivammathur/setup-php"><strong>shivammathur/setup-php</strong></a></p>
 <hr />
 <h4 id="paso-3-instalar-dependencias-del-proyecto">Paso 3 – Instalar dependencias del proyecto<a class="headerlink" href="#paso-3-instalar-dependencias-del-proyecto" title="Permanent link">&para;</a></h4>
-<div class="highlight"><pre><span></span><code>- name: Install dependencies with composer
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>- name: Install dependencies with composer
   working-directory: ./src
   run: composer install --no-dev --optimize-autoloader
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>Qué hace:</strong>
 Ejecuta <code>composer install</code> dentro de la carpeta <code>src</code> para generar la carpeta <code>vendor</code> (que contiene las librerías PHP).
 La opción <code>--no-dev</code> evita instalar dependencias de desarrollo, y <code>--optimize-autoloader</code> mejora el rendimiento del autoload de Laravel.</p>
 <hr />
 <h4 id="paso-4-subir-archivos-publicos-a-htdocs">Paso 4 – Subir archivos públicos a <code>/htdocs/</code><a class="headerlink" href="#paso-4-subir-archivos-publicos-a-htdocs" title="Permanent link">&para;</a></h4>
-<div class="highlight"><pre><span></span><code>- name: Upload public files to htdocs/
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>- name: Upload public files to htdocs/
   uses: SamKirkland/FTP-Deploy-Action@4.1.0
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>Qué hace:</strong>
 Sube <strong>solo la carpeta <code>public/</code></strong> al directorio <code>/htdocs/</code> del servidor (la raíz pública de InfinityFree).
 Usa el <strong>plugin FTP Deploy Action</strong> que sincroniza los archivos por FTP.</p>
@@ -5235,12 +5299,16 @@ Usa el <strong>plugin FTP Deploy Action</strong> que sincroniza los archivos por
 <code>dangerous-clean-slate: false</code> significa que <strong>no borra todo antes de subir</strong>, sino que solo actualiza los archivos modificados.</p>
 <hr />
 <h4 id="paso-5-preparar-el-codigo-fuente-sin-la-carpeta-public">Paso 5 – Preparar el código fuente sin la carpeta <code>public</code><a class="headerlink" href="#paso-5-preparar-el-codigo-fuente-sin-la-carpeta-public" title="Permanent link">&para;</a></h4>
-<div class="highlight"><pre><span></span><code>- name: Prepare src without public
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>- name: Prepare src without public
   run: |
     mkdir temp_src
     shopt -s extglob
     cp -r src/!(public) temp_src/
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>Qué hace:</strong>
 Crea una carpeta temporal (<code>temp_src</code>) que <strong>copia todo el contenido de <code>src</code> excepto la carpeta <code>public/</code></strong>.
 Esto se hace porque los archivos públicos ya se subieron en el paso anterior y no deben duplicarse.</p>
@@ -5248,9 +5316,10 @@ Esto se hace porque los archivos públicos ya se subieron en el paso anterior y 
 <code>shopt -s extglob</code> activa una opción de Bash para usar patrones avanzados de exclusión.</p>
 <hr />
 <h4 id="paso-6-subir-el-resto-del-codigo-a-htdocssrc">Paso 6 – Subir el resto del código a <code>/htdocs/src/</code><a class="headerlink" href="#paso-6-subir-el-resto-del-codigo-a-htdocssrc" title="Permanent link">&para;</a></h4>
-<div class="highlight"><pre><span></span><code>- name: Upload src (except public) to htdocs/src/
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>- name: Upload src (except public) to htdocs/src/
   uses: SamKirkland/FTP-Deploy-Action@4.1.0
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>Qué hace:</strong>
 Sube el contenido de <code>temp_src/</code> al servidor en la ruta <code>/htdocs/src/</code>.
 Ahí queda alojada la parte “interna” del proyecto Laravel (controladores, modelos, vistas, etc.).</p>
@@ -5259,18 +5328,25 @@ De nuevo, <code>dangerous-clean-slate: false</code> asegura que <strong>solo se 
 <hr />
 <h4 id="paso-7-crear-y-subir-el-archivo-env">Paso 7 – Crear y subir el archivo <code>.env</code><a class="headerlink" href="#paso-7-crear-y-subir-el-archivo-env" title="Permanent link">&para;</a></h4>
 <p>Primero se <strong>genera un archivo <code>.env</code> temporal</strong> con las variables del entorno (datos de configuración y credenciales), luego se <strong>sube manualmente por FTP</strong>.</p>
-<div class="highlight"><pre><span></span><code>- name: Create .env file in temp folder
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>- name: Create .env file in temp folder
   run: |
     mkdir temp_env
     echo &quot;APP_NAME=Laravel&quot; &gt; temp_env/.env
     ...
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>y después:</p>
-<div class="highlight"><pre><span></span><code>- name: Upload .env via FTP manually
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>- name: Upload .env via FTP manually
   run: |
     curl -T ./temp_env/.env ftp://${{ secrets.FTP_SERVER }}/htdocs/src/.env \
       --user &quot;${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD}}&quot;
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>Qué hace:</strong></p>
 <ul>
 <li>Crea un <code>.env</code> nuevo con las variables que Laravel necesita (APP_KEY, DB, MAIL, etc.), usando los valores almacenados como <strong>secrets</strong> en GitHub.</li>
@@ -5281,7 +5357,16 @@ El <code>.env</code> contiene <strong>información sensible</strong> (contraseñ
 <hr />
 <h4 id="resultado-final">Resultado final<a class="headerlink" href="#resultado-final" title="Permanent link">&para;</a></h4>
 <p>Al terminar, el servidor de InfinityFree tendrá esta estructura:</p>
-<div class="highlight"><pre><span></span><code>/htdocs/
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code>/htdocs/
 │
 ├── index.php        ← Archivos accesibles desde la web
 │
@@ -5291,7 +5376,7 @@ El <code>.env</code> contiene <strong>información sensible</strong> (contraseñ
     ├── routes/
     ├── ...
     └── .env       ← Configuración del entorno
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>El sitio queda actualizado automáticamente cada vez que se hace un <em>push</em> a la rama <code>main</code>.</p>
 <h2 id="pagina-principal-de-laravel">Página principal de laravel<a class="headerlink" href="#pagina-principal-de-laravel" title="Permanent link">&para;</a></h2>
 <p>la página <code>index.php</code> de laravel se encuentra en la carpeta <code>public</code>, por lo que al acceder a la URL del servidor remoto deberíamos ver la página de bienvenida de laravel. En el servidor la tendremos en <code>htdocs</code>. Hemos tenido que modificar la página <code>index.php</code> que viene por defecto con laravel para que funcione en nuestro servidor remoto y en local sin tener que mantener dos versiones diferentes.</p>
@@ -5313,10 +5398,12 @@ El <code>.env</code> contiene <strong>información sensible</strong> (contraseñ
 </table>
 <h2 id="realizar-el-commit-y-push-a-github">Realizar el commit y push a GitHub<a class="headerlink" href="#realizar-el-commit-y-push-a-github" title="Permanent link">&para;</a></h2>
 <p>Una vez que tenemos el archivo <code>deploy.yaml</code> y hemos configurado los secretos en GitHub, podemos realizar el commit y push a GitHub para que se inicie el flujo de trabajo de GitHub Actions y se realice el despliegue en el servidor remoto.</p>
-<div class="highlight"><pre><span></span><code>git add .
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>git add .
 git commit -m &quot;Despliegue inicial de Laravel&quot;
 git push origin main
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Esta acción debe iniciar el flujo de trabajo de GitHub Actions y realizar el despliegue en el servidor remoto. Podemos ver el progreso del despliegue en la sección de <code>Actions</code> del repositorio de GitHub. La primera vez que se realiza el despliegue puede tardar un poco más, ya que tiene que instalar las dependencias de Laravel con Composer y aunque el peso no es grande son muchos archivos.</p>
 <p><code>GitHub Actions</code> lleva un control de los archivos subidos y de las versiones, por lo que en los siguientes despliegues solo subirá los archivos que hayan cambiado, haciendo el proceso mucho más rápido.</p>
 <p>Una vez podamos ver en <code>github actions</code> que el flujo de trabajo ha terminado correctamente, podemos pasar al siguiente punto ya qu antes de acceder a la aplicación necesitamos ejecutar las migraciones para crear las tablas necesarias en la base de datos.</p>
@@ -5345,8 +5432,8 @@ git push origin main
 <li><code>action</code>: Acción a realizar. Puede ser <code>migrate</code>, <code>reset</code> o <code>fresh</code>.
   Para ejecutar las migraciones, simplemente accedemos a la URL del script con los parámetros necesarios. Por ejemplo:</li>
 </ul>
-<div class="highlight"><pre><span></span><code>http://localhost:8080/migrate.php?key=123456&amp;action=migrate
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>http://localhost:8080/migrate.php?key=123456&amp;action=migrate
+</code></pre></div></td></tr></table></div>
 <p>Esto ejecutará las migraciones en la base de datos configurada en el archivo <code>.env</code> de Laravel. Asegúrate de que la base de datos está configurada correctamente y que los datos son correctos.</p>
 <p>Igual que hemos hecho con migrate podemos crar otros scripts o ampliar este para ejecutar comandos de Artisan, como <code>db:seed</code> o <code>cache:clear</code>, siguiendo la misma estructura.</p>
 <p>Vista de migraciones</p>
@@ -5496,6 +5583,8 @@ git push origin main
         <script src="../../javascripts/ra_ce.js"></script>
       
         <script src="../../javascripts/pdf.js"></script>
+      
+        <script src="../../javascripts/sidebar.js"></script>
       
     
   </body>

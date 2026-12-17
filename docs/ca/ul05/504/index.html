@@ -71,6 +71,10 @@
     
       <link rel="stylesheet" href="../../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4573,9 +4577,10 @@
 <p>En este apartat tractem l'<strong>autenticació</strong>. L'autorització (propietaris, rols i <em>policies</em>) es tracta en la unitat 11.</p>
 <h2 id="2-per-que-tokens-i-no-sessio">2. Per què tokens i no sessió?<a class="headerlink" href="#2-per-que-tokens-i-no-sessio" title="Permanent link">&para;</a></h2>
 <p>En la unitat 9 l'autenticació es basava en la <strong>sessió</strong>: després del login, el navegador guardava una galeta i l'enviava en cada petició. Una API REST és <strong>sense estat</strong>: el client pot ser Postman, una aplicació mòbil o un script, que no gestionen les galetes com un navegador. Per això el client s'identifica en <strong>cada petició</strong> amb un <strong>token</strong>:</p>
-<div class="highlight"><pre><span></span><code><span class="err">GET /api/notes</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="err">GET /api/notes</span>
 <span class="err">Authorization: Bearer 7|ssXEtwofGcjqDImgsgAo3REUs3YPVxLtpsVM1Kuf5d3db413</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>Laravel Sanctum</strong> (instal·lat per <code>php artisan install:api</code> en l'apartat 10.1) genera els tokens, els guarda a la taula <code>personal_access_tokens</code> i els comprova amb el middleware <code>auth:sanctum</code>.</p>
 <div class="mermaid">sequenceDiagram
     participant C as Client (REST Client, aplicació mòbil…)
@@ -4594,7 +4599,14 @@
     A--&gt;&gt;C: 200</div>
 <h2 id="3-el-model-user">3. El model <code>User</code><a class="headerlink" href="#3-el-model-user" title="Permanent link">&para;</a></h2>
 <p>Per a generar tokens, el model <code>User</code> ha d'utilitzar el trait <strong><code>HasApiTokens</code></strong> (<code>install:api</code> ho recorda en acabar):</p>
-<div class="highlight"><pre><span></span><code><span class="hll"><span class="x">use Laravel\Sanctum\HasApiTokens;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="hll"><span class="x">use Laravel\Sanctum\HasApiTokens;</span>
 </span>
 <span class="x">class User extends Authenticatable</span>
 <span class="x">{</span>
@@ -4602,13 +4614,60 @@
 <span class="hll"><span class="x">    use HasApiTokens, HasFactory, Notifiable;</span>
 </span><span class="x">    // ...</span>
 <span class="x">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Sense este trait no existix el mètode <code>createToken()</code>.</p>
 <h2 id="4-controlador-dautenticacio">4. Controlador d'autenticació<a class="headerlink" href="#4-controlador-dautenticacio" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:controller<span class="w"> </span>Api/TokenAuthController
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:controller<span class="w"> </span>Api/TokenAuthController
+</code></pre></div></td></tr></table></div>
 <p>A <code>app/Http/Controllers/Api/TokenAuthController.php</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">namespace</span> <span class="nx">App\Http\Controllers\Api</span><span class="p">;</span>
 
@@ -4656,7 +4715,7 @@
         <span class="p">]);</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <ul>
 <li>El login <strong>no utilitza la sessió</strong>: busca l'usuari, comprova la contrasenya amb <code>Hash::check</code> i crea un token. És la manera que recomana la documentació de Sanctum per a clients que no són un navegador.</li>
 <li>Si les credencials no són correctes, respon <strong><code>422</code></strong> amb l'error al camp <code>email</code>, igual que qualsevol altra validació.</li>
@@ -4665,7 +4724,21 @@
 </ul>
 <h2 id="5-rutes">5. Rutes<a class="headerlink" href="#5-rutes" title="Permanent link">&para;</a></h2>
 <p>A <code>routes/api.php</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="x">use App\Http\Controllers\Api\NoteController;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">use App\Http\Controllers\Api\NoteController;</span>
 <span class="x">use App\Http\Controllers\Api\TokenAuthController;</span>
 <span class="x">use Illuminate\Http\Request;</span>
 <span class="x">use Illuminate\Support\Facades\Route;</span>
@@ -4680,21 +4753,50 @@
 <span class="x">    Route::post(&#39;/token/logout&#39;, [TokenAuthController::class, &#39;logout&#39;]);</span>
 <span class="x">    Route::apiResource(&#39;notes&#39;, NoteController::class);</span>
 <span class="x">});</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Si una ruta protegida rep una petició sense token, o amb un token no vàlid, la resposta és <strong><code>401</code></strong> amb <code>{"message": "Unauthenticated."}</code>.</p>
 <h2 id="6-usuari-de-prova">6. Usuari de prova<a class="headerlink" href="#6-usuari-de-prova" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>tinker
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="x">App\Models\User::create([</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>tinker
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">App\Models\User::create([</span>
 <span class="x">    &#39;name&#39; =&gt; &#39;Admin&#39;,</span>
 <span class="x">    &#39;email&#39; =&gt; &#39;admin@testear.com&#39;,</span>
 <span class="x">    &#39;password&#39; =&gt; &#39;password&#39;,</span>
 <span class="x">]);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>El model <code>User</code> aplica el <em>cast</em> <code>hashed</code> a la contrasenya, així que es guarda xifrada encara que l'escriguem en clar.</p>
 <h2 id="7-proves-amb-rest-client">7. Proves amb REST Client<a class="headerlink" href="#7-proves-amb-rest-client" title="Permanent link">&para;</a></h2>
 <p>REST Client pot guardar el token d'una resposta i reutilitzar-lo: es posa nom a la petició de login amb <code># @name</code> i es llig amb <code>{{login.response.body.token}}</code>.</p>
-<div class="highlight"><pre><span></span><code><span class="err">@base = http://testear.test/api</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="err">@base = http://testear.test/api</span>
 
 <span class="err">### Login</span>
 <span class="err"># @name login</span>
@@ -4720,7 +4822,7 @@
 <span class="err">POST {{base}}/token/logout</span>
 <span class="err">Accept: application/json</span>
 <span class="err">Authorization: Bearer {{login.response.body.token}}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Login correcte</label><label for="__tabbed_1_2">Sense token</label><label for="__tabbed_1_3">Logout</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -4767,7 +4869,23 @@
 <p>Després del logout, qualsevol petició amb eixe token torna <code>401</code>.</p>
 <h2 id="8-actualitzar-els-tests">8. Actualitzar els tests<a class="headerlink" href="#8-actualitzar-els-tests" title="Permanent link">&para;</a></h2>
 <p>Ara les rutes de notes exigixen autenticació i els tests de l'apartat 10.3 rebrien <code>401</code>. Sanctum permet simular un usuari autenticat amb <code>Sanctum::actingAs</code>. Afig-lo al principi de cada test que necessite un usuari, i afig un test que comprove que sense autenticació es respon <code>401</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="x">use App\Models\User;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">use App\Models\User;</span>
 <span class="x">use Laravel\Sanctum\Sanctum;</span>
 
 <span class="x">public function test_sin_token_responde_401(): void</span>
@@ -4784,7 +4902,7 @@
 <span class="x">        -&gt;assertOk()</span>
 <span class="x">        -&gt;assertJsonCount(3, &#39;data&#39;);</span>
 <span class="x">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="9-que-aporta-cada-peca">9. Què aporta cada peça<a class="headerlink" href="#9-que-aporta-cada-peca" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -4954,6 +5072,8 @@
         <script src="../../../javascripts/ra_ce.js"></script>
       
         <script src="../../../javascripts/pdf.js"></script>
+      
+        <script src="../../../javascripts/sidebar.js"></script>
       
     
   </body>

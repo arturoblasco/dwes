@@ -67,6 +67,10 @@
     
       <link rel="stylesheet" href="../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4972,55 +4976,61 @@
 <div class="tabbed-block">
 <h4 id="1-actualizar-el-sistema">1. Actualizar el Sistema<a class="headerlink" href="#1-actualizar-el-sistema" title="Permanent link">&para;</a></h4>
 <p>Antes de comenzar, es recomendable actualizar los paquetes existentes en tu sistema:</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w">         </span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w">         </span>
 
 sudo<span class="w"> </span>apt<span class="w"> </span>upgrade<span class="w"> </span>-y<span class="w">         </span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h4 id="2-instalar-las-dependencias">2. Instalar las Dependencias<a class="headerlink" href="#2-instalar-las-dependencias" title="Permanent link">&para;</a></h4>
 <p>Instala las dependencias necesarias para Docker:</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>ca-certificates<span class="w"> </span>curl<span class="w"> </span>gnupg<span class="w"> </span>lsb-release<span class="w">         </span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>ca-certificates<span class="w"> </span>curl<span class="w"> </span>gnupg<span class="w"> </span>lsb-release<span class="w">         </span>
+</code></pre></div></td></tr></table></div>
 <h4 id="3-agregar-la-clave-gpg-de-docker">3. Agregar la Clave GPG de Docker<a class="headerlink" href="#3-agregar-la-clave-gpg-de-docker" title="Permanent link">&para;</a></h4>
 <p>Agrega la clave GPG oficial de Docker a tu sistema:</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>mkdir<span class="w"> </span>-m<span class="w"> </span><span class="m">0755</span><span class="w"> </span>-p<span class="w"> </span>/etc/apt/keyrings<span class="w">         </span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>mkdir<span class="w"> </span>-m<span class="w"> </span><span class="m">0755</span><span class="w"> </span>-p<span class="w"> </span>/etc/apt/keyrings<span class="w">         </span>
 
 curl<span class="w"> </span>-fsSL<span class="w"> </span>https://download.docker.com/linux/ubuntu/gpg<span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>gpg<span class="w"> </span>--dearmor<span class="w"> </span>-o<span class="w"> </span>/etc/apt/keyrings/docker.gpg<span class="w">        </span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h4 id="4-agregar-el-repositorio-de-docker">4. Agregar el Repositorio de Docker<a class="headerlink" href="#4-agregar-el-repositorio-de-docker" title="Permanent link">&para;</a></h4>
 <p>Añade el repositorio de Docker a tus fuentes de APT:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="se">\ </span><span class="w">          </span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="se">\ </span><span class="w">          </span>
 <span class="s2">&quot;deb [arch=</span><span class="k">$(</span>dpkg<span class="w"> </span>--print-architecture<span class="k">)</span><span class="s2"> signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu \           </span>
 <span class="k">$(</span>lsb_release<span class="w"> </span>-cs<span class="k">)</span><span class="s2"> stable&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/etc/apt/sources.list.d/docker.list<span class="w"> </span>&gt;<span class="w"> </span>/dev/null<span class="w">         </span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h4 id="5-actualizar-el-indice-de-paquetes">5. Actualizar el Índice de Paquetes<a class="headerlink" href="#5-actualizar-el-indice-de-paquetes" title="Permanent link">&para;</a></h4>
 <p>Actualiza el índice de paquetes de APT nuevamente para incluir el nuevo repositorio:</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w">         </span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w">         </span>
+</code></pre></div></td></tr></table></div>
 <h4 id="6-instalar-docker-engine-docker-cli-y-containerd">6. Instalar Docker Engine, Docker CLI y Containerd<a class="headerlink" href="#6-instalar-docker-engine-docker-cli-y-containerd" title="Permanent link">&para;</a></h4>
 <p>Ahora, instala Docker usando el comando apt:</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>docker-ce<span class="w"> </span>docker-ce-cli<span class="w"> </span>containerd.io<span class="w"> </span>docker-buildx-plugin<span class="w"> </span>docker-compose-plugin<span class="w">         </span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>docker-ce<span class="w"> </span>docker-ce-cli<span class="w"> </span>containerd.io<span class="w"> </span>docker-buildx-plugin<span class="w"> </span>docker-compose-plugin<span class="w">         </span>
+</code></pre></div></td></tr></table></div>
 <h4 id="7-verificar-la-instalacion-de-docker">7. Verificar la Instalación de Docker<a class="headerlink" href="#7-verificar-la-instalacion-de-docker" title="Permanent link">&para;</a></h4>
 <p>Para verificar que Docker se haya instalado correctamente, ejecuta:</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>docker<span class="w"> </span>--version<span class="w">         </span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>docker<span class="w"> </span>--version<span class="w">         </span>
+</code></pre></div></td></tr></table></div>
 <p>Deberías ver la versión de Docker instalada.</p>
 <h4 id="8-permitir-ejecucion-de-docker-sin-sudo-opcional">8. Permitir Ejecución de Docker sin Sudo (Opcional)<a class="headerlink" href="#8-permitir-ejecucion-de-docker-sin-sudo-opcional" title="Permanent link">&para;</a></h4>
 <p>Si quieres ejecutar Docker sin usar<code>sudo</code>, agrega tu usuario al grupo <code>docker</code>:</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>docker<span class="w"> </span><span class="nv">$USER</span><span class="w">         </span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>docker<span class="w"> </span><span class="nv">$USER</span><span class="w">         </span>
+</code></pre></div></td></tr></table></div>
 <p>Después de ejecutar este comando, cierra la sesión y vuelve a iniciarla para que los cambios tengan efecto.</p>
 <h4 id="9-probar-docker">9. Probar Docker<a class="headerlink" href="#9-probar-docker" title="Permanent link">&para;</a></h4>
 <p>Verifica que Docker esté funcionando correctamente ejecutando un contenedor de prueba:</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>hello-world<span class="w">         </span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>hello-world<span class="w">         </span>
+</code></pre></div></td></tr></table></div>
 <p>Este comando descargará una imagen de prueba y ejecutará un contenedor que debería mostrar un mensaje de confirmación en la terminal.</p>
 <h4 id="10-instalar-docker-desktop-en-ubuntu-opcional">10. Instalar Docker Desktop en Ubuntu (Opcional)<a class="headerlink" href="#10-instalar-docker-desktop-en-ubuntu-opcional" title="Permanent link">&para;</a></h4>
 <p>Si deseas usar Docker Desktop en Ubuntu, sigue estos pasos adicionales:</p>
 <p>&nbsp;&nbsp;10.1) <strong>Descargar Docker Desktop para Linux</strong>: Visita la página de descarga de Docker Desktop y descarga la versión para Linux.</p>
 <p>&nbsp;&nbsp;10.2) <strong>Instalar Docker Desktop</strong>: Descomprime el archivo descargado y ejecuta el instalador:</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>./docker-desktop-&lt;version&gt;-&lt;arch&gt;.deb<span class="w">            </span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>./docker-desktop-&lt;version&gt;-&lt;arch&gt;.deb<span class="w">            </span>
+</code></pre></div></td></tr></table></div>
 <p>&nbsp;&nbsp;10.3) <strong>Ejecutar Docker Desktop</strong>: Inicia Docker Desktop desde tu entorno gráfico o ejecutando <code>docker-desktop</code> en la terminal.</p>
 <p>&nbsp;&nbsp;10.4) <strong>Configurar Docker Desktop</strong>: Cuando se inicie Docker Desktop por primera vez, puedes configurarlo para usar WSL 2 o bien ejecutar contenedores nativos en Linux.</p>
 <h4 id="11-configurar-docker-desktop-opcional">11. Configurar Docker Desktop (Opcional)<a class="headerlink" href="#11-configurar-docker-desktop-opcional" title="Permanent link">&para;</a></h4>
@@ -5037,14 +5047,23 @@ curl<span class="w"> </span>-fsSL<span class="w"> </span>https://download.docker
 <p><div style="text-align: center;"><figure><img src="../../img/ut01/dockerdesktop.png" alt="dockerdesktop" style="zoom:80%;" /><figcaption class="figure-caption-small">🖼️ Figura 1.29: Interfaz programa Docker Desktop -- </figcaption></figure></div></p>
 <h4 id="2-verificar-la-instalacion">2. Verificar la instalación<a class="headerlink" href="#2-verificar-la-instalacion" title="Permanent link">&para;</a></h4>
 <p>Una vez Docker esté instalado, abre <strong>PowerShell</strong> o <strong>Command Prompt</strong> y verifica la instalación:</p>
-<div class="highlight"><pre><span></span><code><span class="n">docker</span> <span class="p">-</span><span class="n">-version</span>         
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">docker</span> <span class="p">-</span><span class="n">-version</span>         
 
 <span class="n">docker-compose</span> <span class="p">-</span><span class="n">-version</span>         
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h4 id="3-crear-o-abrir-el-archivodocker-composeyml">3. Crear o abrir el archivo<code>docker-compose.yml</code><a class="headerlink" href="#3-crear-o-abrir-el-archivodocker-composeyml" title="Permanent link">&para;</a></h4>
 <p>Asegúrate de tener un archivo <code>docker-compose.yml</code> en el directorio en el que vas a trabajar. Este archivo define la configuración de tus servicios.</p>
 <p>Ejemplo de un archivo docker-compose.yml sencillo:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;3.8&#39;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;3.8&#39;</span>
 
 <span class="nt">services</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">web</span><span class="p">:</span>
@@ -5052,24 +5071,24 @@ curl<span class="w"> </span>-fsSL<span class="w"> </span>https://download.docker
 <span class="w">    </span><span class="nt">container_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">apache_php</span>
 <span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;8081:80&quot;</span><span class="w">   </span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h4 id="4-levantar-el-contenedor-usando-docker-compose">4. Levantar el contenedor usando Docker Compose<a class="headerlink" href="#4-levantar-el-contenedor-usando-docker-compose" title="Permanent link">&para;</a></h4>
 <p>&nbsp;&nbsp;4.1) Abre una ventana de PowerShell, Command Prompt o Terminal (si usas WSL).</p>
 <p>&nbsp;&nbsp;4.2) Navega al directorio donde se encuentra tu archivo docker-compose.yml.</p>
-<div class="highlight"><pre><span></span><code><span class="nb">cd </span><span class="n">ruta</span><span class="p">/</span><span class="n">al</span><span class="p">/</span><span class="n">directorio</span>         
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb">cd </span><span class="n">ruta</span><span class="p">/</span><span class="n">al</span><span class="p">/</span><span class="n">directorio</span>         
+</code></pre></div></td></tr></table></div>
 <p>&nbsp;&nbsp;4.3) Una vez estés en el directorio adecuado, ejecuta el siguiente comando para levantar los servicios definidos en el archivo:</p>
-<div class="highlight"><pre><span></span><code><span class="n">docker-compose</span> <span class="n">up</span> <span class="n">-d</span>         
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">docker-compose</span> <span class="n">up</span> <span class="n">-d</span>         
+</code></pre></div></td></tr></table></div>
 <h4 id="5-verificar-que-los-contenedores-estan-corriendo">5. Verificar que los contenedores están corriendo<a class="headerlink" href="#5-verificar-que-los-contenedores-estan-corriendo" title="Permanent link">&para;</a></h4>
 <p>Después de ejecutar docker-compose up, puedes verificar que los contenedores están en ejecución con:</p>
-<div class="highlight"><pre><span></span><code><span class="n">docker</span> <span class="nb">ps </span>        
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">docker</span> <span class="nb">ps </span>        
+</code></pre></div></td></tr></table></div>
 <p>Si todo está correcto, deberías ver los contenedores definidos en el archivo <code>docker-compose.yml</code> listados.<code>&lt;br /&gt;</code></p>
 <h4 id="6-acceso-a-los-servicios">6. Acceso a los servicios<a class="headerlink" href="#6-acceso-a-los-servicios" title="Permanent link">&para;</a></h4>
 <p>Si el archivo<code>docker-compose.yml</code> incluye servicios con puertos expuestos (como en el ejemplo de Nginx), puedes acceder a ellos desde tu navegador usando localhost y el puerto definido, por ejemplo:</p>
-<div class="highlight"><pre><span></span><code><span class="n">http</span><span class="p">://</span><span class="n">localhost</span><span class="p">:</span><span class="n">8080</span>         
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">http</span><span class="p">://</span><span class="n">localhost</span><span class="p">:</span><span class="n">8080</span>         
+</code></pre></div></td></tr></table></div>
 </div>
 </div>
 </div>
@@ -5082,41 +5101,45 @@ curl<span class="w"> </span>-fsSL<span class="w"> </span>https://download.docker
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1"><div style="text-align:center;"><img src="../../img/linux.png" alt="linux" width=40 height=40 /></div></label><label for="__tabbed_2_2"><div style="text-align:center;"><img src="../../img/windows.png" alt="windows" width=40 height=40 " /></div></label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>docker<span class="w"> </span>volume<span class="w"> </span>create<span class="w"> </span>portainer_data<span class="w">     </span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>docker<span class="w"> </span>volume<span class="w"> </span>create<span class="w"> </span>portainer_data<span class="w">     </span>
 
 $<span class="w"> </span>sudo<span class="w"> </span>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>-p<span class="w"> </span><span class="m">8000</span>:8000<span class="w"> </span>-p<span class="w"> </span><span class="m">9443</span>:9443<span class="w"> </span>--name<span class="o">=</span>portainer<span class="w"> </span>--restart<span class="o">=</span>always<span class="w"> </span>-v<span class="w"> </span>/var/run/docker.sock:/var/run/docker.sock<span class="w"> </span>-v<span class="w"> </span>portainer_data:/data<span class="w"> </span>portainer/portainer-ce:latest<span class="w">     </span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><div style="text-align: center;"><figure><img src="../../img/ut01/docker_portainer1.png" alt="docker_portainer1" style="zoom:100%;" /><figcaption class="figure-caption-small">🖼️ Figura 1.30: Instalación del contenedor Portainer desde terminal</figcaption></figure></div></p>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>volume<span class="w"> </span>create<span class="w"> </span>portainer_data<span class="w">     </span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>docker<span class="w"> </span>volume<span class="w"> </span>create<span class="w"> </span>portainer_data<span class="w">     </span>
 
 docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>-p<span class="w"> </span><span class="m">8000</span>:8000<span class="w"> </span>-p<span class="w"> </span><span class="m">9443</span>:9443<span class="w"> </span>--name<span class="o">=</span>portainer<span class="w"> </span>--restart<span class="o">=</span>always<span class="w"> </span>-v<span class="w"> </span>/var/run/docker.sock:/var/run/docker.sock<span class="w"> </span>-v<span class="w"> </span>portainer_data:/data<span class="w"> </span>portainer/portainer-ce:latest<span class="w">     </span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 </div>
 </div>
 <h3 id="lanzar">Lanzar<a class="headerlink" href="#lanzar" title="Permanent link">&para;</a></h3>
 <p>Como otro contenedor, podremos acceder a él mediante un navegador (Firefox, Chrome, ...) introduciendo la URL: </p>
-<div class="highlight"><pre><span></span><code>https://localhost:9443
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>https://localhost:9443
+</code></pre></div></td></tr></table></div>
 <p><div style="text-align: center;"><figure><img src="../../img/ut01/docker_portainer2.png" alt="docker_portainer2" style="zoom:80%; border: 2px solid #83abd4;" /><figcaption class="figure-caption-small">🖼️ Figura 1.31: Acceso a docker Portainer desde el puerto 9000</figcaption></figure></div></p>
 <p>Si muestra el siguiente texto, debemos reiniciar el contenedor del Docker Portainer:</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>restart<span class="w"> </span>portainer
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>docker<span class="w"> </span>restart<span class="w"> </span>portainer
+</code></pre></div></td></tr></table></div>
 <p><div style="text-align: center;"><figure>``<img src="../../img/ut01/docker_portainer3.png" alt="docker_portainer3" style="zoom:80%; border: 2px solid #83abd4;" /><figcaption class="figure-caption-small">🖼️ Figura 1.32: Pestaña indicando reiniciar el docker Portainer</figcaption></figure></div></p>
 <p>Volvemos a acceder vía <strong><code>https://localhost:9443</code></strong>:</p>
 <p><div style="text-align: center;"><figure><img src="../../img/ut01/docker_portainer4.png" alt="docker_portainer4" style="zoom:80%; border: 2px solid #83abd4;" /><figcaption class="figure-caption-small">🖼️ Figura 1.33: Pestaña de inicio de docker Portainer -- </figcaption></figure></div></p>
 <h3 id="funciona-como-un-docker">Funciona como un docker<a class="headerlink" href="#funciona-como-un-docker" title="Permanent link">&para;</a></h3>
 <p>Para ver el ID de contenedor podemos listar los contenedores:</p>
-<div class="highlight"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>docker<span class="w"> </span>ps<span class="w"> </span>-a<span class="w">     </span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>docker<span class="w"> </span>ps<span class="w"> </span>-a<span class="w">     </span>
+</code></pre></div></td></tr></table></div>
 <p>Para parar el contenedor:</p>
-<div class="highlight"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>docker<span class="w"> </span>stop<span class="w"> </span><span class="o">[</span>ID<span class="o">]</span><span class="w">     </span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>docker<span class="w"> </span>stop<span class="w"> </span><span class="o">[</span>ID<span class="o">]</span><span class="w">     </span>
+</code></pre></div></td></tr></table></div>
 <p>Para volver a lanzar el contenedor:</p>
-<div class="highlight"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>docker<span class="w"> </span>start<span class="w"> </span><span class="o">[</span>ID<span class="o">]</span><span class="w">     </span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>docker<span class="w"> </span>start<span class="w"> </span><span class="o">[</span>ID<span class="o">]</span><span class="w">     </span>
+</code></pre></div></td></tr></table></div>
 </details>
 <p>A lo largo del curso iremos creando diferentes contenedores con los servicios necesarios, de manera que cada vez sólo trabajemos con el software mínimo.</p>
 <p>Respecto a <code>Docker</code>, para escribir los apuntes hemos utilizado la version <code>20.10</code> y en Docker Compose la version <code>2.19</code>.</p>
@@ -5132,15 +5155,37 @@ docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </sp
 <ul>
 <li><strong>Estructura del proyecto</strong>:</li>
 </ul>
-<div class="highlight"><pre><span></span><code>proyecto1/<span class="w">         </span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>proyecto1/<span class="w">         </span>
 │<span class="w">         </span>
 ├──<span class="w"> </span>docker-compose.yml<span class="w">         </span>
 └──<span class="w"> </span>src/<span class="w">    </span><span class="c1"># Carpeta del proyecto         </span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <ul>
 <li><strong>Fichero <code>docker-compose.yml</code></strong>:</li>
 </ul>
-<div class="highlight"><pre><span></span><code><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;3.8&#39;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;3.8&#39;</span>
 
 <span class="nt">services</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">web</span><span class="p">:</span>
@@ -5160,13 +5205,20 @@ docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </sp
 <span class="nt">networks</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">webnet</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">driver</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bridge</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <ul>
 <li><strong>Estructura del proyecto</strong>: </li>
 </ul>
-<div class="highlight"><pre><span></span><code>proyecto2/
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code>proyecto2/
 │
 ├──<span class="w"> </span>docker-compose.yml
 ├──<span class="w"> </span>.docker
@@ -5174,11 +5226,34 @@ docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </sp
 │<span class="w">   </span>│<span class="w">   </span>└──<span class="w"> </span>conf.d
 │<span class="w">   </span>│<span class="w">      </span>└──<span class="w"> </span>php.conf<span class="w">  </span><span class="c1"># Archivo configuración php en Nginx</span>
 └──<span class="w"> </span>src/<span class="w">    </span><span class="c1"># Carpeta del proyecto</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <ul>
 <li><strong>Fichero <code>docker-compose.yml</code></strong>:<br /></li>
 </ul>
-<div class="highlight"><pre><span></span><code><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;3.8&#39;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;3.8&#39;</span>
 
 <span class="nt">services</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">nginx</span><span class="p">:</span>
@@ -5202,9 +5277,26 @@ docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </sp
 <span class="w">  </span><span class="nt">networks</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">webnet</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">driver</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bridge</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Asegúrate de que tu archivo de configuración de Nginx está correctamente configurado. Aquí hay un ejemplo básico que debes colocar en<strong>./.docker/nginx/conf.d/default.conf</strong>:</p>
-<div class="highlight"><pre><span></span><code><span class="l l-Scalar l-Scalar-Plain">server {</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="l l-Scalar l-Scalar-Plain">server {</span>
 <span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">listen 80;</span>
 <span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">server_name localhost;</span>
 
@@ -5222,7 +5314,7 @@ docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </sp
 <span class="w">        </span><span class="l l-Scalar l-Scalar-Plain">fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;</span>
 <span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">}</span>
 <span class="l l-Scalar l-Scalar-Plain">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Dentro de la carpeta que contenga dicho archivo, hemos de crear una carpeta <strong><code>src</code></strong> donde colocaremos nuestro código fuente.</p>
 <p>Para facilitar la puesta en marcha, tenéis las plantillas de:</p>
 <ul>
@@ -5241,22 +5333,22 @@ docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </sp
 <details class="hint">
 <summary>Extra: órdenes en Docker</summary>
 <p>Cuando estemos listos, <strong>lanzaremos el servicio</strong> mediante:</p>
-<div class="highlight"><pre><span></span><code>docker-compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w">     </span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>docker-compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w">     </span>
+</code></pre></div></td></tr></table></div>
 <p>Docker Compose primero buscará la imagen definida en su sistema local, y si no puede encontrar la imagen, descargará la imagen desde Docker Hub. Verás un resultado como este:</p>
 <p><div style="text-align:center;"><img src="../../img/ut01/docker-compose-up-d.png" alt="holamundo" style="zoom:80%; border: 2px solid #83abd4;" /><figcaption class="figure-caption-small">🖼️ Figura 1.34: Descarga e instalación de imágenes de docker-compose.yml</figcaption></figure></div></p>
 <p>Si queremos ver el contenido de los archivos de <strong>log</strong> del servicio utilizaremos:</p>
-<div class="highlight"><pre><span></span><code>docker-compose<span class="w"> </span>logs<span class="w"> </span>-f<span class="w">     </span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>docker-compose<span class="w"> </span>logs<span class="w"> </span>-f<span class="w">     </span>
+</code></pre></div></td></tr></table></div>
 <p>Para <strong>copiar un archivo</strong> desde nuestro sistema al interior del contenedor:</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>cp<span class="w"> </span>./miFichero<span class="w"> </span>idContenedor:/tmp<span class="w">     </span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>docker<span class="w"> </span>cp<span class="w"> </span>./miFichero<span class="w"> </span>idContenedor:/tmp<span class="w">     </span>
+</code></pre></div></td></tr></table></div>
 <p>Y al revés, si queremos consultar un archivo contenido dentro de un contenedor, lo copiaremos a nuestro sistema:</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>cp<span class="w"> </span>idContenedor:/tmp/archivoAConsultar.txt<span class="w"> </span>./<span class="w">     </span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>docker<span class="w"> </span>cp<span class="w"> </span>idContenedor:/tmp/archivoAConsultar.txt<span class="w"> </span>./<span class="w">     </span>
+</code></pre></div></td></tr></table></div>
 <p>Finalmente, si queremos acceder a un terminal interactivo dentro del contenedor:</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>nombreContenedor<span class="w"> </span>bash<span class="w">     </span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>nombreContenedor<span class="w"> </span>bash<span class="w">     </span>
+</code></pre></div></td></tr></table></div>
 <p>Otros comandos que podemos llegar a utilizar son:</p>
 <ul>
 <li><code>docker ps</code>: Ver los contenedores que se estan ejecutando.</li>
@@ -5298,7 +5390,15 @@ docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </sp
 
 <h3 id="31-configurar-llaves-php-en-vs-code">3.1. Configurar llaves PHP en VS Code<a class="headerlink" href="#31-configurar-llaves-php-en-vs-code" title="Permanent link">&para;</a></h3>
 <p>Ir a <strong>Archivo</strong> → <strong>Preferencias</strong> → <strong>Configurar fragmentos de código</strong> (<em>File → Preferences → User Snippets</em>) seleccionar la opción <strong>html</strong> y agregar el <em>snippet</em> en el fichero <strong><code>html.json</code></strong>:</p>
-<div class="highlight"><pre><span></span><code><span class="s2">&quot;php&quot;</span>:<span class="w"> </span><span class="o">{</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="s2">&quot;php&quot;</span>:<span class="w"> </span><span class="o">{</span>
 <span class="w">    </span><span class="s2">&quot;prefix&quot;</span>:<span class="w"> </span><span class="s2">&quot;php&quot;</span>,
 <span class="w">    </span><span class="s2">&quot;body&quot;</span>:<span class="w"> </span><span class="o">[</span>
 <span class="w">        </span><span class="s2">&quot;&lt;?php&quot;</span>,
@@ -5307,7 +5407,7 @@ docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </sp
 <span class="w">    </span><span class="o">]</span>,
 <span class="w">    </span><span class="s2">&quot;description&quot;</span>:<span class="w"> </span><span class="s2">&quot;php tag&quot;</span>
 <span class="o">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>A partir de ahora podremos abreviar la introducción de las etiquetas <code>&lt;?php</code> y <code>?&gt;</code> en <em>VS Code</em> introduciendo <strong>php + TAB</strong>.</p>
 <h2 id="4-hola-mundo">4. Hola Mundo<a class="headerlink" href="#4-hola-mundo" title="Permanent link">&para;</a></h2>
 <p>Y como no, nuestro primer ejemplo será un <em>Hola Mundo</em> en PHP.</p>
@@ -5315,7 +5415,19 @@ docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </sp
 <div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Php</label><label for="__tabbed_4_2">Resultado</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="x">&lt;!DOCTYPE html&gt;     </span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">&lt;!DOCTYPE html&gt;     </span>
 <span class="x">&lt;html lang=&quot;es&quot;&gt;     </span>
 <span class="x">&lt;head&gt;         </span>
 <span class="x">    &lt;meta charset=&quot;UTF-8&quot;&gt;         </span>
@@ -5328,7 +5440,7 @@ docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </sp
 <span class="cp">?&gt;</span><span class="x">     </span>
 <span class="x">&lt;/body&gt;     </span>
 <span class="x">&lt;/html&gt;    </span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p><div style="text-align: center;"><figure><img src="../../img/ut01/holamundo.png" alt="holamundo" style="zoom:70%; border: 2px solid #83abd4;" /><figcaption class="figure-caption-small">🖼️ Figura 1.36: Página en php: Hola Mundo</figcaption></figure></div></p>
@@ -5467,6 +5579,8 @@ docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </sp
         <script src="../../javascripts/ra_ce.js"></script>
       
         <script src="../../javascripts/pdf.js"></script>
+      
+        <script src="../../javascripts/sidebar.js"></script>
       
     
   </body>

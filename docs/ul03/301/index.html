@@ -67,6 +67,10 @@
     
       <link rel="stylesheet" href="../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4923,7 +4927,30 @@
 <h3 id="122-estructura-de-una-migracion">1.2.2. Estructura de una migración<a class="headerlink" href="#122-estructura-de-una-migracion" title="Permanent link">&para;</a></h3>
 <p>Las migraciones son clases PHP que extienden <code>Migration</code> y contienen dos métodos principales: <strong><code>up()</code></strong> y <strong><code>down()</code></strong>.</p>
 <p>El método <strong><code>up()</code></strong> define los cambios a aplicar (crear tablas, añadir columnas, etc.), mientras que <strong><code>down()</code></strong> especifica cómo revertir esos cambios (eliminar tablas, quitar columnas, etc.).</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">use</span> <span class="nx">Illuminate\Database\Migrations\Migration</span><span class="p">;</span>
 <span class="k">use</span> <span class="nx">Illuminate\Database\Schema\Blueprint</span><span class="p">;</span>
@@ -4947,13 +4974,14 @@
         <span class="c1">// Definir cómo deshacer los cambios</span>
     <span class="p">}</span>
 <span class="p">};</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="13-creacion-de-migraciones">1.3. Creación de migraciones<a class="headerlink" href="#13-creacion-de-migraciones" title="Permanent link">&para;</a></h2>
 <h3 id="131-comando-para-crear-migraciones">1.3.1. Comando para crear migraciones<a class="headerlink" href="#131-comando-para-crear-migraciones" title="Permanent link">&para;</a></h3>
 <p>Para crear una nueva migración, se utiliza el comando Artisan <strong><code>make:migration</code></strong>:</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># crear una migración básica</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># crear una migración básica</span>
 sail<span class="w"> </span>artisan<span class="w"> </span>make:migration<span class="w"> </span>create_products_table
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <div class="admonition tenencuenta">
 <p class="admonition-title">Recuerda</p>
 <p>Laravel está diseñado para trabajar en <strong>inglés</strong>. Los nombres de tablas, columnas y modelos deben estar en inglés, respetando:</p>
@@ -4967,7 +4995,33 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:migration<span c
 <h3 id="132-migracion-para-crear-tabla">1.3.2. Migración para crear tabla<a class="headerlink" href="#132-migracion-para-crear-tabla" title="Permanent link">&para;</a></h3>
 <p>Cuando se crea una migración para una tabla, el archivo generado contendrá un esquema básico.</p>
 <p>Aquí hay un ejemplo de una migración para crear una tabla <code>products</code> con varios tipos de columnas y una relación con la tabla <code>categories</code>.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">use</span> <span class="nx">Illuminate\Database\Migrations\Migration</span><span class="p">;</span>
 <span class="k">use</span> <span class="nx">Illuminate\Database\Schema\Blueprint</span><span class="p">;</span>
@@ -4994,7 +5048,7 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:migration<span c
         <span class="nx">Schema</span><span class="o">::</span><span class="na">dropIfExists</span><span class="p">(</span><span class="s1">&#39;products&#39;</span><span class="p">);</span>
     <span class="p">}</span>
 <span class="p">};</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="133-tipos-de-columnas-comunes">1.3.3. Tipos de columnas comunes<a class="headerlink" href="#133-tipos-de-columnas-comunes" title="Permanent link">&para;</a></h3>
 <p>Esta es una tabla con los tipos de columnas más comunes en migraciones:</p>
 <table>
@@ -5054,8 +5108,8 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:migration<span c
 <p>Además, los tipos de columnas pueden tener modificadores adicionales como <strong><code>nullable()</code></strong>, <strong><code>default()</code></strong>, <strong><code>unique()</code></strong>, etc.</p>
 <div class="admonition examplelaravel">
 <p class="admonition-title">Ejemplo</p>
-<div class="highlight"><pre><span></span><code><span class="x">$table-&gt;string(&#39;email&#39;)-&gt;unique(); // crea una columna de texto única.</span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">$table-&gt;string(&#39;email&#39;)-&gt;unique(); // crea una columna de texto única.</span>
+</code></pre></div></td></tr></table></div>
 </div>
 </div>
 <h2 id="14-relaciones-en-migraciones">1.4. Relaciones en migraciones<a class="headerlink" href="#14-relaciones-en-migraciones" title="Permanent link">&para;</a></h2>
@@ -5066,21 +5120,30 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:migration<span c
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Método 1: Usando <code>foreignId</code> (<strong>recomendado</strong>)</label><label for="__tabbed_1_2">Método 2: Usando <code>foreign</code> (más control)</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="nv">$table</span><span class="o">-&gt;</span><span class="na">foreignId</span><span class="p">(</span><span class="s1">&#39;category_id&#39;</span><span class="p">)</span>
     <span class="o">-&gt;</span><span class="na">constrained</span><span class="p">()</span>           <span class="c1">// Referencia a tabla categories</span>
     <span class="o">-&gt;</span><span class="na">onDelete</span><span class="p">(</span><span class="s1">&#39;cascade&#39;</span><span class="p">);</span>    <span class="c1">// Eliminar en cascada</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="nv">$table</span><span class="o">-&gt;</span><span class="na">unsignedBigInteger</span><span class="p">(</span><span class="s1">&#39;category_id&#39;</span><span class="p">);</span>
 <span class="nv">$table</span><span class="o">-&gt;</span><span class="na">foreign</span><span class="p">(</span><span class="s1">&#39;category_id&#39;</span><span class="p">)</span>
     <span class="o">-&gt;</span><span class="na">references</span><span class="p">(</span><span class="s1">&#39;id&#39;</span><span class="p">)</span>
     <span class="o">-&gt;</span><span class="na">on</span><span class="p">(</span><span class="s1">&#39;categories&#39;</span><span class="p">)</span>
     <span class="o">-&gt;</span><span class="na">onDelete</span><span class="p">(</span><span class="s1">&#39;cascade&#39;</span><span class="p">);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 </div>
 </div>
@@ -5119,22 +5182,53 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:migration<span c
 </tr>
 </tbody>
 </table>
-<div class="highlight"><pre><span></span><code><span class="x">$table-&gt;foreignId(&#39;category_id&#39;)-&gt;constrained()-&gt;cascadeOnDelete();</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">$table-&gt;foreignId(&#39;category_id&#39;)-&gt;constrained()-&gt;cascadeOnDelete();</span>
 <span class="x">$table-&gt;foreignId(&#39;offer_id&#39;)-&gt;nullable()-&gt;constrained()-&gt;nullOnDelete();</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="admonition tenencuenta">
 <p class="admonition-title">Importante</p>
 <p><code>constrained()</code> deduce la tabla relacionada a partir del nombre de la columna, siguiendo la convención <code>{tabla_en_singular}_id</code>. Por ejemplo, se asume que <code>category_id</code> referencia la columna <code>id</code> de la tabla <code>categories</code>.</p>
 <p>Si tu columna no sigue esta convención, puedes indicar la tabla (y, si hace falta, la columna) en el propio <code>constrained()</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="x">$table-&gt;foreignId(&#39;author_id&#39;)-&gt;constrained(&#39;users&#39;);</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">$table-&gt;foreignId(&#39;author_id&#39;)-&gt;constrained(&#39;users&#39;);</span>
 <span class="x">$table-&gt;foreignId(&#39;owner_code&#39;)-&gt;constrained(table: &#39;users&#39;, column: &#39;code&#39;);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>El método 2 (<code>foreign()</code> con <code>references()</code> y <code>on()</code>) también lo permite, pero es más extenso.</p>
 </div>
 <h3 id="142-tabla-pivote-para-relaciones-muchos-a-muchos">1.4.2. Tabla pivote para relaciones Muchos a Muchos<a class="headerlink" href="#142-tabla-pivote-para-relaciones-muchos-a-muchos" title="Permanent link">&para;</a></h3>
 <p>Como se mencionó antes, las relaciones muchos a muchos requieren una tabla pivote intermedia que contenga las claves foráneas de ambas tablas relacionadas.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 
 <span class="k">use</span> <span class="nx">Illuminate\Database\Migrations\Migration</span><span class="p">;</span>
 <span class="k">use</span> <span class="nx">Illuminate\Database\Schema\Blueprint</span><span class="p">;</span>
@@ -5164,7 +5258,7 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:migration<span c
         <span class="nx">Schema</span><span class="o">::</span><span class="na">dropIfExists</span><span class="p">(</span><span class="s1">&#39;product_user&#39;</span><span class="p">);</span>
     <span class="p">}</span>
 <span class="p">};</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <div class="admonition tenencuenta">
 <p class="admonition-title">Importante</p>
 <p>La tabla pivote debe tener un nombre que combine ambas tablas <strong>en orden alfabético</strong>, separadas por un guion bajo <strong><code>_</code></strong>. </p>
@@ -5173,24 +5267,30 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:migration<span c
 <h2 id="15-ejecucion-de-migraciones">1.5. Ejecución de migraciones<a class="headerlink" href="#15-ejecucion-de-migraciones" title="Permanent link">&para;</a></h2>
 <p>Para aplicar las migraciones y crear o modificar la estructura de la base de datos, se utilizan comandos Artisan específicos.</p>
 <h3 id="151-comandos-de-migracion">1.5.1. Comandos de migración<a class="headerlink" href="#151-comandos-de-migracion" title="Permanent link">&para;</a></h3>
-<p><div class="highlight"><pre><span></span><code><span class="c1"># Ejecutar todas las migraciones pendientes</span>
+<p><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Ejecutar todas las migraciones pendientes</span>
 sail<span class="w"> </span>artisan<span class="w"> </span>migrate
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="c1"># Ver el estado de las migraciones</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Ver el estado de las migraciones</span>
 sail<span class="w"> </span>artisan<span class="w"> </span>migrate:status
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="c1"># Revertir la última migración</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Revertir la última migración</span>
 sail<span class="w"> </span>artisan<span class="w"> </span>migrate:rollback
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="c1"># Revertir todas las migraciones</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Revertir todas las migraciones</span>
 sail<span class="w"> </span>artisan<span class="w"> </span>migrate:reset
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="c1"># Revertir y volver a ejecutar</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Revertir y volver a ejecutar</span>
 sail<span class="w"> </span>artisan<span class="w"> </span>migrate:refresh
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="c1"># Revertir, ejecutar y poblar con seeders (★ MUY USADO EN DESARROLLO)</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Revertir, ejecutar y poblar con seeders (★ MUY USADO EN DESARROLLO)</span>
 sail<span class="w"> </span>artisan<span class="w"> </span>migrate:refresh<span class="w"> </span>--seed
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 <p><strong>migrate:refresh vs migrate:fresh</strong></p>
 <p><strong><code>migrate:refresh</code></strong> (útil para comprobar que los métodos <code>down()</code> funcionan):</p>
 <ul>
@@ -5216,11 +5316,31 @@ sail<span class="w"> </span>artisan<span class="w"> </span>migrate:refresh<span 
 <h2 id="16-actualizacion-de-migraciones">1.6. Actualización de migraciones<a class="headerlink" href="#16-actualizacion-de-migraciones" title="Permanent link">&para;</a></h2>
 <p>A medida que la aplicación evoluciona, es común necesitar modificar la estructura de la base de datos. En lugar de editar migraciones antiguas (lo cual es una mala práctica), se crean nuevas migraciones que describen los cambios.</p>
 <p>Si necesitas añadir una nueva columna <code>stock</code> a la tabla <code>products</code>, se crea una nueva migración así:</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># crear una nueva migración para añadir una columna</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># crear una nueva migración para añadir una columna</span>
 sail<span class="w"> </span>artisan<span class="w"> </span>make:migration<span class="w"> </span>add_stock_to_products_table<span class="w"> </span>--table<span class="o">=</span>products
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>En esta migración, se define el cambio en el método <code>up()</code> y cómo revertirlo en <code>down()</code>. Por tanto, los metodos solo contienen la modificación:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="k">use</span> <span class="nx">Illuminate\Database\Migrations\Migration</span><span class="p">;</span>
 <span class="k">use</span> <span class="nx">Illuminate\Database\Schema\Blueprint</span><span class="p">;</span>
 <span class="k">use</span> <span class="nx">Illuminate\Support\Facades\Schema</span><span class="p">;</span>
@@ -5240,7 +5360,7 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:migration<span c
         <span class="p">});</span>
     <span class="p">}</span>
 <span class="p">};</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <div class="admonition tenencuenta">
 <p class="admonition-title">Regla de oro de las migraciones</p>
 <p><strong>NUNCA</strong> modifiques una migración que ya ha sido ejecutada en producción. Si necesitas hacer cambios, crea una nueva migración.</p>
@@ -5377,6 +5497,8 @@ sail<span class="w"> </span>artisan<span class="w"> </span>make:migration<span c
         <script src="../../javascripts/ra_ce.js"></script>
       
         <script src="../../javascripts/pdf.js"></script>
+      
+        <script src="../../javascripts/sidebar.js"></script>
       
     
   </body>

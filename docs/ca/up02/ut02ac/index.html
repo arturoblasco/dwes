@@ -71,6 +71,10 @@
     
       <link rel="stylesheet" href="../../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -5762,13 +5766,18 @@
 </div>
 <h3 id="exercici-208">Exercici 208<a class="headerlink" href="#exercici-208" title="Permanent link">&para;</a></h3>
 <p><code>208dinero.php</code>: A partir d'una quantitat de diners, mostrar-ne la descomposició en bitllets (500, 200, 100, 50, 20, 10, 5) i monedes (2, 1), perquè el nombre d'elements siga mínim. No s'ha d'utilitzar cap instrucció condicional. Per exemple, en introduir <code>139</code> ha de mostrar:</p>
-<div class="highlight"><pre><span></span><code><span class="x">1 billete de 100</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">1 billete de 100</span>
 <span class="x">0 billete de 50</span>
 <span class="x">1 billete de 20</span>
 <span class="x">1 billete de 10</span>
 <span class="x">1 billete de 5</span>
 <span class="x">2 moneda de 2</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <div class="admonition note">
 <p class="admonition-title"><strong>A tindre en compte</strong></p>
 <p>Pots forçar la divisió entera mitjançant la funció <code>intdiv($dividendo, $divisor)</code>o, per a passar un número flotant a enter, pots usar la funció <code>intval()</code>.</p>
@@ -5882,8 +5891,8 @@
 <blockquote>
 <p>Per a crear un número aleatori, utilitza la funció <code>rand(inicio, fin)</code>.</p>
 <p>Per exemple:</p>
-<div class="highlight"><pre><span></span><code><span class="x">$num = rand(0, 99);</span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">$num = rand(0, 99);</span>
+</code></pre></div></td></tr></table></div>
 </blockquote>
 <h3 id="exercici-232">Exercici 232<a class="headerlink" href="#exercici-232" title="Permanent link">&para;</a></h3>
 <p><code>232bola8.html</code>: Prepara un formulari amb una caixa de text que faça una pregunta a l'usuari.</p>
@@ -6003,9 +6012,10 @@ Mostra a continuació per pantalla el contingut de l'array de tal manera que:</p
 <h3 id="exercici-257">Exercici 257<a class="headerlink" href="#exercici-257" title="Permanent link">&para;</a></h3>
 <p><code>257filtrado.html</code>: Crea un programa que permeta a l'usuari llegir un conjunt de números separats per espais.</p>
 <p><code>257filtrado.php</code>: El programa filtrarà els números llegits per a tornar a mostrar únicament els números parells i indicarà la quantitat que n'hi ha.</p>
-<div class="highlight"><pre><span></span><code>Dame números: 1 4 7 9 23 10 8
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>Dame números: 1 4 7 9 23 10 8
 Los 3 números pares son: 4 10 8
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="exercici-258">Exercici 258<a class="headerlink" href="#exercici-258" title="Permanent link">&para;</a></h3>
 <p><code>258investiga.php</code>: Investiga les funcions de cadena següents (explica per a què servixen mitjançant comentaris, i programa un xicotet exemple de cada una): <code>ucwords</code>, <code>strrev</code>, <code>str_repeat</code> i <code>md5</code>.</p>
 <p>Els exercicis següents es basen en la generació de números aleatoris.</p>
@@ -6173,6 +6183,8 @@ Los 3 números pares son: 4 10 8
         <script src="../../../javascripts/ra_ce.js"></script>
       
         <script src="../../../javascripts/pdf.js"></script>
+      
+        <script src="../../../javascripts/sidebar.js"></script>
       
     
   </body>

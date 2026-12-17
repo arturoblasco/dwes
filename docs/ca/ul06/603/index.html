@@ -71,6 +71,10 @@
     
       <link rel="stylesheet" href="../../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4629,8 +4633,8 @@
 <p>En el nostre cas, per a aprofitar el desplegament automàtic, cal que el repositori de l'aplicació estiga en GitHub. Si no tens un compte en GitHub, pots crear-ne un de manera gratuïta.</p>
 <p>Per tant, per a començar tenim un projecte de Laravel (acabat de crear, sense modificacions); si despleguem este projecte, el desplegament ens servirà per a qualsevol projecte de Laravel que tingam, ja que el procés de desplegament és el mateix. Això sí, l'hem de tindre en GitHub.</p>
 <p>Podem utilitzar el projecte creat per al curs, que està en el repositori següent:</p>
-<div class="highlight"><pre><span></span><code>https://github.com/jbeteta-ies/phpDeployTest
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>https://github.com/jbeteta-ies/phpDeployTest
+</code></pre></div></td></tr></table></div>
 <p>En este cas el repositori és privat (cada alumne ha de tindre el seu propi repositori, ja siga públic o privat). El convenient seria clonar el repositori i pujar-lo a un compte de GitHub propi; serà necessari per a poder fer el desplegament.</p>
 <h2 id="creacio-del-compte-en-render">Creació del compte en <strong>Render</strong><a class="headerlink" href="#creacio-del-compte-en-render" title="Permanent link">&para;</a></h2>
 <p>Per a crear un compte en <strong>Render</strong>, seguix estos passos:</p>
@@ -4754,24 +4758,53 @@
 <p>Jo treballaré directament en la branca <code>Render</code>. La gestió de branques és una cosa que deixe per a cursos més específics sobre control de versions i Git.</p>
 <p>El primer que hem de fer abans de crear la branca és tindre el nostre projecte net, és a dir, haver fet <code>commit</code> de tots els canvis i no tindre canvis pendents.</p>
 <p>Crear la branca <code>Render</code> és senzill, simplement executem el comandament següent en la terminal:</p>
-<div class="highlight"><pre><span></span><code>git checkout -b Render
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>git checkout -b Render
+</code></pre></div></td></tr></table></div>
 <p>Això crearà una nova branca anomenada <code>Render</code> i ens canviarà a eixa branca. A partir d'ara, tots els canvis que fem es guardaran en esta branca. I si estem en local i volem pujar els canvis a GitHub, simplement fem un <code>push</code>:</p>
-<div class="highlight"><pre><span></span><code>git push -u origin Render
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>git push -u origin Render
+</code></pre></div></td></tr></table></div>
 <p>Per als que utilitzen vsCode, si tenim el nostre editor connectat podem gestionar les branques i les actualitzacions des del mateix editor. En la part inferior esquerra de la pantalla podem veure el nom de la branca actual i, en fer-hi clic, podem canviar de branca o crear-ne una de nova. Però jo donaré les explicacions utilitzant la terminal.</p>
 <p>Ara creem la carpeta <code>Render</code> en l'arrel del nostre projecte:</p>
-<div class="highlight"><pre><span></span><code>mkdir Render
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>mkdir Render
+</code></pre></div></td></tr></table></div>
 <p>I dins d'esta carpeta crearem els fitxers necessaris per al desplegament en <strong>Render</strong>.</p>
 <h3 id="configuracio-del-fitxer-env">Configuració del fitxer <code>.env</code><a class="headerlink" href="#configuracio-del-fitxer-env" title="Permanent link">&para;</a></h3>
 <p>Com ja sabem, el fitxer <code>.env</code> és el fitxer de configuració de la nostra aplicació Laravel. En este fitxer configurarem la connexió a la base de dades que hem creat en <strong>Render</strong>. Però, si tenim ben configurat el nostre <code>.gitignore</code>, este fitxer no es pujarà al repositori. Per tant, crearem un fitxer <code>.env.**Render**</code> dins de la carpeta <code>Render</code>, que serà el que pujarem al repositori i que <strong>Render</strong> utilitzarà per a configurar l'aplicació. D'esta manera també podem tindre un <code>.env</code> local per al nostre desenvolupament i un <code>.env.**Render**</code> per al desplegament en <strong>Render</strong>.</p>
 <p>Creem el fitxer <code>.env.**Render**</code> dins de la carpeta <code>Render</code>:</p>
-<div class="highlight"><pre><span></span><code>touch Render/.env.Render
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>touch Render/.env.Render
+</code></pre></div></td></tr></table></div>
 <p>I editem el fitxer per a configurar la connexió a la base de dades. Utilitzarem les credencials que ens ha proporcionat <strong>Render</strong> en crear la base de dades. El contingut del fitxer <code>.env.Render</code> serà el següent:</p>
 <p>.env.Render</p>
-<div class="highlight"><pre><span></span><code>APP_NAME=Laravel
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span></pre></div></td><td class="code"><div><pre><span></span><code>APP_NAME=Laravel
 APP_ENV=production
 APP_KEY=base64:F3DJSvM2eGVkAdV2XLhKoUuwYvsLHCUzzVifDqh53h0=
 APP_DEBUG=false
@@ -4801,18 +4834,18 @@ MAIL_PASSWORD=null
 MAIL_ENCRYPTION=null
 MAIL_FROM_ADDRESS=hello@example.com
 MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>.env.Render</p>
 <p>Els valors utilitzats en el fitxer <code>.env.Render</code> són els que ens ha proporcionat <strong>Render</strong> en crear la base de dades. Cada alumne ha d'utilitzar les seues pròpies credencials. Assegura't de substituir els valors pels que t'ha proporcionat <strong>Render</strong> en crear la teua base de dades.</p>
 <p>Secrets</p>
 <p>Com ja vam veure en el tema anterior, seria recomanable modificar el fitxer anterior i utilitzar <code>secretos</code> per a les credencials de la base de dades. Però, per a simplificar el procés, utilitzarem el fitxer <code>.env.Render</code> directament. En punts anteriors ja hem vist com utilitzar secrets en GitHub Actions.</p>
 <h3 id="creacio-del-fitxer-dockerfile">Creació del fitxer <code>Dockerfile</code><a class="headerlink" href="#creacio-del-fitxer-dockerfile" title="Permanent link">&para;</a></h3>
 <p><strong>Render</strong> utilitza Docker per a desplegar aplicacions. Per tant, necessitem crear un fitxer <code>Dockerfile</code> que continga les instruccions per a construir la imatge de la nostra aplicació Laravel. Perquè este fitxer no tinga conflictes amb altres fitxers de la nostra aplicació, també el crearem dins de la carpeta <code>Render</code>.</p>
-<div class="highlight"><pre><span></span><code>touch Render/Dockerfile
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>touch Render/Dockerfile
+</code></pre></div></td></tr></table></div>
 <p>Creem el fitxer <code>Dockerfile</code> dins de la carpeta <code>Render</code>:</p>
-<div class="highlight"><pre><span></span><code>touch Render/Dockerfile
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>touch Render/Dockerfile
+</code></pre></div></td></tr></table></div>
 <p>I editem el fitxer per a configurar la imatge de Docker. El contingut del fitxer <code>Dockerfile</code> serà el següent:</p>
 <p>Dockerfile</p>
 <table>
@@ -4830,10 +4863,22 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
 </tbody>
 </table>
 <p>Analitzem pas a pas el contingut del <code>Dockerfile</code>:</p>
-<div class="highlight"><pre><span></span><code>FROM php:8.4-fpm
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>FROM php:8.4-fpm
+</code></pre></div></td></tr></table></div>
 <p>Esta línia indica que estem utilitzant la imatge base de PHP 8.4 amb FPM (FastCGI Process Manager). Esta és una imatge oficial de PHP que inclou les extensions necessàries per a executar aplicacions Laravel.</p>
-<div class="highlight"><pre><span></span><code>RUN apt-get update &amp;&amp; apt-get install -y \
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code>RUN apt-get update &amp;&amp; apt-get install -y \
     git \
     unzip \
     curl \
@@ -4846,50 +4891,59 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
     libmongoc-1.0-0 \
     libjemalloc2 \
     &amp;&amp; rm -rf /var/lib/apt/lists/*
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Esta secció instal·la les dependències necessàries per a la nostra aplicació Laravel. Inclou eines com <code>git</code>, <code>unzip</code>, <code>curl</code> i les biblioteques necessàries per a les extensions de PHP que utilitzarem. També neteja la memòria cau d'apt per a reduir la mida de la imatge. En este cas ja hem afegit les dependències necessàries per a <code>MongoDB</code>i <code>PostgreSQL</code>. Si en el nostre projecte local utilitzem més dependències, les hem d'afegir ací. Recordeu que este Docker ha de ser igual que el que tenim en el nostre projecte local, perquè no tingam problemes de dependències en desplegar l'aplicació.</p>
-<div class="highlight"><pre><span></span><code>RUN docker-php-ext-install pdo pdo_mysql pdo_pgsql xml ctype zip
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>RUN docker-php-ext-install pdo pdo_mysql pdo_pgsql xml ctype zip
+</code></pre></div></td></tr></table></div>
 <p>En este cas he mantingut les extensions per a mysql i pgsql. Segurament, ja que en <code>Render</code> utilitzarem <code>PostgreSQL</code>, podem eliminar l'extensió <code>pdo_mysql</code> si no l'hem d'utilitzar en el projecte. Però, si la tenim en el nostre projecte local, és millor deixar-la per a evitar problemes de dependències.</p>
-<div class="highlight"><pre><span></span><code># Instalar MongoDB extension
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code># Instalar MongoDB extension
 # RUN pecl install mongodb &amp;&amp; docker-php-ext-enable mongodb
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Esta línia està comentada, però si en el nostre projecte utilitzem MongoDB, l'hem de descomentar per a instal·lar l'extensió de MongoDB. Si no la utilitzem, podem eliminar esta línia.</p>
-<div class="highlight"><pre><span></span><code># Instalar Xdebug
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code># Instalar Xdebug
 # RUN pecl install xdebug &amp;&amp; docker-php-ext-enable xdebug
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Esta línia també està comentada: no és normal que utilitzem <code>Xdebug</code> en producció.</p>
-<div class="highlight"><pre><span></span><code># Instalar Composer
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code># Instalar Composer
 RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Esta línia instal·la Composer, el gestor de dependències de PHP. Això ens permetrà instal·lar les dependències de la nostra aplicació Laravel. Recordeu que la carpeta <code>vendor</code> no es puja al repositori, per la qual cosa hem d'instal·lar les dependències en el contenidor.</p>
-<div class="highlight"><pre><span></span><code># Establecer directorio de trabajo
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code># Establecer directorio de trabajo
 WORKDIR /var/www/html
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Esta línia establix el directori de treball dins del contenidor. Totes les instruccions següents s'executaran en este directori.</p>
-<div class="highlight"><pre><span></span><code># Copiar el código Laravel desde /src del repo al contenedor
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code># Copiar el código Laravel desde /src del repo al contenedor
 COPY src/ /var/www/html/
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Esta línia copia el codi de la nostra aplicació Laravel des de la carpeta <code>src</code> del repositori al directori de treball del contenidor. Assegura't que el teu codi Laravel està en la carpeta <code>src</code> del repositori. 'src\' és la carpeta on hem de tindre el nostre projecte de Laravel. Si hem canviat el nom de la carpeta, hem de canviar esta línia perquè apunte a la carpeta correcta.</p>
-<div class="highlight"><pre><span></span><code># Copiar .env.Render
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code># Copiar .env.Render
 COPY Render/.env.Render /var/www/html/.env
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Esta línia copia el fitxer <code>.env.Render</code> que hem creat anteriorment al directori de treball del contenidor i el reanomena a <code>.env</code>. Això és necessari perquè Laravel puga llegir la configuració de la base de dades i altres variables d'entorn.</p>
 <p>Seguretat</p>
 <p>Estem passant dades amb informació sensible al contenidor. Això normalment no es fa així: s'han de crear unes variables d'entorn en el servidor i no passar les dades directament al contenidor. Però de moment triem l'opció més simple.</p>
-<div class="highlight"><pre><span></span><code># Ejecutar composer install sin dependencias de desarrollo
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code># Ejecutar composer install sin dependencias de desarrollo
 RUN composer install --optimize-autoloader --no-dev
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Esta línia executa Composer per a instal·lar les dependències de la nostra aplicació Laravel. Utilitza l'opció <code>--optimize-autoloader</code> per a optimitzar l'autoloading i <code>--no-dev</code> per a no instal·lar les dependències de desenvolupament. Això és important per a reduir la mida de la imatge i millorar el rendiment en producció.</p>
-<div class="highlight"><pre><span></span><code># Exponer puerto 1000 (o el que uses)
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code># Exponer puerto 1000 (o el que uses)
 EXPOSE 1000
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Esta línia exposa el port 1000 del contenidor. Este és el port en què Laravel servirà l'aplicació. Assegura't que este port està configurat correctament en la teua aplicació Laravel.</p>
 <p>Port</p>
 <p>1000 és el port que demana <code>Render</code> per a exposar l'aplicació, no està triat a l'atzar. Per a modificar el port has de mirar la documentació de <strong>Render</strong> i veure si es pot modificar.</p>
-<div class="highlight"><pre><span></span><code># Comando para arrancar Laravel con servidor embebido PHP
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code># Comando para arrancar Laravel con servidor embebido PHP
 CMD [&quot;php&quot;, &quot;artisan&quot;, &quot;serve&quot;, &quot;--host=0.0.0.0&quot;, &quot;--port=1000&quot;]
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Esta línia definix el comandament que s'executarà quan s'inicie el contenidor. En este cas, estem utilitzant el servidor embegut de Laravel per a servir l'aplicació en el port 1000. Això és suficient per a desplegar una aplicació Laravel en <strong>Render</strong>.</p>
 <h3 id="creacio-del-fitxer-migratephp">Creació del fitxer <code>migrate.php</code><a class="headerlink" href="#creacio-del-fitxer-migratephp" title="Permanent link">&para;</a></h3>
 <p>El nostre servidor, com ens passarà en la majoria dels servidors gratuïts, no permet executar comandaments d'Artisan directament. Per tant, hem de crear un fitxer PHP que s'encarregue d'executar les migracions de la base de dades. Este fitxer l'anomenarem <code>migrate.php</code> i el crearem dins de la carpeta <code>src/public/</code>. És important que estiga en esta carpeta perquè hi puguem accedir des del navegador i executar les migracions.</p>
@@ -4911,8 +4965,8 @@ CMD [&quot;php&quot;, &quot;artisan&quot;, &quot;serve&quot;, &quot;--host=0.0.0
 </tbody>
 </table>
 <p>Li hem afegit una clau secreta per a evitar que qualsevol persona puga executar les migracions. Per a executar les migracions, hem d'accedir a la URL</p>
-<div class="highlight"><pre><span></span><code>https://phpdeploytest-sh8f.on**Render**.com/migrate.php?key=123456&amp;action=migrate
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>https://phpdeploytest-sh8f.on**Render**.com/migrate.php?key=123456&amp;action=migrate
+</code></pre></div></td></tr></table></div>
 <p>Si volem fer un <code>fresh</code> o un <code>reset</code>, simplement canviem el valor d'<code>action</code> a <code>fresh</code> o <code>reset</code>.</p>
 <h2 id="creacio-del-servici-en-render">Creació del servici en <strong>Render</strong><a class="headerlink" href="#creacio-del-servici-en-render" title="Permanent link">&para;</a></h2>
 <p>Ara que tenim la nostra aplicació configurada i preparada per a desplegar, crearem el servici en <strong>Render</strong>. Per a fer-ho, seguix estos passos:</p>
@@ -5013,15 +5067,15 @@ Si no veus el teu repositori, assegura't que has autoritzat <strong>Render</stro
 <p><img alt="**Render Deployment**" src="../img/imagen01.png" /></p>
 <p>En la imatge anterior podem veure el progrés del desplegament de la nostra aplicació. Una vegada s'haja completat el desplegament, <strong>Render</strong> ens proporcionarà una URL per a accedir a la nostra aplicació.</p>
 <p>Quan acabe el desplegament (el podem seguir en els logs), <strong>Render</strong> ens mostrarà la URL de la nostra aplicació. En el meu cas, la URL és:</p>
-<div class="highlight"><pre><span></span><code>https://phpdeploytest-sh8f.on**Render**.com
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>https://phpdeploytest-sh8f.on**Render**.com
+</code></pre></div></td></tr></table></div>
 <p><img alt="**Imatge de l'aplicació desplegada**" src="../img/imagen02.png" /></p>
 <p>Esta és la imatge del projecte inicial de Laravel que hem desplegat en <strong>Render</strong>. Si accedim a la URL, veurem la pàgina de benvinguda de Laravel.</p>
 <h2 id="primera-migracio">Primera migració<a class="headerlink" href="#primera-migracio" title="Permanent link">&para;</a></h2>
 <p>Una vegada hem desplegat la nostra aplicació, és important fer la primera migració de la base de dades per a crear les taules necessàries. Per a fer-ho, hem d'accedir al fitxer <code>migrate.php</code> que hem creat anteriorment.</p>
 <p>Per a executar les migracions, simplement accedim a la URL:</p>
-<div class="highlight"><pre><span></span><code>https://phpdeploytest-sh8f.onRender.com/migrate.php?key=123456&amp;action=migrate
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>https://phpdeploytest-sh8f.onRender.com/migrate.php?key=123456&amp;action=migrate
+</code></pre></div></td></tr></table></div>
 <p>password</p>
 <p>Recorda que has de substituir <code>123456</code> per la clau secreta que has definit en el fitxer <code>migrate.php</code>. Si no ho fas, obtindràs un error d'accés denegat.</p>
 <p>Si tot ha anat bé, hauries de veure un missatge que indica que s'ha executat el comandament <code>migrate</code> i, per tant, les taules necessàries s'han creat en la base de dades. Si hi ha algun error, es mostrarà un missatge d'error amb els detalls del problema.</p>
@@ -5159,6 +5213,8 @@ Si no veus el teu repositori, assegura't que has autoritzat <strong>Render</stro
         <script src="../../../javascripts/ra_ce.js"></script>
       
         <script src="../../../javascripts/pdf.js"></script>
+      
+        <script src="../../../javascripts/sidebar.js"></script>
       
     
   </body>

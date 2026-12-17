@@ -67,6 +67,10 @@
     
       <link rel="stylesheet" href="../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4570,7 +4574,25 @@
 </ul>
 <h3 id="12-el-punto-de-entrada-indexphp">1.2. El punto de entrada: <code>index.php</code><a class="headerlink" href="#12-el-punto-de-entrada-indexphp" title="Permanent link">&para;</a></h3>
 <p>Todas las peticiones HTTP en Laravel pasan por un único punto de entrada: el archivo <code>public/index.php</code>. Este archivo actúa como el "portero" de la aplicación:</p>
-<div class="highlight"><pre><span></span><code><span class="x">// public/index.php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">// public/index.php</span>
 <span class="cp">&lt;?php</span>
 
 <span class="c1">// 1. Cargar el autoloader de Composer</span>
@@ -4589,7 +4611,7 @@
 
 <span class="c1">// 5. Finalizar la petición</span>
 <span class="nv">$app</span><span class="o">-&gt;</span><span class="na">terminate</span><span class="p">(</span><span class="nv">$request</span><span class="p">,</span> <span class="nv">$response</span><span class="p">);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <div class="admonition tenencuenta">
 <p class="admonition-title">index.php accesible</p>
 <p>El archivo <code>index.php</code> es el único archivo PHP accesible directamente desde el navegador. Todos los demás archivos de la aplicación están protegidos por estar fuera del directorio <code>public</code>, lo que añade una capa esencial de seguridad.</p>
@@ -4603,7 +4625,19 @@
 <li><strong>Resolver sus dependencias</strong> automáticamente.</li>
 <li><strong>Gestionar el ciclo de vida</strong> del objeto.</li>
 </ol>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Ejemplo: Laravel resuelve automáticamente las dependencias</span>
 <span class="k">class</span> <span class="nc">ProductController</span> <span class="k">extends</span> <span class="nx">Controller</span>
 <span class="p">{</span>
@@ -4616,7 +4650,7 @@
         <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">logger</span><span class="o">-&gt;</span><span class="na">info</span><span class="p">(</span><span class="s1">&#39;Accediendo a la lista de productos&#39;</span><span class="p">);</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Funcionamiento del <em>Service Container</em>:</p>
 <div class="mermaid">flowchart TD
    A[Petición HTTP] --&gt; B[Laravel necesita ProductController]
@@ -4827,6 +4861,8 @@
         <script src="../../javascripts/ra_ce.js"></script>
       
         <script src="../../javascripts/pdf.js"></script>
+      
+        <script src="../../javascripts/sidebar.js"></script>
       
     
   </body>

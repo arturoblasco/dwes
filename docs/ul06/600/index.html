@@ -67,6 +67,10 @@
     
       <link rel="stylesheet" href="../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -5303,8 +5307,8 @@ Herramientas comunes: GitHub Actions, GitLab CI, Jenkins.</p>
 <h2 id="gestion-de-dependencias-y-configuracion-env">Gestión de dependencias y configuración (<code>.env</code>)<a class="headerlink" href="#gestion-de-dependencias-y-configuracion-env" title="Permanent link">&para;</a></h2>
 <p>Laravel usa <strong>Composer</strong> para gestionar las dependencias PHP.</p>
 <p>En producción:</p>
-<div class="highlight"><pre><span></span><code>composer install --optimize-autoloader --no-dev
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>composer install --optimize-autoloader --no-dev
+</code></pre></div></td></tr></table></div>
 <p>Esto instala las dependencias necesarias sin incluir las de desarrollo, optimizando el autoloader para mejorar el rendimiento. Estas dependencias se definen en el archivo <code>composer.json</code> del proyecto y se instalan en la carpeta <code>vendor/</code>.</p>
 <p>El archivo <code>.env</code> contiene la configuración sensible: claves, base de datos, entorno, etc. <strong>Nunca debe subirse al repositorio</strong> ya que contiene información sensible como usuarios y contraseñas. Pero tenemos que asegurarnos de que cada entorno tenga su propio archivo <code>.env</code> configurado correctamente.</p>
 <h2 id="pruebas-antes-y-despues-del-despliegue">Pruebas antes y después del despliegue<a class="headerlink" href="#pruebas-antes-y-despues-del-despliegue" title="Permanent link">&para;</a></h2>
@@ -5337,15 +5341,16 @@ Herramientas comunes: GitHub Actions, GitLab CI, Jenkins.</p>
 <li>Configurar <code>.env</code>.</li>
 <li>Ejecutar migraciones:</li>
 </ol>
-<p><div class="highlight"><pre><span></span><code>php artisan migrate
-</code></pre></div>
+<p><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php artisan migrate
+</code></pre></div></td></tr></table></div>
 5. Crear cache de configuración:</p>
-<p><div class="highlight"><pre><span></span><code>php artisan config:cache
+<p><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>php artisan config:cache
 php artisan route:cache
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 6. Establecer permisos:</p>
-<div class="highlight"><pre><span></span><code>chmod -R 775 storage bootstrap/cache
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>chmod -R 775 storage bootstrap/cache
+</code></pre></div></td></tr></table></div>
 <p>En los entornos <em>hostiles</em> (no tengamos acceso a línea de comando y no podamos modificar la carpeta de entrada a <code>/public</code>), debemos adaptar los pasos.</p>
 <p>Es posible que no podamos ejecutar <code>composer install</code> directamente en el servidor. Tampoco podemos ejecutar comandos Artisan directamente si no tenemos acceso SSH. Es recomendable preparar el proyecto en local y subirlo ya preparado, no es lo ideal, tendremos que aplicar parches y medidas de seguridad adicionales. Pero es una opción viable. Como he dicho anteriormente, en el siguiente tema veremos un ejemplo práctico de despliegue en un servidor compartido, donde adaptaremos la estructura de Laravel para que funcione correctamente.</p>
 <p>Normalmente las licencias gratuitos suelen poner muchos problemas para instalar aplicaciones complejas como <code>Laravel</code>, incluso en algunos casos direntamente no es posible. Lo ideal es usar un plan de pago, aunque sea el más básico, ya que suelen permitir instalar <code>Laravel</code> sin problemas.</p>
@@ -5491,6 +5496,8 @@ php artisan route:cache
         <script src="../../javascripts/ra_ce.js"></script>
       
         <script src="../../javascripts/pdf.js"></script>
+      
+        <script src="../../javascripts/sidebar.js"></script>
       
     
   </body>

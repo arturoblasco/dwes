@@ -71,6 +71,10 @@
     
       <link rel="stylesheet" href="../../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4984,47 +4988,70 @@
 <p>Com vam veure en els primers temes, arrancarem l'entorn de desenvolupament, instal·larem Laravel i comprovarem que tot funciona correctament en local abans de fer el desplegament en el servidor remot.</p>
 <p>Podeu anar al tema 2, punts 2.2, 2.3 i 2.4 per a veure com crear l'entorn de desenvolupament amb Docker, instal·lar Laravel i comprovar que tot funciona correctament en local.</p>
 <p>També podeu descarregar el projecte inicial:</p>
-<div class="highlight"><pre><span></span><code>git clone https://github.com/jbeteta-ies/phpDeployTest.git
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>git clone https://github.com/jbeteta-ies/phpDeployTest.git
 cd phpDeployTest
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Fitxers que cal eliminar</p>
 <p>Si heu clonat el projecte, el primer que heu d'eliminar són els fitxers <code>*.txt</code>que trobareu en les carpetes <code>mysql/data/</code> i 'mysql/tmp/'. Estos fitxers estan únicament perquè, en clonar el projecte, es pugen les carpetes, ja que si estan buides git no les puja.</p>
 <h3 id="crear-lentorn-de-desenvolupament">Crear l'entorn de desenvolupament<a class="headerlink" href="#crear-lentorn-de-desenvolupament" title="Permanent link">&para;</a></h3>
 <p>Creem l'entorn de desenvolupament:</p>
-<div class="highlight"><pre><span></span><code>docker-compose up -d --build
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>docker-compose up -d --build
+</code></pre></div></td></tr></table></div>
 <p>I accedim al contenidor per a instal·lar les dependències de Laravel amb Composer:</p>
-<div class="highlight"><pre><span></span><code>docker compose exec php bash
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>docker compose exec php bash
 composer install
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Error de timeout</p>
 <p>Si en executar el comandament anterior ens dona un error de timeout, és possible que siga perquè Docker no té prou memòria assignada. Per a solucionar-ho, podem augmentar la memòria assignada a Docker des de la configuració de Docker Desktop. L'ideal és assignar almenys 4 GB de memòria.</p>
-<div class="highlight"><pre><span></span><code># Establecer un tiempo de espera mayor para Composer (2000 segundos)
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code># Establecer un tiempo de espera mayor para Composer (2000 segundos)
 composer config --global process-timeout 2000
 composer install
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="crear-i-configurar-la-base-de-dades">Crear i configurar la base de dades<a class="headerlink" href="#crear-i-configurar-la-base-de-dades" title="Permanent link">&para;</a></h3>
 <p>Creem la base de dades <code>laravel</code> i donem permisos a l'usuari <code>alumno</code> si este no els té ja creats:</p>
 <p>Per a connectar:</p>
-<div class="highlight"><pre><span></span><code># la constraseña de `root` con la configuración del curso es &#39;administrador&#39;
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code># la constraseña de `root` con la configuración del curso es &#39;administrador&#39;
 docker compose exec mysql mysql -u root -p
-</code></pre></div>
-<div class="highlight"><pre><span></span><code>CREATE DATABASE IF NOT EXISTS laravel;
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>CREATE DATABASE IF NOT EXISTS laravel;
 GRANT ALL PRIVILEGES ON *.* TO &#39;alumno&#39;@&#39;%&#39; WITH GRANT OPTION;
 FLUSH PRIVILEGES;
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="crear-i-modificar-el-fitxer-env">Crear i modificar el fitxer .env<a class="headerlink" href="#crear-i-modificar-el-fitxer-env" title="Permanent link">&para;</a></h3>
 <p>El primer serà entrar en el fitxer <code>.env</code> i configurar les dades de connexió a la base de dades. En este cas, com que estem en local, utilitzarem les dades que tenim configurades en el fitxer.</p>
 <p>Entrem en el contenidor <code>php</code>:</p>
-<div class="highlight"><pre><span></span><code>docker compose exec php bash
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code>docker compose exec php bash
 # copiamos el fichero .env.example a .env
 cp .env.example .env
 # recuerda que nunca se debe subir el fichero .env a un repositorio público
 # Generamos la clave de la aplicación
 php artisan key:generate
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Modifiquem el fitxer <code>.env</code> amb la configuració següent (la Key és la que ens ha generat el comandament anterior, no cal copiar la que apareix ací):</p>
-<div class="highlight"><pre><span></span><code>APP_NAME=Laravel
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code>APP_NAME=Laravel
 APP_ENV=local
 APP_KEY=base64:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx=
 APP_DEBUG=true
@@ -5036,21 +5063,37 @@ DB_PORT=3306
 DB_DATABASE=laravel
 DB_USERNAME=alumno
 DB_PASSWORD=alumno
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="migracions">Migracions<a class="headerlink" href="#migracions" title="Permanent link">&para;</a></h3>
 <p>Fem la migració de la base de dades:</p>
-<div class="highlight"><pre><span></span><code>php artisan migrate
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php artisan migrate
+</code></pre></div></td></tr></table></div>
 <h3 id="verificar-que-tot-funciona-correctament">Verificar que tot funciona correctament<a class="headerlink" href="#verificar-que-tot-funciona-correctament" title="Permanent link">&para;</a></h3>
 <p>Comprovem que tot funciona correctament accedint a la URL següent:</p>
-<div class="highlight"><pre><span></span><code>http://localhost:8080
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>http://localhost:8080
+</code></pre></div></td></tr></table></div>
 <p>Ara hem de crear un repositori en GitHub i pujar-hi el projecte, ja que necessitarem <code>github actions</code> per a fer el desplegament en el servidor remot.</p>
 <p>Vista local</p>
 <p><img alt="**Laravel local**" src="../img/imagen08.png" /></p>
 <h2 id="estructura-de-carpetes-en-local">Estructura de carpetes en local<a class="headerlink" href="#estructura-de-carpetes-en-local" title="Permanent link">&para;</a></h2>
 <p>Si hem aconseguit arrancar el nostre projecte de laravel, l'estructura de carpetes hauria de ser semblant a la següent (només les de laravel, la resta no importen per a pujar a producció):</p>
-<div class="highlight"><pre><span></span><code>phpDeployTest/
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code>phpDeployTest/
 ├── src/
 │   ├── app/
 │   ├── config/
@@ -5067,11 +5110,27 @@ DB_PASSWORD=alumno
 │   ├── composer.json
 │   ├── composer.lock
 │   ├── phpunit.xml
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="estructura-de-carpetes-en-el-servidor-remot">Estructura de carpetes en el servidor remot<a class="headerlink" href="#estructura-de-carpetes-en-el-servidor-remot" title="Permanent link">&para;</a></h2>
 <p>Recordem que la situació és igual que la del punt anterior 10.2: tenim un servidor remot que només ens permet pujar els fitxers a una carpeta anomenada <code>htdocs</code> i no la podem canviar. Per tant, hem d'adaptar l'estructura de carpetes de laravel a esta situació.</p>
 <p>L'estructura de carpetes en el servidor remot serà semblant a la de local, però amb algunes diferències. La carpeta <code>public</code> es mourà a <code>htdocs</code> perquè siga accessible des del web. L'estructura del servidor remot serà la següent:</p>
-<div class="highlight"><pre><span></span><code>phpDeployTest/
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code>phpDeployTest/
 ├── htdocs/
 │   ├── src/
 │       ├── app/
@@ -5088,7 +5147,7 @@ DB_PASSWORD=alumno
 │       ├── composer.lock
 │       ├── phpunit.xml
     ├── index.php
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>La carpeta <code>public</code> desapareix i el seu contingut es mou a <code>htdocs</code> perquè siga accessible des del web.</p>
 <h2 id="desplegament-en-produccio">Desplegament en producció<a class="headerlink" href="#desplegament-en-produccio" title="Permanent link">&para;</a></h2>
 <h3 id="preparacio-de-github">Preparació de GitHub<a class="headerlink" href="#preparacio-de-github" title="Permanent link">&para;</a></h3>
@@ -5194,9 +5253,10 @@ L'objectiu és <strong>desplegar el projecte PHP/Laravel</strong> en el hosting 
   GitHub usa una <strong>màquina virtual Ubuntu</strong> per a fer totes les accions.</li>
 </ul>
 <h4 id="pas-1-checkout-del-codi">Pas 1 – Checkout del codi<a class="headerlink" href="#pas-1-checkout-del-codi" title="Permanent link">&para;</a></h4>
-<div class="highlight"><pre><span></span><code>- name: Checkout code
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>- name: Checkout code
   uses: actions/checkout@v3
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>Què fa:</strong>
 Descarrega el codi font del repositori en la màquina virtual de GitHub.
 És el pas inicial perquè les accions següents puguen accedir als fitxers del projecte.</p>
@@ -5204,9 +5264,10 @@ Descarrega el codi font del repositori en la màquina virtual de GitHub.
 <a href="https://github.com/actions/checkout"><strong>actions/checkout</strong></a></p>
 <hr />
 <h4 id="pas-2-installar-php-i-composer">Pas 2 – Instal·lar PHP i Composer<a class="headerlink" href="#pas-2-installar-php-i-composer" title="Permanent link">&para;</a></h4>
-<div class="highlight"><pre><span></span><code>- name: Set up PHP with composer
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>- name: Set up PHP with composer
   uses: shivammathur/setup-php@v2
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>Què fa:</strong>
 Instal·la una versió específica de <strong>PHP (8.4)</strong> i <strong>Composer</strong>, l'eina que gestiona les dependències de PHP.
 També activa extensions necessàries (<code>mbstring</code>, <code>intl</code>) per a Laravel.</p>
@@ -5215,18 +5276,21 @@ També activa extensions necessàries (<code>mbstring</code>, <code>intl</code>)
 <a href="https://github.com/shivammathur/setup-php"><strong>shivammathur/setup-php</strong></a></p>
 <hr />
 <h4 id="pas-3-installar-les-dependencies-del-projecte">Pas 3 – Instal·lar les dependències del projecte<a class="headerlink" href="#pas-3-installar-les-dependencies-del-projecte" title="Permanent link">&para;</a></h4>
-<div class="highlight"><pre><span></span><code>- name: Install dependencies with composer
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>- name: Install dependencies with composer
   working-directory: ./src
   run: composer install --no-dev --optimize-autoloader
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>Què fa:</strong>
 Executa <code>composer install</code> dins de la carpeta <code>src</code> per a generar la carpeta <code>vendor</code> (que conté les llibreries PHP).
 L'opció <code>--no-dev</code> evita instal·lar dependències de desenvolupament, i <code>--optimize-autoloader</code> millora el rendiment de l'autoload de Laravel.</p>
 <hr />
 <h4 id="pas-4-pujar-els-fitxers-publics-a-htdocs">Pas 4 – Pujar els fitxers públics a <code>/htdocs/</code><a class="headerlink" href="#pas-4-pujar-els-fitxers-publics-a-htdocs" title="Permanent link">&para;</a></h4>
-<div class="highlight"><pre><span></span><code>- name: Upload public files to htdocs/
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>- name: Upload public files to htdocs/
   uses: SamKirkland/FTP-Deploy-Action@4.1.0
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>Què fa:</strong>
 Puja <strong>només la carpeta <code>public/</code></strong> al directori <code>/htdocs/</code> del servidor (l'arrel pública d'InfinityFree).
 Usa el <strong>plugin FTP Deploy Action</strong>, que sincronitza els fitxers per FTP.</p>
@@ -5239,12 +5303,16 @@ Usa el <strong>plugin FTP Deploy Action</strong>, que sincronitza els fitxers pe
 <code>dangerous-clean-slate: false</code> significa que <strong>no esborra tot abans de pujar</strong>, sinó que només actualitza els fitxers modificats.</p>
 <hr />
 <h4 id="pas-5-preparar-el-codi-font-sense-la-carpeta-public">Pas 5 – Preparar el codi font sense la carpeta <code>public</code><a class="headerlink" href="#pas-5-preparar-el-codi-font-sense-la-carpeta-public" title="Permanent link">&para;</a></h4>
-<div class="highlight"><pre><span></span><code>- name: Prepare src without public
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>- name: Prepare src without public
   run: |
     mkdir temp_src
     shopt -s extglob
     cp -r src/!(public) temp_src/
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>Què fa:</strong>
 Crea una carpeta temporal (<code>temp_src</code>) que <strong>copia tot el contingut de <code>src</code> excepte la carpeta <code>public/</code></strong>.
 Això es fa perquè els fitxers públics ja s'han pujat en el pas anterior i no s'han de duplicar.</p>
@@ -5252,9 +5320,10 @@ Això es fa perquè els fitxers públics ja s'han pujat en el pas anterior i no 
 <code>shopt -s extglob</code> activa una opció de Bash per a usar patrons avançats d'exclusió.</p>
 <hr />
 <h4 id="pas-6-pujar-la-resta-del-codi-a-htdocssrc">Pas 6 – Pujar la resta del codi a <code>/htdocs/src/</code><a class="headerlink" href="#pas-6-pujar-la-resta-del-codi-a-htdocssrc" title="Permanent link">&para;</a></h4>
-<div class="highlight"><pre><span></span><code>- name: Upload src (except public) to htdocs/src/
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>- name: Upload src (except public) to htdocs/src/
   uses: SamKirkland/FTP-Deploy-Action@4.1.0
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>Què fa:</strong>
 Puja el contingut de <code>temp_src/</code> al servidor en la ruta <code>/htdocs/src/</code>.
 Ací queda allotjada la part “interna” del projecte Laravel (controladors, models, vistes, etc.).</p>
@@ -5263,18 +5332,25 @@ De nou, <code>dangerous-clean-slate: false</code> assegura que <strong>només se
 <hr />
 <h4 id="pas-7-crear-i-pujar-el-fitxer-env">Pas 7 – Crear i pujar el fitxer <code>.env</code><a class="headerlink" href="#pas-7-crear-i-pujar-el-fitxer-env" title="Permanent link">&para;</a></h4>
 <p>Primer es <strong>genera un fitxer <code>.env</code> temporal</strong> amb les variables de l'entorn (dades de configuració i credencials) i després es <strong>puja manualment per FTP</strong>.</p>
-<div class="highlight"><pre><span></span><code>- name: Create .env file in temp folder
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>- name: Create .env file in temp folder
   run: |
     mkdir temp_env
     echo &quot;APP_NAME=Laravel&quot; &gt; temp_env/.env
     ...
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>i després:</p>
-<div class="highlight"><pre><span></span><code>- name: Upload .env via FTP manually
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>- name: Upload .env via FTP manually
   run: |
     curl -T ./temp_env/.env ftp://${{ secrets.FTP_SERVER }}/htdocs/src/.env \
       --user &quot;${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD}}&quot;
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>Què fa:</strong></p>
 <ul>
 <li>Crea un <code>.env</code> nou amb les variables que Laravel necessita (APP_KEY, DB, MAIL, etc.), usant els valors emmagatzemats com a <strong>secrets</strong> en GitHub.</li>
@@ -5285,7 +5361,16 @@ El <code>.env</code> conté <strong>informació sensible</strong> (contrasenyes,
 <hr />
 <h4 id="resultat-final">Resultat final<a class="headerlink" href="#resultat-final" title="Permanent link">&para;</a></h4>
 <p>En acabar, el servidor d'InfinityFree tindrà esta estructura:</p>
-<div class="highlight"><pre><span></span><code>/htdocs/
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code>/htdocs/
 │
 ├── index.php        ← Archivos accesibles desde la web
 │
@@ -5295,7 +5380,7 @@ El <code>.env</code> conté <strong>informació sensible</strong> (contrasenyes,
     ├── routes/
     ├── ...
     └── .env       ← Configuración del entorno
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>El lloc queda actualitzat automàticament cada vegada que es fa un <em>push</em> a la branca <code>main</code>.</p>
 <h2 id="pagina-principal-de-laravel">Pàgina principal de laravel<a class="headerlink" href="#pagina-principal-de-laravel" title="Permanent link">&para;</a></h2>
 <p>La pàgina <code>index.php</code> de laravel es troba en la carpeta <code>public</code>, per la qual cosa en accedir a la URL del servidor remot hauríem de veure la pàgina de benvinguda de laravel. En el servidor la tindrem en <code>htdocs</code>. Hem hagut de modificar la pàgina <code>index.php</code> que ve per defecte amb laravel perquè funcione en el nostre servidor remot i en local sense haver de mantindre dues versions diferents.</p>
@@ -5317,10 +5402,12 @@ El <code>.env</code> conté <strong>informació sensible</strong> (contrasenyes,
 </table>
 <h2 id="fer-el-commit-i-el-push-a-github">Fer el commit i el push a GitHub<a class="headerlink" href="#fer-el-commit-i-el-push-a-github" title="Permanent link">&para;</a></h2>
 <p>Una vegada tenim el fitxer <code>deploy.yaml</code> i hem configurat els secrets en GitHub, podem fer el commit i el push a GitHub perquè s'inicie el flux de treball de GitHub Actions i es faça el desplegament en el servidor remot.</p>
-<div class="highlight"><pre><span></span><code>git add .
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>git add .
 git commit -m &quot;Despliegue inicial de Laravel&quot;
 git push origin main
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p>Esta acció ha d'iniciar el flux de treball de GitHub Actions i fer el desplegament en el servidor remot. Podem veure el progrés del desplegament en la secció <code>Actions</code> del repositori de GitHub. La primera vegada que es fa el desplegament pot tardar una mica més, ja que ha d'instal·lar les dependències de Laravel amb Composer i, encara que el pes no és gran, són molts fitxers.</p>
 <p><code>GitHub Actions</code> porta un control dels fitxers pujats i de les versions, per la qual cosa en els desplegaments següents només pujarà els fitxers que hagen canviat, cosa que fa el procés molt més ràpid.</p>
 <p>Una vegada puguem veure en <code>github actions</code> que el flux de treball ha acabat correctament, podem passar al punt següent, ja que abans d'accedir a l'aplicació necessitem executar les migracions per a crear les taules necessàries en la base de dades.</p>
@@ -5349,8 +5436,8 @@ git push origin main
 <li><code>action</code>: Acció que cal fer. Pot ser <code>migrate</code>, <code>reset</code> o <code>fresh</code>.
   Per a executar les migracions, simplement accedim a la URL de l'script amb els paràmetres necessaris. Per exemple:</li>
 </ul>
-<div class="highlight"><pre><span></span><code>http://localhost:8080/migrate.php?key=123456&amp;action=migrate
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>http://localhost:8080/migrate.php?key=123456&amp;action=migrate
+</code></pre></div></td></tr></table></div>
 <p>Això executarà les migracions en la base de dades configurada en el fitxer <code>.env</code> de Laravel. Assegura't que la base de dades està configurada correctament i que les dades són correctes.</p>
 <p>Igual que hem fet amb migrate, podem crear altres scripts o ampliar este per a executar comandaments d'Artisan, com <code>db:seed</code> o <code>cache:clear</code>, seguint la mateixa estructura.</p>
 <p>Vista de migracions</p>
@@ -5502,6 +5589,8 @@ git push origin main
         <script src="../../../javascripts/ra_ce.js"></script>
       
         <script src="../../../javascripts/pdf.js"></script>
+      
+        <script src="../../../javascripts/sidebar.js"></script>
       
     
   </body>

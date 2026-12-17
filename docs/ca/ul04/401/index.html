@@ -71,6 +71,10 @@
     
       <link rel="stylesheet" href="../../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4934,13 +4938,18 @@
 <p><strong>Cross-Site Request Forgery (CSRF)</strong> és un atac que explota la confiança d'un lloc web en un usuari autenticat. Un atacant pot fer que el navegador de l'usuari envie peticions no desitjades a un lloc web en què l'usuari està autenticat, sense que l'usuari ho sàpia.</p>
 <h3 id="22-com-funciona-la-proteccio-csrf">2.2. Com funciona la protecció CSRF<a class="headerlink" href="#22-com-funciona-la-proteccio-csrf" title="Permanent link">&para;</a></h3>
 <p>Laravel genera automàticament un token CSRF únic per a cada sessió d'usuari:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Laravel genera automáticamente el token CSRF</span>
 <span class="o">@</span><span class="nx">csrf</span>
 
 <span class="c1">// Esto equivale a:</span>
 <span class="o">&lt;</span><span class="nx">input</span> <span class="nx">type</span><span class="o">=</span><span class="s2">&quot;hidden&quot;</span> <span class="nx">name</span><span class="o">=</span><span class="s2">&quot;_token&quot;</span> <span class="nx">value</span><span class="o">=</span><span class="s2">&quot;{{ csrf_token() }}&quot;</span><span class="o">&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <div class="mermaid">sequenceDiagram
     participant U as 👤 Usuari
     participant B as 🌐 Navegador
@@ -4976,21 +4985,30 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">❌ Sense protecció</label><label for="__tabbed_1_2">✅ Amb protecció</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="x">&lt;!-- ❌ Sin protección - Error 419 --&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">&lt;!-- ❌ Sin protección - Error 419 --&gt;</span>
 
 <span class="x">&lt;form method=&quot;POST&quot; action=&quot;/products&quot;&gt;</span>
 <span class="x">    &lt;button&gt;Enviar&lt;/button&gt;  </span>
 <span class="x">&lt;/form&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cm">&lt;!-- ✅ Con protección - Funciona --&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cm">&lt;!-- ✅ Con protección - Funciona --&gt;</span>
 
 <span class="p">&lt;</span><span class="nt">form</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;POST&quot;</span> <span class="na">action</span><span class="o">=</span><span class="s">&quot;/products&quot;</span><span class="p">&gt;</span>
 <span class="hll">    @csrf #
 </span>    <span class="p">&lt;</span><span class="nt">button</span><span class="p">&gt;</span>Enviar<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 </div>
 </div>
@@ -5000,17 +5018,33 @@
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>La manera més simple i habitual de protegir un formulari és afegir la directiva <strong><code>@csrf</code></strong> dins de l'element <code>&lt;form&gt;</code> (just després de l'etiqueta <code>&lt;form&gt;</code> és un bon lloc). Laravel generarà automàticament un camp hidden amb el token.</p>
-<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">form</span> <span class="na">action</span><span class="o">=</span><span class="s">&quot;{{ route(&#39;products.store&#39;) }}&quot;</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;POST&quot;</span><span class="p">&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">&lt;</span><span class="nt">form</span> <span class="na">action</span><span class="o">=</span><span class="s">&quot;{{ route(&#39;products.store&#39;) }}&quot;</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;POST&quot;</span><span class="p">&gt;</span>
 <span class="hll">    @csrf
 </span>    <span class="cm">&lt;!-- Campos del formulario --&gt;</span>
     <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;text&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;name&quot;</span> <span class="na">required</span><span class="p">&gt;</span>
     <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;submit&quot;</span><span class="p">&gt;</span>Enviar<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
 <p>Per a peticions AJAX (usant fetch, axios o jQuery), necessites incloure el token CSRF en les capçaleres (headers) de la petició. El token s'obté d'una meta tag que Laravel inclou automàticament en el layout.</p>
-<div class="highlight"><pre><span></span><code><span class="c1">// Obtener el token CSRF</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// Obtener el token CSRF</span>
 <span class="hll"><span class="kd">const</span><span class="w"> </span><span class="nx">token</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">&#39;meta[name=&quot;csrf-token&quot;]&#39;</span><span class="p">).</span><span class="nx">getAttribute</span><span class="p">(</span><span class="s1">&#39;content&#39;</span><span class="p">);</span>
 </span>
 <span class="c1">// Incluir en peticiones AJAX</span>
@@ -5022,7 +5056,7 @@
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">data</span><span class="p">)</span>
 <span class="p">});</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 </div>
 </div>
@@ -5034,7 +5068,14 @@
 <details class="examplelaravel" open="open">
 <summary>Exemple de validació</summary>
 <p>Validació completa d'un formulari de producte
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">validate</span><span class="p">([</span>
     <span class="s1">&#39;name&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;required|string|max:255&#39;</span><span class="p">,</span>  <span class="c1"># (1)!</span>
     <span class="s1">&#39;email&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;required|email|unique:users&#39;</span><span class="p">,</span>  <span class="c1"># (2)!   </span>
@@ -5042,7 +5083,7 @@
     <span class="s1">&#39;price&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;required|numeric|min:0&#39;</span><span class="p">,</span>  <span class="c1"># (4)!        </span>
     <span class="s1">&#39;category_id&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;required|exists:categories,id&#39;</span><span class="p">,</span>  <span class="c1"># (5)!</span>
 <span class="p">]);</span>
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 <ol>
 <li>Nom obligatori, text, màx. 255 caràcters</li>
 <li>Correu electrònic obligatori, format vàlid, únic</li>
@@ -5057,13 +5098,18 @@
 </div>
 <h3 id="32-sanejament-de-dades">3.2. Sanejament de dades<a class="headerlink" href="#32-sanejament-de-dades" title="Permanent link">&para;</a></h3>
 <p>El sanejament és el procés de netejar i normalitzar les dades rebudes per a eliminar qualsevol codi potencialment perillós o caràcters no desitjats. Això prevé atacs d'injecció de codi (XSS) en què un usuari maliciós intenta inserir JavaScript o HTML que s'executaria en el navegador d'altres usuaris.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="nv">$name</span> <span class="o">=</span> <span class="nv">$request</span><span class="o">-&gt;</span><span class="na">input</span><span class="p">(</span><span class="s1">&#39;name&#39;</span><span class="p">);</span>   <span class="c1"># (1)!</span>
 
 <span class="nv">$description</span> <span class="o">=</span> <span class="nb">strip_tags</span><span class="p">(</span><span class="nv">$request</span><span class="o">-&gt;</span><span class="na">input</span><span class="p">(</span><span class="s1">&#39;description&#39;</span><span class="p">));</span>  <span class="c1"># (2)!</span>
 
 <span class="nv">$username</span> <span class="o">=</span> <span class="nb">trim</span><span class="p">(</span><span class="nv">$request</span><span class="o">-&gt;</span><span class="na">input</span><span class="p">(</span><span class="s1">&#39;username&#39;</span><span class="p">));</span>  <span class="c1"># (3)!</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <ol>
 <li>✅ Laravel saneja automàticament les dades d'entrada (escapades automàticament)</li>
 <li>✅ Llevar les etiquetes HTML si és necessari</li>
@@ -5071,16 +5117,20 @@
 </ol>
 <p><strong>Perill: XSS (Cross-Site Scripting)</strong></p>
 <p>Sense sanejament, un atacant podria injectar codi JavaScript maliciós:</p>
-<div class="highlight"><pre><span></span><code><span class="cm">&lt;!-- Usuario malicioso envía en el campo &quot;name&quot;: --&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cm">&lt;!-- Usuario malicioso envía en el campo &quot;name&quot;: --&gt;</span>
 <span class="p">&lt;</span><span class="nt">script</span><span class="p">&gt;</span><span class="nx">alert</span><span class="p">(</span><span class="s1">&#39;Hackeado!&#39;</span><span class="p">);</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">location</span><span class="o">=</span><span class="s1">&#39;http://sitio-malicioso.com&#39;</span><span class="p">;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <p><strong>Si mostres esta dada sense escapar</strong>, el script s'executarà en el navegador de tots els usuaris.</p>
 <p><strong>Protecció de Laravel:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="p">{{</span> <span class="nv">$product</span><span class="o">-&gt;</span><span class="na">name</span> <span class="p">}}</span>  <span class="c1"># (1)!</span>
 
 <span class="p">{</span><span class="o">!!</span> <span class="nv">$product</span><span class="o">-&gt;</span><span class="na">name</span> <span class="o">!!</span><span class="p">}</span>  <span class="c1"># (2)!</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <ol>
 <li>
 <div class="admonition questionlaravel">
@@ -5099,7 +5149,16 @@
 </ol>
 <h3 id="33-proteccio-de-rutes">3.3. Protecció de rutes<a class="headerlink" href="#33-proteccio-de-rutes" title="Permanent link">&para;</a></h3>
 <p>No tots els usuaris han de tindre accés a tots els formularis. Usa el middleware <strong><code>auth</code></strong> per a restringir l'accés a rutes sensibles:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Proteger rutas de administración</span>
 <span class="nx">Route</span><span class="o">::</span><span class="na">middleware</span><span class="p">(</span><span class="s1">&#39;auth&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">group</span><span class="p">(</span><span class="k">function</span> <span class="p">()</span> <span class="p">{</span>
     <span class="nx">Route</span><span class="o">::</span><span class="na">post</span><span class="p">(</span><span class="s1">&#39;/products&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">ProductController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;store&#39;</span><span class="p">]);</span>
@@ -5109,14 +5168,21 @@
 
 <span class="c1">// Rutas públicas</span>
 <span class="nx">Route</span><span class="o">::</span><span class="na">get</span><span class="p">(</span><span class="s1">&#39;/products&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">ProductController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;index&#39;</span><span class="p">]);</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <div class="admonition tenencuenta">
 <p class="admonition-title">&nbsp;</p>
 <p>El sistema d'autenticació i protecció de rutes es tracta en profunditat en l'<strong>apartat 4 (Autenticació bàsica)</strong>.</p>
 </div>
 <h3 id="34-rate-limiting-limitacio-de-peticions">3.4. Rate Limiting (limitació de peticions)<a class="headerlink" href="#34-rate-limiting-limitacio-de-peticions" title="Permanent link">&para;</a></h3>
 <p>El <em>rate limiting</em> controla quantes vegades un usuari pot enviar un formulari en un període de temps determinat, i prevé atacs de força bruta i spam.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="c1">// Limitar formulario de login</span>
 <span class="nx">Route</span><span class="o">::</span><span class="na">post</span><span class="p">(</span><span class="s1">&#39;/login&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">AuthController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;login&#39;</span><span class="p">])</span>
 <span class="hll">       <span class="o">-&gt;</span><span class="na">middleware</span><span class="p">(</span><span class="s1">&#39;throttle:5,1&#39;</span><span class="p">);</span> <span class="c1">// 5 intentos por minuto</span>
@@ -5124,7 +5190,7 @@
 <span class="c1">// Limitar creación de productos</span>
 <span class="nx">Route</span><span class="o">::</span><span class="na">post</span><span class="p">(</span><span class="s1">&#39;/products&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nx">ProductController</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="s1">&#39;store&#39;</span><span class="p">])</span>
 <span class="hll">       <span class="o">-&gt;</span><span class="na">middleware</span><span class="p">(</span><span class="s1">&#39;throttle:10,1&#39;</span><span class="p">);</span> <span class="c1">// 10 productos por minuto</span>
-</span></code></pre></div>
+</span></code></pre></div></td></tr></table></div>
 <div class="admonition tenencuenta">
 <p class="admonition-title">&nbsp;</p>
 <p>El rate limiting personalitzat amb lògica complexa es tracta en detall en l'<strong>apartat 5 (Middleware personalitzat)</strong>, on aprendràs a crear rate limiting diferenciat per rols, recursos específics, i més.</p>
@@ -5133,7 +5199,18 @@
 <p>Laravel gestiona diferents tipus de formularis segons l'operació CRUD que fan. Cada tipus té característiques específiques de seguretat i mètodes HTTP apropiats.</p>
 <h3 id="41-formularis-de-creacio">4.1. Formularis de creació<a class="headerlink" href="#41-formularis-de-creacio" title="Permanent link">&para;</a></h3>
 <p>Els formularis de creació usen el mètode POST per a enviar dades noves al servidor. Són la base de qualsevol aplicació que permeta als usuaris afegir contingut.</p>
-<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">form</span> <span class="na">action</span><span class="o">=</span><span class="s">&quot;{{ route(&#39;products.store&#39;) }}&quot;</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;POST&quot;</span><span class="p">&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">&lt;</span><span class="nt">form</span> <span class="na">action</span><span class="o">=</span><span class="s">&quot;{{ route(&#39;products.store&#39;) }}&quot;</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;POST&quot;</span><span class="p">&gt;</span>
 <span class="hll">    @csrf
 </span>    <span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
     <span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">&quot;name&quot;</span><span class="p">&gt;</span>Nombre del Producto<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
@@ -5145,10 +5222,18 @@
     <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
     <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;submit&quot;</span><span class="p">&gt;</span>Crear Producto<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="42-formularis-dedicio">4.2. Formularis d'edició<a class="headerlink" href="#42-formularis-dedicio" title="Permanent link">&para;</a></h3>
 <p>Els formularis d'edició actualitzen dades existents usant el mètode PUT (simulat mitjançant <code>@method('PUT')</code>). Han de precarregar els valors actuals perquè l'usuari veja què està modificant.</p>
-<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">form</span> <span class="na">action</span><span class="o">=</span><span class="s">&quot;{{ route(&#39;products.update&#39;, $product-&gt;id) }}&quot;</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;POST&quot;</span><span class="p">&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">&lt;</span><span class="nt">form</span> <span class="na">action</span><span class="o">=</span><span class="s">&quot;{{ route(&#39;products.update&#39;, $product-&gt;id) }}&quot;</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;POST&quot;</span><span class="p">&gt;</span>
 <span class="hll">    @csrf
 </span><span class="hll">    @method(&#39;PUT&#39;)
 </span>    <span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
@@ -5157,34 +5242,50 @@
     <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
     <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;submit&quot;</span><span class="p">&gt;</span>Actualizar Producto<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="43-formularis-deliminacio">4.3. Formularis d'eliminació<a class="headerlink" href="#43-formularis-deliminacio" title="Permanent link">&para;</a></h3>
 <p>Els formularis d'eliminació usen el mètode DELETE per a esborrar recursos. </p>
 <p>Per seguretat, sempre han de requerir la confirmació de l'usuari abans d'executar-se.</p>
-<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">form</span> <span class="na">action</span><span class="o">=</span><span class="s">&quot;{{ route(&#39;products.destroy&#39;, $product }}&quot;</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;POST&quot;</span><span class="p">&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">&lt;</span><span class="nt">form</span> <span class="na">action</span><span class="o">=</span><span class="s">&quot;{{ route(&#39;products.destroy&#39;, $product }}&quot;</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;POST&quot;</span><span class="p">&gt;</span>
 <span class="hll">    @csrf
 </span><span class="hll">    @method(&#39;DELETE&#39;)
 </span>    <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;submit&quot;</span> <span class="na">onclick</span><span class="o">=</span><span class="s">&quot;return confirm(&#39;¿Estás seguro?&#39;)&quot;</span><span class="p">&gt;</span>
         Eliminar Producto
     <span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h2 id="5-formularis-avancats">5. Formularis avançats<a class="headerlink" href="#5-formularis-avancats" title="Permanent link">&para;</a></h2>
 <p>Els formularis no només envien text simple. Sovint necessiten gestionar fitxers, múltiples opcions (checkboxes) o seleccions de llistes. Cada cas requerix una configuració específica.</p>
 <h3 id="51-formularis-amb-fitxers">5.1. Formularis amb fitxers<a class="headerlink" href="#51-formularis-amb-fitxers" title="Permanent link">&para;</a></h3>
 <p>Per a pujar fitxers, el formulari requerix l'atribut <code>enctype="multipart/form-data"</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">form</span> <span class="na">action</span><span class="o">=</span><span class="s">&quot;{{ route(&#39;products.store&#39;) }}&quot;</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;POST&quot;</span> <span class="na">enctype</span><span class="o">=</span><span class="s">&quot;multipart/form-data&quot;</span><span class="p">&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">&lt;</span><span class="nt">form</span> <span class="na">action</span><span class="o">=</span><span class="s">&quot;{{ route(&#39;products.store&#39;) }}&quot;</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;POST&quot;</span> <span class="na">enctype</span><span class="o">=</span><span class="s">&quot;multipart/form-data&quot;</span><span class="p">&gt;</span>
     @csrf
     <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;file&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;image&quot;</span> <span class="na">accept</span><span class="o">=</span><span class="s">&quot;image/*&quot;</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <div class="admonition tenencuenta">
 <p class="admonition-title">&nbsp;</p>
 <p>El flux complet de pujada de fitxers (validació, emmagatzematge, actualització, eliminació i millors pràctiques) es tracta en l'<strong>apartat 7 (Sistema d'emmagatzematge de fitxers)</strong>.</p>
 </div>
 <h3 id="52-formularis-amb-checkboxes">5.2. Formularis amb checkboxes<a class="headerlink" href="#52-formularis-amb-checkboxes" title="Permanent link">&para;</a></h3>
 <p>Els checkboxes permeten seleccionar múltiples opcions. Laravel rep estos valors com un array si uses la notació <code>name="campo[]"</code>.</p>
-<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
 <span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;</span>Etiquetas<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
     @foreach($tags as $item)
     <span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;</span>
@@ -5192,10 +5293,18 @@
     <span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
     @endforeach
 <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="53-formularis-amb-selects">5.3. Formularis amb selects<a class="headerlink" href="#53-formularis-amb-selects" title="Permanent link">&para;</a></h3>
 <p>Els elements <code>&lt;select&gt;</code> permeten triar una opció d'una llista desplegable. Són ideals per a camps amb opcions limitades i predefinides com categories, països o rols.</p>
-<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
     <span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">&quot;category_id&quot;</span><span class="p">&gt;</span>Categoría<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
     <span class="p">&lt;</span><span class="nt">select</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;category_id&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;category_id&quot;</span> <span class="na">required</span><span class="p">&gt;</span>
         <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;&quot;</span><span class="p">&gt;</span>Selecciona una categoría<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
@@ -5204,7 +5313,7 @@
         @endforeach
     <span class="p">&lt;/</span><span class="nt">select</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 
 
 
@@ -5339,6 +5448,8 @@
         <script src="../../../javascripts/ra_ce.js"></script>
       
         <script src="../../../javascripts/pdf.js"></script>
+      
+        <script src="../../../javascripts/sidebar.js"></script>
       
     
   </body>

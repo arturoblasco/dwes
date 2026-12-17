@@ -1,0 +1,119 @@
+/* =========================================================
+   MENÚ DE L'ESQUERRA (estil Laravel Docs)
+   - Cercador a dalt de l'índex.
+   - Línia grisa a l'esquerra dels apartats desplegats.
+   - Apartat seleccionat en roig, amb la seua marca sobre la línia.
+   ========================================================= */
+:root {
+  --abc-nav-red: #f53003;
+  --abc-nav-line: #d6d9de;
+  --abc-nav-active-bg: rgba(0, 0, 0, 0.045);
+  --abc-nav-search-border: #dcdfe4;
+}
+[data-md-color-scheme="slate"] {
+  --abc-nav-red: #ff6a4d;
+  --abc-nav-line: rgba(255, 255, 255, 0.12);
+  --abc-nav-active-bg: rgba(255, 255, 255, 0.06);
+  --abc-nav-search-border: rgba(255, 255, 255, 0.14);
+}
+
+/* ---------- Cercador ---------- */
+.abc-sidebar-search-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 0.2rem 0.6rem 0.8rem;
+  margin-bottom: 0.6rem;
+  background-color: var(--md-default-bg-color);
+  border-bottom: 1px solid var(--abc-nav-line);
+}
+.abc-sidebar-search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--abc-nav-search-border);
+  border-radius: 0.2rem;
+  background-color: transparent;
+  color: var(--md-default-fg-color--light);
+  font: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.abc-sidebar-search:hover,
+.abc-sidebar-search:focus-visible {
+  border-color: var(--md-default-fg-color--lighter);
+  color: var(--md-default-fg-color);
+  outline: none;
+}
+.abc-sidebar-search svg {
+  flex: none;
+  width: 0.9rem;
+  height: 0.9rem;
+  fill: currentColor;
+}
+.abc-sidebar-search__text {
+  flex: 1;
+  text-align: left;
+}
+.abc-sidebar-search kbd {
+  font-family: var(--md-code-font-family);
+  font-size: 0.62rem;
+  color: var(--md-default-fg-color--lighter);
+  letter-spacing: 0.05em;
+}
+
+/* En mòbil el menú és un calaix i ja hi ha la lupa de la capçalera */
+@media screen and (max-width: 76.1875em) {
+  .abc-sidebar-search-wrap {
+    display: none;
+  }
+}
+
+/* ---------- Arbre del menú (escriptori) ---------- */
+@media screen and (min-width: 76.25em) {
+  /* Línia grisa a l'esquerra de cada llista desplegada */
+  .md-nav--primary .md-nav__item--nested > .md-nav > .md-nav__list {
+    margin-left: 0.6rem;
+    border-left: 1px solid var(--abc-nav-line);
+  }
+
+  /* Apartat obert que conté la pàgina actual: fons gris suau */
+  .md-nav--primary
+    .md-nav__item--active.md-nav__item--nested:not(:has(.md-nav__item--active.md-nav__item--nested))
+    > .md-nav__link {
+    background-color: var(--abc-nav-active-bg);
+    border-radius: 0.2rem;
+    color: var(--md-default-fg-color);
+    font-weight: 600;
+  }
+
+  /* Pàgina seleccionada en roig */
+  .md-nav--primary .md-nav__link--active,
+  .md-nav--primary .md-nav__link--active:is(:hover, :focus) {
+    color: var(--abc-nav-red) !important;
+    font-weight: 500;
+  }
+
+  /* Marca roja sobre la línia grisa */
+  .md-nav--primary .md-nav__list > .md-nav__item--active:not(.md-nav__item--nested) {
+    position: relative;
+  }
+  .md-nav--primary .md-nav__item--nested > .md-nav > .md-nav__list > .md-nav__item--active:not(.md-nav__item--nested)::before {
+    content: "";
+    position: absolute;
+    top: 0.25em;
+    bottom: 0.25em;
+    left: calc(-0.6rem - 1px); /* la llista té padding-left:.6rem */
+    width: 2px;
+    border-radius: 1px;
+    background-color: var(--abc-nav-red);
+  }
+
+  /* Pas del ratolí */
+  .md-nav--primary .md-nav__link:is(:hover, :focus) {
+    color: var(--abc-nav-red);
+  }
+}

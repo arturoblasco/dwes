@@ -67,6 +67,10 @@
     
       <link rel="stylesheet" href="../../stylesheets/pdf.css">
     
+      <link rel="stylesheet" href="../../stylesheets/nav.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/dark.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -4854,11 +4858,18 @@
 <p>En PHP, las expresiones regulares (PCRE) se utilizan con las funciones <code>preg_*</code>.</p>
 <p><strong>Siempre</strong> se indica un <strong>delimitador</strong> alrededor del patrón (habitualmente <code>/</code>). </p>
 <p>Estructura general:</p>
-<div class="highlight"><pre><span></span><code>/&lt;patrón&gt;/&lt;modificadores&gt;
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>/&lt;patrón&gt;/&lt;modificadores&gt;
+</code></pre></div></td></tr></table></div>
 <div class="admonition examplephp">
 <p class="admonition-title">Ejemplo mínimo:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="nv">$patron</span> <span class="o">=</span> <span class="s1">&#39;/\d+/&#39;</span><span class="p">;</span>           <span class="c1">// uno o más dígitos</span>
 <span class="nv">$texto</span>  <span class="o">=</span> <span class="s1">&#39;Tengo 12 perros&#39;</span><span class="p">;</span>
 
@@ -4866,7 +4877,7 @@
     <span class="k">echo</span> <span class="s2">&quot;Hay un número: </span><span class="si">{</span><span class="nv">$m</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">;</span>   <span class="c1">// &quot;12&quot;</span>
 <span class="p">}</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <h2 id="2-funciones-preg_-principales">2. Funciones <code>preg_*</code> principales<a class="headerlink" href="#2-funciones-preg_-principales" title="Permanent link">&para;</a></h2>
 <table>
@@ -4920,7 +4931,14 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="1:7"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><input id="__tabbed_1_5" name="__tabbed_1" type="radio" /><input id="__tabbed_1_6" name="__tabbed_1" type="radio" /><input id="__tabbed_1_7" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">preg_match</label><label for="__tabbed_1_2">preg_match_all</label><label for="__tabbed_1_3">preg_replace</label><label for="__tabbed_1_4">preg_replace_callback</label><label for="__tabbed_1_5">preg_split</label><label for="__tabbed_1_6">preg_grep</label><label for="__tabbed_1_7">preg_last_error</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="nv">$patron</span> <span class="o">=</span> <span class="s1">&#39;/\d+/&#39;</span><span class="p">;</span>           <span class="c1">// uno o más dígitos</span>
 <span class="nv">$texto</span>  <span class="o">=</span> <span class="s1">&#39;Tengo 12 perros&#39;</span><span class="p">;</span>
 
@@ -4928,10 +4946,20 @@
     <span class="k">echo</span> <span class="s2">&quot;Hay un número: </span><span class="si">{</span><span class="nv">$m</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">;</span>   <span class="c1">// &quot;12&quot;</span>
 <span class="p">}</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="nv">$patron</span> <span class="o">=</span> <span class="s1">&#39;/\d+/&#39;</span><span class="p">;</span>           <span class="c1">// uno o más dígitos</span>
 <span class="nv">$texto</span>  <span class="o">=</span> <span class="s1">&#39;Tengo 12 perros, 4 gatos y 7 periquitos&#39;</span><span class="p">;</span>
 
@@ -4942,10 +4970,20 @@
     <span class="p">}</span>
 <span class="p">}</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="nv">$patron</span>  <span class="o">=</span> <span class="s1">&#39;/\d+/&#39;</span><span class="p">;</span>             <span class="c1">// uno o más dígitos</span>
 <span class="nv">$reemplazo</span> <span class="o">=</span> <span class="s1">&#39;#&#39;</span><span class="p">;</span>               <span class="c1">// sustituir números por #</span>
 <span class="nv">$texto</span>   <span class="o">=</span> <span class="s1">&#39;Tengo 12 perros y 4 gatos&#39;</span><span class="p">;</span>
@@ -4956,10 +4994,23 @@
 <span class="k">echo</span> <span class="s2">&quot;Texto modificado: </span><span class="si">$nuevoTexto</span><span class="s2">&lt;br&gt;&quot;</span><span class="p">;</span>
 <span class="k">echo</span> <span class="s2">&quot;Reemplazos realizados: </span><span class="si">$count</span><span class="s2">&quot;</span><span class="p">;</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="nv">$patron</span> <span class="o">=</span> <span class="s1">&#39;/\d+/&#39;</span><span class="p">;</span>   <span class="c1">// uno o más dígitos</span>
 <span class="nv">$texto</span>  <span class="o">=</span> <span class="s1">&#39;Tengo 12 perros y 4 gatos&#39;</span><span class="p">;</span>
 
@@ -4973,10 +5024,22 @@
 <span class="k">echo</span> <span class="s2">&quot;Texto original: </span><span class="si">$texto</span><span class="s2">&lt;br&gt;&quot;</span><span class="p">;</span>
 <span class="k">echo</span> <span class="s2">&quot;Texto modificado: </span><span class="si">$nuevoTexto</span><span class="s2">&quot;</span><span class="p">;</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="nv">$patron</span> <span class="o">=</span> <span class="s1">&#39;/\d+/&#39;</span><span class="p">;</span>   <span class="c1">// dividir por uno o más dígitos</span>
 <span class="nv">$texto</span>  <span class="o">=</span> <span class="s1">&#39;Tengo 12 perros y 4 gatos&#39;</span><span class="p">;</span>
 
@@ -4989,10 +5052,21 @@
     <span class="k">echo</span> <span class="s2">&quot;- </span><span class="si">$p</span><span class="s2">&lt;br&gt;&quot;</span><span class="p">;</span>
 <span class="p">}</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="nv">$patron</span> <span class="o">=</span> <span class="s1">&#39;/^A/&#39;</span><span class="p">;</span>   <span class="c1">// elementos que empiezan por &quot;A&quot;</span>
 <span class="nv">$array</span>  <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Ana&quot;</span><span class="p">,</span> <span class="s2">&quot;Pedro&quot;</span><span class="p">,</span> <span class="s2">&quot;Andrés&quot;</span><span class="p">,</span> <span class="s2">&quot;Lucía&quot;</span><span class="p">,</span> <span class="s2">&quot;Alba&quot;</span><span class="p">,</span> <span class="s2">&quot;Juan&quot;</span><span class="p">];</span>
 
@@ -5004,10 +5078,17 @@
 <span class="k">echo</span> <span class="s2">&quot;&lt;br&gt;&lt;br&gt;Coincidencias:&lt;br&gt;&quot;</span><span class="p">;</span>
 <span class="nb">print_r</span><span class="p">(</span><span class="nv">$resultado</span><span class="p">);</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="nv">$patron</span> <span class="o">=</span> <span class="s1">&#39;/[a-z/&#39;</span><span class="p">;</span>   <span class="c1">// patrón incorrecto (falta cerrar corchete)</span>
 <span class="nv">$texto</span>  <span class="o">=</span> <span class="s1">&#39;Hola Mundo&#39;</span><span class="p">;</span>
 
@@ -5015,7 +5096,7 @@
 
 <span class="k">echo</span> <span class="nb">preg_last_error</span><span class="p">();</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 </div>
 </div>
 </div>
@@ -5243,29 +5324,49 @@
 </table>
 <h2 id="6-ejemplos-practicos">6. Ejemplos prácticos<a class="headerlink" href="#6-ejemplos-practicos" title="Permanent link">&para;</a></h2>
 <h3 id="preg_match-extraer-dato"><code>preg_match</code> (extraer dato)<a class="headerlink" href="#preg_match-extraer-dato" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="nv">$texto</span> <span class="o">=</span> <span class="s1">&#39;Pedido #A-2025-0098 listo&#39;</span><span class="p">;</span>
 <span class="k">if</span> <span class="p">(</span><span class="nb">preg_match</span><span class="p">(</span><span class="s1">&#39;/#([A-Z]-\d{4}-\d{4})/&#39;</span><span class="p">,</span> <span class="nv">$texto</span><span class="p">,</span> <span class="nv">$m</span><span class="p">))</span> <span class="p">{</span>
     <span class="k">echo</span> <span class="nv">$m</span><span class="p">[</span><span class="mi">1</span><span class="p">];</span> <span class="c1">// A-2025-0098</span>
 <span class="p">}</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="preg_match_all-todas-las-coincidencias"><code>preg_match_all</code> (todas las coincidencias)<a class="headerlink" href="#preg_match_all-todas-las-coincidencias" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="nv">$html</span> <span class="o">=</span> <span class="s1">&#39;&lt;a href=&quot;https://site.com&quot;&gt;x&lt;/a&gt; y &lt;a href=&quot;http://ejemplo.es&quot;&gt;y&lt;/a&gt;&#39;</span><span class="p">;</span>
 <span class="nb">preg_match_all</span><span class="p">(</span><span class="s1">&#39;/href=&quot;([^&quot;]+)&quot;/&#39;</span><span class="p">,</span> <span class="nv">$html</span><span class="p">,</span> <span class="nv">$m</span><span class="p">);</span>
 <span class="nb">print_r</span><span class="p">(</span><span class="nv">$m</span><span class="p">[</span><span class="mi">1</span><span class="p">]);</span> <span class="c1">// [&quot;https://site.com&quot;, &quot;http://ejemplo.es&quot;]</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="preg_replace-limpieza-normalizada"><code>preg_replace</code> (limpieza normalizada)<a class="headerlink" href="#preg_replace-limpieza-normalizada" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="nv">$nombre</span> <span class="o">=</span> <span class="s2">&quot;  María   López  &quot;</span><span class="p">;</span>
 <span class="nv">$limpio</span> <span class="o">=</span> <span class="nb">preg_replace</span><span class="p">(</span><span class="s1">&#39;/\s+/&#39;</span><span class="p">,</span> <span class="s1">&#39; &#39;</span><span class="p">,</span> <span class="nb">trim</span><span class="p">(</span><span class="nv">$nombre</span><span class="p">));</span>
 <span class="c1">// &quot;María López&quot;</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="preg_replace_callback-transformacion-con-logica"><code>preg_replace_callback</code> (transformación con lógica)<a class="headerlink" href="#preg_replace_callback-transformacion-con-logica" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="nv">$texto</span> <span class="o">=</span> <span class="s2">&quot;IVA: 21%, Precio: 123.45€&quot;</span><span class="p">;</span>
 <span class="nv">$salida</span> <span class="o">=</span> <span class="nb">preg_replace_callback</span><span class="p">(</span><span class="s1">&#39;/\d+(\.\d+)?/&#39;</span><span class="p">,</span> <span class="k">function</span><span class="p">(</span><span class="nv">$m</span><span class="p">)</span> <span class="p">{</span>
     <span class="c1">// formatear con coma decimal</span>
@@ -5273,40 +5374,65 @@
 <span class="p">},</span> <span class="nv">$texto</span><span class="p">);</span>
 <span class="c1">// &quot;IVA: 21,00%, Precio: 123,45€&quot;</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="preg_split-csv-simple-comas-con-espacios"><code>preg_split</code> (CSV “simple”: comas con espacios)<a class="headerlink" href="#preg_split-csv-simple-comas-con-espacios" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="nv">$csv</span> <span class="o">=</span> <span class="s1">&#39;manzana, pera ,  uva&#39;</span><span class="p">;</span>
 <span class="nv">$partes</span> <span class="o">=</span> <span class="nb">preg_split</span><span class="p">(</span><span class="s1">&#39;/\s*,\s*/&#39;</span><span class="p">,</span> <span class="nb">trim</span><span class="p">(</span><span class="nv">$csv</span><span class="p">));</span>
 <span class="c1">// [&quot;manzana&quot;,&quot;pera&quot;,&quot;uva&quot;]</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="grupos-con-nombre-y-backreferences">Grupos con nombre y backreferences<a class="headerlink" href="#grupos-con-nombre-y-backreferences" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="nv">$fecha</span> <span class="o">=</span> <span class="s1">&#39;2025-09-18&#39;</span><span class="p">;</span>
 <span class="k">if</span> <span class="p">(</span><span class="nb">preg_match</span><span class="p">(</span><span class="s1">&#39;/(?P&lt;y&gt;\d{4})-(?P&lt;m&gt;\d{2})-(?P&lt;d&gt;\d{2})/&#39;</span><span class="p">,</span> <span class="nv">$fecha</span><span class="p">,</span> <span class="nv">$m</span><span class="p">))</span> <span class="p">{</span>
     <span class="k">echo</span> <span class="s2">&quot;</span><span class="si">{</span><span class="nv">$m</span><span class="p">[</span><span class="s1">&#39;d&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="nv">$m</span><span class="p">[</span><span class="s1">&#39;m&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="nv">$m</span><span class="p">[</span><span class="s1">&#39;y&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">;</span> <span class="c1">// 18/09/2025</span>
 <span class="p">}</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="aserciones-lookahead-para-validar-password-simple">Aserciones (lookahead) para validar password (simple)<a class="headerlink" href="#aserciones-lookahead-para-validar-password-simple" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="nv">$pwd</span> <span class="o">=</span> <span class="s1">&#39;Abcde1!&#39;</span><span class="p">;</span>
 <span class="nv">$patron</span> <span class="o">=</span> <span class="s1">&#39;/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d).{6,}$/&#39;</span><span class="p">;</span>
 <span class="k">echo</span> <span class="nb">preg_match</span><span class="p">(</span><span class="nv">$patron</span><span class="p">,</span> <span class="nv">$pwd</span><span class="p">)</span> <span class="o">?</span> <span class="s1">&#39;OK&#39;</span> <span class="o">:</span> <span class="s1">&#39;KO&#39;</span><span class="p">;</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="espanolunicode-palabras-con-tildes-y-n">Español/Unicode: palabras con tildes y ñ<a class="headerlink" href="#espanolunicode-palabras-con-tildes-y-n" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="nv">$texto</span> <span class="o">=</span> <span class="s1">&#39;camión acción año café&#39;</span><span class="p">;</span>
 <span class="nb">preg_match_all</span><span class="p">(</span><span class="s1">&#39;/\b\p{L}+\b/u&#39;</span><span class="p">,</span> <span class="nv">$texto</span><span class="p">,</span> <span class="nv">$m</span><span class="p">);</span>
 <span class="nb">print_r</span><span class="p">(</span><span class="nv">$m</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span> <span class="c1">// reconoce bien tildes y ñ (¡usa &#39;u&#39;!)</span>
 <span class="cp">?&gt;</span>
-</code></pre></div>
+</code></pre></div></td></tr></table></div>
 <h3 id="reemplazar-solo-fuera-de-etiquetas-code-avanzado">Reemplazar solo fuera de etiquetas <code>&lt;code&gt;</code> (avanzado)<a class="headerlink" href="#reemplazar-solo-fuera-de-etiquetas-code-avanzado" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>Para HTML real, mejor un parser (DOMDocument). Ejemplo didáctico:
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="nv">$txt</span> <span class="o">=</span> <span class="s1">&#39;Esto es &lt;code&gt;hola&lt;/code&gt; y hola fuera&#39;</span><span class="p">;</span>
 <span class="nv">$pat</span> <span class="o">=</span> <span class="s1">&#39;~(&lt;code&gt;.*?&lt;/code&gt;)|hola~s&#39;</span><span class="p">;</span>
 <span class="nv">$out</span> <span class="o">=</span> <span class="nb">preg_replace_callback</span><span class="p">(</span><span class="nv">$pat</span><span class="p">,</span> <span class="k">function</span><span class="p">(</span><span class="nv">$m</span><span class="p">){</span>
@@ -5315,7 +5441,7 @@
 <span class="p">},</span> <span class="nv">$txt</span><span class="p">);</span>
 <span class="c1">// &quot;Esto es &lt;code&gt;hola&lt;/code&gt; y HOLA fuera&quot;</span>
 <span class="cp">?&gt;</span>
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 </blockquote>
 <h2 id="7-patrones-tipicos-de-referencia">7. Patrones típicos de referencia<a class="headerlink" href="#7-patrones-tipicos-de-referencia" title="Permanent link">&para;</a></h2>
 <table>
@@ -5374,33 +5500,49 @@
 </ul>
 <h2 id="9-recetas-rapidas">9. Recetas rápidas<a class="headerlink" href="#9-recetas-rapidas" title="Permanent link">&para;</a></h2>
 <p><strong>A) Extraer dominio de un email</strong>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="nv">$email</span> <span class="o">=</span> <span class="s1">&#39;alguien@iesmre.es&#39;</span><span class="p">;</span>
 <span class="nb">preg_match</span><span class="p">(</span><span class="s1">&#39;/@([^@]+)$/&#39;</span><span class="p">,</span> <span class="nv">$email</span><span class="p">,</span> <span class="nv">$m</span><span class="p">);</span>
 <span class="k">echo</span> <span class="nv">$m</span><span class="p">[</span><span class="mi">1</span><span class="p">];</span> <span class="c1">// iesmre.es</span>
 <span class="cp">?&gt;</span>
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 <p><strong>B) Convertir <code>==&gt;</code> por flecha <code>→</code> salvo dentro de comillas</strong>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="nv">$txt</span> <span class="o">=</span> <span class="s1">&#39;a ==&gt; b, &quot;x ==&gt; y&quot;&#39;</span><span class="p">;</span>
 <span class="nv">$pat</span> <span class="o">=</span> <span class="s1">&#39;/&quot;[^&quot;]*&quot;(*SKIP)(*F)|==&gt;/&#39;</span><span class="p">;</span> <span class="c1">// PCRE verbs</span>
 <span class="nv">$out</span> <span class="o">=</span> <span class="nb">preg_replace</span><span class="p">(</span><span class="nv">$pat</span><span class="p">,</span> <span class="s1">&#39;→&#39;</span><span class="p">,</span> <span class="nv">$txt</span><span class="p">);</span>
 <span class="c1">// &#39;a → b, &quot;x ==&gt; y&quot;&#39;</span>
 <span class="cp">?&gt;</span>
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 <p><strong>C) Normalizar espacios y guiones</strong>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="nv">$s</span> <span class="o">=</span> <span class="s2">&quot;Gestión   de   Contenidos--- WordPress&quot;</span><span class="p">;</span>
 <span class="nv">$s</span> <span class="o">=</span> <span class="nb">preg_replace</span><span class="p">(</span><span class="s1">&#39;/\s+/&#39;</span><span class="p">,</span> <span class="s1">&#39; &#39;</span><span class="p">,</span> <span class="nv">$s</span><span class="p">);</span>
 <span class="nv">$s</span> <span class="o">=</span> <span class="nb">preg_replace</span><span class="p">(</span><span class="s1">&#39;/-{2,}/&#39;</span><span class="p">,</span> <span class="s1">&#39;-&#39;</span><span class="p">,</span> <span class="nv">$s</span><span class="p">);</span>
 <span class="c1">// &quot;Gestión de Contenidos- WordPress&quot;</span>
 <span class="cp">?&gt;</span>
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 <p><strong>D) Partir por líneas vacías (párrafos)</strong>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
 <span class="nv">$bloques</span> <span class="o">=</span> <span class="nb">preg_split</span><span class="p">(</span><span class="s2">&quot;/</span><span class="se">\R</span><span class="s2">{2,}/&quot;</span><span class="p">,</span> <span class="nv">$texto</span><span class="p">);</span> <span class="c1">// \R = cualquier salto</span>
 <span class="cp">?&gt;</span>
-</code></pre></div></p>
+</code></pre></div></td></tr></table></div></p>
 <details class="question">
 <summary>Aprender expresiones regulares</summary>
 <p>¿Qué cadenas de texto encontrarían las siguientes regexp?</p>
@@ -5547,6 +5689,8 @@
         <script src="../../javascripts/ra_ce.js"></script>
       
         <script src="../../javascripts/pdf.js"></script>
+      
+        <script src="../../javascripts/sidebar.js"></script>
       
     
   </body>
