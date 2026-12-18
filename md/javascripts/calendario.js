@@ -36,10 +36,7 @@
     { codi: "U08", nom: "Gestión de datos",                  inici: "2026-12-04", dies: 18, cls: "u08", bloc: "laravel" },
     { codi: "U09", nom: "Interacción con usuario",           inici: "2027-01-07", dies: 22, cls: "u09", bloc: "laravel" },
     { codi: "U10", nom: "Autenticación básica",              inici: "2027-01-29", dies: 14, cls: "u10", bloc: "laravel" },
-    { codi: "U11", nom: "Despliegue",                        inici: "2027-01-11", dies: 7,  cls: "u11", bloc: "laravel" },
-
-    /* Proyecto */
-    { codi: "PROY", nom: "Pruebas finales",                  inici: "2027-01-07", dies: 40, cls: "proyecto", bloc: "proyecto" }
+    { codi: "U11", nom: "Despliegue",                        inici: "2027-01-11", dies: 7,  cls: "u11", bloc: "laravel" }
   ];
 
   /* Para el panel lateral/resumen */

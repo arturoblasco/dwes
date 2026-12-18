@@ -60,10 +60,6 @@ hide:
       <td class="codigo"><span>U12</span></td>
       <td>Despliegue</td>
     </tr>
-    <tr class="proyecto">
-      <td class="codigo"><span>Proyecto</span></td>
-      <td>Pruebas finales</td>
-    </tr>
   </tbody>
 </table>
 
@@ -75,7 +71,7 @@ config:
   theme: base
 
   gantt:
-    numberSectionStyles: 3
+    numberSectionStyles: 2
     barHeight: 26
     barGap: 7
     fontSize: 12
@@ -119,22 +115,6 @@ config:
       font-weight: 500;
     }
 
-    /* Proyecto */
-    .section2 {
-      fill: #e8f5e9;
-    }
-
-    .task2 {
-      fill: #90b998;
-      stroke: #589765;
-      stroke-width: 1.5px;
-    }
-
-    .taskText2 {
-      fill: #ffffff !important;
-      font-weight: 500;
-    }
-
     /* Rejilla */
     .grid .tick {
       stroke: #999999;
@@ -168,9 +148,6 @@ gantt
     U10 :p5, after p4, 8d
     U11 :p6, after p5, 6d
     U12 :p7, after p6, 7d
-
-    section Proyecto
-    Pruebas finales :pr1, after p3, 43d
 ```
 
 ### **Calendario lectivo**

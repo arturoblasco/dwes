@@ -138,9 +138,6 @@ nav:
     - Actividades:
         - activities/examen2.md
         - activities/act02.md
-  - 🟢 Proyecto:
-    - U13 Proyecto:
-        - ul12/100.md
 
 theme:
   name: material      # selección del tema
@@ -265,8 +262,6 @@ plugins:
             "U11 Aplicación híbrida con Vue": "U11 Aplicació híbrida amb Vue"
             "U12 Despliegue": "U12 Desplegament"
             "Actividades": "Activitats"
-            "🟢 Proyecto": "🟢 Projecte"
-            "U13 Proyecto": "U13 Projecte"
 
   # Tot el material en una sola pàgina per a imprimir o guardar en PDF
   # (pip install mkdocs-print-site-plugin). Ha d'anar l'últim.
