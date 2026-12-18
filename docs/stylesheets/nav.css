@@ -72,6 +72,15 @@
   }
 }
 
+/* En escriptori s'amaga el quadre de cerca de la capçalera (dalt a la dreta):
+   ja hi ha el cercador del menú de l'esquerra. Només apareix quan s'obri
+   amb eixe botó o amb Ctrl+K, per a mostrar els resultats. */
+@media screen and (min-width: 76.25em) {
+  [data-md-toggle="search"]:not(:checked) ~ .md-header .md-search {
+    display: none;
+  }
+}
+
 /* ---------- Arbre del menú (escriptori) ---------- */
 @media screen and (min-width: 76.25em) {
   /* Línia grisa a l'esquerra de cada llista desplegada */
